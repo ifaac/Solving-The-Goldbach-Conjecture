@@ -360,22 +360,32 @@ R=N^\vartheta
 \begin{gathered}
 0<\vartheta<\frac{4m}{8m+1},\qquad
 \delta_m(\vartheta):=
-1-\vartheta\left(2+\frac1{4m}\right),\\
-0<\epsilon<\delta_m(\vartheta),\qquad
-\kappa:=\frac{1-2\vartheta-\epsilon}{\vartheta}
->\frac1{4m},\\
-R=X^\vartheta,\qquad
-\eta=R^{-\kappa}=X^{-1+2\vartheta+\epsilon},\\
-D:=\frac{\eta X}{R^2}=X^\epsilon,\qquad
-u_q=\frac{T_q}{N}\leq\eta.
+1-\vartheta\left(2+\frac1{4m}\right)>0,\\
+R=N^\vartheta,\qquad
+\kappa=\frac1{4m},\qquad
+\eta=R^{-1/(4m)},\\
+D:=\frac{\eta N}{R^2}=N^{\delta_m(\vartheta)},\qquad
+u_q=\eta\frac qR\leq\eta.
 \end{gathered}
 \]
 
 \[
-\eta^{2m}=X^{-2m(1-2\vartheta-\epsilon)},
-\qquad
-\eta^{2m\lambda}
-=X^{-2m\lambda(1-2\vartheta-\epsilon)}.
+\eta^{2m}=R^{-1/2},\qquad
+\eta^{2m\lambda}=R^{-\lambda/2},\qquad
+\eta^{-1+\lambda}=R^{(1-\lambda)/(4m)}.
+\]
+
+\[
+H\leq\eta^{-1+\lambda}
+\quad\Longrightarrow\quad
+u_q(1+H)\ll\eta^\lambda
+\qquad(q\leq R).
+\]
+
+\[
+H>u_q^{-1}
+\quad\Longrightarrow\quad
+H\geq\eta^{-1}=R^{1/(4m)}.
 \]
 
 \end{document}
