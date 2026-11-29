@@ -31,7 +31,7 @@ M(\mathcal K_\nu)\leq c_0^{-1}\qquad(\nu\geq1).
 \[
 \lambda_{1,1}\leq\lambda_{2,1}\leq\cdots,
 \qquad
-\lambda_{\nu,1}\geq\lambda_\infty
+\lambda_{\nu,1}\geq0.857
 \quad(\nu>K).
 \]
 \[
@@ -51,8 +51,6 @@ K=4,\qquad
 \[
 b_A=\frac{2609}{1200},
 \qquad
-\Lambda=\frac{733}{500},
-\qquad
 w_0=\Lambda<w_1<\cdots<w_L=5.2.
 \]
 For each first-zero interval \([a,b]\in\mathcal P\), let
@@ -60,7 +58,7 @@ For each first-zero interval \([a,b]\in\mathcal P\), let
 B_\ell(a,b)\in\mathbb Z_{\geq0}
 \qquad(0\leq\ell\leq L)
 \]
-be the certified cumulative count caps from the positional detector, and set
+be the integer cumulative-count caps to be certified from the positional detector, and set
 \[
 \widetilde B_\ell(a,b)=
 \min_{j\geq\ell}B_j(a,b).
@@ -131,17 +129,17 @@ b_\nu\geq T_\nu(\Lambda)
 
 \[
 R_\nu(\Lambda)=
-\int_{[c,\Lambda]}
+\int_{[c_0,\Lambda]}
 \bigl(e^{-Av}-e^{-A\Lambda}\bigr)\,d\mu_\nu(v),
 \]
 \[
 T_\nu(\Lambda)=
-\int_{[c,H]}e^{-A\max\{v,\Lambda\}}\,d\mu_\nu(v),
+\int_{[c_0,H]}e^{-A\max\{v,\Lambda\}}\,d\mu_\nu(v),
 \qquad
 S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \]
 \[
-S_{\nu,A}=\int_{[c,H]}e^{-Av}\,d\mu_\nu(v),
+S_{\nu,A}=\int_{[c_0,H]}e^{-Av}\,d\mu_\nu(v),
 \qquad
 \cQ_A=\sum_{\nu\geq1}S_{\nu,A}^{\,2}.
 \]
