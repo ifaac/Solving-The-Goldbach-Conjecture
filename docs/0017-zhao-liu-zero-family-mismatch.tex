@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Zfam}{\mathcal Z_{\mathrm{fam}}}
+\begin{document}
+\[
+e(t):=e^{2\pi it},\qquad L:=\log X,\qquad P:=X^\kappa,
+\quad \frac49<\kappa<\frac9{20}.
+\]
+\[
+\Zfam(\sigma;R,H):=
+\sum_{r\leq R}\ \sum_{\chi\;(\mathrm{mod}\ r)}^{*}
+\#\{\rho:\ L(\rho,\chi)=0,\ \Re\rho\geq\sigma,\ |\Im\rho|\leq H\}.
+\tag{1}
+\]
+\[
+\Zfam(1-h;R,H)
+\ll_\varepsilon
+(R^2H^{6/5})^{(20/9)h+\varepsilon},
+\qquad 0\leq h\leq\frac12.
+\tag{2}
+\]
+\[
+\Zfam(\sigma;R,H)
+\ll_\varepsilon
+(R^2H^2)^{2(1-\sigma)+\varepsilon},
+\qquad \frac{129}{167}\leq\sigma\leq1.
+\tag{3}
+\]
+\[
+H_r:=X^\eta P/r,\qquad
+E_0:=
+\sum_{r\leq P}\sum_{\chi\;(\mathrm{mod}\ r)}^{*}
+\int_{|\xi|\leq P/(rX)}|E_\chi(\xi)|^2\,d\xi.
+\tag{4}
+\]
+\[
+E_0\ll
+L^C\left(
+X^\eta P^2+
+\max_{1\leq R\leq P}
+\max_{\delta\leq h\leq1/2}
+X^{1-2h}\Zfam(1-h;2R,2X^\eta P/R)
+\right).
+\tag{5}
+\]
+\[
+\begin{gathered}
+q\geq q(H,c_0),\qquad
+\cK_i\subseteq\{\chi\pmod q\},\qquad
+\cK_i\cap\cK_j=\varnothing,\\
+\max_{(\chi,\chi')\in\cK_i^2}
+\operatorname{cond}(\chi\overline{\chi'})\leq c_0^{-1},\\
+\min_{\rho\in\cZ_i}(1-\Re\rho)\log q\geq c_0,\qquad
+|\Im\rho|\leq H.
+\end{gathered}
+\tag{6}
+\]
+\[
+\sum_i\left(
+\sum_{\rho\in\cZ_i}
+e^{-10(1-\Re\rho)\log q/3}
+\right)^2\leq1-c_1.
+\tag{7}
+\]
+\[
+\boxed{
+\begin{aligned}
+&\text{(2)--(5): primitive characters of all conductors }r\leq R,\\
+&\text{zero heights }H\text{ variable and polynomially growing},\\
+&\text{real-part bands throughout }[1/2,\Theta_0];\\[2pt]
+&\text{(6)--(7): one common modulus }q,\text{ bounded relative conductors}\\
+&\text{inside each group, fixed height }H,\text{ and only a near-}1\text{ strip.}
+\end{aligned}}
+\tag{8}
+\]
+\[
+\boxed{
+\text{The input geometries do not match by a change of variables alone.}
+}
+\tag{9}
+\]
+\[
+\boxed{
+\begin{gathered}
+\text{A usable replacement for (2) or (3) would have to control}\\
+\sum_{r\leq R}\sum_{\chi\;(\mathrm{mod}\ r)}^{*}
+\#\{\rho:\Re\rho\geq1-h,\ |\Im\rho|\leq H_r\}\\
+\text{with the same dependence on }R,H_r,h
+\text{ needed in (5),}\\
+\text{or directly bound the weighted zero-packet mass arising in (5).}
+\end{gathered}}
+\tag{10}
+\]
+\[
+\boxed{
+\text{Zhao's Theorem 1.2, as stated, does not provide (10).}
+}
+\tag{11}
+\]
+\end{document}
