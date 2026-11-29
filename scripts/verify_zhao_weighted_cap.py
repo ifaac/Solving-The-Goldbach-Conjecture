@@ -64,14 +64,18 @@ def main() -> None:
     assert u1 * LAMBDA * 2 <= 16
     assert Z * LAMBDA * 2 <= 16
     assert c_squared_upper < 9946
+    # The source inequalities carry a (1 + epsilon) factor.  The
+    # project fixes epsilon <= 1/1000, and this still leaves C < 100.
+    assert Fraction(1001, 1000) ** 2 * c_squared_upper < 10000
     assert Fraction(263, 80) - Fraction(833, 750) > Fraction(2609, 1200)
 
     print("u1 =", u1)
     print("B0(u1, 5.2) <=", b1_upper)
     print("B0(z, 5.2) <=", b2_upper)
     print("C(x_T,y_T,z_T,5.2)^2 <=", c_squared_upper)
-    print("C(x_T,y_T,z_T,5.2)^2 < 9946 < 10000")
-    print("C(x_T,y_T,z_T,5.2) < 100")
+    print("C(x_T,y_T,z_T,5.2)^2 < 9946")
+    print("(1 + 1/1000)^2 * C^2 < 10000")
+    print("(1 + epsilon) * C < 100 for 0 < epsilon <= 1/1000")
     print("b_A = 2609/1200 < A-k_f = 13061/6000")
 
 
