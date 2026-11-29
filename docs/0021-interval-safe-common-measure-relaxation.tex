@@ -65,6 +65,18 @@ c_A(\Lambda;a,b)=
 (\widetilde B_\ell(a,b)-\widetilde B_{\ell-1}(a,b))e^{-Aw_{\ell-1}}
 +100e^{-5.2b_A}.
 \]
+The difference form above is justified by summation by parts, not by
+bounding each interval increment separately. If \(N_\ell=N(w_\ell)\) and
+\(f_\ell=e^{-Aw_\ell}\), then
+\[
+f_0N_0+\sum_{\ell=1}^Lf_{\ell-1}(N_\ell-N_{\ell-1})
+=
+f_{L-1}N_L+
+\sum_{\ell=1}^{L-1}(f_{\ell-1}-f_\ell)N_\ell.
+\]
+Thus simultaneous cumulative bounds \(N_\ell\leq\widetilde B_\ell\)
+give the stated expression because every coefficient
+\(f_{\ell-1}-f_\ell\) is nonnegative.
 \[
 a_\infty=
 \max_{[a,b]\in\mathcal P}r_A(\Lambda;a,b),
