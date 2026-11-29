@@ -162,6 +162,28 @@ N_i(u)\leq B.
 \quad N_i(u)\leq B.
 \]
 \[
+\psi_{a,x}(v)=\frac{G((v-a)/x)}{G(-a/x)},
+\qquad
+\xi_{a,x}=\frac{8\phi x}{15G(-a/x)},
+\qquad
+\Delta_{a,x}(u)=\psi_{a,x}(u)-\xi_{a,x}.
+\]
+\[
+D_{i,a,x}(u)=
+\sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq u}}
+\bigl(\psi_{a,x}(\lambda_\rho)-\psi_{a,x}(u)\bigr).
+\]
+If every zero in \(\cZ_i\) has \(\lambda_\rho\geq a\), then Lemma 3.3
+may be applied with this local lower parameter:
+\[
+x\geq\frac{4a}{5},
+\qquad
+\Delta_{a,x}(u)\geq\sqrt{\varepsilon_z}
+\quad\Longrightarrow\quad
+(\Delta_{a,x}(u)^2-\varepsilon_z)N_i(u)
++2\Delta_{a,x}(u)D_{i,a,x}(u)\leq1.
+\]
+\[
 m=2,\qquad
 \lambda_0\leq\lambda_1\leq\lambda_2
 \leq\lambda^*<\Lambda,
@@ -225,11 +247,34 @@ R_A^{\rm all}(\Lambda)
 \Delta_i=\psi_i(\Lambda)-\xi_i.
 \]
 \[
+D_i^{\rm loc}(\Lambda)=
+\sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq\Lambda}}
+\bigl(\psi_i(\lambda_\rho)-\psi_i(\Lambda)\bigr).
+\]
+\[
 x_i>\max\left\{\frac2A,\frac{4\lambda_{i,1}}5\right\},
 \qquad
 \Delta_i\geq\sqrt{\varepsilon_z},
 \qquad
 N_i(\Lambda)\geq3.
+\]
+\[
+(\Delta_i^2-\varepsilon_z)N_i(\Lambda)
++2\Delta_iD_i^{\rm loc}(\Lambda)\leq1,
+\]
+\[
+N_i(\Lambda)\geq N^*+1
+\quad\Longrightarrow\quad
+D_i^{\rm loc}(\Lambda)
+\leq
+\frac{1-(N^*+1)(\Delta_i^2-\varepsilon_z)}
+{2\Delta_i}.
+\]
+Moreover, the first two class zeros contribute
+\[
+D_i^{\rm loc}(\Lambda)\geq
+\sum_{j=1}^{2}
+\bigl(\psi_i(\lambda_{i,j})-\psi_i(\Lambda)\bigr).
 \]
 \[
 N_i(\Lambda)\leq N^*
@@ -483,6 +528,10 @@ D_{i,\ell}(w_\ell)=
 \sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq w_\ell}}
 (\psi_\ell(\lambda_\rho)-\psi_\ell(w_\ell)).
 \]
+\[
+(\Delta_\ell^2-\varepsilon_z)N_i(w_\ell)
++2\Delta_\ell D_{i,\ell}(w_\ell)\leq1.
+]
 \[
 D_{-,\ell}=
 \begin{cases}
