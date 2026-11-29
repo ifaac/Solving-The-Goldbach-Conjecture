@@ -1,15 +1,13 @@
 # Solving the Goldbach Conjecture
 
-A mathematical research notebook for the strong Goldbach conjecture.
+## Mathematical notes
 
-## Mathematical note 0001
+- [0001 — Fourth-order smoothing kernel (PDF)](docs/0001-fourth-order-smoothing-kernel.pdf)
+- [0001 — LaTeX source](docs/0001-fourth-order-smoothing-kernel.tex)
+- [0002 — Higher-order moment-cancelling kernels (PDF)](docs/0002-higher-order-moment-kernel.pdf)
+- [0002 — LaTeX source](docs/0002-higher-order-moment-kernel.tex)
 
-**Signed fourth-order smoothing kernel**
-
-- [Rendered PDF](docs/0001-fourth-order-smoothing-kernel.pdf)
-- [LaTeX source](docs/0001-fourth-order-smoothing-kernel.tex)
-
-The PDF is generated directly from the LaTeX source by the repository's GitHub Actions workflow. Mathematical claims that remain conditional or unverified are labelled as such.
+All mathematical notes are maintained as LaTeX sources and compiled automatically into PDFs. The calculations concern auxiliary smoothing estimates; no proof of the strong Goldbach conjecture is claimed.
 
 ## Primary references
 
