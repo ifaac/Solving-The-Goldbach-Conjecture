@@ -115,16 +115,81 @@ Note 0025 and the high-class certificate imply
 \boxed{\sum_{\nu\geq5}T_\nu(u)\leq7.488182.}
 \tag{2}
 \]
-Also, decreasing the cutoff cannot increase the \(R\)-mass:
+For the \(R\)-mass there is a stronger uniform fixed-class estimate
+than (3) in the high-class interval certificate.
+
+\section*{A uniform fixed-class detector bound for \(R\)}
+
+Fix any class \(\nu\geq5\). Zhao's zero-location theorem gives
+\(\lambda_{\nu,j}\geq a=0.857\) for every zero in the class, and the
+character-class construction gives \(M(\cK_\nu)=O(1)\). Apply the
+fixed-class form of Zhao's Lemma 3.3 with lower-support parameter
+\(a=857/1000\), scale \(x_f=2\), cutoff \(u=36/25\), and
+\(\varepsilon=10^{-8}\). The parameter conditions hold:
 \[
-R_\nu(u)\leq R_\nu(L)\leq0.361836
-\qquad(\nu\geq5).
-\tag{3}
+x_f=2\geq\frac{4a}{5},\qquad x_f\geq\frac35,\qquad
+\frac{2}{x_f}=1<A.
 \]
+Define
+\[
+\psi_f(v)=\frac{G((v-a)/x_f)}{G(-a/x_f)},\qquad
+\xi_f=\frac{8\phi x_f}{15G(-a/x_f)},\qquad
+\Delta_f=\psi_f(u)-\xi_f,
+\]
+and let \(N_\nu(u)\) and \(D_\nu(u)\) be the zero count and detector
+sum for this single class. The exact-rational Taylor enclosures give
+\[
+\Delta_f>0.368742,\qquad
+\Delta_f^2-\varepsilon>0,
+\]
+so the fixed-class detector inequality is
+\[
+(\Delta_f^2-\varepsilon)N_\nu(u)+2\Delta_fD_\nu(u)\leq1.
+\tag{4}
+\]
+
+Put \(w_A(v)=e^{-Av}-e^{-Au}\) for \(a\leq v\leq u\). Since
+\(2/x_f<A\), the same kernel comparison used in Zhao's \(R\)-estimate
+shows that
+\[
+\frac{w_A(v)}{\psi_f(v)-\psi_f(u)}
+\leq
+\frac{w_A(a)}{1-\psi_f(u)}
+\qquad(a\leq v<u).
+\tag{5}
+\]
+There are two cases. If \(N_\nu(u)\leq2\), then
+\[
+R_\nu(u)\leq2w_A(a)\leq0.101942.
+\tag{6}
+\]
+If \(N_\nu(u)\geq3\), (4) gives
+\[
+D_\nu(u)\leq
+\frac{1-3(\Delta_f^2-\varepsilon)}{2\Delta_f}.
+\]
+Together with (5), the exact-rational enclosures give
+\[
+\frac{1-3(\Delta_f^2-\varepsilon)}{2\Delta_f}
+\leq0.802844,\qquad
+\frac{w_A(a)}{1-\psi_f(u)}\leq0.162078,
+\]
+and hence
+\[
+R_\nu(u)\leq0.130123.
+\]
+Combining the two cases, we obtain the uniform cap
+\[
+\boxed{\max_{\nu\geq5}R_\nu(u)\leq0.130123.}
+\tag{7}
+\]
+The fixed-class detector, transform enclosures, weight comparison,
+and branch bounds are all replayed in
+\texttt{scripts/verify\_zhao\_high\_suffix\_pair\_energy.py}.
 
 \section*{The high-suffix energy}
 
-Using (1)--(3), with all masses nonnegative,
+Using (1), (2), and (7), with all masses nonnegative,
 \[
 \begin{aligned}
 \sum_{\nu\geq5}(R_\nu(u)+T_\nu(u))^2
@@ -136,92 +201,83 @@ Using (1)--(3), with all masses nonnegative,
        \left(2\sum_{\nu\geq5}R_\nu(u)
                     +\sum_{\nu\geq5}T_\nu(u)\right)\\
 &\leq
-0.361836\cdot0.500363\\
+0.130123\cdot0.500363\\
 &\quad+
 0.093267\,(2\cdot0.500363+7.488182)\\
-&\leq\frac{194557}{200000}
-=0.972785<1.
+&\leq\frac{214211}{250000}
+=0.856844<1.
 \end{aligned}
+\tag{8}
 \]
-Thus
-\[
-\boxed{
-\sum_{\nu\geq5}
-\left(\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho}\right)^2
-\leq0.972785.
-}
-\tag{4}
-\]
-Every displayed decimal in (1)--(4) is an outward-rounded rational
-upper bound, replayed by the exact-arithmetic verifier. Equation (4)
-is a valid coarse bound; the following refinement uses the
-countable aligned-cap lemma from Note 0023.
+This is a valid coarse bound. The countable aligned-cap lemma from
+Note 0023 sharpens it without making any interval-to-class
+identification.
 
-\section*{A valid uniform-cap aligned refinement}
+\section*{A uniform-cap aligned refinement}
 
-For every class \(\nu\geq5\), (1)--(3) give the same uniform bounds
+For every class \(\nu\geq5\), the certified uniform bounds are
 \[
-0\leq R_\nu(u)\leq a:=\frac{361836}{10^6},
+0\leq R_\nu(u)\leq a_R:=\frac{130123}{10^6},
 \qquad
-0\leq T_\nu(u)\leq b:=\frac{93267}{10^6},
+0\leq T_\nu(u)\leq a_T:=\frac{93267}{10^6},
 \]
-together with
+and
 \[
 \sum_{\nu\geq5}R_\nu(u)\leq U_R:=\frac{500363}{10^6},
 \qquad
 \sum_{\nu\geq5}T_\nu(u)\leq U_T:=\frac{7488182}{10^6}.
-\tag{5}
+\tag{9}
 \]
-These are uniform caps, not the nine interval-dependent rows in the
-high-class certificate. In particular, no first-zero interval is
-identified with a successive class index.
+These caps are constant across the class index; the nine first-zero
+interval rows from the high-class certificate are not being treated
+as successive rank caps.
 
 Apply Note 0023 with \(K=0\), constant cap sequences
-\(a_\infty=a\) and \(b_\infty=b\), and aggregate budgets \(U_R,U_T\).
-The two greedy fills are
+\(a_\infty=a_R\), \(b_\infty=a_T\), and aggregate budgets \(U_R,U_T\).
+The greedy fills are
 \[
-g_1^R=a=0.361836,\qquad
-g_2^R=U_R-a=0.138527,\qquad
-g_i^R=0\quad(i\geq3),
+g_1^R=g_2^R=g_3^R=a_R,\qquad
+g_4^R=U_R-3a_R=0.109994,\qquad
+g_i^R=0\quad(i\geq5),
 \]
 and
 \[
-g_1^T=\cdots=g_{80}^T=b=0.093267,\qquad
-g_{81}^T=U_T-80b=0.026822,\qquad
+g_1^T=\cdots=g_{80}^T=a_T,\qquad
+g_{81}^T=U_T-80a_T=0.026822,\qquad
 g_i^T=0\quad(i\geq82).
 \]
-The common-order weak-submajorization conclusion of Note 0023 therefore
-gives
+The common-order weak-submajorization conclusion of Note 0023 gives
 \[
 \begin{aligned}
 \sum_{\nu\geq5}(R_\nu(u)+T_\nu(u))^2
 &\leq\sum_{i\geq1}(g_i^R+g_i^T)^2\\
-&=(a+b)^2+(U_R-a+b)^2+78b^2+(U_T-80b)^2\\
-&=\frac{940067815271}{10^{12}}\\
-&=0.940067815271
-<\frac{940068}{10^6}<1.
+&=3(a_R+a_T)^2+(U_R-3a_R+a_T)^2\\
+&\quad+76a_T^2+(U_T-80a_T)^2\\
+&=\frac{852847460069}{10^{12}}\\
+&=0.852847460069
+<\frac{53303}{62500}=0.852848<1.
 \end{aligned}
-\tag{6}
+\tag{10}
 \]
-The exact-rational replay of the greedy arithmetic is included in
+The exact-rational replay of all detector and greedy calculations is
+included in
 \texttt{scripts/verify\_zhao\_high\_suffix\_pair\_energy.py}.
-Only uniform per-class caps enter this alignment.
 
 \medskip
 \textbf{Logical boundary.}
 Subject to Zhao's imported zero-location and detector lemmas and the
 exact-rational certificates cited above, the valid high-suffix bound
-is now
+is
 \[
 \sum_{\nu\geq5}
 \left(\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho}\right)^2
-\leq0.940068.
+\leq0.852848.
 \]
 The first four classes remain to be controlled. To close the full
 packet-energy inequality by this route, their total contribution must
 be bounded by less than
 \[
-1-0.940068=0.059932.
+1-0.852848=0.147152.
 \]
 That is the remaining target for this branch. Other first-zero
 branches and the final analytic implication also remain to be checked.
