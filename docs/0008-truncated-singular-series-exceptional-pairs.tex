@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+
+\[
+\boxed{\mathcal G_{\epsilon,\theta,\theta'}(X)}
+\]
+
+\[
+\begin{gathered}
+X/2\leq N\leq X,\qquad
+R=X^\theta,\qquad
+0<\theta'<\theta,\qquad
+0<\delta:=1-\frac{\theta'}{\theta}<1,\\
+0<\theta'<\frac{7}{25},\qquad
+C_\epsilon:=C(\epsilon),\qquad
+\epsilon>0.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\mathfrak E(H,T,R,X):=
+\left\{
+(\rho,\chi):
+\begin{array}{l}
+\chi\ \mathrm{primitive},\quad \cond(\chi)\leq R,\\
+L(\rho,\chi)=0,\quad
+1-\dfrac H{\log X}\leq\Re\rho<1,\quad
+|\Im\rho|\leq T
+\end{array}
+\right\},\\
+\sum_{(\rho,\chi)\in\mathfrak E(H,T,R,X)}m_\chi(\rho)
+\leq C_1e^{2H},\qquad
+m_\chi(\rho):=\ord_{s=\rho}L(s,\chi).
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+r_j:=\cond(\chi_j),\qquad
+q_0(\chi_1,\chi_2):=\lcm(r_1,r_2),\\
+\mathfrak S(\chi_1,\chi_2;N)
+:=\sum_{\substack{q\geq1\\q_0\mid q}}A_q(N;\chi_1,\chi_2),\\
+\mathfrak S_R(\chi_1,\chi_2;N)
+:=\sum_{\substack{q\leq R\\q_0\mid q}}A_q(N;\chi_1,\chi_2),\\
+\mathcal T_R(\chi_1,\chi_2;N)
+:=\mathfrak S(\chi_1,\chi_2;N)-\mathfrak S_R(\chi_1,\chi_2;N).
+\end{gathered}
+\]
+
+\[
+\sum_{\substack{q\geq1\\q_0\mid q}}
+|A_q(N;\chi_1,\chi_2)|
+\leq B\,|\mathfrak S(\chi_1,\chi_2;N)|,
+\qquad
+B:=\prod_{p>2}\left(1+\frac{2}{p(p-2)}\right).
+\]
+
+\[
+\boxed{
+|\mathfrak S_R(\chi_1,\chi_2;N)|
+\leq B\,|\mathfrak S(\chi_1,\chi_2;N)|.
+}
+\]
+
+\[
+\begin{gathered}
+\mathfrak G_\epsilon(N):=
+\left\{
+(\rho_1,\chi_1),(\rho_2,\chi_2)\in\mathfrak E:
+\begin{array}{l}
+r_1\nmid C_\epsilon N
+\ \lor\
+r_2\nmid C_\epsilon N\\
+\lor\
+\cond(\chi_1\overline{\chi_2})\geq\epsilon^{-3}
+\end{array}
+\right\},\\
+\mathfrak X_\epsilon(N):=
+\left\{
+(\rho_1,\chi_1),(\rho_2,\chi_2)\in\mathfrak E:
+\begin{array}{l}
+r_1\mid C_\epsilon N,\quad r_2\mid C_\epsilon N,\\
+\cond(\chi_1\overline{\chi_2})<\epsilon^{-3}
+\end{array}
+\right\}.
+\end{gathered}
+\]
+
+\[
+\mathfrak G_\epsilon(N)\ni
+((\rho_1,\chi_1),(\rho_2,\chi_2))
+\quad\Longrightarrow\quad
+|\mathfrak S(\chi_1,\chi_2;N)|\leq\epsilon.
+\]
+
+\[
+\boxed{
+\mathfrak G_\epsilon(N)\ni
+((\rho_1,\chi_1),(\rho_2,\chi_2))
+\quad\Longrightarrow\quad
+|\mathfrak S_R(\chi_1,\chi_2;N)|\leq B\epsilon.
+}
+\]
+
+\[
+\begin{gathered}
+|B_\phi(\rho_1,\rho_2)|
+\leq1+O_H((\log X)^{-1}),\\
+N^{\Re(\rho_1+\rho_2)-1}\leq N,\\
+\sum_{(\rho_1,\chi_1),(\rho_2,\chi_2)\in\mathfrak G_\epsilon(N)}
+m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
+\leq C_1^2e^{4H}.
+\end{gathered}
+\]
+
+\[
+\boxed{
+\left|\mathcal Z_{0,\mathrm{gen}}^{B}(N;R)\right|
+\ll_H
+B C_1^2\epsilon e^{4H}N.
+}
+\]
+
+\[
+\mathfrak R_1(N):=
+\left\{
+\chi:\exists\rho,\ (\rho,\chi)\in\mathfrak E,\
+\cond(\chi)\mid C_\epsilon N
+\right\},
+\qquad
+Q(N):=\lcm_{\chi\in\mathfrak R_1(N)}\cond(\chi).
+\]
+
+\[
+\#\{\mathfrak R_1(N)\}\leq 2^{C_1e^{2H}},
+\qquad
+Q(N)\mid C_\epsilon N.
+\]
+
+\[
+Q(N)>X^{\theta'}
+\quad\Longrightarrow\quad
+\frac{Q(N)}{(Q(N),C_\epsilon)}\mid N,
+\qquad
+\frac{Q(N)}{(Q(N),C_\epsilon)}
+\geq\frac{X^{\theta'}}{C_\epsilon}.
+\]
+
+\[
+\boxed{
+\#\left\{
+N\in[X/2,X]:
+Q(N)>X^{\theta'}
+\right\}
+\ll_{\epsilon,H}
+X^{1-\theta'}.
+}
+\]
+
+\[
+Q(N)\leq X^{\theta'}
+\quad\Longrightarrow\quad
+q_0(\chi_1,\chi_2)\leq X^{\theta'}
+=R^{1-\delta}
+\qquad
+\left((\rho_j,\chi_j)\in\mathfrak E,\ \chi_j\in\mathfrak R_1(N)\right).
+\]
+
+\[
+\begin{gathered}
+q_0\leq R^{1-\delta},\qquad
+R=X^\theta,\qquad
+X/2\leq N\leq X,\\
+\log(R/q_0)\geq(\theta-\theta')\log X.
+\end{gathered}
+\]
+
+\[
+\boxed{
+|\mathcal T_R(\chi_1,\chi_2;N)|
+\ll_{j,\epsilon,H,\theta,\theta'}
+\mathfrak S(N)
+\frac{(\log\log(3X))^{j+1}}{(\log X)^j}
+=o(\mathfrak S(N)).
+}
+\]
+
+\[
+\boxed{
+|\mathfrak S_R(\chi_1,\chi_2;N)|
+\leq
+(1+o_{\epsilon,H,\theta,\theta'}(1))\mathfrak S(N)
+\qquad
+(q_0\leq X^{\theta'}).
+}
+\]
+
+\[
+\delta_\rho:=1-\Re\rho.
+\]
+
+\[
+\begin{gathered}
+\mathcal L_{\theta'}(Q):=
+\sum_{\substack{(\rho_j,\chi_j)\in\mathfrak E\\
+r_1\mid Q,\ r_2\mid Q\\
+\cond(\chi_1\overline{\chi_2})<\epsilon^{-3}}}
+Q^{-(\delta_{\rho_1}+\delta_{\rho_2})/\theta'},\\
+\chi\sim\chi'
+\quad\Longleftrightarrow\quad
+\exists\ \chi=\chi_1,\ldots,\chi_n=\chi'
+\quad
+\cond(\chi_j\overline{\chi_{j+1}})<\epsilon^{-3}.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\mathcal H_1,\ldots,\mathcal H_M
+\quad\text{equivalence classes},\\
+S_\nu(Q):=
+\sum_{\substack{(\rho,\chi)\in\mathfrak E\\\chi\in\mathcal H_\nu\\
+\cond(\chi)\mid Q}}
+Q^{-\delta_\rho/\theta'},\\
+\boxed{
+\mathcal L_{\theta'}(Q)
+\leq\sum_{\nu=1}^{M}S_\nu(Q)^2.
+}
+\end{gathered}
+\]
+
+\[
+\boxed{
+0<\theta'<0.28
+\quad\Longrightarrow\quad
+\mathcal L_{\theta'}(Q)<1-\epsilon_0
+}
+\]
+
+\[
+\begin{aligned}
+\frac{|\mathcal Z_{0,\mathrm{exc}}^{B}(N;R)|}
+{N\mathfrak S(N)}
+&\leq
+(1+o(1))
+\sum_{\substack{(\rho_j,\chi_j)\in\mathfrak E\\
+r_j\mid Q(N),\
+\cond(\chi_1\overline{\chi_2})<\epsilon^{-3}}}
+N^{-(\delta_{\rho_1}+\delta_{\rho_2})}\\
+&\leq
+(1+o(1))\mathcal L_{\theta'}(Q(N))\\
+&\leq1-\epsilon_0+o(1).
+\end{aligned}
+\]
+
+\[
+\boxed{
+\#\mathcal N_{\mathrm{exc}}(X)
+\ll_{\epsilon,H,\theta,\theta'}
+X^{1-\theta'}.
+}
+\]
+
+\[
+\theta'\!<0.28,\qquad
+\theta'<\theta,\qquad
+\theta'\uparrow0.28
+\quad\Longrightarrow\quad
+1-\theta'\downarrow0.72.
+\]
+
+\end{document}
