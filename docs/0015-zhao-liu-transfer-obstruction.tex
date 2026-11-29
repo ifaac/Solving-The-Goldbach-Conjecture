@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\cZ}{\mathcal Z}
+\begin{document}
+\[
+e(t):=e^{2\pi i t},
+\qquad L:=\log X.
+\]
+\[
+E(X):=\#\{n\leq X:\ 2\mid n,\ n>2,\ n\neq p_1+p_2\}.
+\]
+\[
+\boxed{E(X)\ll X^{7/10}}
+\tag{Z}
+\]
+\[
+q\geq q_0,\qquad
+\rho=\beta+i\gamma,\qquad
+\lambda(\rho):=(1-\beta)\log q,
+\qquad |\gamma|\leq H.
+\]
+\[
+\cZ(\chi,H):=
+\left\{
+\rho:\ L(\rho,\chi)=0,\ 
+1-\frac{H}{\log q}\leq\Re\rho<1,\ 
+|\Im\rho|\leq H
+\right\}.
+\]
+\[
+\cZ_i:=\bigcup_{\chi\in\mathcal K_i}\cZ(\chi,H),
+\qquad
+\mathcal K_i\cap\mathcal K_j=\varnothing\quad(i\neq j).
+\]
+\[
+\lambda_{i,1}\leq\lambda_{i,2}\leq\cdots,
+\qquad
+\lambda_{i,j}:=\lambda(\rho_{i,j}).
+\]
+\[
+\sum_{i\geq1}
+\left(
+\sum_{\rho\in\cZ_i}e^{-10\lambda(\rho)/3}
+\right)^2
+\leq 1-c_1.
+\tag{ZP}
+\]
+\[
+\begin{gathered}
+\text{(Z)}\ \text{is obtained from a single-modulus reduction,}\\
+\text{weighted zero-density estimates,}\\
+\text{zero-free regions, and Deuring--Heilbronn repulsion.}
+\end{gathered}
+\]
+\[
+S_w(\alpha):=
+\sum_p(\log p)w(p/X)e(p\alpha),
+\qquad
+w\in C^\infty_0((0,1)).
+\]
+\[
+\mathfrak M(P):=
+\bigcup_{q\leq P}
+\bigcup_{\substack{a\;(\mathrm{mod}\ q)\\(a,q)=1}}
+\left\{\alpha\in\T:
+\left\|\alpha-\frac aq\right\|_{\T}\leq\frac{P}{qX}
+\right\},
+\qquad
+\m(P):=\T\setminus\mathfrak M(P).
+\]
+\[
+Q_\Theta:\qquad
+\Re\rho\leq\Theta
+\quad
+\left(
+L(\rho,\chi)=0,\ 
+\rho\text{ nontrivial},\
+\chi\text{ primitive}
+\right).
+\]
+\[
+\boxed{
+Q_\Theta,\quad \frac12\leq\Theta<\frac{11}{12}
+\quad\Longrightarrow\quad
+\int_{\m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha
+\ll_{w,\Theta}X^{5/2}(\log X)^{100}
+}
+\tag{LL}
+\]
+\[
+\boxed{
+Q_\Theta
+\quad\Longrightarrow\quad
+E(X)\ll_\Theta X^{1/2}(\log X)^{100}.
+}
+\]
+\[
+\begin{gathered}
+\text{(ZP)}:\quad
+\text{averages over selected zero packets for one modulus }q,\\
+\text{with weights depending on }(1-\Re\rho)\log q;
+\\[2mm]
+\text{(LL)}:\quad
+\text{an }L^4(\m(P))\text{ estimate for a prime exponential sum,}\\
+\text{under a uniform zero-location hypothesis over all primitive characters.}
+\end{gathered}
+\]
+\[
+\boxed{
+\text{(ZP)}\not\Rightarrow Q_\Theta
+\quad\text{by the stated hypotheses alone.}
+}
+\tag{1}
+\]
+\[
+\boxed{
+\text{(Z)}+\text{(LL)}
+\quad\text{does not yield a stronger unconditional bound}
+}
+\tag{2}
+\]
+\[
+\begin{gathered}
+\text{A valid transfer requires an estimate of the form}\\
+\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
+\ll X^{5/2-\delta}
+\quad\text{or}\quad
+\sum_{n\leq X}|R_{+,\,\m}(n;X)|^2
+\ll X^{5/2-\delta},
+\\
+\text{derived unconditionally from the zero-packet information,}\\
+\text{uniformly in the moduli and characters arising in the}\\
+\text{minor-arc decomposition.}
+\end{gathered}
+\]
+\[
+\boxed{
+\text{Required bridge:}\qquad
+\text{single-modulus zero-packet control}
+\ \Longrightarrow\
+\text{uniform minor-arc fourth moment}.
+}
+\tag{3}
+\]
+\[
+\begin{gathered}
+\text{Without (3), the exponents }7/10\text{ and }1/2\\
+\text{belong to different hypotheses and different estimates.}
+\end{gathered}
+\]
+\end{document}
