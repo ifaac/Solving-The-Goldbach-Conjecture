@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cT}{\mathcal T}
+\begin{document}
+
+\section*{A shifted unrestricted weighted bound for the high-class suffix}
+
+This note sharpens only the unrestricted \(T\)-mass bound in the branch
+\(\lambda_{1,1}\geq0.702\). It does not certify the full packet energy.
+
+Order the nonempty character classes by their first zero defect. The
+zero-location result recorded in Note 0024 gives
+\[
+\lambda_{\nu,1}\geq0.857=\frac{857}{1000}
+\qquad(\nu\geq5).
+\]
+Every zero in one of these classes therefore has defect at least
+\(\lambda_0=857/1000\). Put
+\[
+\cK_{\geq5}=\bigcup_{\nu\geq5}\cK_\nu,\qquad
+\cZ_{\geq5}=\bigcup_{\nu\geq5}\cZ_\nu.
+\]
+Zhao's weighted-density lemma applies to an underlying character set
+which may be a union of several classes, so it applies to this suffix
+without a within-class relative-conductor hypothesis. We deliberately
+use the unrestricted exponent
+\[
+k_u=2\left(2\phi+3x+y+z\right),\qquad \phi=\frac13.
+\]
+
+For \(t,\Lambda,\lambda_0\geq0\), use the shifted auxiliary function
+\[
+\begin{aligned}
+\mathcal B(t,\Lambda,\lambda_0)
+={}&\frac{\phi}{2}
+ \frac{1-e^{-2(\Lambda+\lambda_0)t}}{\Lambda+\lambda_0}\\
+&+\frac{1-e^{-\Lambda t}}{\Lambda(\Lambda+\lambda_0)}\\
+&+\frac{e^{-2(\Lambda+\lambda_0)t}-e^{-\Lambda t}}
+ {(\Lambda+\lambda_0)(\Lambda+2\lambda_0)},
+\end{aligned}
+\]
+and
+\[
+\mathcal C(x,y,z,\Lambda,\lambda_0)
+=\frac1{xz}\left(\frac12+\frac{\phi+x}{y}\right)
+\sqrt{\mathcal B(\phi+x+y,\Lambda,\lambda_0)
+      \mathcal B(z,\Lambda,\lambda_0)}.
+\]
+The unrestricted form of Zhao's estimate gives, for sufficiently large
+\(Q\) (depending on the fixed parameters and source error),
+\[
+\sum_{\rho\in\cZ_{\geq5}}
+ e^{-k_u\max\{\lambda_\rho,\Lambda\}}
+\leq(1+\varepsilon_z)\mathcal C(x,y,z,\Lambda,\lambda_0).
+\]
+If \(k_u\leq A\), then
+\[
+e^{-A\max\{\lambda,\Lambda\}}
+\leq e^{-(A-k_u)\Lambda}
+     e^{-k_u\max\{\lambda,\Lambda\}},
+\]
+and hence
+\[
+\sum_{\nu\geq5}T_\nu(\Lambda)
+\leq(1+\varepsilon_z)e^{-(A-k_u)\Lambda}
+       \mathcal C(x,y,z,\Lambda,\lambda_0).
+\tag{1}
+\]
+
+We take the exact rational inputs
+\[
+\begin{gathered}
+A=\frac{263}{80},\quad
+\Lambda=\frac{733}{500},\quad
+\lambda_0=\frac{857}{1000},\quad
+\varepsilon_z=\frac1{1000},\\
+x=\frac{891}{10000},\quad
+y=\frac{2257}{10000},\quad
+z=\frac{1687}{10000}.
+\end{gathered}
+\]
+They give
+\[
+k_u=\frac{39851}{15000}<\frac{263}{80}=A.
+\]
+The exact-rational verifier uses alternating Taylor enclosures for
+\(e^{-s}\) on \(0\leq s/4\leq1\), and an integer square-root ceiling.
+It establishes the outward bounds
+\[
+\mathcal C(x,y,z,\Lambda,\lambda_0)
+ \leq\frac{270541887}{15625000}=17.314680768,
+\]
+\[
+e^{-(A-k_u)\Lambda}\leq0.396648836192,
+\]
+and therefore
+\[
+\boxed{\sum_{\nu\geq5}T_\nu(\Lambda)\leq6.874716.}
+\tag{2}
+\]
+The verifier is
+\texttt{scripts/verify\_zhao\_high\_suffix\_T\_budget.py}.
+
+\section*{Consequent \(T\)-only square bound in the branch \(\lambda_{1,1}\geq0.702\)}
+
+In this branch the existing prefix certificate gives
+\(T_\nu(\Lambda)\leq0.089412\) for each of the first four classes:
+the low/medium row applies on \([0.702,0.857]\), and the high-class
+bound \(0.085626\) is stronger beyond \(0.857\). The high-class
+certificate gives \(T_\nu(\Lambda)\leq0.085626\) for every \(\nu\geq5\).
+Combining these class caps with (2), the left-greedy fill of the
+high-class suffix consists of 80 full caps and one remainder:
+\[
+6.874716=80(0.085626)+0.024636.
+\]
+Consequently,
+\[
+\begin{aligned}
+\sum_{\nu\geq1}T_\nu(\Lambda)^2
+&\leq4(0.089412)^2
+ +80(0.085626)^2+(0.024636)^2\\
+&=\frac{38695619097}{62500000000}\\
+&=0.619129905552<1.
+\end{aligned}
+\tag{3}
+\]
+The exact fill and inequality (3) are replayed by the same verifier.
+
+\medskip
+\textbf{Boundary of this result.}
+Equation (3) controls only the \(T\)-square contribution. It does not
+bound the \(R\)-square contribution or the aligned \(R\)-\(T\) cross
+term, and therefore does not establish
+\(\sum_\nu(R_\nu+T_\nu)^2<1\). Those are the next unresolved tasks.
+
+\end{document}
