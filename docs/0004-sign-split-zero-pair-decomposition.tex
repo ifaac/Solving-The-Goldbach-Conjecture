@@ -151,22 +151,22 @@ L(\rho,\chi)=0,\
 \chi\in\bigcup_{r\leq R}\mathcal X^*(r),\
 \rho\text{ is a trivial zero of }L(s,\chi)
 \right\},\\
-\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}:=
+\mathcal P_R^{\mathrm{nt}}:=
 \left\{
 ((\rho_1,\chi_1),(\rho_2,\chi_2),q):
 (\rho_j,\chi_j)\in\mathcal Z_R^{\mathrm{nt}},\
 q\in\mathbb N,\quad q\leq R,\quad
 \lcm(\cond\chi_1,\cond\chi_2)\mid q
 \right\},\\
-\mathcal P_R^{\mathrm{nt}}^{\mathrm{all}}:=
+\mathcal P_R^{\mathrm{all}}:=
 \left\{
 ((\rho_1,\chi_1),(\rho_2,\chi_2),q):
 (\rho_j,\chi_j)\in\mathcal Z_R^{\mathrm{nt}}\cup\mathcal Z_R^{\mathrm{tr}},\
 q\in\mathbb N,\quad q\leq R,\quad
 \lcm(\cond\chi_1,\cond\chi_2)\mid q
 \right\},\\
-\mathcal P_R^{\mathrm{nt}}^{\mathrm{tr}}:=
-\mathcal P_R^{\mathrm{nt}}^{\mathrm{all}}\setminus\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}.
+\mathcal P_R^{\mathrm{tr}}:=
+\mathcal P_R^{\mathrm{all}}\setminus\mathcal P_R^{\mathrm{nt}}.
 \end{gathered}
 \]
 
@@ -200,11 +200,11 @@ c_{\chi_1\chi_2\chi_0^{(q)},q}(N).
 
 \[
 \mathcal Z^{\mathrm{nt,nt}}(N;R):=
-\sum_{\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}}
+\sum_{\mathcal P_R^{\mathrm{nt}}}
 A_q(N;\chi_1,\chi_2)
 I_q(N;\rho_1,\rho_2),\\
 \mathcal Z^{\mathrm{tr}}(N;R):=
-\sum_{\mathcal P_R^{\mathrm{nt}}^{\mathrm{tr}}}
+\sum_{\mathcal P_R^{\mathrm{tr}}}
 A_q(N;\chi_1,\chi_2)
 I_q(N;\rho_1,\rho_2),\\
 \mathcal Z(N;R)=
@@ -214,7 +214,7 @@ I_q(N;\rho_1,\rho_2),\\
 \[
 \mathcal P_-:=
 \left\{
-((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}:
 \gamma_1\gamma_2<0
 \right\}.
 \]
@@ -222,7 +222,7 @@ I_q(N;\rho_1,\rho_2),\\
 \[
 \mathcal P_0(\lambda):=
 \left\{
-((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}:
 \gamma_1\gamma_2\geq0,\
 H\leq u_q^{-1+\lambda}
 \right\},
@@ -232,7 +232,7 @@ H\leq u_q^{-1+\lambda}
 \[
 \mathcal P_1(\lambda):=
 \left\{
-((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}:
 \gamma_1\gamma_2\geq0,\
 u_q^{-1+\lambda}<H\leq u_q^{-1}
 \right\}.
@@ -241,7 +241,7 @@ u_q^{-1+\lambda}<H\leq u_q^{-1}
 \[
 \mathcal P_\infty:=
 \left\{
-((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}^{\mathrm{nt}}:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}:
 \gamma_1\gamma_2\geq0,\
 H>u_q^{-1}
 \right\}.
