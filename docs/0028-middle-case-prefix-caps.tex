@@ -34,10 +34,13 @@ class contains both.
 
 \section*{The first \(i_0\) classes: R caps}
 
-We use Zhao's fixed-class estimate (3.42)--(3.43), with \(N^*=4\).
-The relevant kernel quotient remains monotone after replacing the
-source exponent \(10/3\) by \(A=263/80\), since the comparison condition
-is \(2/x<A\). In each case below the detector also satisfies
+We use Zhao's fixed-class estimate (3.42)--(3.43), with separate
+count splits in the two allocations. For two distinct exceptional
+classes we use \(N^*=4\). When both low zeros lie in the same class,
+we use the sharper \(N^*=3\) split. The kernel quotient remains
+monotone after replacing the source exponent \(10/3\) by
+\(A=263/80\), since the comparison condition is \(2/x<A\).
+In each branch the detector satisfies
 \(x\geq\max\{3/5,4\lambda_0/5\}\) and
 \(\Delta^2>\varepsilon_z\), with
 \(\varepsilon_z=10^{-8}\).
@@ -71,18 +74,14 @@ and second zeros to be larger than these preassigned lower locations.
 For the class containing both zeros, preassign
 \[
 \lambda_0=\lambda_1=\lambda_2=0.40,\qquad
-\lambda^*=0.92,\qquad x=\frac{77}{100}.
+\lambda^*=0.92,\qquad x=\frac{1213}{1000},
 \]
-The exact-rational branches give
+and use \(N^*=3\). The exact-rational two-branch replay gives
 \[
-R^{\leq4}\leq0.598947916289,\qquad
-R^{\geq5}\leq0.591040435386.
-\]
-Consequently the single exceptional class satisfies
-\[
-\boxed{R_1(u)\leq0.598948.}
+\boxed{R_1(u)\leq0.559158.}
 \tag{3}
 \]
+The two branches are \(N(u)\leq3\) and \(N(u)\geq4\).
 This covers also the subcase in which only one zero lies below \(0.92\),
 since assigning the second zero the weaker lower bound \(0.40\) is safe.
 
@@ -146,18 +145,65 @@ The transform, exponential, detector-row, and Abel-envelope calculations
 in (2)--(6) are replayed using rational arithmetic by
 \texttt{scripts/verify\_zhao\_middle\_case\_prefix\_caps.py}.
 
+\section*{Cutoff sensitivity at \(\Lambda=733/500\)}
+
+We also replayed this middle branch at Zhao's original cutoff
+\[
+\Lambda=\frac{733}{500}=1.466.
+\]
+The detector rows and all exponential enclosures are recomputed
+rationally in
+\texttt{scripts/verify\_zhao\_middle\_case\_lambda\_1466\_exploratory.py}.
+The resulting classwise bounds are
+\[
+R_i(\Lambda)\leq0.381937,\quad
+T_i(\Lambda)\leq0.087706
+\qquad(i\leq i_0),
+\]
+and
+\[
+R_i(\Lambda)\leq0.162045,\quad
+T_i(\Lambda)\leq0.087297
+\qquad(i>i_0).
+\]
+For the suffix \(i>i_0\), the unrestricted aggregate budgets are
+\[
+\sum_{i>i_0}R_i(\Lambda)\leq0.476446,\qquad
+\sum_{i>i_0}T_i(\Lambda)\leq6.773918.
+\]
+The constant-cap aligned fill then gives
+\[
+\sum_{i>i_0}(R_i(\Lambda)+T_i(\Lambda))^2
+\leq0.748423.
+\tag{7}
+\]
+The cap-only totals, after adding the exceptional classes, are
+\[
+\begin{array}{c|c}
+\text{allocation}&\text{outward cap-only energy}\\ \hline
+i_0=2&1.189552\\
+i_0=1&1.175810
+\end{array}
+\tag{8}
+\]
+Thus moving the cutoff from \(1.44\) to \(1.466\) improves the
+elementary tail envelope, but the independent-cap estimate still
+does not close the whole middle branch. These values are upper bounds
+from a relaxation; they are not lower bounds on the actual energy.
+The missing ingredient remains the position-preserving coupling
+between subfamily detector constraints and classwise masses.
+
 \section*{Logical boundary}
 
 This supplies uniform local \(R_i,T_i\) caps for the exceptional prefix
 and the subsequent classes in the \([0.40,0.60]\) first-zero branch.
-It does not supply the aggregate \(R\)- and \(T\)-budgets for the
-subfamily \(i>i_0\), nor the full set of position-preserving
-subfamily constraints needed to align the two masses sharply.
-Accordingly, these local caps do not yet prove
+It does not supply the full position-preserving subfamily optimization
+needed to align the two masses sharply. Accordingly, neither cutoff
+calculation yet proves
 \[
 \sum_i(R_i(u)+T_i(u))^2<1.
 \]
-The two low-zero allocations have been separated, but their combined
-packet-energy inequality remains open.
+The two low-zero allocations have been treated separately, but their
+combined packet-energy inequality remains open.
 
 \end{document}
