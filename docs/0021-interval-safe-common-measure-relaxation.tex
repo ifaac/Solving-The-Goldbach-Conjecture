@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cD}{\mathfrak D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\[
+c=t_0<t_1<\cdots<t_m=H,
+\qquad
+J_1=[c,t_1],\quad
+J_j=(t_{j-1},t_j]\quad(2\leq j\leq m).
+\]
+\[
+\mu_\nu\in\mathcal M_+([c,H]),
+\qquad
+m_{\nu j}=\mu_\nu(J_j),
+\qquad
+m_{\nu j}\geq0.
+\]
+\[
+S_{\nu,A}=\int_{[c,H]}e^{-Av}\,d\mu_\nu(v)
+=\sum_{j=1}^m\int_{J_j}e^{-Av}\,d\mu_\nu(v).
+\]
+\[
+e^{-At_j}m_{\nu j}
+\leq
+\int_{J_j}e^{-Av}\,d\mu_\nu(v)
+\leq
+e^{-At_{j-1}}m_{\nu j}.
+\]
+\[
+\overline w_j\in\mathbb Q,\qquad
+\overline w_j\geq e^{-At_{j-1}},
+\qquad
+\overline S_\nu=\sum_{j=1}^m\overline w_jm_{\nu j}.
+\]
+\[
+0\leq S_{\nu,A}\leq\overline S_\nu,
+\qquad
+\boxed{
+\cQ_A=\sum_\nu S_{\nu,A}^{\,2}
+\leq\sum_\nu\overline S_\nu^{\,2}.
+}
+\tag{1}
+\]
+\[
+d=(x,\lambda_0,t_k)\in\cD,\qquad
+1\leq k\leq m,\qquad
+\Delta_d(t_k)>0.
+\]
+\[
+h^{\rm f}_{d,k}(v)=
+\Delta_d(t_k)^2-\varepsilon_z
++2\Delta_d(t_k)\bigl(\psi_d(v)-\psi_d(t_k)\bigr),
+\]
+\[
+h^{\rm u}_{d,k}(v)=
+\Delta_d(t_k)^2-\xi_d-\varepsilon_z
++2\Delta_d(t_k)\bigl(\psi_d(v)-\psi_d(t_k)\bigr).
+\]
+\[
+\Phi_d^{\rm f}(\mu_\nu)
+=\int_{[c,t_k]}h^{\rm f}_{d,k}(v)\,d\mu_\nu(v),
+\qquad
+\Phi_d^{\rm u}(\mu)
+=\int_{[c,t_k]}h^{\rm u}_{d,k}(v)\,d\mu(v).
+\]
+\[
+g\geq0
+\quad\Longrightarrow\quad
+G'(s)=-\int_0^2tg(t)e^{-st}\,dt<0
+\quad\Longrightarrow\quad
+\psi_d\text{ is decreasing}.
+\]
+\[
+v\in J_j,\quad j\leq k
+\quad\Longrightarrow\quad
+h^{\rm f}_{d,k}(v)\geq h^{\rm f}_{d,k}(t_j),
+\qquad
+h^{\rm u}_{d,k}(v)\geq h^{\rm u}_{d,k}(t_j).
+\]
+\[
+\ell^{\rm f}_{d,k,j}\in\mathbb Q,\qquad
+\ell^{\rm f}_{d,k,j}\leq h^{\rm f}_{d,k}(t_j),
+\]
+\[
+\ell^{\rm u}_{d,k,j}\in\mathbb Q,\qquad
+\ell^{\rm u}_{d,k,j}\leq h^{\rm u}_{d,k}(t_j),
+\qquad
+r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
+\]
+\[
+\boxed{
+\sum_{j=1}^k\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
+\quad(d\in\cD_{\rm fin},\ \nu\in I).
+}
+\tag{2}
+\]
+\[
+\boxed{
+\sum_{\nu\in I}\sum_{j=1}^k
+\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
+\quad(d\in\cD_{\rm fin}).
+}
+\tag{3}
+\]
+\[
+\lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu,
+\qquad
+\lambda_{1,1}\leq\lambda_{2,1}\leq\cdots\leq\lambda_{n,1}.
+\]
+\[
+b_\nu=j
+\quad\Longleftrightarrow\quad
+\lambda_{\nu,1}\in J_j,
+\qquad
+1\leq b_1\leq b_2\leq\cdots\leq b_n\leq m.
+\]
+\[
+m_{\nu j}=0\quad(j<b_\nu),
+\qquad
+m_{\nu,b_\nu}\geq1.
+\tag{4}
+\]
+\[
+d_*=(x_*,\lambda_*,H)\in\cD,\qquad
+\eta_*=\Delta_{d_*}(H)^2-\xi_{d_*}-\varepsilon_z>0,
+\qquad
+0\leq\xi_{d_*}<1.
+\]
+\[
+\underline\eta_*\in\mathbb Q,\quad
+0<\underline\eta_*\leq\eta_*,
+\qquad
+\overline r_*\in\mathbb Q,\quad
+\overline r_*\geq1-\xi_{d_*}.
+\]
+\[
+N(H;\mu)\leq\frac{1-\xi_{d_*}}{\eta_*}
+\leq\frac{\overline r_*}{\underline\eta_*},
+\qquad
+n\leq N_*:=
+\left\lfloor\frac{\overline r_*}{\underline\eta_*}\right\rfloor.
+\tag{5}
+\]
+\[
+\cP_{\mathbf b}=
+\left\{(m_{\nu j})\in\mathbb R_{\geq0}^{\,n\times m}:
+\begin{array}{ll}
+m_{\nu j}=0&(j<b_\nu),\\
+m_{\nu,b_\nu}\geq1,&\\
+\displaystyle\sum_{j=1}^k
+\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
+&(d\in\cD_{\rm fin},\ 1\leq\nu\leq n),\\
+\displaystyle\sum_{\nu=1}^n\sum_{j=1}^k
+\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
+&(d\in\cD_{\rm fin})
+\end{array}
+\right\}.
+\]
+\[
+U_{\mathbf b}:=
+\sup_{(m_{\nu j})\in\cP_{\mathbf b}}
+\sum_{\nu=1}^n
+\left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2.
+\tag{6}
+\]
+\[
+\boxed{
+\cQ_A
+\leq
+\max_{\substack{0\leq n\leq N_*\\
+1\leq b_1\leq\cdots\leq b_n\leq m}}
+U_{\mathbf b}.
+}
+\tag{7}
+\]
+\[
+\underline h^{\rm f}_{d,k,j}\leq h^{\rm f}_{d,k}(t_j),
+\qquad
+\underline h^{\rm u}_{d,k,j}\leq h^{\rm u}_{d,k}(t_j),
+\qquad
+\overline w_j\geq e^{-At_{j-1}},
+\qquad
+r_d\geq1-\xi_d.
+\]
+\[
+\boxed{
+\text{Every coefficient enclosure is directed outward; }
+\cP_{\mathbf b}\text{ contains every admissible zero packet in its branch.}
+}
+\]
+\end{document}
