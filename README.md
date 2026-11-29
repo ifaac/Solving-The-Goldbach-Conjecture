@@ -8,8 +8,10 @@
 - [0002 — LaTeX source](docs/0002-higher-order-moment-kernel.tex)
 - [0003 — Higher-order archimedean moment expansion (PDF)](docs/0003-high-order-archimedean-moment-expansion.pdf)
 - [0003 — LaTeX source](docs/0003-high-order-archimedean-moment-expansion.tex)
-- [0004 — Signed-kernel major-arc lemma (PDF)](docs/0004-signed-kernel-major-arc-lemma.pdf)
-- [0004 — LaTeX source](docs/0004-signed-kernel-major-arc-lemma.tex)
+- [0004 — Sign-split zero-pair decomposition (PDF)](docs/0004-sign-split-zero-pair-decomposition.pdf)
+- [0004 — LaTeX source](docs/0004-sign-split-zero-pair-decomposition.tex)
+- [0005 — Signed-kernel major-arc lemma (PDF)](docs/0005-signed-kernel-major-arc-lemma.pdf)
+- [0005 — LaTeX source](docs/0005-signed-kernel-major-arc-lemma.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
