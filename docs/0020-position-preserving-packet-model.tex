@@ -10,9 +10,8 @@
 \newcommand{\cZ}{\mathcal Z}
 \newcommand{\cK}{\mathcal K}
 \newcommand{\cQ}{\mathcal Q}
-\newcommand{\cM}{\mathcal M}
-\newcommand{\cN}{\mathcal N}
-\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathfrak F}
+\newcommand{\cD}{\mathfrak D}
 \begin{document}
 \[
 A_0=\frac{10}{3},\qquad A=\frac{263}{80},
@@ -20,29 +19,25 @@ A_0=\frac{10}{3},\qquad A=\frac{263}{80},
 \qquad 1-\frac1A=\frac{183}{263}.
 \]
 \[
-\lambda_\rho=(1-\Re\rho)\log Q,\qquad
+\lambda_\rho=(1-\Re\rho)\log Q.
+\]
+\[
 \cZ_\nu=
-\left\{\rho:\ L(\rho,\chi^*)=0,\ 
-\chi\in\cK_\nu,\ 
+\left\{\rho:\ \exists\chi\in\cK_\nu,\ 
+L(\rho,\chi^*)=0,\ 
 1-\frac{H}{\log Q}\leq\Re\rho\leq1,\ 
 |\Im\rho|\leq H\right\}.
 \]
 \[
-\{\cK_\nu\}_{\nu\in I}
-\text{ finite, nonempty, and pairwise disjoint},
+\{\cK_\nu\}_{\nu\in I}\text{ finite, nonempty, pairwise disjoint},
 \qquad
 \mu_\nu=\sum_{\rho\in\cZ_\nu}m_\rho\delta_{\lambda_\rho},
 \qquad
 \mu=\sum_{\nu\in I}\mu_\nu.
 \]
 \[
-N_\nu(u)=\mu_\nu([c,u]),\qquad
-D_\nu(u)=\int_{[c,u]}(\psi(v)-\psi(u))\,d\mu_\nu(v),
-\]
-\[
-N(u)=\mu([c,u])=\sum_\nu N_\nu(u),\qquad
-D(u)=\int_{[c,u]}(\psi(v)-\psi(u))\,d\mu(v)
-=\sum_\nu D_\nu(u).
+d=(x,\lambda_0,u),\qquad
+\cD=\{d:x>0,\ 0\leq\lambda_0<u\leq H,\ \Delta_d(u)>0\}.
 \]
 \[
 g(t)=\frac{(2-t)^3(4+6t+t^2)}{30}\mathbf1_{[0,2]}(t),
@@ -51,62 +46,61 @@ G(s)=\int_0^2g(t)e^{-st}\,dt,
 \qquad \phi=\frac13.
 \]
 \[
-\psi(v)=\frac{G((v-\lambda_0)/x)}{G(-\lambda_0/x)},
+\psi_d(v)=\frac{G((v-\lambda_0)/x)}{G(-\lambda_0/x)},
 \qquad
-\xi=\frac{8\phi x}{15G(-\lambda_0/x)},
+\xi_d=\frac{8\phi x}{15G(-\lambda_0/x)},
 \qquad
-\Delta(u)=\psi(u)-\xi.
+\Delta_d(u)=\psi_d(u)-\xi_d.
+\]
+\[
+N_{\nu,d}(u)=\mu_\nu([c,u]),\qquad
+D_{\nu,d}(u)=
+\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\mu_\nu(v),
+\]
+\[
+N_d(u)=\sum_\nu N_{\nu,d}(u),\qquad
+D_d(u)=\sum_\nu D_{\nu,d}(u).
 \]
 \[
 \boxed{
-(\Delta(u)^2-\varepsilon_z)N_\nu(u)+2\Delta(u)D_\nu(u)\leq1
-\qquad(\nu\in I).
+(\Delta_d(u)^2-\varepsilon_z)N_{\nu,d}(u)
++2\Delta_d(u)D_{\nu,d}(u)\leq1
+\quad(d\in\cD,\ \nu\in I).
 }
 \tag{1}
 \]
 \[
 \boxed{
-(\Delta(u)^2-\xi-\varepsilon_z)N(u)+2\Delta(u)D(u)\leq1-\xi.
+(\Delta_d(u)^2-\xi_d-\varepsilon_z)N_d(u)
++2\Delta_d(u)D_d(u)\leq1-\xi_d
+\quad(d\in\cD).
 }
 \tag{2}
 \]
 \[
-\cM_\nu(B)=\int_{[c,H]}B(v)\,d\mu_\nu(v),
-\qquad
-\cM(B)=\sum_\nu\cM_\nu(B).
-\]
-\[
-\forall B\in\mathcal B:\qquad
-\begin{cases}
-(\Delta_B^2-\varepsilon_z)N_{\nu,B}
- +2\Delta_BD_{\nu,B}\leq1,&\nu\in I,\\[2pt]
-(\Delta_B^2-\xi_B-\varepsilon_z)N_B
- +2\Delta_BD_B\leq1-\xi_B.&
-\end{cases}
-\tag{3}
-\]
-\[
 I=J\sqcup J^c,\qquad
 \mu_J=\sum_{\nu\in J}\mu_\nu,\qquad
-\mu_{J^c}=\sum_{\nu\notin J}\mu_\nu,
+\mu_{J^c}=\sum_{\nu\in J^c}\mu_\nu,
 \]
 \[
-N=N_J+N_{J^c},\qquad D=D_J+D_{J^c},
+N_d=N_{J,d}+N_{J^c,d},\qquad
+D_d=D_{J,d}+D_{J^c,d}.
 \]
 \[
 \boxed{
-(\Delta^2-\xi-\varepsilon_z)N_{J^c}
-+2\Delta D_{J^c}
-\leq
-1-\xi-(\Delta^2-\xi-\varepsilon_z)N_J-2\Delta D_J.
-}
-\tag{4}
+\begin{aligned}
+(\Delta_d^2-\xi_d-\varepsilon_z)N_{J^c,d}
++2\Delta_dD_{J^c,d}
+\leq{}&1-\xi_d\\
+&-(\Delta_d^2-\xi_d-\varepsilon_z)N_{J,d}
+-2\Delta_dD_{J,d}.
+\end{aligned}}
+\tag{3}
 \]
 \[
-\lambda_\nu=\inf\operatorname{supp}\mu_\nu,
-\qquad
-\lambda_1\leq\lambda_2\leq\cdots
-\quad\text{after ordering the classes by }\lambda_\nu.
+\cF_{\rm pos}(Q,H,c)=
+\left\{(\mu_\nu)_{\nu\in I}\geq0:
+\text{\rm (1) and (2) hold for every }d\in\cD\right\}.
 \]
 \[
 R_\nu(\Lambda)=
@@ -120,39 +114,31 @@ T_\nu(\Lambda)=
 S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \]
 \[
-\cQ_A(\mu_1,\ldots,\mu_{|I|})
-=\sum_\nu S_{\nu,A}^{\,2}
-=\sum_\nu\bigl(R_\nu(\Lambda)+T_\nu(\Lambda)\bigr)^2.
-\tag{5}
-\]
-\[
-\[
-\mathfrak F_{\rm pos}
-=\left\{(\mu_\nu)_{\nu\in I}\geq0:
-\text{\rm (1)--(4) hold for every admissible }d
-\right\}.
-\]
-\[
-\Pi_\Lambda((\mu_\nu)_\nu)
-=\left((R_\nu(\Lambda),T_\nu(\Lambda))_\nu,
+\Pi_\Lambda((\mu_\nu)_\nu)=
+\left((R_\nu(\Lambda),T_\nu(\Lambda))_{\nu\in I},
 \sum_\nu R_\nu(\Lambda),\sum_\nu T_\nu(\Lambda)\right).
 \]
 \[
-\Pi_\Lambda(\mathfrak F_{\rm pos})
-\subseteq\mathfrak F_{\rm cap/mass}.
+\cQ_A((\mu_\nu)_\nu)
+=\sum_{\nu\in I}S_{\nu,A}^{\,2}
+=\sum_{\nu\in I}\bigl(R_\nu(\Lambda)+T_\nu(\Lambda)\bigr)^2.
+\tag{4}
+\]
+\[
+\forall c>0\ \exists\kappa(A,c)>0\
+\forall H\geq H_c\ \forall C\geq1\
+\exists Q_0(A,c,H,C)\ \forall Q\geq Q_0:
 \]
 \[
 \begin{gathered}
-\forall c>0\ \exists\kappa(A,c)>0\
-\forall H\geq H_c\ \forall C\geq1\
-\exists Q_0(A,c,H,C),\\
-Q\geq Q_0,\quad
-\min_{\rho\in\cZ_\nu}\lambda_\rho\geq c,\quad
+\forall\{\cK_\nu\}_{\nu\in I},\quad
+\lambda_\rho\geq c\quad(\rho\in\cZ_\nu),\\
 \max_{\chi,\chi'\in\cK_\nu}
 \operatorname{cond}((\chi\overline{\chi'})^*)\leq C
+\quad(\nu\in I)
 \\
 \Longrightarrow\quad
-\mathcal Q_A\leq1-\kappa(A,c).
+\cQ_A((\mu_\nu)_\nu)\leq1-\kappa(A,c).
 \end{gathered}
 \]
 \[
