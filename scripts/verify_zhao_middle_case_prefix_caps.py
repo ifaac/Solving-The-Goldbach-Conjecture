@@ -364,6 +364,40 @@ def main() -> None:
     tail_T_cap = ceil_scaled(tail_T)
     assert tail_T_cap == F(92339, 10**6)
 
+    # Countable aligned-cap bound for the classes after i0, using the
+    # unrestricted aggregate budgets and constant uniform class caps.
+    r_budget = tail_R_budget
+    t_budget = tail_T_budget
+    r_cap = tail_R["R_cap"]
+    t_cap = tail_T_cap
+    q_r, r_remainder = divmod(r_budget, r_cap)
+    q_t, t_remainder = divmod(t_budget, t_cap)
+    assert q_r == 2 and r_remainder == F(1453, 15625)
+    assert q_t == 75 and t_remainder == F(587, 40000)
+    tail_energy = (
+        q_r * (r_cap + t_cap)**2
+        + (r_remainder + t_cap)**2
+        + (q_t - q_r - 1) * t_cap**2
+        + t_remainder**2
+    )
+    tail_energy_cap = ceil_scaled(tail_energy)
+    assert tail_energy == F(193744449879, 250000000000)
+    assert tail_energy_cap == F(3874889, 5000000)
+
+    prefix_energy_i0_2 = 2 * (
+        two_class["R_cap"] + prefix_T_cap
+    )**2
+    prefix_energy_i0_1 = (
+        one_class["R_cap"] + prefix_T_cap
+    )**2
+    total_energy_i0_2 = prefix_energy_i0_2 + tail_energy
+    total_energy_i0_1 = prefix_energy_i0_1 + tail_energy
+    assert prefix_energy_i0_2 == F(222598070809, 500000000000)
+    assert prefix_energy_i0_1 == F(19137678921, 40000000000)
+    assert total_energy_i0_2 == F(610086970567, 500000000000)
+    assert total_energy_i0_1 == F(1253419772541, 10**12)
+    assert total_energy_i0_2 > 1 and total_energy_i0_1 > 1
+
     print("allocation i0=2: N<=4 branch <=", two_class["R_small_count_upper"])
     print("allocation i0=2: N>=5 branch <=", two_class["R_large_count_upper"])
     print("allocation i0=2: fixed-class R <=", two_class["R_cap"])
@@ -377,7 +411,10 @@ def main() -> None:
     print("prefix first-zero interval [0.4,0.92]: T <=", prefix_T_cap)
     print("tail detector count rows =", list(tail_T_rows))
     print("tail first-zero lower bound 0.92: T <=", tail_T_cap)
-    print("PASS: exact-rational middle-case local R/T caps")
+    print("classes after i0: aligned tail pair energy <=", tail_energy_cap)
+    print("cap-only total energy when i0=2 <=", ceil_scaled(total_energy_i0_2))
+    print("cap-only total energy when i0=1 <=", ceil_scaled(total_energy_i0_1))
+    print("PASS: exact-rational middle-case local R/T caps and cap-only diagnostic")
     print("BOUNDARY: these local caps do not by themselves prove the pair-energy inequality.")
 
 
