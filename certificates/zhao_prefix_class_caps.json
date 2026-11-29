@@ -1,0 +1,32 @@
+{
+  "title": "Exact rational low/medium first-zero class caps",
+  "scope": "Low and medium first-zero branches only; first-four R bounds remain supplied by the unrestricted R budget U_R.",
+  "source": "Zhao, Lemma 2.4 and Lemma 3.3",
+  "lambda_cutoff": "733/500",
+  "tail_exponent_b_A": "2609/1200",
+  "detector_error_epsilon_z": "1/100000000",
+  "mesh": [
+    "733/500", "31/20", "33/20", "9/5", "2", "23/10",
+    "13/5", "3", "7/2", "4", "9/2", "26/5"
+  ],
+  "low_branch": {
+    "first_zero_interval": ["0", "351/500"],
+    "detector_scale_x": "5/6",
+    "count_caps_B": [8, 9, 10, 12, 16, 23, 33, 55, 108, 227, 554, 3756],
+    "suffix_minima": [8, 9, 10, 12, 16, 23, 33, 55, 108, 227, 554, 3756],
+    "T_upper": "124609734221/1000000000000"
+  },
+  "medium_branch": {
+    "first_zero_interval": ["351/500", "857/1000"],
+    "detector_scale_x": "2",
+    "count_caps_B": [7, 7, 8, 9, 11, 15, 21, 32, 61, 132, 363, 6371],
+    "suffix_minima": [7, 7, 8, 9, 11, 15, 21, 32, 61, 132, 363, 6371],
+    "T_upper": "89411173426/1000000000000"
+  },
+  "common_prefix_T_bounds": {
+    "classes_1_2": "124610/1000000",
+    "classes_3_4": "89412/1000000",
+    "reason": "N_all(0.702)<=2 implies at most two ordered character classes can have first-zero defect below 0.702; the fifth and later are >=0.857."
+  },
+  "verification": "Run scripts/verify_zhao_prefix_class_caps.py. The row arrays and T bounds are recomputed by exact Fraction arithmetic."
+}
