@@ -22,7 +22,8 @@
 \[
 \begin{gathered}
 N\in2\mathbb N,\qquad X/2\leq N\leq X,\\
-0<\epsilon_{\mathrm{Pintz}}<1,\qquad 0<\epsilon_s<\epsilon_{\mathrm{Pintz}}/2,\\
+0<\epsilon_{\mathrm{Pintz}}<1,\qquad 0<\epsilon_{\mathrm{Pintz}}<1,\\
+0<\epsilon_s<\epsilon_{\mathrm{Pintz}}/2,\\
 0<\theta'<\frac7{25}<\theta<\frac25,\\
 0<\epsilon_P<
 \min\{\epsilon_{\mathrm{cut}},\,\theta-\theta',\,4/9-\theta\},\\
@@ -44,6 +45,7 @@ S(\alpha):=
 \[
 \begin{gathered}
 \exists\ \beta_1>1-h/\log X,\qquad
+L(\beta_1,\chi_1)=0,\qquad \chi_1\ \mathrm{real},\\
 \cond(\chi_1)\leq P_0\leq X^{4/9-\epsilon_{\mathrm{DH}}},\\
 \Longrightarrow
 E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
@@ -55,8 +57,7 @@ E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
 L(s,\chi)\neq0
 \quad
 \left(1-\frac{c_0}{\log X}\leq s\leq1,\quad
-\cond(\chi)\leq P_0\right),\\
-\delta_\rho\geq\frac{c_0}{\log X}\quad((\rho,\chi)\in\mathcal E_*\setminus\{(1,\chi_0)\}).
+\cond(\chi)\leq P_0\right).
 \]
 
 \[
@@ -111,7 +112,10 @@ L(\rho,\chi)=0,\quad
 \mathcal E_P(N):=\mathcal E_{P(N)}(H,T,X),\qquad\mathcal E_*:=\mathcal E_{P_0}(H,T,X),\\
 \mathcal R_*:=\mathcal E_*\setminus\{(1,\chi_0)\},\\
 \mathcal R:=\mathcal R_*,\\
-m_\chi(\rho):=\ord_{s=\rho}L(s,\chi),\\
+m_\chi(\rho):=\begin{cases}
+1,&(\rho,\chi)=(1,\chi_0),\\
+\ord_{s=\rho}L(s,\chi),&\rho\neq1,
+\end{cases}\\
 r_i:=\cond(\chi_i),\qquad m_i:=m_{\chi_i}(\rho_i),\\
 \delta_\rho:=1-\Re\rho,\qquad \delta_i:=\delta_{\rho_i},\\
 K:=\sum_{(\rho,\chi)\in\mathcal R_*}m_\chi(\rho)
@@ -310,11 +314,11 @@ C_3:=C_0^{K-1}.
 \]
 
 \[
-\delta_\chi\gg\frac1{\sqrt{\cond(\chi)}\log^2(3\cond(\chi))},
+\delta_\rho\gg\frac1{\sqrt{\cond(\chi)}\log^2(3\cond(\chi))},
 \qquad
 \chi\sim\chi_0
 \quad\Longrightarrow\quad
-\delta_\chi\gg_{\epsilon_s,H}1.
+\delta_\rho\gg_{\epsilon_s,H,T}1.
 \]
 
 \[
