@@ -31,3 +31,5 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 
 1. G. Bhowmik and L. Grimmelt, [*The exceptional set of the Goldbach problem*](https://doi.org/10.1007/s10476-026-00191-z), *Analysis Mathematica* 52 (2026), 767–808.
 2. J. Pintz, [*A new explicit formula in the additive theory of primes with applications. II. The exceptional set in Goldbach's problem*](https://arxiv.org/abs/1804.09084) (2018).
+
+- [0013 — Minor-arc bottleneck lemma (LaTeX)](docs/0013-minor-arc-bottleneck-lemma.tex)
