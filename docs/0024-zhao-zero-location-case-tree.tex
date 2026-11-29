@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cZ}{\mathcal Z}
+\begin{document}
+Let
+\[
+\lambda_{1,1}=\min_{\rho\in\cZ}\lambda_\rho,
+\qquad
+N(u)=\#\{\rho\in\cZ:\lambda_\rho\leq u\},
+\]
+with zero multiplicity included. The following zero-location statements are
+Zhao, Lemma 2.4. They are imported input bounds, not consequences of the
+packet optimization developed in this repository.
+
+\[
+\begin{array}{c|c|c}
+\text{hypothesis on }\lambda_{1,1}
+&\text{cutoff }u
+&\text{certified count}\\ \hline
+\lambda_{1,1}\leq0.01&5.68&N(5.68)\leq1\\
+\lambda_{1,1}\leq0.10&3.08&N(3.08)\leq1\\
+\lambda_{1,1}\leq0.30&1.58&N(1.58)\leq1\\
+\lambda_{1,1}\leq0.40&1.29&N(1.29)\leq1\\
+\lambda_{1,1}\leq0.60&0.92&N(0.92)\leq2\\
+\lambda_{1,1}\leq0.62&0.85\text{ or }0.91&
+N(0.85)\leq1\text{ or }N(0.91)\leq2\\
+\lambda_{1,1}\leq0.64&0.85&N(0.85)\leq2\\
+\lambda_{1,1}\leq0.68&0.74&N(0.74)\leq2
+\end{array}
+\tag{1}
+\]
+Irrespective of the value of the first zero, Zhao also proves
+\[
+N\!\left(1.09\log\frac1{\lambda_{1,1}}\right)\leq1,
+\qquad
+N(0.702)\leq2,
+\qquad
+\lambda_{i,1}\geq0.857\quad(i\geq5).
+\tag{2}
+\]
+The first inequality is read in its stated range where the logarithmic
+cutoff is positive.
+
+Order the nonempty character classes by their first zero:
+\[
+\lambda_{1,1}\leq\lambda_{2,1}\leq\lambda_{3,1}
+\leq\lambda_{4,1}\leq\lambda_{5,1}\leq\cdots.
+\]
+It follows from (2) that
+\[
+K=4,\qquad
+\lambda_{i,1}\geq0.857\quad(i>K).
+\tag{3}
+\]
+Thus only the first four ordered classes need individual first-zero
+intervals. Every later class lies in the common high-class range
+\[
+[0.857,\Lambda],\qquad \Lambda=\frac{733}{500},
+\]
+or in the uniform tail branch \(\lambda_{i,1}>\Lambda\).
+
+For clarity, the five broad ranges used in Zhao's proof of Theorem 1.2 are
+\[
+[c_0,0.01],\quad[0.01,0.40],\quad[0.40,0.60],
+\quad[0.60,0.62],\quad[0.62,H].
+\tag{4}
+\]
+The finer thresholds in (1) are retained because the \(0.60\)--\(0.62\)
+case is a genuine dichotomy, and the \(0.62\)--\(0.68\) cutoffs are used
+when refining the high-class first-zero intervals.
+
+\medskip
+\textbf{Logical boundary.}
+The conclusions (1)--(3) provide the first-zero case tree and justify the
+four-class prefix. They do not provide the numerical class caps
+\(a_1,\ldots,a_4,b_1,\ldots,b_4\), nor do they prove the final packet-energy
+inequality. Those still require the corresponding rational branch
+certificates and their exact replay.
+
+\end{document}
