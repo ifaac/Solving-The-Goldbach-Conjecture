@@ -46,13 +46,20 @@ K=4,\qquad
 \right\}.
 \]
 \[
-r_A(\Lambda;a,b)=
-B_0(a,b)(e^{-Aa}-e^{-A\Lambda}),
+\widetilde B_\ell(a,b)=
+\min_{j\geq\ell}B_j(a,b),
 \qquad
+\widetilde B_0(a,b)\leq\cdots\leq\widetilde B_L(a,b).
+\]
+\[
+r_A(\Lambda;a,b)=
+\widetilde B_0(a,b)(e^{-Aa}-e^{-A\Lambda}),
+\]
+\[
 c_A(\Lambda;a,b)=
-B_0(a,b)e^{-A\Lambda}
+\widetilde B_0(a,b)e^{-A\Lambda}
 +\sum_{\ell=1}^L
-(B_\ell(a,b)-B_{\ell-1}(a,b))e^{-Aw_{\ell-1}}
+(\widetilde B_\ell(a,b)-\widetilde B_{\ell-1}(a,b))e^{-Aw_{\ell-1}}
 +100e^{-5.2b_A}.
 \]
 \[
