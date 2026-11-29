@@ -33,6 +33,7 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 2. J. Pintz, [*A new explicit formula in the additive theory of primes with applications. II. The exceptional set in Goldbach's problem*](https://arxiv.org/abs/1804.09084) (2018).
 3. H. Li and Z. Liu, [*Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes*](https://arxiv.org/abs/2610.26756) (2026), conditional on \\(Q_\\Theta\\) with \\(\\Theta<11/12\\).
 4. J. Pintz and I. Althöfer, [*The Goldbach exceptional set: an exponent 7/12 and conditional refinement*](https://arxiv.org/abs/2610.15559) (2026).
+5. G. Zhao, [*The exceptional set of Goldbach problem and Linnik's constant*](https://arxiv.org/abs/2511.05631) (2026), establishing the unconditional bound \\(E(X)\\ll X^{7/10}\\) in the preprint.
 
 - [0013 — Minor-arc bottleneck lemma (LaTeX)](docs/0013-minor-arc-bottleneck-lemma.tex)
 - [0014 — Fourth-moment square-root transfer (LaTeX)](docs/0014-fourth-moment-square-root-transfer.tex)
