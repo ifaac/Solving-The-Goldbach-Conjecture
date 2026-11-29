@@ -36,6 +36,7 @@
 - [0022 — Zhao positional R/T cap inputs (LaTeX)](docs/0022-zhao-positional-r-and-t-cap-inputs.tex) — separates Zhao’s fixed-class and unrestricted zero-density inequalities, derives the positional count-to-Abel caps, and records the exact weighted-kernel tail bound.
 - [0023 — Countable aligned cap-mass lemma (LaTeX)](docs/0023-countable-aligned-cap-mass-lemma.tex) — proves the common-order weak-submajorization bound and reduces the uniform tail to an exact greedy fill.
 - [0024 — Zhao zero-location case tree (LaTeX)](docs/0024-zhao-zero-location-case-tree.tex) — records the source's first-zero count cutoffs and justifies taking the first four ordered character classes as the exceptional prefix.
+- [0025 — Shifted high-suffix T budget (PDF)](docs/0025-high-suffix-shifted-T-budget.pdf)
 - [0025 — Shifted high-suffix T budget (LaTeX)](docs/0025-high-suffix-shifted-T-budget.tex) — applies Zhao’s unrestricted weighted-density estimate to classes 5 and later using their imported first-zero lower bound 0.857; in the branch λ₁,₁ ≥ 0.702 it certifies a T-only square contribution below 0.620, but does not close the full R+T packet-energy inequality.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
