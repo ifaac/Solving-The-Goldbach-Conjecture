@@ -14,7 +14,6 @@
 \newcommand{\Ree}{\operatorname{Re}}
 \newcommand{\Imm}{\operatorname{Im}}
 \newcommand{\cond}{\operatorname{cond}}
-\newcommand{\varphitot}{\varphi_{\!E}}
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\supp}{\operatorname{supp}}
 \begin{document}
@@ -143,7 +142,12 @@ N^{\sigma-1}(1+Hu_q)^{-A},
 \left\{\chi\bmod r:\cond(\chi)=r\right\},\\
 a_\chi\in\{0,1\},\qquad \chi(-1)=(-1)^{a_\chi},\\
 \mathcal T(\chi):=
-\left\{-a_\chi-2n:n\in\mathbb Z,\ n\geq1-a_\chi\right\},\\
+\begin{cases}
+\{-2n:n\in\mathbb Z,\ n\geq1\},
+&\chi=\chi_0^{(1)},\\
+\{-a_\chi-2n:n\in\mathbb Z,\ n\geq0\},
+&\chi\neq\chi_0^{(1)}.
+\end{cases}\\
 \mathcal Z_R^{\mathrm{nt}}:=
 \left\{(\rho,\chi):
 \chi\in\bigcup_{r\leq R}\mathcal X^*(r),\
@@ -197,7 +201,7 @@ A_q(N;\chi_1,\chi_2):=
 \,
 \overline{\mathfrak g_q(\chi_2\chi_0^{(q)})}
 }{
-\varphitot(q)^2
+\varphi(q)^2
 }
 c_{\chi_1\chi_2\chi_0^{(q)},q}(N).
 \]
