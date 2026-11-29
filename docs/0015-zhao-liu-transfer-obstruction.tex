@@ -50,18 +50,32 @@ q\geq q_0,\qquad
 \lambda_{i,j}:=\lambda(\rho_{i,j}).
 \]
 \[
+\begin{gathered}
+\max_{\chi,\chi'\in\mathcal K_i}
+\operatorname{cond}(\chi\overline{\chi'})
+\leq c_0^{-1},
+\qquad
+\min_{\rho\in\cZ_i}\lambda(\rho)\geq c_0,
+\\
 \sum_{i\geq1}
 \left(
 \sum_{\rho\in\cZ_i}e^{-10\lambda(\rho)/3}
 \right)^2
 \leq 1-c_1.
+\end{gathered}
 \tag{ZP}
 \]
 \[
 \begin{gathered}
-\text{(Z)}\ \text{is obtained from a single-modulus reduction,}\\
-\text{weighted zero-density estimates,}\\
-\text{zero-free regions, and Deuring--Heilbronn repulsion.}
+H=O(1),\qquad
+\lambda(\rho)\leq H
+\quad\Longleftrightarrow\quad
+1-\Re\rho\leq\frac{H}{\log q}.
+\\
+\Theta<1,\qquad
+\Re\rho>\Theta
+\quad\Longleftrightarrow\quad
+\lambda(\rho)<(1-\Theta)\log q.
 \end{gathered}
 \]
 \[
@@ -107,57 +121,75 @@ E(X)\ll_\Theta X^{1/2}(\log X)^{100}.
 }
 \]
 \[
-\begin{gathered}
-\text{(ZP)}:\quad
-\text{averages over selected zero packets for one modulus }q,\\
-\text{with weights depending on }(1-\Re\rho)\log q;
-\\[2mm]
-\text{(LL)}:\quad
-\text{an }L^4(\m(P))\text{ estimate for a prime exponential sum,}\\
-\text{under a uniform zero-location hypothesis over all primitive characters.}
-\end{gathered}
+\begin{array}{c|c|c}
+&\mathrm{ZP}&\mathrm{LL}\\ \hline
+\mathrm{object}
+&
+\{\rho:\lambda(\rho)\leq H\}
+&
+S_w|_{\m(P)}
+\\
+\mathrm{averaging}
+&
+\displaystyle\sum_i
+\left(\sum_{\rho\in\cZ_i}e^{-10\lambda(\rho)/3}\right)^2
+&
+\displaystyle\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
+\\
+\mathrm{uniformity}
+&
+q\ \mathrm{fixed},\ H=O(1)
+&
+\chi\ \mathrm{primitive},\ q\ \mathrm{arbitrary}
+\end{array}
 \]
 \[
 \boxed{
-\text{(ZP)}\not\Rightarrow Q_\Theta
-\quad\text{by the stated hypotheses alone.}
+H=O(1)
+\quad\not\Rightarrow\quad
+(1-\Theta)\log q=O(1)
+\qquad(q\to\infty).
 }
 \tag{1}
 \]
 \[
 \boxed{
-\text{(Z)}+\text{(LL)}
-\quad\text{does not yield a stronger unconditional bound}
+\mathrm{ZP}\ \not\vdash\ Q_\Theta
+\quad\text{from the displayed hypotheses alone}.
 }
 \tag{2}
 \]
 \[
 \begin{gathered}
-\text{A valid transfer requires an estimate of the form}\\
 \int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
 \ll X^{5/2-\delta}
-\quad\text{or}\quad
-\sum_{n\leq X}|R_{+,\,\m}(n;X)|^2
-\ll X^{5/2-\delta},
 \\
-\text{derived unconditionally from the zero-packet information,}\\
-\text{uniformly in the moduli and characters arising in the}\\
-\text{minor-arc decomposition.}
+\Downarrow
+\\
+\sum_{n\in\mathbb Z}|R_{+,\m}(n;X)|^2
+\ll X^{5/2-\delta}
+\\
+\Downarrow
+\\
+E(X)\ll X^{1/2-\delta}(\log X)^C.
 \end{gathered}
-\]
-\[
-\boxed{
-\text{Required bridge:}\qquad
-\text{single-modulus zero-packet control}
-\ \Longrightarrow\
-\text{uniform minor-arc fourth moment}.
-}
 \tag{3}
 \]
 \[
-\begin{gathered}
-\text{Without (3), the exponents }7/10\text{ and }1/2\\
-\text{belong to different hypotheses and different estimates.}
-\end{gathered}
+\boxed{
+\mathrm{ZP}
+\ \overset{?}{\Longrightarrow}\
+\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
+\ll X^{5/2-\delta}
+}
+\tag{4}
+\]
+\[
+\boxed{
+(Z)+(LL)\ \not\Rightarrow\
+E(X)\ll X^{1/2}(\log X)^C
+\quad\text{unconditionally}.
+}
+\tag{5}
 \]
 \end{document}
