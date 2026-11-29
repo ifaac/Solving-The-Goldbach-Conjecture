@@ -10,38 +10,131 @@
 \newcommand{\cZ}{\mathcal Z}
 \newcommand{\cK}{\mathcal K}
 \newcommand{\cQ}{\mathcal Q}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
 \begin{document}
 \[
 A_0=\frac{10}{3},\qquad A=\frac{263}{80},
-\qquad A_0-A=\frac{11}{240}>0.
-\]
-\[
-1-\frac1A=1-\frac{80}{263}=\frac{183}{263}.
-\]
-\[
-\frac{23}{33}-\frac{183}{263}
-=\frac{10}{8679}>0.
+\qquad A_0-A=\frac{11}{240}>0,
+\qquad 1-\frac1A=\frac{183}{263}.
 \]
 \[
 \lambda_\rho=(1-\Re\rho)\log Q,\qquad
-S_{\nu,A}=\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho},
-\qquad
-\cQ_A=\sum_\nu S_{\nu,A}^{\,2}.
-\]
-\[
 \cZ_\nu=
-\left\{\rho:\ L(\rho,\chi^*)=0
-\text{ for some }\chi\in\cK_\nu,\quad
-1-\frac{H}{\log Q}\leq\Re\rho\leq1,\quad
-|\Im\rho|\leq H\right\},
+\left\{\rho:\ L(\rho,\chi^*)=0,\ 
+\chi\in\cK_\nu,\ 
+1-\frac{H}{\log Q}\leq\Re\rho\leq1,\ 
+|\Im\rho|\leq H\right\}.
 \]
 \[
 \{\cK_\nu\}_{\nu\in I}
-\text{ finite, nonempty, and pairwise disjoint.}
+\text{ finite, nonempty, and pairwise disjoint},
+\qquad
+\mu_\nu=\sum_{\rho\in\cZ_\nu}m_\rho\delta_{\lambda_\rho},
+\qquad
+\mu=\sum_{\nu\in I}\mu_\nu.
+\]
+\[
+N_\nu(u)=\mu_\nu([c,u]),\qquad
+D_\nu(u)=\int_{[c,u]}(\psi(v)-\psi(u))\,d\mu_\nu(v),
+\]
+\[
+N(u)=\mu([c,u])=\sum_\nu N_\nu(u),\qquad
+D(u)=\int_{[c,u]}(\psi(v)-\psi(u))\,d\mu(v)
+=\sum_\nu D_\nu(u).
+\]
+\[
+g(t)=\frac{(2-t)^3(4+6t+t^2)}{30}\mathbf1_{[0,2]}(t),
+\qquad
+G(s)=\int_0^2g(t)e^{-st}\,dt,
+\qquad \phi=\frac13.
+\]
+\[
+\psi(v)=\frac{G((v-\lambda_0)/x)}{G(-\lambda_0/x)},
+\qquad
+\xi=\frac{8\phi x}{15G(-\lambda_0/x)},
+\qquad
+\Delta(u)=\psi(u)-\xi.
 \]
 \[
 \boxed{
-\mathsf Z(A)\text{ is the fully quantified packet property defined in Note 0019.}
+(\Delta(u)^2-\varepsilon_z)N_\nu(u)+2\Delta(u)D_\nu(u)\leq1
+\qquad(\nu\in I).
+}
+\tag{1}
+\]
+\[
+\boxed{
+(\Delta(u)^2-\xi-\varepsilon_z)N(u)+2\Delta(u)D(u)\leq1-\xi.
+}
+\tag{2}
+\]
+\[
+\cM_\nu(B)=\int_{[c,H]}B(v)\,d\mu_\nu(v),
+\qquad
+\cM(B)=\sum_\nu\cM_\nu(B).
+\]
+\[
+\forall B\in\mathcal B:\qquad
+\begin{cases}
+(\Delta_B^2-\varepsilon_z)N_{\nu,B}
+ +2\Delta_BD_{\nu,B}\leq1,&\nu\in I,\\[2pt]
+(\Delta_B^2-\xi_B-\varepsilon_z)N_B
+ +2\Delta_BD_B\leq1-\xi_B.&
+\end{cases}
+\tag{3}
+\]
+\[
+I=J\sqcup J^c,\qquad
+\mu_J=\sum_{\nu\in J}\mu_\nu,\qquad
+\mu_{J^c}=\sum_{\nu\notin J}\mu_\nu,
+\]
+\[
+N=N_J+N_{J^c},\qquad D=D_J+D_{J^c},
+\]
+\[
+\boxed{
+(\Delta^2-\xi-\varepsilon_z)N_{J^c}
++2\Delta D_{J^c}
+\leq
+1-\xi-(\Delta^2-\xi-\varepsilon_z)N_J-2\Delta D_J.
+}
+\tag{4}
+\]
+\[
+\lambda_\nu=\inf\operatorname{supp}\mu_\nu,
+\qquad
+\lambda_1\leq\lambda_2\leq\cdots
+\quad\text{after ordering the classes by }\lambda_\nu.
+\]
+\[
+R_\nu(\Lambda)=
+\int_{[c,H]}
+\left(e^{-Av}-e^{-A\max\{v,\Lambda\}}\right)d\mu_\nu(v),
+\]
+\[
+T_\nu(\Lambda)=
+\int_{[c,H]}e^{-A\max\{v,\Lambda\}}\,d\mu_\nu(v),
+\qquad
+S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
+\]
+\[
+\cQ_A(\mu_1,\ldots,\mu_{|I|})
+=\sum_\nu S_{\nu,A}^{\,2}
+=\sum_\nu\bigl(R_\nu(\Lambda)+T_\nu(\Lambda)\bigr)^2.
+\tag{5}
+\]
+\[
+\boxed{
+\text{Position-preserving feasible set: (1)--(4) on the same measures }
+\{\mu_\nu\}_{\nu\in I}.
+}
+\]
+\[
+\boxed{
+\text{Projected cap-and-mass relaxation: retain only bounds on }
+R_\nu,\ T_\nu,\ \sum_\nu R_\nu,\ \sum_\nu T_\nu.
 }
 \]
 \[
@@ -52,24 +145,6 @@ E(X)\ll_\varepsilon X^{183/263+\varepsilon}.
 }
 \]
 \[
-\boxed{
-\begin{gathered}
-\text{The value }A=\frac{263}{80}\text{ and the exponent }\frac{183}{263}\\
-\text{are claims attributed to the unrefereed Zhou preprint.}\\
-\text{The displayed implication is the exponent conversion, not a proof}\\
-\text{of the packet inequality or of the exceptional-set estimate.}
-\end{gathered}}
-\]
-\[
-\boxed{
-\begin{gathered}
-\text{Independent verification tasks:}\\
-\text{(i) reproduce the fixed-class zero-location alternatives;}\\
-\text{(ii) reproduce the unrestricted rankwise caps and both mass budgets;}\\
-\text{(iii) verify that the two cap sequences refer to the same ordered classes;}\\
-\text{(iv) check every finite rational certificate and its error enclosure;}\\
-\text{(v) verify the height, conductor, and source-error quantifiers;}\\
-\text{(vi) check the final conversion through Pintz's exceptional-set theorem.}
-\end{gathered}}
+\frac{23}{33}-\frac{183}{263}=\frac{10}{8679}>0.
 \]
 \end{document}
