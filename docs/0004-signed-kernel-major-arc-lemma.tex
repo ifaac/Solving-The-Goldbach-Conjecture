@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\operatorname e}
+\newcommand{\M}{\mathcal M}
+\newcommand{\m}{\mathfrak m}
+\begin{document}
+
+\[
+\boxed{\mathcal L_{2m}}
+\]
+
+\[
+\begin{gathered}
+m\geq2,\qquad
+G:=G_{2m}\in C_c^\infty(\R),\qquad
+G(-x)=G(x),\qquad
+\supp G\subseteq[-7/4,7/4],\\
+\int_{\R}G(x)\,dx=1,\qquad
+\int_{\R}x^jG(x)\,dx=0
+\quad(1\leq j\leq2m-1),\\
+\mu_{2m}(G):=\int_{\R}x^{2m}G(x)\,dx.
+\end{gathered}
+\]
+
+\[
+\begin{aligned}
+\widehat G(\xi)
+&:=\int_{\R}G(x)e^{-2\pi i x\xi}\,dx\\
+&=1+\frac{(-1)^m(2\pi)^{2m}}{(2m)!}
+  \mu_{2m}(G)\xi^{2m}
+  +O_G(|\xi|^{2m+2}).
+\end{aligned}
+\]
+
+\[
+\widehat G(\xi)\ll_{A,G}(1+|\xi|)^{-A}
+\qquad(A>0).
+\]
+
+\[
+G_T(x):=T^{-1}G(x/T),\qquad T\geq1.
+\]
+
+\[
+\begin{aligned}
+\mathcal P_T(\beta)
+&:=\sum_{n\in\Z}G_T(n)\e(\beta n)\\
+&=\sum_{k\in\Z}\widehat G\bigl(T(k-\beta)\bigr)\\
+&=\widehat G\bigl(T\|\beta\|\bigr)+O_{A,G}(T^{-A}).
+\end{aligned}
+\]
+
+\[
+\begin{gathered}
+\mathcal P_T(\beta)
+=1+O_G\bigl((T\|\beta\|)^{2m}\bigr)+O_{A,G}(T^{-A}),
+\qquad T\|\beta\|\leq1,\\
+|\mathcal P_T(\beta)|
+\ll_{A,G}(1+T\|\beta\|)^{-A}+T^{-A}.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\e(x):=e^{2\pi ix},\qquad
+\T:=\R/\Z,\qquad
+\|\beta\|:=\min_{k\in\Z}|\beta-k|,\\
+c_q(n):=
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\e\!\left(\frac{an}{q}\right).
+\end{gathered}
+\]
+
+\[
+T_q:=\frac{\eta Nq}{R},\qquad
+0<\eta\leq1,\qquad R\geq1,\qquad
+10R^2\leq\eta N.
+\]
+
+\[
+\begin{aligned}
+b_{R,m}(n)&:=\sum_{q\leq R}c_q(n)G_{T_q}(n),\\
+\widehat b_{R,m}(\alpha)
+&:=\sum_{n\in\Z}b_{R,m}(n)\e(-\alpha n)\\
+&=\sum_{q\leq R}
+  \sum_{\substack{a\pmod q\\(a,q)=1}}
+  \mathcal P_{T_q}\!\left(\alpha-\frac aq\right).
+\end{aligned}
+\]
+
+\[
+\begin{gathered}
+\mathcal F_R:=
+\left\{\frac aq\pmod1:
+1\leq q\leq R,\ a\pmod q,\ (a,q)=1\right\},\\
+\#\mathcal F_R
+=\sum_{q\leq R}\varphi(q)\ll R^2.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+r=\frac aq,\quad r_0=\frac{a_0}{q_0},\quad
+r\neq r_0\pmod1,\quad q,q_0\leq R\\
+\Longrightarrow\quad
+\|r-r_0\|\geq\frac1{qq_0}.
+\end{gathered}
+\]
+
+\[
+\begin{aligned}
+\frac{R}{qN}+\frac{R}{q_0N}
+&=\frac{R(q+q_0)}{qq_0N}\\
+&\leq\frac{2R^2}{qq_0N}\\
+&\leq\frac1{5qq_0}
+<\frac1{qq_0}.
+\end{aligned}
+\]
+
+\[
+\begin{gathered}
+\mathcal M(R):=
+\bigcup_{r=a/q\in\mathcal F_R}
+\left\{\alpha\in\T:
+\left\|\alpha-\frac aq\right\|\leq\frac{R}{qN}\right\},\\
+\mathfrak m(R):=\T\setminus\mathcal M(R),\\
+\mathcal M(R)=\bigsqcup_{r\in\mathcal F_R}
+\left\{\alpha\in\T:
+\|\alpha-r\|\leq\frac{R}{q(r)N}\right\}.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+D:=\frac{\eta N}{R^2}\geq10,\qquad
+T_q=RqD,\\
+\alpha\in\mathcal M(R),\quad
+r_0=\frac{a_0}{q_0},\quad
+\left\|\alpha-r_0\right\|
+\leq\frac{R}{q_0N}.
+\end{gathered}
+\]
+
+\[
+T_{q_0}\left\|\alpha-r_0\right\|
+\leq\frac{\eta Nq_0}{R}\frac{R}{q_0N}
+=\eta.
+\]
+
+\[
+\begin{aligned}
+\left\|\alpha-\frac aq\right\|
+&\geq
+\left\|\frac aq-\frac{a_0}{q_0}\right\|
+-\left\|\alpha-\frac{a_0}{q_0}\right\|\\
+&\geq\frac1{qq_0}-\frac{R}{q_0N}\\
+&=\frac{N-qR}{qq_0N}\\
+&\geq\frac9{10qq_0}
+\geq\frac1{2qq_0},
+\qquad \frac aq\neq\frac{a_0}{q_0}.
+\end{aligned}
+\]
+
+\[
+T_q\left\|\alpha-\frac aq\right\|
+\geq
+\frac{\eta Nq}{R}\frac1{2qq_0}
+=\frac{\eta N}{2Rq_0}
+\geq\frac{\eta N}{2R^2}
+=\frac D2.
+\]
+
+\[
+\begin{aligned}
+\widehat b_{R,m}(\alpha)
+&=\mathcal P_{T_{q_0}}(\alpha-r_0)
++\sum_{\substack{r=a/q\in\mathcal F_R\\r\neq r_0}}
+  \mathcal P_{T_q}(\alpha-r)\\
+&=1+O_G(\eta^{2m})+O_{A,G}(T_{q_0}^{-A})
++O_{A,G}(R^2D^{-A})\\
+&=1+O_G(\eta^{2m})+O_{A,G}(R^2D^{-A}),
+\qquad \alpha\in\mathcal M(R).
+\end{aligned}
+\]
+
+\[
+\begin{gathered}
+\alpha\in\mathfrak m(R),\qquad
+r_0=\frac{a_0}{q_0}\in
+\underset{r\in\mathcal F_R}{\operatorname{argmin}}\,
+\|\alpha-r\|,\\
+\delta_0:=\|\alpha-r_0\|>
+\frac{R}{q_0N},\qquad
+T_{q_0}\delta_0>\eta.
+\end{gathered}
+\]
+
+\[
+\begin{aligned}
+\left\|\alpha-\frac aq\right\|
+&\geq\frac12
+\left\|\frac aq-\frac{a_0}{q_0}\right\|\\
+&\geq\frac1{2qq_0},
+\qquad \frac aq\neq\frac{a_0}{q_0}.
+\end{aligned}
+\]
+
+\[
+T_q\left\|\alpha-\frac aq\right\|
+\geq\frac{\eta N}{2R^2}
+=\frac D2.
+\]
+
+\[
+\begin{aligned}
+\widehat b_{R,m}(\alpha)
+&=\mathcal P_{T_{q_0}}(\alpha-r_0)
++\sum_{\substack{r=a/q\in\mathcal F_R\\r\neq r_0}}
+  \mathcal P_{T_q}(\alpha-r)\\
+&=O_G(1)+O_{A,G}(R^2D^{-A}),
+\qquad \alpha\in\mathfrak m(R).
+\end{aligned}
+\]
+
+\[
+\boxed{
+\widehat b_{R,m}(\alpha)=
+\begin{cases}
+1+O_G(\eta^{2m})+O_{A,G}(R^2D^{-A}),
+&\alpha\in\mathcal M(R),\\[1mm]
+O_G(1)+O_{A,G}(R^2D^{-A}),
+&\alpha\in\mathfrak m(R),
+\end{cases}
+\qquad
+D=\frac{\eta N}{R^2}\geq10.
+}
+\]
+
+\[
+\eta=R^{-1/(4m)}
+\quad\Longrightarrow\quad
+\eta^{2m}=R^{-1/2}.
+\]
+
+\[
+10R^2\leq\eta N
+\quad\Longrightarrow\quad
+10R^{2+1/(4m)}\leq N.
+\]
+
+\[
+R=N^\vartheta,\qquad
+0<\vartheta<\frac{4m}{8m+1},
+\qquad
+\lim_{m\to\infty}\frac{4m}{8m+1}=\frac12.
+\]
+
+\end{document}
