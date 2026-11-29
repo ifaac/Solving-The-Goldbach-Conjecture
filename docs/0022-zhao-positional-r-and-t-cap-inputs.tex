@@ -22,13 +22,13 @@ G(s)=\int_0^2g(t)e^{-st}\,dt,
 \qquad \phi=\frac13.
 \]
 \[
-F_x(s)=G(s/x),\qquad
+F_{x_d}(s)=G(s/x_d),\qquad
 \psi(v)=\frac{F_x(v-\lambda_0)}{F_x(-\lambda_0)}
-=\frac{G((v-\lambda_0)/x)}{G(-\lambda_0/x)}.
+=\frac{G((v-\lambda_0)/x_d)}{G(-\lambda_0/x_d)}.
 \]
 \[
-\xi=\frac{\phi xg(0)}{2F_x(-\lambda_0)}
-=\frac{8\phi x}{15G(-\lambda_0/x)},
+\xi=\frac{\phi x_dg(0)}{2F_x(-\lambda_0)}
+=\frac{8\phi x_d}{15G(-\lambda_0/x_d)},
 \qquad
 \Delta(u)=\psi(u)-\xi,
 \qquad
@@ -36,7 +36,7 @@ w_A(v)=e^{-Av}-e^{-A\Lambda}.
 \]
 \[
 0\leq\lambda_0<\Lambda,\qquad
-x>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
+x_d>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
 \qquad
 \Delta(\Lambda)>0.
 \]
@@ -185,24 +185,24 @@ R_A^{\rm all}(\Lambda),
 \end{aligned}
 \]
 \[
-\cC(x,y,z,\Lambda,\lambda_0)
+\cC(x_T,y_T,z_T,\Lambda,\lambda_0)
 =
-\frac1{xz}\left(\frac12+\frac{\phi+x}{y}\right)
+\frac1{x_Tz_T}\left(\frac12+\frac{\phi+x_T}{y_T}\right)
 \sqrt{
-\cB(\phi+x+y,\Lambda,\lambda_0)
+\cB(\phi+x_T+y_T,\Lambda,\lambda_0)
 \cB(z,\Lambda,\lambda_0)
 }.
 \]
 \[
-k_{\rm f}=2(\phi+3x+y+z),
+k_{\rm f}=2(\phi+3x_T+y_T+z_T),
 \qquad
-k_{\rm u}=2(2\phi+3x+y+z).
+k_{\rm u}=2(2\phi+3x_T+y_T+z_T).
 \]
 \[
 \boxed{
 \sum_{\rho\in\cZ_i}
 e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0).
+\leq(1+\varepsilon_z)\cC(x_T,y_T,z_T,\Lambda,\lambda_0).
 }
 \tag{8}
 \]
@@ -210,7 +210,7 @@ e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
 \boxed{
 \sum_{\rho\in\cZ}
 e^{-k_{\rm u}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0).
+\leq(1+\varepsilon_z)\cC(x_T,y_T,z_T,\Lambda,\lambda_0).
 }
 \tag{9}
 \]
@@ -220,18 +220,18 @@ k\leq A
 \sum_{\rho\in\cZ}e^{-A\max\{\lambda_\rho,\Lambda\}}
 \leq
 (1+\varepsilon_z)e^{-(A-k)\Lambda}
-\cC(x,y,z,\Lambda,\lambda_0).
+\cC(x_T,y_T,z_T,\Lambda,\lambda_0).
 \tag{10}
 \]
 \[
 U_T=(1+\varepsilon_z)e^{-(A-k_{\rm u})\Lambda}
-\cC(x,y,z,\Lambda,\lambda_0),
+\cC(x_T,y_T,z_T,\Lambda,\lambda_0),
 \qquad k_{\rm u}\leq A.
 \]
 \[
-x=\frac{29}{1000},\qquad
-y=\frac{83}{1000},\qquad
-z=\frac{52}{1000},
+x_T=\frac{29}{1000},\qquad
+y_T=\frac{83}{1000},\qquad
+z_T=\frac{52}{1000},
 \qquad
 k_{\rm f}=\frac{833}{750},
 \qquad
