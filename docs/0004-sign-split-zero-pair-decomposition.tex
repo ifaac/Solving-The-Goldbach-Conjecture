@@ -140,9 +140,9 @@ N^{\sigma-1}(1+Hu_q)^{-A},
 \begin{gathered}
 \mathcal Z_R:=
 \left\{(\rho,\chi):
-\chi\ \mathrm{primitive},\
 \cond(\chi)\leq R,\
-L(\rho,\chi)=0
+L(\rho,\chi)=0,\
+0<\Ree\rho\leq1
 \right\},\\
 \mathcal P_R:=
 \left\{
@@ -155,7 +155,12 @@ q\in\mathbb N,\quad q\leq R,\quad
 \]
 
 \[
-\chi_0^{(q)}:=\text{principal character modulo }q,\qquad
+\chi_0^{(q)}(n):=
+\begin{cases}
+1,&(n,q)=1,\\
+0,&(n,q)>1,
+\end{cases}
+\qquad
 \mathfrak g_q(\chi):=
 \sum_{a=1}^{q}\chi(a)\e(a/q),
 \]
