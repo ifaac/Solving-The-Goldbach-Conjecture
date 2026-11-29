@@ -12,6 +12,8 @@
 - [0004 — LaTeX source](docs/0004-sign-split-zero-pair-decomposition.tex)
 - [0005 — Signed-kernel major-arc lemma (PDF)](docs/0005-signed-kernel-major-arc-lemma.pdf)
 - [0005 — LaTeX source](docs/0005-signed-kernel-major-arc-lemma.tex)
+- [0006 — Fixed-scale second-moment estimate (PDF)](docs/0006-fixed-scale-second-moment.pdf)
+- [0006 — LaTeX source](docs/0006-fixed-scale-second-moment.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
