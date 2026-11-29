@@ -46,6 +46,13 @@ x_d>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
 c_0>0,\qquad q\geq q(H,c_0,\varepsilon_z).
 \]
 \[
+\mathcal Z(\chi,H):=
+\left\{\rho=\beta+i\gamma:
+L(\rho,\chi)=0,\ 
+\beta\geq1-\frac{H}{\log q},\ |\gamma|\leq H
+\right\}_{\rm mult}.
+\]
+\[
 \mathcal K=\bigcup_{i\in I}\mathcal K_i,
 \qquad
 \mathcal K_i\cap\mathcal K_j=\varnothing\quad(i\neq j),
@@ -60,7 +67,7 @@ M(\mathcal K_i)\leq c_0^{-1}\quad(i\in I).
 \[
 \cZ_i=
 \bigsqcup_{\chi\in\mathcal K_i}
-\{\rho:L(\rho,\chi)=0,\ \rho\text{ in the fixed zero box}\}_{\rm mult},
+\{\rho:L(\rho,\chi)=0,\ \rho\in\mathcal Z(\chi,H)\}_{\rm mult},
 \qquad
 \cZ=\bigsqcup_{i\in I}\cZ_i.
 \]
@@ -149,6 +156,33 @@ m=2,\qquad
 \qquad
 \lambda_j\geq\lambda^*\quad(j\geq3).
 \]
+\[
+\psi(\lambda)-\psi(\Lambda)
+=
+\frac1{F_{x_d}(-\lambda_0)}
+\int_0^{2/x_d}
+x_dg(x_dt)e^{-(\Lambda-\lambda_0)t}
+\bigl(e^{(\Lambda-\lambda)t}-1\bigr)\,dt.
+\]
+\[
+\frac{\psi(\lambda)-\psi(\Lambda)}
+{e^{A(\Lambda-\lambda)}-1}
+=
+\frac1{F_{x_d}(-\lambda_0)}
+\int_0^{2/x_d}
+x_dg(x_dt)e^{-(\Lambda-\lambda_0)t}
+\frac{e^{t(\Lambda-\lambda)}-1}
+{e^{A(\Lambda-\lambda)}-1}\,dt.
+\]
+Since \(2/x_d<A\), the integrand ratio increases with \(\lambda\).
+Thus the quotient
+\[
+\frac{e^{-A\lambda}-e^{-A\Lambda}}
+{\psi(\lambda)-\psi(\Lambda)}
+\]
+is nonincreasing in \(\lambda\), which is the comparison used in the
+unrestricted R bound below.
+
 \[
 \boxed{
 \begin{aligned}
