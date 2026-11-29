@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\operatorname e}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\[
+e(t):=e^{2\pi i t},
+\qquad
+w\in C_c^\infty((0,1)),
+\qquad
+0\leq w\leq1.
+\]
+\[
+S_X(\alpha):=
+\sum_{p\ {\rm prime}}(\log p)\,w(p/X)\,e(p\alpha).
+\]
+\[
+\M_X\subset\T,
+\qquad
+\m_X:=\T\setminus\M_X.
+\]
+\[
+R_X(n):=\int_{\T}S_X(\alpha)^2e(-n\alpha)\,d\alpha,
+\qquad
+R_{\M}(n):=\int_{\M_X}S_X(\alpha)^2e(-n\alpha)\,d\alpha,
+\]
+\[
+R_{\m}(n):=\int_{\m_X}S_X(\alpha)^2e(-n\alpha)\,d\alpha.
+\]
+\[
+R_X(n)=
+\sum_{\substack{p+q=n\\p,q\ {\rm prime}}}
+(\log p)(\log q)w(p/X)w(q/X).
+\]
+\[
+n\ {\rm even},\quad n>2,\quad n\not=p+q
+\quad\Longrightarrow\quad
+R_X(n)=0
+\quad\Longrightarrow\quad
+R_{\m}(n)=-R_{\M}(n).
+\]
+\[
+\boxed{
+\inf_{\substack{X/2\leq n\leq X\\2\mid n}}
+R_{\M}(n)\geq c_0X
+}
+\tag{A}
+\]
+\[
+\boxed{
+\int_{\m_X}|S_X(\alpha)|^4\,d\alpha
+\ll X^{5/2}(\log X)^A
+}
+\tag{B}
+\]
+\[
+\begin{aligned}
+\sum_{n\in\Z}|R_{\m}(n)|^2
+&=\int_{\m_X}|S_X(\alpha)^2|^2\,d\alpha\\
+&=\int_{\m_X}|S_X(\alpha)|^4\,d\alpha\\
+&\ll X^{5/2}(\log X)^A.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\#\{X/2\leq n\leq X:\ 2\mid n,\ n\neq p+q\}
+&\leq
+\#\{n\in\Z:|R_{\m}(n)|\geq c_0X\}\\
+&\ll X^{-2}\sum_{n\in\Z}|R_{\m}(n)|^2\\
+&\ll X^{1/2}(\log X)^A.
+\end{aligned}
+\]
+\[
+\boxed{
+\text{\rm (A)}+\text{\rm (B)}
+\quad\Longrightarrow\quad
+E_+(X)-E_+(X/2)
+\ll X^{1/2}(\log X)^A.
+}
+\]
+\[
+\boxed{
+(Q_\Theta),\quad \frac12\leq\Theta<\frac{11}{12}
+\quad\Longrightarrow\quad
+\int_{\m_X}|S_X(\alpha)|^4\,d\alpha
+\ll X^{5/2}(\log X)^{100}
+}
+\]
+\[
+\boxed{
+(Q_\Theta),\quad \frac12\leq\Theta<\frac{11}{12}
+\quad\Longrightarrow\quad
+E_+(X)\ll_\Theta X^{1/2}(\log X)^{100}.
+}
+\]
+\[
+(Q_\Theta):\quad
+\Re\rho\leq\Theta
+\quad
+\left(
+L(\rho,\chi)=0,\ 
+\rho\ {\rm nontrivial},\
+\chi\ {\rm primitive}
+\right).
+\]
+\[
+\boxed{
+\text{\rm The implication above does not establish }E_+(X)=0.
+}
+\]
+\end{document}
