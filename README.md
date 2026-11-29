@@ -23,6 +23,14 @@
 - [0010 — Fourier-to-explicit-formula bridge (LaTeX)](docs/0010-fourier-explicit-formula-bridge.tex)
 - [0011 — Minor-arc fourth-moment target (LaTeX)](docs/0011-minor-arc-fourth-moment-target.tex)
 - [0012 — Conditional minor-arc benchmark (LaTeX)](docs/0012-conditional-minor-arc-benchmark.tex)
+- [0013 — Minor-arc bottleneck lemma (LaTeX)](docs/0013-minor-arc-bottleneck-lemma.tex)
+- [0014 — Fourth-moment square-root transfer (LaTeX)](docs/0014-fourth-moment-square-root-transfer.tex)
+- [0015 — Zhao–Li–Liu transfer obstruction (PDF)](docs/0015-zhao-liu-transfer-obstruction.pdf)
+- [0015 — Zhao–Li–Liu transfer obstruction (LaTeX)](docs/0015-zhao-liu-transfer-obstruction.tex)
+- [0016 — Zhao uniform-modulus aggregation (LaTeX)](docs/0016-zhao-uniform-modulus-aggregation.tex)
+- [0017 — Zhao–Li–Liu zero-family mismatch (LaTeX)](docs/0017-zhao-liu-zero-family-mismatch.tex)
+- [0018 — Zhao packet-to-density test (LaTeX)](docs/0018-zhao-packet-to-density-test.tex)
+- [0019 — Zhao packet and aligned-majorization improvement (LaTeX)](docs/0019-zhao-packet-aligned-majorization.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
@@ -33,11 +41,4 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 3. H. Li and Z. Liu, [*Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes*](https://arxiv.org/abs/2610.26756) (2026), conditional on \\(Q_\\Theta\\) with \\(\\Theta<11/12\\).
 4. J. Pintz and I. Althöfer, [*The Goldbach exceptional set: an exponent 7/12 and conditional refinement*](https://arxiv.org/abs/2610.15559) (2026).
 5. G. Zhao, [*The exceptional set of Goldbach problem and Linnik's constant*](https://arxiv.org/abs/2511.05631) (2026), establishing the unconditional bound \\(E(X)\\ll X^{7/10}\\) in the preprint.
-
-- [0013 — Minor-arc bottleneck lemma (LaTeX)](docs/0013-minor-arc-bottleneck-lemma.tex)
-- [0014 — Fourth-moment square-root transfer (LaTeX)](docs/0014-fourth-moment-square-root-transfer.tex)
-- [0015 — Zhao–Li–Liu transfer obstruction (PDF)](docs/0015-zhao-liu-transfer-obstruction.pdf)
-- [0015 — Zhao–Li–Liu transfer obstruction (LaTeX)](docs/0015-zhao-liu-transfer-obstruction.tex)
-- [0016 — Zhao uniform-modulus aggregation (LaTeX)](docs/0016-zhao-uniform-modulus-aggregation.tex)
-- [0017 — Zhao–Li–Liu zero-family mismatch (LaTeX)](docs/0017-zhao-liu-zero-family-mismatch.tex)
-- [0018 — Zhao packet-to-density test (LaTeX)](docs/0018-zhao-packet-to-density-test.tex)
+6. L. Schiavone, [*A computer-assisted 23/33 + \\(\\varepsilon\\) bound for the exceptional set in the binary Goldbach problem*](https://lorenzoschiavone.com/writing/goldbach-exceptional-set-bound/) (2026), unrefereed; the paper itself identifies the analytic interface with Zhao and Pintz as requiring independent review.
