@@ -113,8 +113,8 @@ A_k=\sum_{i\leq k}a_i,\qquad B_k=\sum_{i\leq k}b_i,
 \]
 \[
 \sum_{i\leq k}s_i^\downarrow
-\leq
-\min\{U+V,A_k+B_k\}
+=
+\max_{|I|=k}\sum_{i\in I}(r_i+t_i)
 \leq
 \min\{U,A_k\}+\min\{V,B_k\}
 =
