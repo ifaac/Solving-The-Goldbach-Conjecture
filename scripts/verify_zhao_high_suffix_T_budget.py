@@ -81,6 +81,8 @@ def main() -> None:
     assert c_upper == F(270541887, 15625000)
 
     decay_upper = exp_bounds((A - k_u) * LAMBDA)[1]
+    decay_decimal_cap = F(396648836192, 10**12)
+    assert decay_upper <= decay_decimal_cap
     ut_unrounded_upper = (1 + EPSILON) * decay_upper * c_upper
     ut_integer = ceil_scaled(ut_unrounded_upper, SCALE_UT)
     ut_upper = F(ut_integer, SCALE_UT)
@@ -101,7 +103,7 @@ def main() -> None:
     print("x,y,z,lambda_0 =", X, Y, Z, LAMBDA_0)
     print("k_u =", k_u, "< A =", A)
     print("C upper <=", c_upper)
-    print("exp(-(A-k_u)Lambda) upper <=", decay_upper)
+    print("exp(-(A-k_u)Lambda) upper <=", decay_decimal_cap)
     print("high-suffix U_T upper <=", ut_upper, "=", float(ut_upper))
     print("tail cap fill: q =", q, "; remainder =", remainder)
     print("branch T-square cap majorant =", energy, "=", float(energy))
