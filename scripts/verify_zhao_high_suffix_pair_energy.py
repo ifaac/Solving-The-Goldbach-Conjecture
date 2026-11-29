@@ -17,7 +17,7 @@ A = F(263, 80)
 LAMBDA_OLD = F(733, 500)
 LAMBDA_NEW = F(36, 25)
 LAMBDA_0 = F(857, 1000)
-X = F(781, 1000)
+X = F(2097, 2500)
 EPSILON = F(1, 10**8)
 PHI = F(1, 3)
 
@@ -123,7 +123,7 @@ def main() -> None:
     R_raw_upper = weight_ratio_upper * D_upper
     R_suffix_upper = ceil_scaled(R_raw_upper, 10**6)
     assert R_raw_upper <= R_suffix_upper
-    assert R_suffix_upper == F(267451, 500000)  # 0.534902
+    assert R_suffix_upper == F(500363, 10**6)  # 0.500363
 
     # Move the old certified T values from 1.466 down to 1.44:
     # T(1.44) <= exp(A*(1.466-1.44)) T(1.466).
@@ -150,7 +150,7 @@ def main() -> None:
     )
     energy_upper = ceil_scaled(energy_raw_upper, 10**6)
     assert energy_raw_upper <= energy_upper
-    assert energy_upper == F(39669, 40000)  # 0.991725
+    assert energy_upper == F(194557, 200000)  # 0.972785
     assert energy_upper < 1
 
     print("detector parameters: lambda_0 =", LAMBDA_0, "; u =", LAMBDA_NEW, "; x =", X)
