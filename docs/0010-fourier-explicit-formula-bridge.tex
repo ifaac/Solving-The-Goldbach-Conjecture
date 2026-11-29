@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\e}{\operatorname e}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\begin{document}
+
+\[
+\boxed{\mathcal B_{2m}^{\phi}}
+\]
+
+\[
+\begin{gathered}
+m\geq2,\qquad
+\phi\in C_c^\infty((1/5,4/5)),\qquad
+\phi\geq0,\qquad
+\int_0^1\phi(t)\phi(1-t)\,dt=1,\\
+X/2\leq N\leq X,\qquad
+R=X^\theta,\qquad
+0<\theta<\frac25,\qquad
+T_q:=\eta\frac{Xq}{R}\geq1,\\
+G=G_{2m}\in C_c^\infty(\R),\qquad
+G(-x)=G(x),\qquad
+\supp G\subseteq[-7/4,7/4],\\
+\int_\R G(x)\,dx=1,\qquad
+\int_\R x^jG(x)\,dx=0\quad(1\leq j\leq2m-1),\\
+G_{T_q}(x):=T_q^{-1}G(x/T_q).
+\end{gathered}
+\]
+
+\[
+\e(x):=e^{2\pi ix},\qquad
+c_q(n):=\sum_{\substack{a\pmod q\\(a,q)=1}}\e(an/q).
+\]
+
+\[
+b_{R,m}(k):=\sum_{q\leq R}c_q(k)G_{T_q}(k),
+\qquad
+\widehat b_{R,m}^{\,\pm}(\alpha):=
+\sum_{k\in\Z}b_{R,m}(k)\e(\pm\alpha k).
+\]
+
+\[
+c_q(-k)=c_q(k),\qquad
+G_{T_q}(-k)=G_{T_q}(k)
+\quad\Longrightarrow\quad
+b_{R,m}(-k)=b_{R,m}(k),
+\qquad
+\widehat b_{R,m}^{\,+}=\widehat b_{R,m}^{\,-}.
+\]
+
+\[
+S_{\phi,X}(\alpha):=
+\sum_{n\geq1}\Lambda(n)\phi(n/X)\e(\alpha n),
+\qquad
+r_{\phi,X}(M):=
+\sum_{n_1+n_2=M}
+\Lambda(n_1)\Lambda(n_2)
+\phi(n_1/X)\phi(n_2/X).
+\]
+
+\[
+r_{\phi,X}(M)=
+\int_0^1S_{\phi,X}(\alpha)^2\e(-M\alpha)\,d\alpha.
+\]
+
+\[
+\mathcal R_{\phi,X,R,m}(N):=
+\int_0^1S_{\phi,X}(\alpha)^2
+\widehat b_{R,m}^{\,-}(\alpha)\e(-N\alpha)\,d\alpha.
+\]
+
+\[
+\begin{aligned}
+\mathcal R_{\phi,X,R,m}(N)
+&=\sum_{k\in\Z}b_{R,m}(k)r_{\phi,X}(N+k)\\
+&=\sum_{q\leq R}\sum_{k\in\Z}
+c_q(k)G_{T_q}(k)r_{\phi,X}(N+k).
+\end{aligned}
+\]
+
+\[
+\boxed{
+\begin{aligned}
+\mathcal R_{\phi,X,R,m}(N)
+={}&
+\sum_{q\leq R}
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\sum_{n_1,n_2\geq1}
+\Lambda(n_1)\Lambda(n_2)
+\phi(n_1/X)\phi(n_2/X)\\
+&\qquad\qquad\cdot
+G_{T_q}(N-n_1-n_2)
+\e\!\left(\frac{a(n_1+n_2-N)}q\right).
+\end{aligned}
+}
+\]
+
+\[
+\chi_0^{(q)}(n):=
+\begin{cases}
+1,&(n,q)=1,\\
+0,&(n,q)>1,
+\end{cases}
+\qquad
+\Ind_q(\chi):=\chi\chi_0^{(q)}.
+\]
+
+\[
+\tau_q(\chi):=\sum_{a=1}^{q}\chi(a)\e(a/q),
+\qquad
+c_{\chi,q}(N):=
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\chi(a)\e(aN/q).
+\]
+
+\[
+\begin{gathered}
+\chi_i\ \mathrm{primitive}\pmod{r_i},\qquad r_i=\cond(\chi_i),\qquad
+[r_1,r_2]:=\lcm(r_1,r_2),\\
+A_q(N;\chi_1,\chi_2):=
+\frac{
+\overline{\tau_q(\Ind_q(\chi_1))}
+\,
+\overline{\tau_q(\Ind_q(\chi_2))}
+}{
+\varphi(q)^2
+}
+c_{\Ind_q(\chi_1)\Ind_q(\chi_2),q}(N).
+\end{gathered}
+\]
+
+\[
+\begin{aligned}
+\Sigma_{q,2m}^{\phi}(N;\chi_1,\chi_2)
+:={}&
+\sum_{n_1,n_2\geq1}
+\Lambda(n_1)\Lambda(n_2)
+\phi(n_1/X)\phi(n_2/X)\\
+&\qquad\qquad\cdot
+\chi_1(n_1)\chi_2(n_2)
+G_{T_q}(N-n_1-n_2).
+\end{aligned}
+\]
+
+\[
+\boxed{
+\mathcal R_{\phi,X,R,m}(N)
+=
+\sum_{\substack{r_1,r_2\leq R\\
+\chi_i\pmod{r_i}\ {\rm primitive}}}
+\ \sum_{\substack{q\leq R\\[r_1,r_2]\mid q}}
+A_q(N;\chi_1,\chi_2)
+\Sigma_{q,2m}^{\phi}(N;\chi_1,\chi_2).
+}
+\]
+
+\[
+\begin{gathered}
+\chi_i^{(q)}:=\Ind_q(\chi_i),\qquad
+\chi_0^{(1)}\ \mathrm{the\ principal\ character\ modulo}\ 1,\\
+\mathscr Z(\chi):=
+\{\rho:L(\rho,\chi)=0\},\qquad
+m_\chi(\rho):=\ord_{s=\rho}L(s,\chi),\\
+\mathcal I_{q,2m}^{\phi}(N;\rho_1,\rho_2):=
+\int_0^\infty\!\!\int_0^\infty
+\phi(u_1/X)\phi(u_2/X)
+u_1^{\rho_1-1}u_2^{\rho_2-1}
+G_{T_q}(N-u_1-u_2)\,du_1\,du_2.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\Psi_{n_1}(t):=
+\phi(n_1/X)\phi(t/X)G_{T_q}(N-n_1-t),\\
+\supp\Psi_{n_1}\subset(X/5,4X/5),\qquad
+\Psi_{n_1}\in C_c^\infty((0,\infty)).
+\end{gathered}
+\]
+
+\[
+\boxed{
+\sum_{n\geq1}\Lambda(n)\chi(n)\Psi(n)
+=
+\mathbf1_{\chi=\chi_0^{(1)}}\int_0^\infty\Psi(t)\,dt
+-
+\sum_{\rho\in\mathscr Z(\chi)}
+m_\chi(\rho)
+\int_0^\infty\Psi(t)t^{\rho-1}\,dt
++
+O_A(X^{-A}).
+}
+\]
+
+\[
+\begin{aligned}
+\Sigma_{q,2m}^{\phi}(N;\chi_1,\chi_2)
+={}&
+\mathbf1_{\chi_1=\chi_0^{(1)}}
+\mathbf1_{\chi_2=\chi_0^{(1)}}
+\mathcal I_{q,2m}^{\phi}(N;1,1)\\
+&-
+\mathbf1_{\chi_2=\chi_0^{(1)}}
+\sum_{\rho_1\in\mathscr Z(\chi_1)}
+m_{\chi_1}(\rho_1)
+\mathcal I_{q,2m}^{\phi}(N;\rho_1,1)\\
+&-
+\mathbf1_{\chi_1=\chi_0^{(1)}}
+\sum_{\rho_2\in\mathscr Z(\chi_2)}
+m_{\chi_2}(\rho_2)
+\mathcal I_{q,2m}^{\phi}(N;1,\rho_2)\\
+&+
+\sum_{\substack{\rho_1\in\mathscr Z(\chi_1)\\
+\rho_2\in\mathscr Z(\chi_2)}}
+m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
+\mathcal I_{q,2m}^{\phi}(N;\rho_1,\rho_2)
++
+O_A(X^{-A}).
+\end{aligned}
+\]
+
+\[
+\mathscr Z_R:=
+\{(\rho,\chi):\chi\ {\rm primitive},\
+\cond(\chi)\leq R,\ \rho\in\mathscr Z(\chi)\}.
+\]
+
+\[
+\begin{aligned}
+\mathcal M_{2m}(N;R):={}&
+-\sum_{(\rho,\chi)\in\mathscr Z_R}
+\sum_{\substack{q\leq R\\\cond(\chi)\mid q}}
+A_q(N;\chi_0^{(1)},\chi)
+m_\chi(\rho)\mathcal I_{q,2m}^{\phi}(N;1,\rho)\\
+&-
+\sum_{(\rho,\chi)\in\mathscr Z_R}
+\sum_{\substack{q\leq R\\\cond(\chi)\mid q}}
+A_q(N;\chi,\chi_0^{(1)})
+m_\chi(\rho)\mathcal I_{q,2m}^{\phi}(N;\rho,1).
+\end{aligned}
+\]
+
+\[
+\mathcal Z_{2m}(N;R):=
+\sum_{\substack{(\rho_1,\chi_1),(\rho_2,\chi_2)\in\mathscr Z_R}}
+\ \sum_{\substack{q\leq R\\
+[\cond(\chi_1),\cond(\chi_2)]\mid q}}
+A_q(N;\chi_1,\chi_2)
+m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
+\mathcal I_{q,2m}^{\phi}(N;\rho_1,\rho_2).
+\]
+
+\[
+\mathcal P_{2m}(N;R):=
+\sum_{q\leq R}
+A_q(N;\chi_0^{(1)},\chi_0^{(1)})
+\mathcal I_{q,2m}^{\phi}(N;1,1).
+\]
+
+\[
+\boxed{
+\mathcal R_{\phi,X,R,m}(N)
+=
+\mathcal P_{2m}(N;R)
++\mathcal M_{2m}(N;R)
++\mathcal Z_{2m}(N;R)
++\mathcal E_{\mathrm{EF}}(N;R).
+}
+\]
+
+\[
+\begin{gathered}
+A_q(N;\chi_0^{(1)},\chi_0^{(1)})
+=
+\frac{\mu(q)^2c_q(N)}{\varphi(q)^2}
+=:b_q(N),\\
+\mathcal P_{2m}(N;R)
+=
+\sum_{q\leq R}b_q(N)\mathcal I_{q,2m}^{\phi}(N;1,1).
+\end{gathered}
+\]
+
+\[
+\mathcal I_{q,2m}^{\phi}(N;1,1)
+=
+N+O_{\phi,m,G_{2m}}\!\left(
+N\left(\frac{T_q}{N}\right)^{2m}
+\right).
+\]
+
+\[
+T_q=\eta N\frac qR,\qquad
+q\leq R,\qquad
+\eta=R^{-1/(4m)}
+\quad\Longrightarrow\quad
+\frac{T_q}{N}\leq R^{-1/(4m)}.
+\]
+
+\[
+\boxed{
+\mathcal P_{2m}(N;R)
+=
+N\sum_{q\leq R}b_q(N)
++
+O_{\phi,m,G_{2m}}\!\left(
+NR^{-1/2}\sum_{q\leq R}|b_q(N)|
+\right).
+}
+\]
+
+\[
+\sum_{q\leq R}b_q(N)=:\mathfrak S_R(N),
+\qquad
+\mathfrak S(N)=\sum_{q\geq1}b_q(N).
+\]
+
+\[
+\boxed{
+\begin{aligned}
+r_{\phi,X}(N)
+={}&N\mathfrak S(N)
++\mathcal M_{2m}(N;R)
++\mathcal Z_{2m}(N;R)\\
+&+\mathcal E_{\mathrm{circle}}(N;R,m)
++\mathcal E_{\mathrm{pole}}(N;R,m)
++\mathcal E_{\mathrm{EF}}(N;R).
+\end{aligned}
+}
+\]
+
+\[
+\begin{gathered}
+\mathcal E_{\mathrm{circle}}(N;R,m):=
+r_{\phi,X}(N)-\mathcal R_{\phi,X,R,m}(N),\\
+\mathcal E_{\mathrm{pole}}(N;R,m):=
+\mathcal P_{2m}(N;R)-N\mathfrak S(N).
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\mathcal I_{q,2m}^{\phi}(N;\rho_1,\rho_2)
+=
+B_\phi(\rho_1,\rho_2)N^{\rho_1+\rho_2-1}\\
+\qquad+
+O_{\phi,m,G_{2m}}\!\left(
+N^{\Re(\rho_1+\rho_2)-1}
+\left(\frac{T_q}{N}
+(1+|\Im(\rho_1+\rho_2)|)\right)^{2m}
+\right).
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\gamma_1\gamma_2<0
+\quad\Longrightarrow\quad
+\mathcal I_{q,2m}^{\phi}
+=
+B_\phi N^{\rho_1+\rho_2-1}
++
+O_{A,m,\phi,G_{2m}}
+\left(
+N^{\sigma-1}
+\left(\frac{T_q}{N}\right)^{2m}
+(1+|\gamma_1|+|\gamma_2|)^{-A}
+\right),\\
+\gamma_1\gamma_2\geq0
+\quad\Longrightarrow\quad
+\mathcal I_{q,2m}^{\phi}
+\ll_{A,m,\phi,G_{2m}}
+N^{\sigma-1}
+\left(1+\frac{T_q}{N}(|\gamma_1|+|\gamma_2|)\right)^{-A}.
+\end{gathered}
+\]
+
+\end{document}
