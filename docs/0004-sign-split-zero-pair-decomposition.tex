@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\operatorname e}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\begin{document}
+\begin{center}
+{\Large $\mathcal Z_{2m}$}
+\end{center}
+
+\[
+\begin{gathered}
+\rho_j=\beta_j+i\gamma_j,\qquad
+0<\beta_j\leq1,\qquad
+s=\rho_1+\rho_2,\qquad
+\sigma=\Ree s,\\
+\tau=\gamma_1+\gamma_2,\qquad
+H=|\gamma_1|+|\gamma_2|,\qquad
+u_q=\frac{T_q}{N},\\
+0<u_q\leq\frac14,\qquad
+G_{2m}\in C_c^\infty([-7/4,7/4]),\\
+\int_{\R}x^jG_{2m}(x)\,dx=
+\begin{cases}
+1,&j=0,\\
+0,&1\leq j\leq2m-1.
+\end{cases}
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+J_v(\rho_1,\rho_2)=
+\int_0^1
+\phi(v\sigma_0/N)\phi(v(1-\sigma_0)/N)
+\sigma_0^{\rho_1-1}(1-\sigma_0)^{\rho_2-1}\,d\sigma_0,\\
+F(v)=v^{s-1}J_v(\rho_1,\rho_2),\qquad
+I_q(N;\rho_1,\rho_2)=
+\int_{\R}G_{2m,T_q}(x)F(N-x)\,dx,\\
+B_\phi(\rho_1,\rho_2)=
+\int_0^1
+\phi(\sigma_0)\phi(1-\sigma_0)
+\sigma_0^{\rho_1-1}(1-\sigma_0)^{\rho_2-1}\,d\sigma_0.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\Phi(\sigma_0):=
+\gamma_1\log\sigma_0+\gamma_2\log(1-\sigma_0),\\
+\Phi'(\sigma_0)=
+\frac{\gamma_1}{\sigma_0}
+-\frac{\gamma_2}{1-\sigma_0},\\
+\gamma_1\gamma_2<0,\quad
+\sigma_0\in[1/8,7/8]
+\quad\Longrightarrow\quad
+|\Phi'(\sigma_0)|\asymp H.
+\end{gathered}
+\]
+
+\[
+\boxed{
+J_v^{(k)}(\rho_1,\rho_2)
+\ll_{A,k,\phi}
+N^{-k}(1+H)^{-A},
+\qquad
+\gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\boxed{
+F^{(2m)}(v)
+\ll_{A,m,\phi}
+N^{\sigma-1-2m}
+(1+|\tau|)^{2m}(1+H)^{-A},
+\qquad
+\gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\boxed{
+I_q(N;\rho_1,\rho_2)
+=
+B_\phi(\rho_1,\rho_2)N^{s-1}
++
+O_{A,m,\phi,G_{2m}}\!\left(
+N^{\sigma-1}u_q^{2m}(1+H)^{-A}
+\right),
+\quad
+\gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\boxed{
+I_q(N;\rho_1,\rho_2)
+=
+B_\phi(\rho_1,\rho_2)N^{s-1}
++
+O_{m,\phi,G_{2m}}\!\left(
+N^{\sigma-1}
+\bigl(u_q(1+H)\bigr)^{2m}
+\right),
+\quad
+\gamma_1\gamma_2\geq0.
+}
+\]
+
+\[
+\boxed{
+I_q(N;\rho_1,\rho_2)
+\ll_{A,\phi,G_{2m}}
+N^{\sigma-1}(1+Hu_q)^{-A},
+\quad
+\gamma_1\gamma_2\geq0.
+}
+\]
+
+\[
+\begin{gathered}
+\mathcal Z_R:=
+\left\{(\rho,\chi):
+\chi\ \mathrm{primitive},\
+\cond(\chi)\leq R,\
+L(\rho,\chi)=0
+\right\},\\
+\mathcal P_R:=
+\left\{
+((\rho_1,\chi_1),(\rho_2,\chi_2),q):
+(\rho_j,\chi_j)\in\mathcal Z_R,\
+\lcm(\cond\chi_1,\cond\chi_2)\mid q\leq R
+\right\}.
+\end{gathered}
+\]
+
+\[
+\chi_0^{(q)}:=\text{principal character modulo }q,\qquad
+\mathfrak g_q(\chi):=
+\sum_{a=1}^{q}\chi(a)\e(a/q),
+\]
+\[
+c_{\chi,q}(N):=
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\chi(a)\e(aN/q).
+\]
+
+\[
+A_q(N;\chi_1,\chi_2):=
+\frac{
+\overline{\mathfrak g_q(\chi_1\chi_0^{(q)})}
+\,
+\overline{\mathfrak g_q(\chi_2\chi_0^{(q)})}
+}{
+\phi(q)^2
+}
+c_{\chi_1\chi_2\chi_0^{(q)},q}(N).
+\]
+
+\[
+\mathcal Z(N;R):=
+\sum_{\mathcal P_R}
+A_q(N;\chi_1,\chi_2)
+I_q(N;\rho_1,\rho_2).
+\]
+
+\[
+\mathcal P_-:=
+\left\{\mathcal P_R:\gamma_1\gamma_2<0\right\}.
+\]
+
+\[
+\mathcal P_0(\lambda):=
+\left\{
+\mathcal P_R:
+\gamma_1\gamma_2\geq0,\
+H\leq u_q^{-1+\lambda}
+\right\},
+\qquad 0<\lambda<1.
+\]
+
+\[
+\mathcal P_1(\lambda):=
+\left\{
+\mathcal P_R:
+\gamma_1\gamma_2\geq0,\
+u_q^{-1+\lambda}<H\leq u_q^{-1}
+\right\}.
+\]
+
+\[
+\mathcal P_\infty:=
+\left\{
+\mathcal P_R:
+\gamma_1\gamma_2\geq0,\
+H>u_q^{-1}
+\right\}.
+\]
+
+\[
+\mathcal Z_-^{\,B}:=
+\sum_{\mathcal P_-}
+A_q(N;\chi_1,\chi_2)
+B_\phi(\rho_1,\rho_2)N^{s-1}.
+\]
+
+\[
+\mathcal Z_0^{\,B}:=
+\sum_{\mathcal P_0(\lambda)}
+A_q(N;\chi_1,\chi_2)
+B_\phi(\rho_1,\rho_2)N^{s-1}.
+\]
+
+\[
+\mathcal Z_1^{\,I}:=
+\sum_{\mathcal P_1(\lambda)}
+A_q(N;\chi_1,\chi_2)
+I_q(N;\rho_1,\rho_2),
+\qquad
+\mathcal Z_\infty^{\,I}:=
+\sum_{\mathcal P_\infty}
+A_q(N;\chi_1,\chi_2)
+I_q(N;\rho_1,\rho_2).
+\]
+
+\[
+\boxed{
+\mathcal Z(N;R)=
+\mathcal Z_-^{\,B}
++\mathcal Z_0^{\,B}
++\mathcal Z_1^{\,I}
++\mathcal Z_\infty^{\,I}
++\mathcal E_{2m}(N;R,\lambda).
+}
+\]
+
+\[
+\begin{aligned}
+|\mathcal E_{2m}(N;R,\lambda)|
+\ll_{A,m,\phi,G_{2m}}{}&
+\sum_{\mathcal P_-}
+|A_q(N;\chi_1,\chi_2)|
+N^{\sigma-1}u_q^{2m}(1+H)^{-A}\\
+&+
+\sum_{\mathcal P_0(\lambda)}
+|A_q(N;\chi_1,\chi_2)|
+N^{\sigma-1}u_q^{2m\lambda}.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+|\mathcal Z_\infty^{\,I}(N;R)|
+\ll_{A,\phi,G_{2m}}
+\sum_{\mathcal P_\infty}
+|A_q(N;\chi_1,\chi_2)|
+N^{\sigma-1}(H u_q)^{-A}.
+\end{aligned}
+\]
+
+\[
+u_q=\eta\frac qR,\qquad
+q\leq R,\qquad
+\eta=R^{-a}
+\quad\Longrightarrow\quad
+u_q\leq R^{-a}.
+\]
+
+\[
+\begin{aligned}
+|\mathcal E_{2m}(N;R,\lambda)|
+\ll{}&
+R^{-2ma}
+\sum_{\mathcal P_-}
+|A_q|N^{\sigma-1}(1+H)^{-A}\\
+&+
+R^{-2ma\lambda}
+\sum_{\mathcal P_0(\lambda)}
+|A_q|N^{\sigma-1}.
+\end{aligned}
+\]
+
+\[
+10R^2\leq\eta N,\qquad
+\eta=R^{-a},\qquad
+R=N^\vartheta
+\quad\Longrightarrow\quad
+0<\vartheta<\frac1{2+a}.
+\]
+
+\[
+\end{document}
