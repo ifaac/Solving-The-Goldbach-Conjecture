@@ -110,7 +110,9 @@ def choose_fixed_T_scale(a: F, node: F) -> F:
         psi = C.g_float((nf - af) / xf) / den
         xi = (8.0 * (1.0 / 3.0) * xf / 15.0) / den
         delta = psi - xi
-        if delta * delta > best_delta_sq and delta * delta > float(M.EPSILON):
+        # Zhao's detector requires Delta >= sqrt(epsilon), not merely
+        # |Delta| >= sqrt(epsilon); reject every negative-Delta candidate.
+        if delta > math.sqrt(float(M.EPSILON)) and delta * delta > best_delta_sq:
             best_delta_sq = delta * delta
             best_x = x
     if best_x is None:
