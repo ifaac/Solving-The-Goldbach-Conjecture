@@ -22,22 +22,35 @@ A_0=\frac{10}{3},\qquad A=\frac{263}{80},
 \lambda_\rho=(1-\Re\rho)\log Q.
 \]
 \[
-\cZ_\nu=
-\left\{\rho:\ \exists\chi\in\cK_\nu,\ 
-L(\rho,\chi^*)=0,\ 
-1-\frac{H}{\log Q}\leq\Re\rho\leq1,\ 
-|\Im\rho|\leq H\right\}.
+\mathfrak X(Q)=\operatorname{Hom}\bigl((\mathbb Z/Q\mathbb Z)^\times,
+\mathbb C^\times\bigr),
+\qquad
+\cK_\nu\subseteq\mathfrak X(Q).
 \]
 \[
 |I|<\infty,\qquad
 \cK_\nu\neq\varnothing,\qquad
-\cK_\nu\cap\cK_{\nu'}=\varnothing\quad(\nu\neq\nu'),
+\cK_\nu\cap\cK_{\nu'}=\varnothing\quad(\nu\neq\nu').
 \]
 \[
-\mu_\nu=\sum_{\rho\in\cZ_\nu}m_\rho\delta_{\lambda_\rho},
+\operatorname{Zeros}_{H,Q}(\chi^*)=
+\left\{\rho:\ L(\rho,\chi^*)=0,\ 
+1-\frac{H}{\log Q}\leq\Re\rho\leq1,\ 
+|\Im\rho|\leq H\right\}_{\mathrm{mult}}.
+\]
+\[
+\cZ_\nu=
+\bigsqcup_{\chi\in\cK_\nu}
+\left(\{\chi\}\times\operatorname{Zeros}_{H,Q}(\chi^*)\right),
+\qquad
+\lambda_{\chi,\rho}=(1-\Re\rho)\log Q.
+\]
+\[
+\mu_\nu=
+\sum_{(\chi,\rho)\in\cZ_\nu}\delta_{\lambda_{\chi,\rho}},
 \qquad
 \mu=\sum_{\nu\in I}\mu_\nu.
-\]
+]
 \[
 g(t)=\frac{(2-t)^3(4+6t+t^2)}{30}\mathbf1_{[0,2]}(t),
 \qquad
@@ -155,7 +168,7 @@ S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \cQ_A((\mu_\nu)_\nu)
 =\sum_{\nu\in I}S_{\nu,A}^{\,2}
 =\sum_{\nu\in I}\bigl(R_\nu(\Lambda)+T_\nu(\Lambda)\bigr)^2.
-\tag{4}
+\tag{6}
 \]
 \[
 H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
@@ -172,9 +185,10 @@ H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
 \begin{gathered}
 \forall I,\ \forall(\cK_\nu)_{\nu\in I},\quad
 |I|<\infty,\quad
-\cK_\nu\neq\varnothing,\quad
-\cK_\nu\cap\cK_{\nu'}=\varnothing\;(\nu\neq\nu'),\\
-\lambda_\rho\geq c\quad(\rho\in\cZ_\nu),\qquad
+\varnothing\neq\cK_\nu\subseteq\mathfrak X(Q),\\
+\cK_\nu\cap\cK_{\nu'}=\varnothing\;(\nu\neq\nu'),\qquad
+\lambda_{\chi,\rho}\geq c\quad
+((\chi,\rho)\in\cZ_\nu),\\
 \max_{\chi,\chi'\in\cK_\nu}
 \operatorname{cond}((\chi\overline{\chi'})^*)\leq C
 \quad(\nu\in I)
@@ -182,11 +196,12 @@ H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
 \Longrightarrow\quad
 \cQ_A((\mu_\nu)_\nu)\leq1-\kappa(A,c).
 \end{gathered}
-\]
+\tag{7}
 \[
 \mathsf Z\!\left(\frac{263}{80}\right)
 \quad\Longrightarrow\quad
 E(X)\ll_\varepsilon X^{183/263+\varepsilon}.
+\tag{8}
 \]
 \[
 \frac{23}{33}-\frac{183}{263}=\frac{10}{8679}>0.
