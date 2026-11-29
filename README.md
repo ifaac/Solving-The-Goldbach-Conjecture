@@ -22,7 +22,6 @@
 - [0009 — LaTeX source](docs/0009-higher-order-archimedean-factor.tex)
 - [0010 — Fourier-to-explicit-formula bridge (PDF)](docs/0010-fourier-explicit-formula-bridge.pdf)
 - [0010 — LaTeX source](docs/0010-fourier-explicit-formula-bridge.tex)
-- [0011 — Minor-arc fourth-moment target (PDF)](docs/0011-minor-arc-fourth-moment-target.pdf)
 - [0011 — LaTeX source](docs/0011-minor-arc-fourth-moment-target.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
