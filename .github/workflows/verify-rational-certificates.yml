@@ -25,4 +25,8 @@ jobs:
           python-version: "3.12"
       - name: Replay exact rational certificates
         run: |
-          python scripts/verify_zhao_weighted_cap.py
+          set -euo pipefail
+          for verifier in scripts/verify_*.py; do
+            echo "=== $verifier ==="
+            python "$verifier"
+          done
