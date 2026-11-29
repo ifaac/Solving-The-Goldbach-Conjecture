@@ -30,12 +30,17 @@ a_j:=\sqrt{x_j},
 \]
 
 \[
-\lambda_j:=
+L_j(x):=
 \prod_{\substack{1\leq\ell\leq m\\\ell\neq j}}
-\frac{-x_\ell}{x_j-x_\ell},
+\frac{x-x_\ell}{x_j-x_\ell},
 \qquad
+\lambda_j:=L_j(0)=
+\prod_{\substack{1\leq\ell\leq m\\\ell\neq j}}
+\frac{-x_\ell}{x_j-x_\ell},\\
+P(x)=\sum_{j=1}^{m}P(x_j)L_j(x)
+\qquad(\deg P\leq m-1),\\
 \sum_{j=1}^{m}\lambda_jP(x_j)=P(0)
-\quad(\deg P\leq m-1).
+\qquad(\deg P\leq m-1).
 \]
 
 \[
@@ -45,7 +50,11 @@ a_j:=\sqrt{x_j},
 0,&1\leq r\leq m-1,
 \end{cases}
 \qquad
+\Pi_{m-1}(x):=x^m-\prod_{j=1}^{m}(x-x_j),
+\qquad \deg\Pi_{m-1}\leq m-1,\\
 \sum_{j=1}^{m}\lambda_jx_j^m
+=\sum_{j=1}^{m}\lambda_j\Pi_{m-1}(x_j)
+=\Pi_{m-1}(0)
 =(-1)^{m+1}\prod_{j=1}^{m}x_j.
 \]
 
@@ -137,6 +146,8 @@ G_{2m}\text{ changes sign}.
 \]
 
 \[
+\T:=\R/\Z,\qquad
+\|\beta\|:=\min_{k\in\Z}|\beta-k|,\qquad
 \e(x):=e^{2\pi ix},\qquad
 c_q(n):=
 \sum_{\substack{a\pmod q\\(a,q)=1}}
