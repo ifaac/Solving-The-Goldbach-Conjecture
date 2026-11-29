@@ -338,7 +338,7 @@ def main() -> None:
 
     # Unrestricted aggregate budgets for the union of classes after i0.
     tail_R_budget = ceil_scaled(
-        unrestricted_R_budget(F(23, 25), F(191, 200))
+        unrestricted_R_budget(F(23, 25), F(4, 5))
     )
     tail_k_u, tail_C_upper, tail_T_budget = aggregate_T_budget(F(23, 25))
 
