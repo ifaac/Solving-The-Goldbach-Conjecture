@@ -101,47 +101,6 @@ D_d(u;\sigma)=
 \tag{2}
 \]
 \[
-J\subseteq I,\qquad
-\mu_J=\sum_{\nu\in J}\mu_\nu.
-\]
-\[
-\boxed{
-\sum_{\nu\in I}\max\{\Phi_d^{\rm u}(\mu_\nu),0\}\leq1-\xi_d
-\quad(d\in\cD).
-}
-\tag{3}
-\]
-\[
-\Phi_d^{\rm u}(\mu_J)
-=\sum_{\nu\in J}\Phi_d^{\rm u}(\mu_\nu),
-\qquad
-\max_{J\subseteq I}\Phi_d^{\rm u}(\mu_J)
-=\sum_{\nu\in I}\max\{\Phi_d^{\rm u}(\mu_\nu),0\}.
-\]
-\[
-\boxed{
-\forall J\subseteq I,\quad
-\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
-\quad\Longleftrightarrow\quad
-\sum_{\nu\in I}
-\max\{\Phi_d^{\rm u}(\mu_\nu),0\}\leq1-\xi_d.
-}
-\tag{4}
-\]
-\[
-I=J\sqcup J^c,\qquad
-\mu_J=\sum_{\nu\in J}\mu_\nu,\qquad
-\mu_{J^c}=\sum_{\nu\in J^c}\mu_\nu.
-\]
-\[
-\boxed{
-\Phi_d^{\rm u}(\mu_{J^c})
-\leq1-\xi_d-\Phi_d^{\rm u}(\mu_J)
-\quad(d\in\cD,\ J\subseteq I).
-}
-\tag{5}
-\]
-\[
 c\leq u_1<u_2\leq H,\qquad
 \delta_\psi=\psi_d(u_1)-\psi_d(u_2)\geq0.
 \]
@@ -151,7 +110,7 @@ N_d(u_1;\sigma)\delta_\psi
 \leq D_d(u_2;\sigma)-D_d(u_1;\sigma)
 \leq N_d(u_2;\sigma)\delta_\psi.
 }
-\tag{6}
+\tag{3}
 \]
 \[
 c\leq a<b\leq u,\qquad
@@ -165,7 +124,7 @@ m_\sigma(a,b)=\sigma((a,b]).
 \leq
 (\psi_d(a)-\psi_d(u))m_\sigma(a,b).
 }
-\tag{7}
+\tag{4}
 \]
 \[
 \cF_{\rm pos}(Q,H,c)=
@@ -173,8 +132,8 @@ m_\sigma(a,b)=\sigma((a,b]).
 (\mu_\nu)_{\nu\in I}\in\mathcal M_+([c,H])^I:
 \begin{array}{l}
 \Phi_d^{\rm f}(\mu_\nu)\leq1\quad(d\in\cD,\ \nu\in I),\\
-\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
-\quad(d\in\cD,\ J\subseteq I)
+\Phi_d^{\rm u}(\sum_{\nu\in I}\mu_\nu)\leq1-\xi_d
+\quad(d\in\cD)
 \end{array}
 \right\}.
 \]
@@ -198,7 +157,7 @@ S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \cQ_A((\mu_\nu)_\nu)
 =\sum_{\nu\in I}S_{\nu,A}^{\,2}
 =\sum_{\nu\in I}\bigl(R_\nu(\Lambda)+T_\nu(\Lambda)\bigr)^2.
-\tag{8}
+\tag{5}
 \]
 \[
 H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
@@ -226,13 +185,13 @@ H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
 \Longrightarrow\quad
 \cQ_A((\mu_\nu)_\nu)\leq1-\kappa(A,c).
 \end{gathered}
-\tag{9}
+\tag{6}
 \]
 \[
 \mathsf Z\!\left(\frac{263}{80}\right)
 \quad\Longrightarrow\quad
 E(X)\ll_\varepsilon X^{183/263+\varepsilon}.
-\tag{10}
+\tag{7}
 \]
 \[
 \frac{23}{33}-\frac{183}{263}=\frac{10}{8679}>0.
