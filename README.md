@@ -20,7 +20,7 @@
 - [0008 — LaTeX source](docs/0008-truncated-singular-series-exceptional-pairs.tex)
 - [0009 — Higher-order archimedean factor (PDF)](docs/0009-higher-order-archimedean-factor.pdf)
 - [0009 — LaTeX source](docs/0009-higher-order-archimedean-factor.tex)
-- [0010 — Fourier-to-explicit-formula bridge (PDF)](docs/0010-fourier-explicit-formula-bridge.pdf)
+- [0010 — Fourier-to-explicit-formula bridge (PDF)](docs/0010-fourier-explicit-formula-bridge.tex)
 - [0010 — LaTeX source](docs/0010-fourier-explicit-formula-bridge.tex)
 - [0011 — LaTeX source](docs/0011-minor-arc-fourth-moment-target.tex)
 - [0012 — LaTeX source](docs/0012-conditional-minor-arc-benchmark.tex)
@@ -40,3 +40,4 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 - [0015 — Zhao–Li–Liu transfer obstruction (PDF)](docs/0015-zhao-liu-transfer-obstruction.pdf)
 - [0015 — Zhao–Li–Liu transfer obstruction (LaTeX)](docs/0015-zhao-liu-transfer-obstruction.tex)
 - [0016 — Zhao uniform-modulus aggregation (LaTeX)](docs/0016-zhao-uniform-modulus-aggregation.tex)
+- [0017 — Zhao–Li–Liu zero-family mismatch (LaTeX)](docs/0017-zhao-liu-zero-family-mismatch.tex)
