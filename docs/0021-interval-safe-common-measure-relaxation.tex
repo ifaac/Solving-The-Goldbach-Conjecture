@@ -42,11 +42,20 @@ J_1=[c,t_1],\quad
 J_j=(t_{j-1},t_j]\quad(2\leq j\leq m).
 \]
 \[
-\mu_\nu\in\mathcal M_+([c,H]),
+I=\{1,\ldots,n\},\qquad n\geq1,
 \qquad
-m_{\nu j}=\mu_\nu(J_j),
+\mu_\nu=\sum_{\ell=1}^{N_\nu}\delta_{\lambda_{\nu,\ell}},
+\]
+\[
+1\leq N_\nu<\infty,\qquad
+c\leq\lambda_{\nu,1}\leq\cdots\leq\lambda_{\nu,N_\nu}\leq H,
 \qquad
-m_{\nu j}\geq0.
+\mu=\sum_{\nu\in I}\mu_\nu,
+\]
+\[
+\mu_J=\sum_{\nu\in J}\mu_\nu\quad(J\subseteq I),
+\qquad
+m_{\nu j}=\mu_\nu(J_j)\in\mathbb Z_{\geq0}.
 \]
 \[
 S_{\nu,A}=\int_{[c,H]}e^{-Av}\,d\mu_\nu(v)
