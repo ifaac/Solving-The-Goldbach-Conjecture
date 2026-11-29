@@ -153,6 +153,33 @@ def main() -> None:
     assert energy_upper == F(194557, 200000)  # 0.972785
     assert energy_upper < 1
 
+    # Valid countable aligned-cap improvement.  Use only uniform caps for
+    # every class in the suffix; do not identify first-zero bins with class
+    # indices.  Note 0023 then permits both budgets to be greedily filled
+    # from the same first position.
+    R_BUDGET = R_suffix_upper
+    T_BUDGET = T_sum_upper
+    R_CAP = R_max_upper
+    T_CAP = T_max_upper
+
+    assert R_BUDGET > R_CAP
+    r_remainder = R_BUDGET - R_CAP
+    assert F(0) < r_remainder < R_CAP
+    q_t, t_remainder = divmod(T_BUDGET, T_CAP)
+    assert q_t == 80
+    assert F(0) <= t_remainder < T_CAP
+
+    aligned_energy = (
+        (R_CAP + T_CAP) ** 2
+        + (r_remainder + T_CAP) ** 2
+        + (q_t - 2) * T_CAP**2
+        + t_remainder**2
+    )
+    assert aligned_energy == F(940067815271, 10**12)
+    aligned_energy_upper = ceil_scaled(aligned_energy, 10**6)
+    assert aligned_energy_upper == F(940068, 10**6)
+    assert aligned_energy < aligned_energy_upper < 1
+
     print("detector parameters: lambda_0 =", LAMBDA_0, "; u =", LAMBDA_NEW, "; x =", X)
     print("xi lower/upper =", xi_lower, xi_upper)
     print("Delta lower =", delta_lower)
