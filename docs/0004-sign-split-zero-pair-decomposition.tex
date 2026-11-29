@@ -236,6 +236,20 @@ A_q(N;\chi_1,\chi_2).
 \]
 
 \[
+q_0:=\lcm(\cond\chi_1,\cond\chi_2),\qquad
+\mathcal T_R(\chi_1,\chi_2;N):=
+\sum_{\substack{q>R\\q_0\mid q}}
+A_q(N;\chi_1,\chi_2).
+\]
+
+\[
+\mathfrak S_R(\chi_1,\chi_2;N)
+=
+\mathfrak S(\chi_1,\chi_2;N)
+-\mathcal T_R(\chi_1,\chi_2;N).
+\]
+
+\[
 \mathcal Z^{\mathrm{nt,nt}}(N;R):=
 \sum_{\mathcal P_R^{\mathrm{nt}}}
 A_q^\sharp(N;\rho_1,\chi_1,\rho_2,\chi_2)
@@ -248,6 +262,15 @@ I_q(N;\rho_1,\rho_2),\\
 \mathcal Z^{\mathrm{nt,nt}}(N;R)+\mathcal Z^{\mathrm{tr}}(N;R).
 \]
 
+\[
+q_0\leq R^{1-\delta},\qquad
+R=N^\vartheta,\qquad 0<\delta<1
+\quad\Longrightarrow\quad
+|\mathcal T_R(\chi_1,\chi_2;N)|
+\ll_{j,\delta,\vartheta}
+\mathfrak S(N)\frac N{\varphi(N)}
+\left(\frac{1+\log\log(3N)}{\log N}\right)^j.
+\]
 \[
 \mathcal P_-:=
 \left\{
@@ -307,8 +330,31 @@ N^{\sigma-1}(1+H)^{-A}.
 \gamma_1\gamma_2\geq0,\ H\leq\eta^{-1+\lambda}}}
 m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
 B_\phi(\rho_1,\rho_2)N^{s-1}
-\mathfrak S_R(\chi_1,\chi_2;N).
+\mathfrak S_R(\chi_1,\chi_2;N)\\
+&=
+\sum_{\substack{(\rho_j,\chi_j)\in\mathcal Z_R^{\mathrm{nt}}\\
+\gamma_1\gamma_2\geq0,\ H\leq\eta^{-1+\lambda}}}
+m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
+B_\phi(\rho_1,\rho_2)N^{s-1}
+\mathfrak S(\chi_1,\chi_2;N)\\
+&\quad-
+\sum_{\substack{(\rho_j,\chi_j)\in\mathcal Z_R^{\mathrm{nt}}\\
+\gamma_1\gamma_2\geq0,\ H\leq\eta^{-1+\lambda}}}
+m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
+B_\phi(\rho_1,\rho_2)N^{s-1}
+\mathcal T_R(\chi_1,\chi_2;N).
 \end{aligned}
+\]
+
+\[
+\begin{gathered}
+q_0=\lcm(r_1,r_2),\qquad
+t=hk,\qquad
+h=\prod_{\substack{p\mid t\\p\mid N}}p,\qquad
+k=\prod_{\substack{p\mid t\\p\nmid N}}p,\\
+A_{q_0t}=A_{q_0}\frac{\mu(k)}{\varphi(k)^2\varphi(h)}
+\quad\bigl(A_{q_0t}\neq0\bigr).
+\end{gathered}
 \]
 
 \[
