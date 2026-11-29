@@ -58,14 +58,18 @@ d=(x,\lambda_0,u),\qquad
 x>0,\quad0\leq\lambda_0<u\leq H,\quad\Delta_d(u)>0\right\}.
 \]
 \[
-N_{\nu,d}(u)=\mu_\nu([c,u]),\qquad
-D_{\nu,d}(u)=
-\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\mu_\nu(v),
+N_d(u;\sigma)=\sigma([c,u]),\qquad
+D_d(u;\sigma)=
+\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\sigma(v),
 \]
 \[
-N_d(u)=\sum_{\nu\in I}N_{\nu,d}(u),\qquad
-D_d(u)=\sum_{\nu\in I}D_{\nu,d}(u).
+N_{\nu,d}(u)=N_d(u;\mu_\nu),\qquad
+D_{\nu,d}(u)=D_d(u;\mu_\nu),
 \]
+\[
+N_d(u)=N_d(u;\mu),\qquad
+D_d(u)=D_d(u;\mu).
+]
 \[
 \Phi_d^{\rm f}(\mu_\nu)=
 (\Delta_d(u)^2-\varepsilon_z)N_{\nu,d}(u)
