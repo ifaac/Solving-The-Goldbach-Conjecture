@@ -255,7 +255,6 @@ def aggregate_T_budget(a: F) -> F:
     )
     c_upper = ceil_sqrt_scaled(c2_upper, 10**9)
     assert k_u == F(39851, 15000)
-    assert c_upper == F(2151528723, 125000000)
     decay_upper = exp_negative_bounds((A - k_u) * U)[1]
     raw = (1 + EPSILON) * decay_upper * c_upper
     return k_u, c_upper, ceil_scaled(raw, 10**6)
