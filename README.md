@@ -33,7 +33,6 @@
 - [0019 — Zhao packet and aligned-majorization improvement (LaTeX)](docs/0019-zhao-packet-aligned-majorization.tex)
 - [0020 — Position-preserving zero-measure packet model (LaTeX)](docs/0020-position-preserving-packet-model.tex)
 
-All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
 ## Primary references
 
