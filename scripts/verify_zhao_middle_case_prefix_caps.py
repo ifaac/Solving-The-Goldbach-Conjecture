@@ -188,6 +188,75 @@ def fixed_R_cap(
     }
 
 
+
+def unrestricted_R_budget(a: F, x: F) -> F:
+    """R budget from the unrestricted Zhao detector on a union with support >= a."""
+    assert x >= F(3, 5)
+    assert x >= 4 * a / 5
+    assert 2 / x < A
+    den_lo, den_hi = g_negative_bounds(a / x)
+    gu_lo, gu_hi = g_positive_bounds((U - a) / x)
+    xi_lo = (8 * PHI * x / 15) / den_hi
+    xi_hi = (8 * PHI * x / 15) / den_lo
+    delta_lo = gu_lo / den_hi - xi_hi
+    detector_gap = delta_lo**2 - xi_hi - EPSILON
+    if delta_lo <= 0 or detector_gap <= 0:
+        raise ArithmeticError("unrestricted detector lacks a positive Delta margin")
+    psi_diff_lo = (F(8, 9) - gu_hi) / den_hi
+    ea_lo, ea_hi = exp_negative_bounds(A * a)
+    eu_lo, eu_hi = exp_negative_bounds(A * U)
+    weight_hi = ea_hi - eu_lo
+    d_hi = (1 - xi_lo) / (2 * delta_lo)
+    ratio_hi = weight_hi / psi_diff_lo
+    return ratio_hi * d_hi
+
+
+def B_upper(t: F, lam: F, lam0: F) -> F:
+    """Outward rational upper bound for Zhao's B(t,lam,lam0)."""
+    aa = lam + lam0
+    bb = lam + 2 * lam0
+    e_lam_lo, _ = exp_negative_bounds(lam * t)
+    e_2aa_lo, e_2aa_hi = exp_negative_bounds(2 * aa * t)
+    term1 = (PHI / 2) * (1 - e_2aa_lo) / aa
+    term2 = (1 - e_lam_lo) / (lam * aa)
+    positive_difference_lo = e_lam_lo - e_2aa_hi
+    if positive_difference_lo <= 0:
+        raise ArithmeticError("third B-term enclosure has wrong sign")
+    term3 = -positive_difference_lo / (aa * bb)
+    result = term1 + term2 + term3
+    if result <= 0:
+        raise ArithmeticError("B upper bound is nonpositive")
+    return result
+
+
+def ceil_sqrt_scaled(value: F, scale: int) -> F:
+    import math
+    q = value * scale * scale
+    n = math.isqrt(q.numerator // q.denominator)
+    while F(n * n, scale * scale) < value:
+        n += 1
+    return F(n, scale)
+
+
+def aggregate_T_budget(a: F) -> F:
+    """Unrestricted T budget for a union whose zero defects are all >= a."""
+    x_t, y_t, z_t = F(891, 10000), F(2257, 10000), F(1687, 10000)
+    lam_w = a
+    k_u = 2 * (2 * PHI + 3 * x_t + y_t + z_t)
+    if not 0 < k_u < A:
+        raise ArithmeticError("aggregate T exponent is outside the admissible range")
+    prefactor = (1 / (x_t * z_t)) * (F(1, 2) + (PHI + x_t) / y_t)
+    c2_upper = (
+        prefactor**2
+        * B_upper(PHI + x_t + y_t, U, lam_w)
+        * B_upper(z_t, U, lam_w)
+    )
+    c_upper = ceil_sqrt_scaled(c2_upper, 10**9)
+    decay_upper = exp_negative_bounds((A - k_u) * U)[1]
+    raw = (1 + EPSILON) * decay_upper * c_upper
+    return ceil_scaled(raw, 10**6)
+
+
 def detector_row(a: F, b: F | None, x: F, node: F) -> int:
     """Fixed-class count cap; b supplies one known zero <= b when available."""
     assert x >= F(3, 5)
@@ -266,6 +335,14 @@ def main() -> None:
     )
     assert tail_R["R_cap"] == F(39791, 250000)  # 0.159164
 
+    # Unrestricted aggregate budgets for the union of classes after i0.
+    tail_R_budget = ceil_scaled(
+        unrestricted_R_budget(F(23, 25), F(191, 200))
+    )
+    assert tail_R_budget == F(411320, 10**6)
+    tail_T_budget = aggregate_T_budget(F(23, 25))
+    assert tail_T_budget == F(69401, 10**4)  # 6.9401
+
     # T cap for each of the at-most-two prefix classes: all its zeros are
     # >= .4 and its first zero is <= .92.
     prefix_T_rows = tuple(
@@ -294,6 +371,8 @@ def main() -> None:
     print("allocation i0=1: N>=5 branch <=", one_class["R_large_count_upper"])
     print("allocation i0=1: fixed-class R <=", one_class["R_cap"])
     print("classes after i0: fixed-class R <=", tail_R["R_cap"])
+    print("classes after i0: unrestricted aggregate R <=", tail_R_budget)
+    print("classes after i0: unrestricted aggregate T <=", tail_T_budget)
     print("prefix detector count rows =", list(prefix_T_rows))
     print("prefix first-zero interval [0.4,0.92]: T <=", prefix_T_cap)
     print("tail detector count rows =", list(tail_T_rows))
