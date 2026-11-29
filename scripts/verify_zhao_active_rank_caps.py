@@ -53,15 +53,8 @@ def suffix_maximum(values: list[F]) -> list[F]:
     return out
 
 
-def active_high_rank_counts(a: F, m: int) -> list[int]:
-    """H_j: at most this many post-low classes have first zero <= u_j.
-
-    At the base point u_0=.92, the active allocation fixes exactly m
-    zero positions at or below .92. Thus H_0=0. At later nodes, the
-    unrestricted detector counts all zero positions in the full family;
-    subtracting only the m distinguished positions is conservative,
-    because any additional zeros from the low class(es) remain counted.
-    """
+def active_zero_count_rows(a: F) -> list[int]:
+    """Unrestricted count caps at all levels, computed once per active box."""
     raw = []
     for node in LEVELS:
         x = C.choose_x(a, node)
@@ -74,6 +67,11 @@ def active_high_rank_counts(a: F, m: int) -> list[int]:
     for n in raw:
         current = max(current, n)
         cumulative.append(current)
+    return cumulative
+
+
+def active_high_rank_counts(cumulative: list[int], m: int) -> list[int]:
+    """H_j bounds the number of post-low classes with first zero <= u_j."""
     H = [0]
     for j in range(1, len(LEVELS)):
         H.append(max(H[-1], cumulative[j] - m, 0))
@@ -155,26 +153,14 @@ def greedy_aligned_energy(
     }
 
 
-def active_rank_caps(a: F, m: int) -> tuple[list[F], list[F], F, F, list[int]]:
-    H = active_high_rank_counts(a, m)
-
-    raw_R: list[F] = []
-    raw_T: list[F] = []
-    r_records = []
-    t_records = []
-    for v in LEVELS:
-        r_cap, nstar, r_raw = fixed_R_support_cap(v)
-        t_cap, t_rows = fixed_T_support_cap(v)
-        raw_R.append(r_cap)
-        raw_T.append(t_cap)
-        r_records.append((nstar, r_raw))
-        t_records.append(t_rows)
-
-    # A class in rank block H_{j-1}<i<=H_j has lambda_{i,1}>u_{j-1}.
-    # Thus it receives the support cap at LEVELS[j-1]. The remaining
-    # ranks have lambda_{i,1}>1.24 and receive the final support cap.
-    env_R = suffix_maximum(raw_R)
-    env_T = suffix_maximum(raw_T)
+def active_rank_caps(
+    cumulative: list[int],
+    m: int,
+    env_R: list[F],
+    env_T: list[F],
+) -> tuple[list[F], list[F], F, F, list[int]]:
+    H = active_high_rank_counts(cumulative, m)
+    # A class in H_{j-1}<i<=H_j has lambda_{i,1}>u_{j-1}.
     total_rank = H[-1]
     rank_R: list[F] = []
     rank_T: list[F] = []
@@ -186,7 +172,6 @@ def active_rank_caps(a: F, m: int) -> tuple[list[F], list[F], F, F, list[int]]:
     assert len(rank_R) == total_rank == len(rank_T)
     assert all(rank_R[i] >= rank_R[i + 1] for i in range(max(0, len(rank_R) - 1)))
     assert all(rank_T[i] >= rank_T[i + 1] for i in range(max(0, len(rank_T) - 1)))
-
     return rank_R, rank_T, env_R[-1], env_T[-1], H
 
 
@@ -227,7 +212,7 @@ def low_R_cap(a: F, m_same_class: int) -> F:
 
 
 def main() -> None:
-    # Global high-class budgets for the suffix whose support is >=.92.
+    # Global aggregate budgets for the suffix whose support is >=.92.
     U_R = ceil_scaled(M.unrestricted_R_budget(F(23, 25), F(4, 5)))
     _, _, U_T = M.aggregate_T_budget(F(23, 25))
     assert U_R > 0 and U_T > 0
@@ -235,62 +220,75 @@ def main() -> None:
     # Support-dependent uniform class caps (65 rational detector levels).
     support_R = []
     support_T = []
-    support_records = []
     for v in LEVELS:
-        r_cap, nstar, r_raw = fixed_R_support_cap(v)
-        t_cap, rows = fixed_T_support_cap(v)
+        r_cap, _, _ = fixed_R_support_cap(v)
+        t_cap, _ = fixed_T_support_cap(v)
         support_R.append(r_cap)
         support_T.append(t_cap)
-        support_records.append((v, r_cap, nstar, t_cap))
+    env_R = suffix_maximum(support_R)
+    env_T = suffix_maximum(support_T)
 
-    # Process all active boxes and all three compatible allocations.
     worst_total = F(0)
     closed = 0
     case_count = 0
     for box_index, (a, b) in enumerate(BOXES, start=1):
+        cumulative = active_zero_count_rows(a)
         prefix_T_one = detector_T_cap_known(a, (b,))
         prefix_T_two = detector_T_cap_known(a, (b, F(23, 25)))
-        for m, label in ((1, "one low zero"), (2, "two low zeros")):
-            rank_R, rank_T, tail_R, tail_T, H = active_rank_caps(a, m)
-            high_energy, fill = greedy_aligned_energy(
-                rank_R, rank_T, tail_R, tail_T, U_R, U_T
-            )
-            for low_zeros_same_class, multiplicity, low_label in (
-                (1, 1, "one low class / one low zero"),
-                (2, 1, "one low class / two low zeros"),
-            ):
-                if low_zeros_same_class > m:
-                    continue
-                R_low = low_R_cap(a, low_zeros_same_class)
-                T_low = prefix_T_one if low_zeros_same_class == 1 else prefix_T_two
-                total = multiplicity * (R_low + T_low) ** 2 + high_energy
-                case_count += 1
-                worst_total = max(worst_total, total)
-                status = "CLOSED" if total < 1 else "OPEN"
-                if total < 1:
-                    closed += 1
-                print(
-                    f"box {box_index:02d} [{a},{b}] allocation m={m}, "
-                    f"{low_label}: lowR={R_low}, lowT={T_low}, "
-                    f"H(1.24)={H[-1]}, highQ={ceil_scaled(high_energy)}, "
-                    f"totalQ={ceil_scaled(total)} [{status}]"
-                )
-            if m == 2:
-                # Two distinct low classes, one low zero in each.
-                R_low = low_R_cap(a, 1)
-                T_low = prefix_T_one
-                total = 2 * (R_low + T_low) ** 2 + high_energy
-                case_count += 1
-                worst_total = max(worst_total, total)
-                status = "CLOSED" if total < 1 else "OPEN"
-                if total < 1:
-                    closed += 1
-                print(
-                    f"box {box_index:02d} [{a},{b}] allocation m=2, "
-                    f"two low classes: lowR={R_low}, lowT={T_low}, "
-                    f"H(1.24)={H[-1]}, highQ={ceil_scaled(high_energy)}, "
-                    f"totalQ={ceil_scaled(total)} [{status}]"
-                )
+
+        # (m,k)=(1,1): one low class containing one low zero.
+        rank_R, rank_T, tail_R, tail_T, H = active_rank_caps(
+            cumulative, 1, env_R, env_T
+        )
+        high_energy, _ = greedy_aligned_energy(
+            rank_R, rank_T, tail_R, tail_T, U_R, U_T
+        )
+        R_low = low_R_cap(a, 1)
+        total = (R_low + prefix_T_one) ** 2 + high_energy
+        case_count += 1
+        worst_total = max(worst_total, total)
+        status = "CLOSED" if total < 1 else "OPEN"
+        if total < 1:
+            closed += 1
+        print(
+            f"box {box_index:02d} [{a},{b}] (m,k)=(1,1): "
+            f"lowR={R_low}, lowT={prefix_T_one}, H(1.24)={H[-1]}, "
+            f"highQ={ceil_scaled(high_energy)}, totalQ={ceil_scaled(total)} [{status}]"
+        )
+
+        # (m,k)=(2,1): two low zeros in one class.
+        rank_R, rank_T, tail_R, tail_T, H = active_rank_caps(
+            cumulative, 2, env_R, env_T
+        )
+        high_energy, _ = greedy_aligned_energy(
+            rank_R, rank_T, tail_R, tail_T, U_R, U_T
+        )
+        R_low = low_R_cap(a, 2)
+        total = (R_low + prefix_T_two) ** 2 + high_energy
+        case_count += 1
+        worst_total = max(worst_total, total)
+        status = "CLOSED" if total < 1 else "OPEN"
+        if total < 1:
+            closed += 1
+        print(
+            f"box {box_index:02d} [{a},{b}] (m,k)=(2,1): "
+            f"lowR={R_low}, lowT={prefix_T_two}, H(1.24)={H[-1]}, "
+            f"highQ={ceil_scaled(high_energy)}, totalQ={ceil_scaled(total)} [{status}]"
+        )
+
+        # (m,k)=(2,2): two low classes, one low zero in each.
+        R_low = low_R_cap(a, 1)
+        total = 2 * (R_low + prefix_T_one) ** 2 + high_energy
+        case_count += 1
+        worst_total = max(worst_total, total)
+        status = "CLOSED" if total < 1 else "OPEN"
+        if total < 1:
+            closed += 1
+        print(
+            f"box {box_index:02d} [{a},{b}] (m,k)=(2,2): "
+            f"lowR={R_low}, lowT={prefix_T_one}, H(1.24)={H[-1]}, "
+            f"highQ={ceil_scaled(high_energy)}, totalQ={ceil_scaled(total)} [{status}]"
+        )
 
     print("support cap rows =", len(LEVELS))
     print("support R first/last =", support_R[0], support_R[-1])
