@@ -82,14 +82,14 @@ M(\mathcal K_i)\leq C\quad(i\in I).
 \lambda_{i,1}\geq0.857\quad(i\geq5).
 \]
 \[
-N_i(u)=\#\{\rho\in\cZ_i:\lambda_\rho<u\},
+N_i(u)=\#\{\rho\in\cZ_i:\lambda_\rho\leq u\},
 \qquad
 D_i(u)=
 \sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq u}}
 (\psi(\lambda_\rho)-\psi(u)).
 \]
 \[
-N(u)=\#\{\rho\in\cZ:\lambda_\rho<u\},
+N(u)=\#\{\rho\in\cZ:\lambda_\rho\leq u\},
 \qquad
 D(u)=
 \sum_{\substack{\rho\in\cZ\\\lambda_\rho\leq u}}
@@ -429,6 +429,33 @@ B_\ell\in\mathbb Z_{\geq0}.
 \widetilde B_\ell=\min_{j\geq\ell}B_j,
 \qquad
 \widetilde B_0\leq\widetilde B_1\leq\cdots\leq\widetilde B_L.
+\]
+\[
+T_i(\Lambda)
+=
+e^{-A\Lambda}N_i(\Lambda)
++
+\sum_{\ell=1}^L
+\sum_{w_{\ell-1}<\lambda_\rho\leq w_\ell}
+e^{-A\lambda_\rho}
++
+\sum_{\lambda_\rho>w_L}e^{-A\lambda_\rho}.
+\]
+\[
+\sum_{w_{\ell-1}<\lambda_\rho\leq w_\ell}
+e^{-A\lambda_\rho}
+\leq
+\bigl(N_i(w_\ell)-N_i(w_{\ell-1})\bigr)e^{-Aw_{\ell-1}}.
+\]
+\[
+N_i(w_\ell)\leq\widetilde B_\ell
+\quad\Longrightarrow\quad
+T_i(\Lambda)
+\leq
+\widetilde B_0e^{-A\Lambda}
++\sum_{\ell=1}^L
+(\widetilde B_\ell-\widetilde B_{\ell-1})e^{-Aw_{\ell-1}}
++\sum_{\lambda_\rho>w_L}e^{-A\lambda_\rho}.
 \]
 \[
 \boxed{
