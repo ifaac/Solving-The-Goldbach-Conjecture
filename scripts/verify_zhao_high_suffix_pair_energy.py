@@ -3,7 +3,7 @@
 
 For every class nu>=5, Zhao's zero-location lemma gives lambda_{nu,1}>=857/1000.
 We apply Zhao's unrestricted Lemma 3.3 to finite unions of these classes at
-u=36/25, with detector scale x=781/1000, and let the number of classes tend
+u=36/25, with detector scale x=2097/2500, and let the number of classes tend
 to infinity. This bounds the aggregate R mass. The previously certified
 T budget and classwise R/T caps are transferred from cutoff 733/500 to
 36/25 by the exact monotonicity inequalities stated in note 0026.
