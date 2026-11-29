@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\section*{Rankwise zero-count constraints required for aligned caps}
+
+This note records the correct combinatorial bridge between first-zero
+interval certificates and the ordered character-class cap sequence.
+It is a reduction, not yet a numerical packet certificate.
+
+\subsection*{Two different kinds of bounds}
+
+Let the high character classes be ordered by their first zero defects:
+\[
+\mu_1\leq\mu_2\leq\cdots.
+\]
+A fixed-class certificate for an interval \([a,b]\) gives a bound for
+one class under the hypothesis that its own first zero lies in that
+interval. It does not say that the class at rank \(j\) lies in the
+\(j\)-th interval.
+
+In particular, the nine rows of
+\texttt{certificates/zhao\_high\_class\_caps.json} are conditional
+first-zero-interval bounds. They are not nine successive class caps.
+The abandoned nine-position greedy calculation is therefore not a
+valid application of the aligned-cap lemma and is not used here.
+
+To build a rankwise cap sequence, one needs an additional input:
+upper bounds for the total number of zeros in the union of high
+classes below a mesh of detector levels.
+
+\subsection*{From unrestricted zero counts to class-rank lower bounds}
+
+Fix a mesh
+\[
+v_0<v_1<\cdots<v_J.
+\]
+At level \(v_j\), let \(N_j\) be a certified upper bound for the
+number of zeros, with multiplicity, in the chosen union of classes:
+\[
+N(v_j)\leq N_j.
+\]
+Suppose a set of distinguished low zeros has been removed from the
+high-class union. Let \(\ell_j\) be the number of those zeros whose
+defects are at most \(v_j\), counted with multiplicity. Define
+\[
+H_j=\max\{0,N_j-\ell_j\}.
+\]
+Every high class whose first zero is at most \(v_j\) contributes at
+least one high-class zero to \(N(v_j)\). Consequently,
+\[
+\#\{i:\mu_i\leq v_j\}\leq H_j.
+\tag{1}
+\]
+This inference uses only the fact that distinct classes contribute
+disjoint zero multisets. It does not require the zeros within one class
+to be distinct in position.
+
+Since \(H_j\) is nondecreasing, (1) implies
+\[
+H_{j-1}<i\leq H_j
+\quad\Longrightarrow\quad
+\mu_i>v_{j-1},
+\tag{2}
+\]
+and
+\[
+i>H_J\quad\Longrightarrow\quad\mu_i>v_J.
+\tag{3}
+\]
+The important point is the direction: an upper bound on the number of
+early classes gives a lower bound on the first-zero defect of later
+ranks. It does not give an upper endpoint for any class in an interval.
+
+For an unrestricted detector, Zhao's inequality is
+\[
+(\Delta(v)^2-\xi-\varepsilon_z)N(v)+2\Delta(v)D(v)
+\leq1-\xi.
+\]
+Whenever \(\Delta(v)^2-\xi-\varepsilon_z>0\), the nonnegativity
+\(D(v)\geq0\) gives the integer zero-count bound
+\[
+N(v)\leq
+\left\lfloor
+\frac{1-\xi}{\Delta(v)^2-\xi-\varepsilon_z}
+\right\rfloor.
+\tag{4}
+\]
+Every use of (4) must retain the unrestricted detector's lower-support
+and scale hypotheses, as well as its modulus threshold.
+
+\subsection*{Correct construction of rankwise cap sequences}
+
+Suppose one has proved universal fixed-class bounds
+\[
+R_i(\Lambda)\leq r(v),\qquad
+T_i(\Lambda)\leq t(v)
+\tag{5}
+\]
+for every class whose zeros all have defect at least \(v\). The bounds
+in (5) may use the fixed-class detector and Zhao's fixed-class
+\(R\)-formula, but they must be valid without assuming an upper
+position for the class's first zero.
+
+For every block \(H_{j-1}<i\leq H_j\), (2) permits the assignments
+\[
+\widehat a_i=r(v_{j-1}),\qquad
+\widehat b_i=t(v_{j-1}).
+\]
+For the remaining tail \(i>H_J\), (3) permits the repeated caps
+\[
+\widehat a_i=r(v_J),\qquad
+\widehat b_i=t(v_J).
+\]
+If the raw values are not already nonincreasing, replace them by their
+least nonincreasing coordinatewise majorants:
+\[
+a_i^\downarrow=\sup_{k\geq i}\widehat a_k,\qquad
+b_i^\downarrow=\sup_{k\geq i}\widehat b_k.
+\tag{6}
+\]
+The countable aligned-cap lemma of Note 0023 can then be applied to
+\[
+0\leq R_i\leq a_i^\downarrow,\qquad
+0\leq T_i\leq b_i^\downarrow,\qquad
+\sum_iR_i\leq U_R,\quad\sum_iT_i\leq U_T.
+\]
+This yields the valid greedy upper bound for
+\(\sum_i(R_i+T_i)^2\).
+
+The distinction from the interval certificate is essential. If a class
+is known only to have \(\mu_i\geq v\), one may use the universal cap
+\(r(v),t(v)\). One may use the stronger positional cap associated with
+\([a,b]\) only after proving that this particular class has
+\(a\leq\mu_i\leq b\).
+
+\subsection*{Low-zero allocations must remain compatible}
+
+If the unrestricted zero-location theorem permits at most two
+distinguished low zeros, their class allocation must be enumerated.
+The possible nonempty patterns are:
+\[
+\begin{array}{c|c}
+\text{number of low classes}&\text{low zeros by class}\\ \hline
+2&(1,1)\\
+1&(1)\\
+1&(2)
+\end{array}
+\]
+The last row is the case in which both low zeros belong to the same
+class; the first row is the case in which they belong to distinct
+classes. A detector lower bound obtained from two global zero
+positions may not be charged twice to one class in the first
+allocation, or split across two classes in the last allocation.
+For each allocation, the corresponding low-class \(R/T\) bounds
+must be certified separately before adding the high-class greedy
+majorant.
+
+\subsection*{What is still missing in this repository}
+
+The current notes contain:
+\begin{itemize}
+\item fixed-class \(R/T\) caps for selected first-zero intervals;
+\item exact-rational replays of those interval rows and their Abel
+      envelopes;
+\item coarse unrestricted zero-location cutoffs, including
+      \(N(0.702)\leq2\) and the fifth-class lower bound \(0.857\);
+\item the abstract countable aligned-cap lemma.
+\end{itemize}
+They do not yet contain a complete mesh of unrestricted bounds
+\(N(v_j)\leq N_j\), the resulting rank counts \(H_j\), or the
+universal lower-support cap functions \(r(v_j),t(v_j)\) needed in
+(5). They also do not yet enumerate and verify every compatible
+low-zero allocation at the target coefficient \(A=263/80\).
+
+Thus this note identifies the missing mathematical interface, but
+does not assert a new packet bound. The valid high-suffix estimate in
+Note 0026 remains the coarser uniform-cap bound \(0.972785\).
+
+\end{document}
