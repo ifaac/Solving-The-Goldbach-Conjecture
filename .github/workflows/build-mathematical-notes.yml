@@ -32,19 +32,14 @@ jobs:
             name="$(basename "$source" .tex)"
             latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build "$source"
           done
-      - name: Stage PDFs for changed LaTeX sources only
+      - name: Stage all rendered PDFs
         id: stage-pdfs
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          CURRENT_SHA: ${{ github.sha }}
         run: |
-          changed_tex="$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" -- 'docs/*.tex')"
-          while IFS= read -r source; do
-            [ -n "$source" ] || continue
-            name="$(basename "$source" .tex)"
-            cp "build/$name.pdf" "docs/$name.pdf"
-            git add "docs/$name.pdf"
-          done <<< "$changed_tex"
+          for pdf in build/*.pdf; do
+            name="$(basename "$pdf")"
+            cp "$pdf" "docs/$name"
+            git add "docs/$name"
+          done
           if ! git diff --cached --quiet; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
           else
