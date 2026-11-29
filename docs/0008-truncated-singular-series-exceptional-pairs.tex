@@ -27,7 +27,7 @@ R=X^\theta,\qquad
 0<\theta'<\frac{7}{25},\qquad
 \theta<\min\!\left\{\frac{4m}{8m+1},\frac49\right\},\qquad
 C_\epsilon:=C(\epsilon),\qquad
-\epsilon>0,\\
+\epsilon>0,\qquad \epsilon_0>0,\\
 R=X^\theta,\qquad
 \eta=R^{-1/(4m)},\qquad
 T_q=\eta N\frac qR.
@@ -352,7 +352,23 @@ X/2\leq N\leq X,\\
 \]
 
 \[
-\delta_\rho:=1-\Re\rho.
+\begin{gathered}
+\delta_\rho:=1-\Re\rho,\\
+\Re\rho\geq1-\frac H{\log X}
+\quad\Longrightarrow\quad
+0\leq\delta_\rho\leq\frac H{\log X}.
+\end{gathered}
+
+\[
+\begin{gathered}
+Q(N)\leq X^{\theta'},\qquad X/2\leq N\leq X\\
+\Longrightarrow
+N^{-\delta_\rho}
+\leq2^{H/\log X}X^{-\delta_\rho}
+\leq(1+O_H((\log X)^{-1}))
+Q(N)^{-\delta_\rho/\theta'}.
+\end{gathered}
+\]
 \]
 
 \[
@@ -406,7 +422,7 @@ r_j\mid Q(N),\
 \cond(\chi_1\overline{\chi_2})<\epsilon^{-3}}}
 m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
 N^{-(\delta_{\rho_1}+\delta_{\rho_2})},\\
-\mathcal L_{\mathrm{exc}}(N)\leq1-\epsilon_0
+\mathcal L_{\mathrm{exc}}(N)\leq(1+O_H((\log X)^{-1}))(1-\epsilon_0)
 \qquad(\theta'<0.28).
 \end{gathered}
 \]
