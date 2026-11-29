@@ -101,9 +101,8 @@ N_i(u)\leq B.
 \]
 \[
 m\in\{1,2\},\qquad
-\lambda_0\leq\lambda_1,\ldots,\lambda_m\leq\lambda^*<\Lambda,
-\qquad
-\lambda_j^{\rm later}\geq\lambda^*.
+\lambda_0\leq\lambda_1\leq\cdots\leq\lambda_m
+\leq\lambda^*<\Lambda\leq\lambda_{m+1}\leq\lambda_{m+2}\leq\cdots.
 \]
 \[
 \boxed{
@@ -255,6 +254,37 @@ b_A=2.22-(A_0-A)=\frac{2609}{1200}.
 \lambda_\rho\geq a\quad(\rho\in\cZ_i),
 \qquad
 \lambda_{i,1}\leq b.
+\]
+\[
+\psi_\ell(v)=\frac{G((v-a)/x_\ell)}{G(-a/x_\ell)},
+\qquad
+\xi_\ell=\frac{8\phi x_\ell}{15G(-a/x_\ell)},
+\qquad
+\Delta_\ell=\psi_\ell(w_\ell)-\xi_\ell.
+\]
+\[
+x_\ell>\max\left\{\frac2A,\frac{4a}{5}\right\},
+\qquad
+\Delta_\ell>0.
+\]
+\[
+D_{i,\ell}(w_\ell)=
+\sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq w_\ell}}
+(\psi_\ell(\lambda_\rho)-\psi_\ell(w_\ell))
+\geq\psi_\ell(b)-\psi_\ell(w_\ell).
+\]
+\[
+0<\Delta_{-,\ell}\leq\Delta_\ell,
+\qquad
+0\leq D_{-,\ell}\leq\psi_\ell(b)-\psi_\ell(w_\ell).
+\]
+\[
+\boxed{
+(B_\ell+1)\Delta_{-,\ell}^{\,2}
++2\Delta_{-,\ell}D_{-,\ell}>1
+\quad\Longrightarrow\quad
+N_i(w_\ell)\leq B_\ell.
+}
 \]
 \[
 T_i(\Lambda)=
