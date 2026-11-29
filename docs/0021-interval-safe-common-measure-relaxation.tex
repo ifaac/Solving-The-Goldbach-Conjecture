@@ -324,6 +324,26 @@ U_{\mathbf b}:=
 \tag{9}
 \]
 \[
+F(m,z)=
+\sum_{\nu=1}^n
+\left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2,
+\qquad
+\nabla^2F=
+2\,\operatorname{diag}_{1\leq\nu\leq n}
+(\overline{\mathbf w}\,\overline{\mathbf w}^{\,T})
+\oplus0_z
+\succeq0.
+\]
+\[
+\cP_{\mathbf b}\text{ is a compact rational polytope},
+\qquad
+U_{\mathbf b}
+=\max_{v\in\operatorname{Vert}(\cP_{\mathbf b})}F(v)
+\in\mathbb Q
+\quad(\cP_{\mathbf b}\neq\varnothing).
+\tag{11}
+\]
+\[
 \boxed{
 \cQ_A
 \leq
@@ -332,7 +352,7 @@ U_{\mathbf b}:=
 U_{\mathbf b},
 \qquad U_{\varnothing}=0.
 }
-\tag{10}
+\tag{11}
 \]
 
 \end{document}
