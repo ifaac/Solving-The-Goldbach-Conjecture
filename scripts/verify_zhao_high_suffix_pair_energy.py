@@ -142,8 +142,8 @@ def main() -> None:
 
     # Uniform fixed-class R cap from Zhao Lemma 3.3.
     # Every class nu>=5 has all zero defects >= LAMBDA_0=0.857.
-    # With detector scale x=27/20, split into N(u)<=2 and N(u)>=3.
-    FIXED_X = F(27, 20)
+    # With detector scale x=6/5, split into N(u)<=4 and N(u)>=5.
+    FIXED_X = F(6, 5)
     assert FIXED_X >= F(3, 5)
     assert FIXED_X >= 4 * LAMBDA_0 / 5
     assert 2 / FIXED_X < A
@@ -159,19 +159,19 @@ def main() -> None:
     assert fixed_delta_lower > 0
     assert fixed_delta_lower**2 > EPSILON
 
-    # If N(u)<=2, each summand in R is at most w_A(LAMBDA_0).
+    # If N(u)<=4, each summand in R is at most w_A(LAMBDA_0).
     fixed_weight_upper = (
         exp_negative_bounds(A * LAMBDA_0)[1]
         - exp_negative_bounds(A * LAMBDA_NEW)[0]
     )
-    R_small_upper = 2 * fixed_weight_upper
+    R_small_upper = 4 * fixed_weight_upper
 
-    # If N(u)>=3, the fixed-class detector gives
-    # D <= [1-3(Delta^2-epsilon)]/(2 Delta).
+    # If N(u)>=5, the fixed-class detector gives
+    # D <= [1-5(Delta^2-epsilon)]/(2 Delta).
     # The correctly normalized difference is
     # psi(a)-psi(u) = (G(0)-G((u-a)/x))/G(-a/x).
     fixed_D_upper = (
-        1 - 3 * (fixed_delta_lower**2 - EPSILON)
+        1 - 5 * (fixed_delta_lower**2 - EPSILON)
     ) / (2 * fixed_delta_lower)
     fixed_psi_difference_lower = (
         F(8, 9) - fixed_g_upper
@@ -189,7 +189,7 @@ def main() -> None:
     R_raw_upper = max(R_small_upper, R_large_upper)
     R_max_upper = ceil_scaled(R_raw_upper, 10**6)
     assert R_raw_upper <= R_max_upper
-    assert R_max_upper == F(57667, 200000)  # 0.288335
+    assert R_max_upper == F(203883, 10**6)  # 0.203883
 
     # sum (R_i+T_i)^2 <= Rmax*sumR + Tmax*(2*sumR+sumT).
     energy_raw_upper = (
@@ -198,7 +198,7 @@ def main() -> None:
     )
     energy_upper = ceil_scaled(energy_raw_upper, 10**6)
     assert energy_raw_upper <= energy_upper
-    assert energy_upper == F(117001, 125000)  # 0.936008
+    assert energy_upper == F(893751, 10**6)  # 0.893751
     assert energy_upper < 1
 
     # Countable aligned-cap improvement.  Both R and T now have valid
@@ -211,7 +211,7 @@ def main() -> None:
 
     q_r, r_remainder = divmod(R_BUDGET, R_CAP)
     q_t, t_remainder = divmod(T_BUDGET, T_CAP)
-    assert q_r == 1
+    assert q_r == 2
     assert q_t == 80
     assert F(0) <= r_remainder < R_CAP
     assert F(0) <= t_remainder < T_CAP
@@ -222,9 +222,9 @@ def main() -> None:
         + (q_t - q_r - 1) * T_CAP**2
         + t_remainder**2
     )
-    assert aligned_energy == F(183609147931, 200000000000)
+    assert aligned_energy == F(881663554433, 10**12)
     aligned_energy_upper = ceil_scaled(aligned_energy, 10**6)
-    assert aligned_energy_upper == F(459023, 500000)  # 0.918046
+    assert aligned_energy_upper == F(881664, 10**6)  # 0.881664
     assert aligned_energy < aligned_energy_upper < 1
 
     print("fixed-class uniform R cap: small branch <=", R_small_upper)
