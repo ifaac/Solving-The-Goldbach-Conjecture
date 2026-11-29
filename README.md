@@ -31,6 +31,8 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 
 1. G. Bhowmik and L. Grimmelt, [*The exceptional set of the Goldbach problem*](https://doi.org/10.1007/s10476-026-00191-z), *Analysis Mathematica* 52 (2026), 767–808.
 2. J. Pintz, [*A new explicit formula in the additive theory of primes with applications. II. The exceptional set in Goldbach's problem*](https://arxiv.org/abs/1804.09084) (2018).
+3. H. Li and Z. Liu, [*Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes*](https://arxiv.org/abs/2610.26756) (2026), conditional on \\(Q_\\Theta\\) with \\(\\Theta<11/12\\).
+4. J. Pintz and I. Althöfer, [*The Goldbach exceptional set: an exponent 7/12 and conditional refinement*](https://arxiv.org/abs/2610.15559) (2026).
 
 - [0013 — Minor-arc bottleneck lemma (LaTeX)](docs/0013-minor-arc-bottleneck-lemma.tex)
 - [0014 — Fourth-moment square-root transfer (LaTeX)](docs/0014-fourth-moment-square-root-transfer.tex)
