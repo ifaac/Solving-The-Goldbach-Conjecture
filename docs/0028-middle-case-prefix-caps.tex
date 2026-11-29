@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+
+\section*{Local prefix caps in the middle first-zero case}
+
+This note treats the branch
+\[
+0.40\leq\lambda_{1,1}\leq0.60,
+\qquad
+A=\frac{263}{80},
+\qquad
+u=\frac{36}{25}.
+\]
+Zhao's Lemma 2.4 gives
+\[
+N_{\rm all}(0.92)\leq2.
+\tag{1}
+\]
+Order the nonempty character classes by their first zero defects. Let
+\(i_0\) be the number of classes whose first zero is at most \(0.92\).
+Then \(1\leq i_0\leq2\). There are two allocations to consider: two
+different classes each contain one of the zeros counted in (1), or one
+class contains both.
+
+\section*{The first \(i_0\) classes: R caps}
+
+We use Zhao's fixed-class estimate (3.42)--(3.43), with \(N^*=4\).
+The relevant kernel quotient remains monotone after replacing the
+source exponent \(10/3\) by \(A=263/80\), since the comparison condition
+is \(2/x<A\). In each case below the detector also satisfies
+\(x\geq\max\{3/5,4\lambda_0/5\}\) and
+\(\Delta^2>\varepsilon_z\), with
+\(\varepsilon_z=10^{-8}\).
+
+\subsection*{Allocation 1: two different exceptional classes}
+
+Each of the two classes has first zero at least \(0.40\), and its
+second and subsequent zeros are at least \(0.92\). Preassign
+\[
+\lambda_0=0.40,\qquad
+\lambda_1=0.40,\qquad
+\lambda_2=\lambda^*=0.92,\qquad
+x=\frac{93}{100}.
+\]
+The two branches of (3.42)--(3.43), replayed with rational transform
+enclosures, give
+\[
+R^{\leq4}\leq0.379055699301,\qquad
+R^{\geq5}\leq0.372943926375.
+\]
+Thus for each of the two classes,
+\[
+\boxed{R_i(u)\leq0.379056.}
+\tag{2}
+\]
+Zhao's monotonicity statement following (3.43) allows the actual first
+and second zeros to be larger than these preassigned lower locations.
+
+\subsection*{Allocation 2: both exceptional zeros in one class}
+
+For the class containing both zeros, preassign
+\[
+\lambda_0=\lambda_1=\lambda_2=0.40,\qquad
+\lambda^*=0.92,\qquad x=\frac{77}{100}.
+\]
+The exact-rational branches give
+\[
+R^{\leq4}\leq0.598947916289,\qquad
+R^{\geq5}\leq0.591040435386.
+\]
+Consequently the single exceptional class satisfies
+\[
+\boxed{R_1(u)\leq0.598948.}
+\tag{3}
+\]
+This covers also the subcase in which only one zero lies below \(0.92\),
+since assigning the second zero the weaker lower bound \(0.40\) is safe.
+
+\section*{Classes after the exceptional prefix}
+
+For every class \(i>i_0\), all zero defects are at least \(0.92\).
+Using the fixed-class detector with
+\[
+\lambda_0=\lambda_1=\lambda_2=\lambda^*=0.92,
+\qquad x=\frac65,
+\]
+the same two-count split gives
+\[
+R^{\leq4}\leq0.159163482313,\qquad
+R^{\geq5}\leq0.141540225304.
+\]
+Hence the uniform local tail cap is
+\[
+\boxed{R_i(u)\leq0.159164\qquad(i>i_0).}
+\tag{4}
+\]
+
+\section*{Detector-derived T caps}
+
+The weighted tail is bounded by the cumulative-count/Abel envelope
+from Note 0022, with mesh
+\[
+\left(
+1.44,1.55,1.65,1.80,2,2.3,2.6,3,3.5,4,4.5,5.2
+\right).
+\]
+For a prefix class, all zeros are at least \(0.40\), and its first zero
+is at most \(0.92\). The interval-safe detector scales at the twelve
+mesh nodes are
+\[
+\left(
+1.40,1.42,1.44,1.47,1.49,1.51,1.53,1.51,1.49,1.42,1.30,1.09
+\right),
+\]
+giving the exact integer count rows
+\[
+(6,7,8,9,11,15,21,33,63,129,305,1539).
+\]
+After summation by parts and the certified final tail remainder,
+\[
+\boxed{T_i(u)\leq0.092747\qquad(i\leq i_0).}
+\tag{5}
+\]
+
+For each class after the prefix, all zeros are at least \(0.92\).
+Using scale \(x=2\) at the same mesh gives count rows
+\[
+(7,7,8,9,11,15,21,32,57,113,268,2001),
+\]
+and therefore
+\[
+\boxed{T_i(u)\leq0.092339\qquad(i>i_0).}
+\tag{6}
+\]
+The transform, exponential, detector-row, and Abel-envelope calculations
+in (2)--(6) are replayed using rational arithmetic by
+\texttt{scripts/verify\_zhao\_middle\_case\_prefix\_caps.py}.
+
+\section*{Logical boundary}
+
+This supplies uniform local \(R_i,T_i\) caps for the exceptional prefix
+and the subsequent classes in the \([0.40,0.60]\) first-zero branch.
+It does not supply the aggregate \(R\)- and \(T\)-budgets for the
+subfamily \(i>i_0\), nor the full set of position-preserving
+subfamily constraints needed to align the two masses sharply.
+Accordingly, these local caps do not yet prove
+\[
+\sum_i(R_i(u)+T_i(u))^2<1.
+\]
+The two low-zero allocations have been separated, but their combined
+packet-energy inequality remains open.
+
+\end{document}
