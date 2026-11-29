@@ -6,8 +6,10 @@
 - [0001 — LaTeX source](docs/0001-fourth-order-smoothing-kernel.tex)
 - [0002 — Higher-order moment-cancelling kernels (PDF)](docs/0002-higher-order-moment-kernel.pdf)
 - [0002 — LaTeX source](docs/0002-higher-order-moment-kernel.tex)
+- [0003 — Higher-order archimedean moment expansion (PDF)](docs/0003-high-order-archimedean-moment-expansion.pdf)
+- [0003 — LaTeX source](docs/0003-high-order-archimedean-moment-expansion.tex)
 
-All mathematical notes are maintained as LaTeX sources and compiled automatically into PDFs. The calculations concern auxiliary smoothing estimates; no proof of the strong Goldbach conjecture is claimed.
+All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
 ## Primary references
 
