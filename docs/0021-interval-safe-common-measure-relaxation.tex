@@ -111,11 +111,20 @@ D_d(u;\sigma)=
 \]
 \[
 \Phi_d^{\rm f}(\sigma)=
-\int_{[c,u]}h^{\rm f}_{d,u}(v)\,d\sigma(v),
+\int_{[c,t_k]}h^{\rm f}_{d,k}(v)\,d\sigma(v),
 \qquad
 \Phi_d^{\rm u}(\sigma)=
-\int_{[c,u]}h^{\rm u}_{d,u}(v)\,d\sigma(v),
-\qquad u=t_k.
+\int_{[c,t_k]}h^{\rm u}_{d,k}(v)\,d\sigma(v).
+\]
+\[
+\boxed{
+\Phi_d^{\rm f}(\mu_\nu)\leq1
+\quad(d\in\cD_{\rm fin},\ \nu\in I),
+\qquad
+\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
+\quad(d\in\cD_{\rm fin},\ J\subseteq I).
+}
+\tag{2}
 \]
 \[
 g(t)\geq0
@@ -146,7 +155,7 @@ r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
 \sum_{j=1}^k\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
 \quad(d\in\cD_{\rm fin},\ \nu\in I).
 }
-\tag{2}
+\tag{3}
 \]
 \[
 \boxed{
@@ -154,7 +163,7 @@ r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
 \ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
 \quad(d\in\cD_{\rm fin},\ J\subseteq\{1,\ldots,n\}).
 }
-\tag{3}
+\tag{4}
 \]
 \[
 \mu_\nu\neq0,\qquad
@@ -173,7 +182,7 @@ b_\nu=j
 m_{\nu j}=0\quad(j<b_\nu),
 \qquad
 m_{\nu,b_\nu}\geq1.
-\tag{4}
+\tag{5}
 \]
 \[
 d_*=(x_*,\lambda_*,H)\in\cD,\qquad
@@ -204,7 +213,7 @@ N_H\leq\frac{1-\xi_{d_*}}{\eta_*}
 \leq\frac{\overline r_*}{\underline\eta_*},
 \qquad
 N_*=\left\lfloor\frac{\overline r_*}{\underline\eta_*}\right\rfloor.
-\tag{5}
+\tag{6}
 \]
 \[
 n\leq N_*,
@@ -236,7 +245,7 @@ U_{\mathbf b}:=
 &\cP_{\mathbf b}\neq\varnothing,\\[6pt]
 0,&\cP_{\mathbf b}=\varnothing.
 \end{cases}
-\tag{6}
+\tag{7}
 \]
 \[
 \boxed{
@@ -247,7 +256,7 @@ U_{\mathbf b}:=
 U_{\mathbf b},
 \qquad U_{\varnothing}=0.
 }
-\tag{7}
+\tag{8}
 \]
 
 \end{document}
