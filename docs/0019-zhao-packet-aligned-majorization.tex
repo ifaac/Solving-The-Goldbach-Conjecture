@@ -107,6 +107,27 @@ g_i^T=\min\left\{b_i,\left(V-\sum_{j<i}b_j\right)_+\right\}.
 \[
 \boxed{\sum_i(r_i+t_i)^2\leq\sum_i(g_i^R+g_i^T)^2.}
 \tag{4}
+\[
+A_k=\sum_{i\leq k}a_i,\qquad B_k=\sum_{i\leq k}b_i,
+\qquad s_i=r_i+t_i.
+\]
+\[
+\sum_{i\leq k}s_i^\downarrow
+\leq
+\min\{U+V,A_k+B_k\}
+\leq
+\min\{U,A_k\}+\min\{V,B_k\}
+=
+\sum_{i\leq k}(g_i^R+g_i^T).
+\]
+\[
+g_1^R+g_1^T\geq g_2^R+g_2^T\geq\cdots\geq0.
+\]
+\[
+s^\downarrow\prec_w(g^R+g^T)
+\quad\Longrightarrow\quad
+\sum_i s_i^2\leq\sum_i(g_i^R+g_i^T)^2.
+\]
 \]
 \[
 \cQ_{33/10}
