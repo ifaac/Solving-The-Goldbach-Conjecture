@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\operatorname e}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\M}{\mathfrak M}
+\begin{document}
+\[
+\boxed{\mathcal H_{\theta_0}}
+\]
+\[
+\frac12\leq\theta_0<1,
+\qquad
+\Re\rho\leq\theta_0
+\quad
+\left(
+L(\rho,\chi)=0,\rho\text{ nontrivial},\chi\text{ primitive}
+\right).
+\]
+\[
+X_1=X^{1-\epsilon_0},
+\qquad
+S_X(\alpha):=
+\sum_{X_1<p\leq X}(\log p)\e(p\alpha).
+\]
+\[
+P_0=X^{4/9-\delta},
+\qquad
+X^{4/9-2\delta}\leq P\leq P_0,
+\qquad
+0<\delta<\frac1{72}.
+\]
+\[
+\M(P):=
+\bigcup_{q\leq P}
+\bigcup_{(a,q)=1}
+\left\{
+\alpha\in\R/\Z:
+\left\|\alpha-\frac aq\right\|
+\leq\frac{P}{qX}
+\right\},
+\qquad
+\m(P):=(\R/\Z)\setminus\M(P).
+\]
+\[
+\mathfrak S(n):=
+2C_2\prod_{\substack{p\mid n\\p>2}}
+\frac{p-1}{p-2},
+\qquad
+C_2:=\prod_{p>2}
+\left(1-\frac1{(p-1)^2}\right)>0.
+\]
+\[
+\mathfrak S(n)\geq2C_2
+\qquad(n\text{ even}).
+\]
+\[
+R_M(n):=
+\int_{\M(P)}S_X(\alpha)^2\e(-n\alpha)\,d\alpha.
+\]
+\[
+R_M(n)
+=
+\mathfrak S(n)n
++O_\delta\!\left(\mathfrak S(n)Xe^{-c_\delta H}\right)
++O_\delta(X^{1-\kappa}),
+\qquad
+X/2<n\leq X,\quad 2\mid n.
+\tag{1}
+\]
+\[
+\sup_{\alpha\in\m(P)}|S_X(\alpha)|
+\ll_\varepsilon
+X^\varepsilon
+\left(\frac{X}{\sqrt P}+X^{19/24}\right).
+\tag{2}
+\]
+\[
+\int_0^1|S_X(\alpha)|^2\,d\alpha
+=
+\sum_{X_1<p\leq X}(\log p)^2
+\ll X\log X.
+\tag{3}
+\]
+\[
+\begin{aligned}
+\int_{\m(P)}|S_X(\alpha)|^4\,d\alpha
+&\leq
+\left(\sup_{\alpha\in\m(P)}|S_X(\alpha)|^2\right)
+\int_0^1|S_X(\alpha)|^2\,d\alpha\\
+&\ll_\varepsilon
+X^{1+2\varepsilon}
+\left(\frac{X^2}{P}+X^{19/12}\right)\log X.
+\end{aligned}
+\tag{4}
+\]
+\[
+E(X)-E(X/2)
+\ll_\varepsilon
+X^{2\varepsilon}\log X
+\left(\frac XP+X^{7/12}\right).
+\tag{5}
+\]
+\[
+P\geq X^{4/9-2\delta}
+\quad\Longrightarrow\quad
+\frac XP\leq X^{5/9+2\delta}.
+\]
+\[
+0<\delta<\frac1{72}
+\quad\Longrightarrow\quad
+\frac59+2\delta<\frac7{12}.
+\]
+\[
+\boxed{
+E(X)\ll_\varepsilon X^{7/12+\varepsilon}.
+}
+\tag{6}
+\]
+\[
+\boxed{
+\mathcal H_{\theta_0}
+\Longrightarrow
+E(X)\ll_\varepsilon X^{7/12+\varepsilon}.
+}
+\]
+\[
+\mathcal H_{\theta_0}
+\not\equiv
+\text{proved zero-free half-plane for all primitive Dirichlet }L\text{-functions}.
+\]
+\end{document}
