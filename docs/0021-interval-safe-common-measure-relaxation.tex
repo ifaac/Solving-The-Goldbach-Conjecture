@@ -87,6 +87,11 @@ J_j=(t_{j-1},t_j]\quad(2\leq j\leq m).
 c\leq\lambda_{\nu,1}\leq\cdots\leq\lambda_{\nu,N_\nu}\leq H,
 \qquad
 \mu=\sum_{\nu\in I}\mu_\nu,
+\qquad
+\mathcal K_J=\bigcup_{\nu\in J}\mathcal K_\nu,
+\qquad
+\mu_J=\sum_{\nu\in J}\mu_\nu
+\quad(J\subseteq I),
 \]
 \[
 m_{\nu j}=\mu_\nu(J_j)\in\mathbb Z_{\geq0}.
@@ -164,8 +169,8 @@ D_d(u;\sigma)=
 \Phi_d^{\rm f}(\mu_\nu)\leq1
 \quad(d\in\cD_{\rm fin},\ \nu\in I),
 \qquad
-\Phi_d^{\rm u}(\mu)\leq1-\xi_d
-\quad(d\in\cD_{\rm fin}).
+\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
+\quad(d\in\cD_{\rm fin},\ J\subseteq I).
 }
 \tag{2}
 \]
@@ -202,12 +207,25 @@ r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
 \]
 \[
 \boxed{
-\sum_{\nu=1}^n\sum_{j=1}^k
+\sum_{\nu\in J}\sum_{j=1}^k
 \ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
-\quad(d\in\cD_{\rm fin}).
+\quad(d\in\cD_{\rm fin},\ J\subseteq I).
 }
 \tag{4}
 \]
+\[
+q_{d,\nu}=
+\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j},
+\qquad
+\max_{J\subseteq I}\sum_{\nu\in J}q_{d,\nu}
+=\sum_{\nu\in I}\max\{q_{d,\nu},0\}.
+\]
+\[
+\boxed{
+\sum_{\nu\in I}\max\{q_{d,\nu},0\}\leq r_d
+\quad(d\in\cD_{\rm fin}).
+}
+\tag{5}
 \[
 \mu_\nu\neq0,\qquad
 \lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu,
@@ -225,7 +243,7 @@ b_\nu=j
 m_{\nu j}=0\quad(j<b_\nu),
 \qquad
 m_{\nu,b_\nu}\geq1.
-\tag{5}
+\tag{6}
 \]
 \[
 d_*=(x_*,\lambda_*,t_m)\in\cD_{\rm fin},
@@ -259,7 +277,7 @@ N_H\leq\frac{1-\xi_{d_*}}{\eta_*}
 \leq\frac{\overline r_*}{\underline\eta_*},
 \qquad
 N_*=\left\lfloor\frac{\overline r_*}{\underline\eta_*}\right\rfloor.
-\tag{6}
+\tag{7}
 \]
 \[
 n\leq N_*,
@@ -268,15 +286,19 @@ n\leq N_*,
 \]
 \[
 \cP_{\mathbf b}=
-\left\{(m_{\nu j})\in\mathbb R_{\geq0}^{\,n\times m}:
+\left\{(m_{\nu j},z_{d,\nu})\in
+\mathbb R_{\geq0}^{\,n\times m}
+\times\mathbb R_{\geq0}^{\,\cD_{\rm fin}\times n}:
 \begin{array}{ll}
 m_{\nu j}=0&(j<b_\nu),\\
 m_{\nu,b_\nu}\geq1,&\\
 \displaystyle\sum_{j=1}^k
 \ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
 &(d\in\cD_{\rm fin},\ 1\leq\nu\leq n),\\
-\displaystyle\sum_{\nu=1}^n\sum_{j=1}^k
-\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
+\displaystyle z_{d,\nu}\geq
+\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j}
+&(d\in\cD_{\rm fin},\ 1\leq\nu\leq n),\\
+\displaystyle\sum_{\nu=1}^n z_{d,\nu}\leq r_d
 &(d\in\cD_{\rm fin}),\\
 \displaystyle\sum_{\nu=1}^n\sum_{j=1}^m m_{\nu j}\leq N_*&
 \end{array}
@@ -285,13 +307,13 @@ m_{\nu,b_\nu}\geq1,&\\
 \[
 U_{\mathbf b}:=
 \begin{cases}
-\displaystyle\max_{(m_{\nu j})\in\cP_{\mathbf b}}
+\displaystyle\max_{(m_{\nu j},z_{d,\nu})\in\cP_{\mathbf b}}
 \sum_{\nu=1}^n
 \left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2,
 &\cP_{\mathbf b}\neq\varnothing,\\[6pt]
 0,&\cP_{\mathbf b}=\varnothing.
 \end{cases}
-\tag{7}
+\tag{8}
 \]
 \[
 F(m)=
@@ -301,6 +323,7 @@ F(m)=
 \nabla^2F=
 2\,\operatorname{diag}_{1\leq\nu\leq n}
 (\overline{\mathbf w}\,\overline{\mathbf w}^{\,T})
+\oplus0_z
 \succeq0.
 \]
 \[
@@ -310,7 +333,7 @@ U_{\mathbf b}
 =\max_{v\in\operatorname{Vert}(\cP_{\mathbf b})}F(v)
 \in\mathbb Q
 \quad(\cP_{\mathbf b}\neq\varnothing).
-\tag{8}
+\tag{9}
 \]
 \[
 \boxed{
@@ -321,7 +344,7 @@ U_{\mathbf b}
 U_{\mathbf b},
 \qquad U_{\varnothing}=0.
 }
-\tag{9}
+\tag{10}
 \]
 
 \end{document}
