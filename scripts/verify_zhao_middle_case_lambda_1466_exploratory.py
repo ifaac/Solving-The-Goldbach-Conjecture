@@ -325,6 +325,7 @@ def main() -> None:
         second_lower=F(2, 5),
         third_lower=F(23, 25),
         x=F(77, 100),
+        nstar=3,
     )
 
     # Uniform tail R cap for every class with first zero >= .92.
