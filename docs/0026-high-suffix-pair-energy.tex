@@ -124,11 +124,11 @@ Fix any class \(\nu\geq5\). Zhao's zero-location theorem gives
 \(\lambda_{\nu,j}\geq a=0.857\) for every zero in the class, and the
 character-class construction gives \(M(\cK_\nu)=O(1)\). Apply the
 fixed-class form of Zhao's Lemma 3.3 with lower-support parameter
-\(a=857/1000\), scale \(x_f=27/20\), cutoff \(u=36/25\), and
+\(a=857/1000\), scale \(x_f=6/5\), cutoff \(u=36/25\), and
 \(\varepsilon=10^{-8}\). The parameter conditions hold:
 \[
-x_f=\frac{27}{20}\geq\frac{4a}{5},\qquad x_f\geq\frac35,\qquad
-\frac{2}{x_f}=\frac{40}{27}<A.
+x_f=\frac65\geq\frac{4a}{5},\qquad x_f\geq\frac35,\qquad
+\frac{2}{x_f}=\frac53<A.
 \]
 Define
 \[
@@ -139,7 +139,7 @@ Define
 and let \(N_\nu(u)\) and \(D_\nu(u)\) be the zero count and detector
 sum for this single class. The exact-rational Taylor enclosures give
 \[
-\Delta_f>0.378969,\qquad
+\Delta_f>0.367832,\qquad
 \Delta_f^2-\varepsilon>0,
 \]
 so the fixed-class detector inequality is
@@ -161,34 +161,33 @@ shows that
 \qquad(a\leq v<u).
 \tag{5}
 \]
-There are two cases. If \(N_\nu(u)\leq2\), then
+We split according to whether the class has at most four zeros below
+the cutoff. If \(N_\nu(u)\leq4\), then each term in \(R_\nu(u)\) is
+at most \(w_A(a)\), and hence
 \[
-R_\nu(u)\leq2w_A(a)\leq0.101942.
+R_\nu(u)\leq4w_A(a)\leq0.203883.
 \tag{6}
 \]
-If \(N_\nu(u)\geq3\), (4) gives
+If \(N_\nu(u)\geq5\), (4) gives
 \[
 D_\nu(u)\leq
-\frac{1-3(\Delta_f^2-\varepsilon)}{2\Delta_f}.
+\frac{1-5(\Delta_f^2-\varepsilon)}{2\Delta_f}.
 \]
 The exact-rational enclosures give
 \[
-\frac{1-3(\Delta_f^2-\varepsilon)}{2\Delta_f}
-\leq0.750912,\qquad
+\frac{1-5(\Delta_f^2-\varepsilon)}{2\Delta_f}
+\leq0.439733,\qquad
 \frac{w_A(a)}{\psi_f(a)-\psi_f(u)}
-\leq0.383979,
+\leq0.365140.
 \]
-and hence
+Consequently \(R_\nu(u)\leq0.160565<0.203883\). Combining the two
+branches, we obtain the uniform cap
 \[
-R_\nu(u)\leq0.288335.
-\]
-Combining the two cases, we obtain the uniform cap
-\[
-\boxed{\max_{\nu\geq5}R_\nu(u)\leq0.288335.}
+\boxed{\max_{\nu\geq5}R_\nu(u)\leq0.203883.}
 \tag{7}
 \]
 The fixed-class detector, correctly normalized transform difference,
-weight comparison, and branch bounds are all replayed in
+weight comparison, and both zero-count branches are replayed in
 \texttt{scripts/verify\_zhao\_high\_suffix\_pair\_energy.py}.
 
 \section*{The high-suffix energy}
@@ -205,23 +204,22 @@ Using (1), (2), and (7), with all masses nonnegative,
        \left(2\sum_{\nu\geq5}R_\nu(u)
                     +\sum_{\nu\geq5}T_\nu(u)\right)\\
 &\leq
-0.288335\cdot0.500363\\
+0.203883\cdot0.500363\\
 &\quad+
 0.093267\,(2\cdot0.500363+7.488182)\\
-&\leq\frac{117001}{125000}
-=0.936008<1.
+&\leq0.893751<1.
 \end{aligned}
 \tag{8}
 \]
 This is a valid coarse bound. The countable aligned-cap lemma from
-Note 0023 sharpens it without making any interval-to-class
+Note 0023 gives a sharper estimate without making any interval-to-class
 identification.
 
 \section*{A uniform-cap aligned refinement}
 
 For every class \(\nu\geq5\), the certified uniform bounds are
 \[
-0\leq R_\nu(u)\leq a_R:=\frac{288335}{10^6},
+0\leq R_\nu(u)\leq a_R:=\frac{203883}{10^6},
 \qquad
 0\leq T_\nu(u)\leq a_T:=\frac{93267}{10^6},
 \]
@@ -240,9 +238,9 @@ Apply Note 0023 with \(K=0\), constant cap sequences
 \(a_\infty=a_R\), \(b_\infty=a_T\), and aggregate budgets \(U_R,U_T\).
 The greedy fills are
 \[
-g_1^R=a_R,\qquad
-g_2^R=U_R-a_R=0.212028,\qquad
-g_i^R=0\quad(i\geq3),
+g_1^R=g_2^R=a_R,\qquad
+g_3^R=U_R-2a_R=0.092597,\qquad
+g_i^R=0\quad(i\geq4),
 \]
 and
 \[
@@ -255,11 +253,11 @@ The common-order weak-submajorization conclusion of Note 0023 gives
 \begin{aligned}
 \sum_{\nu\geq5}(R_\nu(u)+T_\nu(u))^2
 &\leq\sum_{i\geq1}(g_i^R+g_i^T)^2\\
-&=(a_R+a_T)^2+(U_R-a_R+a_T)^2\\
-&\quad+78a_T^2+(U_T-80a_T)^2\\
-&=\frac{183609147931}{200000000000}\\
-&=0.918045739655
-<\frac{459023}{500000}=0.918046<1.
+&=2(a_R+a_T)^2+(U_R-2a_R+a_T)^2\\
+&\quad+77a_T^2+(U_T-80a_T)^2\\
+&=\frac{881663554433}{10^{12}}\\
+&=0.881663554433
+<\frac{881664}{10^6}<1.
 \end{aligned}
 \tag{10}
 \]
@@ -275,15 +273,16 @@ is
 \[
 \sum_{\nu\geq5}
 \left(\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho}\right)^2
-\leq0.918046.
+\leq0.881664.
 \]
 The first four classes remain to be controlled. To close the full
 packet-energy inequality by this route, their total contribution must
 be bounded by less than
 \[
-1-0.918046=0.081954.
+1-0.881664=0.118336.
 \]
 That is the remaining target for this branch. Other first-zero
 branches and the final analytic implication also remain to be checked.
 No full packet-energy inequality or Goldbach proof has been established.
+
 \end{document}
