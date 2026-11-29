@@ -14,6 +14,8 @@
 - [0005 — LaTeX source](docs/0005-signed-kernel-major-arc-lemma.tex)
 - [0006 — Fixed-scale second-moment estimate (PDF)](docs/0006-fixed-scale-second-moment.pdf)
 - [0006 — LaTeX source](docs/0006-fixed-scale-second-moment.tex)
+- [0007 — Singular-series truncation estimate (PDF)](docs/0007-singular-series-truncation.pdf)
+- [0007 — LaTeX source](docs/0007-singular-series-truncation.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
