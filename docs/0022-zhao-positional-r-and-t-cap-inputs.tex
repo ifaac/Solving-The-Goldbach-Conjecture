@@ -493,6 +493,22 @@ b_A=2.22-(A_0-A)=\frac{2609}{1200},
 \quad\Longrightarrow\quad
 (1+\varepsilon_z)\cC_0(x_T,y_T,z_T,5.2)<100.
 \]
+For the final zero tail, apply Lemma 3.1 separately with its cutoff
+parameter equal to \(5.2\), rather than \(\Lambda=733/500\):
+\[
+\sum_{\rho\in\cZ_i}
+e^{-k_{\rm f}\max\{\lambda_\rho,5.2\}}
+\leq
+(1+\varepsilon_z)\cC_0(x_T,y_T,z_T,5.2)<100.
+\]
+Since \(b_A<A-k_{\rm f}\), this yields
+\[
+\sum_{\substack{\rho\in\cZ_i\\\lambda_\rho>5.2}}
+e^{-A\lambda_\rho}
+\leq100e^{-5.2b_A}.
+\]
+This is the tail remainder used in the Abel envelopes below; the estimates
+at cutoff \(\Lambda\) in (8)--(10) are separate applications.
 
 \[
 \Lambda=\frac{733}{500},
@@ -752,11 +768,34 @@ T_i(\Lambda)\leq c_A^\infty(\Lambda).
 \sum_iT_i(\Lambda)\leq U_T.
 \]
 \[
-\widehat a_i\geq R_i(\Lambda),\qquad
-\widehat b_i\geq T_i(\Lambda),
+T_1(\Lambda),T_2(\Lambda)\leq\frac{124610}{10^6},
 \qquad
-a_i^\downarrow=\sup_{j\geq i}\widehat a_j,
-\qquad
-b_i^\downarrow=\sup_{j\geq i}\widehat b_j.
+T_3(\Lambda),T_4(\Lambda)\leq\frac{89412}{10^6}.
 \]
+Indeed \(N_{\mathcal Z}(0.702)\leq2\) allows at most two classes with
+first zero below \(0.702\); the low and medium rational rows cover the
+first two and the medium/high rows cover classes three and four. The
+full rows are in
+\texttt{certificates/zhao_prefix_class_caps.json}, replayed by
+\texttt{scripts/verify_zhao_prefix_class_caps.py}.
+\[
+R_i(\Lambda)\leq U_R\qquad(1\leq i\leq4),
+\]
+because each \(R_i\geq0\) and \(\sum_iR_i\leq U_R\).
+Thus the safe prefix caps are
+\[
+a_1=a_2=a_3=a_4=U_R,
+\qquad
+b_1=b_2=\frac{124610}{10^6},
+\qquad
+b_3=b_4=\frac{89412}{10^6}.
+\]
+Together with the high-class caps
+\[
+a_\infty=\frac{361836}{10^6},
+\qquad
+b_\infty=\frac{85626}{10^6},
+\]
+these furnish the full classwise cap arrays for the common-order
+majorization reduction.
 \end{document}
