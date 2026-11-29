@@ -95,9 +95,7 @@ B\in\mathbb Z_{\geq0},
 \]
 \[
 m\in\{1,2\},\qquad
-\lambda_1,\ldots,\lambda_m\leq\lambda^*<\Lambda,
-\qquad
-\lambda_j\geq0,
+\lambda_0\leq\lambda_1,\ldots,\lambda_m\leq\lambda^*<\Lambda,
 \qquad
 \lambda_j^{\rm later}\geq\lambda^*.
 \]
@@ -237,6 +235,21 @@ T_i(\Lambda)=
 \sum_{\rho\in\cZ_i}e^{-A\max\{\lambda_\rho,\Lambda\}}.
 \]
 \[
+\mathcal P=
+\left\{
+[0.92,1],\ [1,1.05],\ [1.05,1.10],\
+[1.10,1.15],\ [1.15,1.20],\ [1.20,1.25],\
+[1.25,1.30],\ [1.30,1.40],\ [1.40,1.466]
+\right\}.
+\]
+\[
+\lambda_{i,1}\in[a,b]\subseteq[0.92,\Lambda]
+\quad\Longrightarrow\quad
+\lambda_\rho\geq a\quad(\rho\in\cZ_i),
+\qquad
+\lambda_{i,1}\leq b.
+\]
+\[
 \Lambda=w_0<w_1<\cdots<w_L=5.2,
 \qquad
 N_i(w_\ell)\leq B_\ell,
@@ -258,6 +271,21 @@ T_i(\Lambda)
 +100e^{-5.2b_A}.
 }
 \tag{12}
+\]
+\[
+c_A(\Lambda;a,b):=
+\widetilde B_0e^{-A\Lambda}
++\sum_{\ell=1}^L
+(\widetilde B_\ell-\widetilde B_{\ell-1})e^{-Aw_{\ell-1}}
++100e^{-5.2b_A},
+\]
+\[
+c_A^\infty(\Lambda):=
+\widetilde B_0^\infty e^{-A\Lambda}
++\sum_{\ell=1}^L
+(\widetilde B_\ell^\infty-\widetilde B_{\ell-1}^\infty)
+e^{-Aw_{\ell-1}}
++100e^{-5.2b_A}.
 \]
 \[
 C_A(\Lambda;a,b)=
