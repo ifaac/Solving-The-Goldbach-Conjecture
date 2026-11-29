@@ -66,7 +66,7 @@ be the integer cumulative-count caps to be certified from the positional detecto
 For the uniform branch \(\lambda_{\nu,1}\geq\Lambda\), let
 \[
 B_\ell^\infty\in\mathbb Z_{\geq0}
-\quad\text{(also to be certified)},
+\quad\text{(stored in the same certificate)},
 \qquad
 \widetilde B_\ell^\infty=
 \min_{j\geq\ell}B_j^\infty.
@@ -108,20 +108,31 @@ Thus simultaneous cumulative bounds \(N_\ell\leq\widetilde B_\ell\)
 give the stated expression because every coefficient
 \(f_{\ell-1}-f_\ell\) is nonnegative.
 \[
-a_\infty=
-\max_{[a,b]\in\mathcal P}r_A(\Lambda;a,b),
+a_\infty=\frac{361836}{10^6},
 \qquad
-b_\infty=
+b_\infty=\frac{85626}{10^6}.
+\]
+\[
+\max_{[a,b]\in\mathcal P}r_A(\Lambda;a,b)\leq a_\infty,
+\qquad
 \max\left\{
 c_A^\infty(\Lambda),
 \max_{[a,b]\in\mathcal P}c_A(\Lambda;a,b)
-\right\}.
+\right\}\leq b_\infty.
 \]
+The row arrays and exact rational replay are in
+\texttt{certificates/zhao_high_class_caps.json} and
+\texttt{scripts/verify_zhao_high_class_caps.py}.
 \[
 a_\nu\geq R_\nu(\Lambda),\qquad
 b_\nu\geq T_\nu(\Lambda)
 \quad(1\leq\nu\leq4),
 \]
+The four prefix-class bounds \(a_1,\ldots,a_4,b_1,\ldots,b_4\)
+remain separate certificate inputs and are not supplied by the high-class
+certificate above. Consequently this note proves the countable
+majorization reduction once those four pairs are certified; it does not
+yet certify the final value of \(\cQ_A\).
 \[
 \sum_{\nu\geq1}R_\nu(\Lambda)\leq U_R,
 \qquad
