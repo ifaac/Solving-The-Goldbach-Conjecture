@@ -78,6 +78,39 @@ r_{\phi,X}(M)=
 \]
 
 \[
+r_{\phi,X}^{\mathbb P}(M):=
+\sum_{\substack{p_1+p_2=M\\p_1,p_2\ {\rm prime}}}
+(\log p_1)(\log p_2)
+\phi(p_1/X)\phi(p_2/X).
+\]
+
+\[
+\mathcal E_{\rm pp}(M):=
+r_{\phi,X}(M)-r_{\phi,X}^{\mathbb P}(M).
+\]
+
+\[
+\sum_{\substack{p^k\leq X\\k\geq2}}\log p
+\ll X^{1/2}\log^2 X.
+\]
+
+\[
+\boxed{
+|\mathcal E_{\rm pp}(M)|
+\ll_\phi X^{1/2}(\log X)^3,
+\qquad
+\sum_{M\leq X}|\mathcal E_{\rm pp}(M)|^2
+\ll_\phi X^2(\log X)^6.
+}
+
+\[
+r_{\phi,X}^{\mathbb P}(M)=0
+\quad\Longrightarrow\quad
+r_{\phi,X}(M)=o(M)
+\qquad(X/2\leq M\leq X).
+\]
+
+\[
 \mathcal R_{\phi,X,R,m}(N):=
 \int_0^1S_{\phi,X}(\alpha)^2
 \widehat b_{R,m}^{\,-}(\alpha)\e(-N\alpha)\,d\alpha.
@@ -160,9 +193,10 @@ G_{T_q}(N-n_1-n_2).
 \boxed{
 \mathcal R_{\phi,X,R,m}(N)
 =
-\sum_{\substack{r_1,r_2\leq R\\
-\chi_i\pmod{r_i}\ {\rm primitive}}}
-\ \sum_{\substack{q\leq R\\[r_1,r_2]\mid q}}
+\sum_{1\leq r_1,r_2\leq R}
+\ \sum_{\substack{\chi_1\pmod{r_1},\ \chi_2\pmod{r_2}\\
+\chi_1,\chi_2\ {\rm primitive}}}
+\ \sum_{\substack{q\leq R\\\lcm(r_1,r_2)\mid q}}
 A_q(N;\chi_1,\chi_2)
 \Sigma_{q,2m}^{\phi}(N;\chi_1,\chi_2).
 }
@@ -280,6 +314,20 @@ A_q(N;\chi_0^{(1)},\chi_0^{(1)})
 +\mathcal Z_{2m}(N;R)
 +\mathcal E_{\mathrm{EF}}(N;R).
 }
+\]
+
+\[
+\begin{aligned}
+\mathcal E_{\mathrm{EF}}(N;R):={}&
+\sum_{1\leq r_1,r_2\leq R}
+\sum_{\substack{\chi_1\pmod{r_1},\,\chi_2\pmod{r_2}\\
+\chi_1,\chi_2\ {\rm primitive}}}
+\sum_{\substack{q\leq R\\\lcm(r_1,r_2)\mid q}}
+A_q(N;\chi_1,\chi_2)
+\varepsilon_{q,X}(\chi_1,\chi_2),\\
+\varepsilon_{q,X}(\chi_1,\chi_2)={}&O_A(X^{-A})
+\quad\text{for each fixed }q,\chi_1,\chi_2.
+\end{aligned}
 \]
 
 \[
