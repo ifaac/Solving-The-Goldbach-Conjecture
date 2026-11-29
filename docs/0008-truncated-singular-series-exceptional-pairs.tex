@@ -25,8 +25,8 @@ N\in2\mathbb N,\qquad X/2\leq N\leq X,\\
 0<\epsilon_{\mathrm{Pintz}}<1,\\
 0<\epsilon_s<\epsilon_{\mathrm{Pintz}}/2,\\
 0<\theta'<\frac7{25}<\theta<\frac25,\\
-0<\epsilon_P<
-\min\{\epsilon_{\mathrm{cut}},\,\theta-\theta',\,4/9-\theta\},\\
+\epsilon_P:=\frac{\theta-\theta'}2,\qquad
+0<\epsilon_P<\min\{\epsilon_{\mathrm{cut}},\,4/9-\theta\},\\
 P=P(N)\in(X^{\theta-\epsilon_P},X^\theta),\qquad
 X_1:=X^{1-\epsilon_{\mathrm{cut}}},\qquad
 P_0:=X^\theta,\qquad Q:=X/P,\\
@@ -294,7 +294,7 @@ r_i\mid q,\quad r_j\mid q
 
 \[
 \begin{gathered}
-S_0(q;\theta'):=\\
+S_0(q;\theta'):=
 \sum_{\substack{
 (\rho_i,\chi_i),(\rho_j,\chi_j)\in\mathcal E_*\\
 (\rho_i,\rho_j)\neq(1,1)\\
@@ -313,6 +313,16 @@ S_0(q;\theta')=\sum\nolimits' m_i m_j e^{-A(\lambda_i+\lambda_j)}.
 \]
 
 \[
+(\rho_j,\chi_j)\mapsto(\overline{\rho_j},\overline{\chi_j}),
+\qquad
+\delta_{\overline{\rho_j}}=\delta_{\rho_j},
+\qquad
+\cond(\chi_i\chi_j)
+=\cond(\chi_i\overline{\overline{\chi_j}}).
+\]
+\]
+
+\[
 \chi\sim\chi'
 \quad\Longleftrightarrow\quad
 \exists\ \chi=\chi_1,\ldots,\chi_n=\chi',\qquad 1\leq n\leq K
@@ -322,6 +332,11 @@ S_0(q;\theta')=\sum\nolimits' m_i m_j e^{-A(\lambda_i+\lambda_j)}.
 \]
 
 \[
+K=0\quad\Longrightarrow\quad S_0(q;\theta')=0.
+\]
+
+\[
+K\geq1,\qquad
 \chi\sim\chi'
 \quad\Longrightarrow\quad
 \cond(\chi\overline{\chi'})<C_3,
@@ -345,8 +360,9 @@ C_3:=C_0^{K-1}.
 \]
 
 \[
-\mathcal H_1,\ldots,\mathcal H_M,\qquad M\leq K,
-\qquad
+\mathcal X_*:=
+\{\chi:\exists\rho,\ (\rho,\chi)\in\mathcal R_*\},\\
+\mathcal X_*=\bigsqcup_{\nu=1}^{M}\mathcal H_\nu,\qquad M\leq K,\\
 S_\nu(q):=
 \sum_{\substack{(\rho,\chi)\in\mathcal R_*\\
 \chi\in\mathcal H_\nu}}
