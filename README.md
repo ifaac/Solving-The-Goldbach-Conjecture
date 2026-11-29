@@ -37,3 +37,5 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 
 - [0013 — Minor-arc bottleneck lemma (LaTeX)](docs/0013-minor-arc-bottleneck-lemma.tex)
 - [0014 — Fourth-moment square-root transfer (LaTeX)](docs/0014-fourth-moment-square-root-transfer.tex)
+- [0015 — Zhao–Li–Liu transfer obstruction (PDF)](docs/0015-zhao-liu-transfer-obstruction.pdf)
+- [0015 — Zhao–Li–Liu transfer obstruction (LaTeX)](docs/0015-zhao-liu-transfer-obstruction.tex)
