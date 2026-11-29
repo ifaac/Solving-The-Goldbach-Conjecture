@@ -32,6 +32,51 @@ K\in\mathbb Z_{\geq0},\qquad
 \quad(\nu>K).
 \]
 \[
+K=4,\qquad
+\Lambda=\frac{733}{500},
+\qquad
+\lambda_{\nu,1}\geq0.857\quad(\nu\geq5).
+\]
+\[
+\mathcal P=
+\left\{
+[0.857,1],\ [1,1.05],\ [1.05,1.10],\
+[1.10,1.15],\ [1.15,1.20],\ [1.20,1.25],\
+[1.25,1.30],\ [1.30,1.40],\ [1.40,1.466]
+\right\}.
+\]
+\[
+r_A(\Lambda;a,b)=
+B_0(a,b)(e^{-Aa}-e^{-A\Lambda}),
+\qquad
+c_A(\Lambda;a,b)=
+B_0(a,b)e^{-A\Lambda}
++\sum_{\ell=1}^L
+(B_\ell(a,b)-B_{\ell-1}(a,b))e^{-Aw_{\ell-1}}
++100e^{-5.2b_A}.
+\]
+\[
+a_\infty=
+\max_{[a,b]\in\mathcal P}r_A(\Lambda;a,b),
+\qquad
+b_\infty=
+\max\left\{
+c_A^\infty(\Lambda),
+\max_{[a,b]\in\mathcal P}c_A(\Lambda;a,b)
+\right\}.
+\]
+\[
+a_\nu\geq R_\nu(\Lambda),\qquad
+b_\nu\geq T_\nu(\Lambda)
+\quad(1\leq\nu\leq4),
+\]
+\[
+\sum_{\nu\geq1}R_\nu(\Lambda)\leq U_R,
+\qquad
+\sum_{\nu\geq1}T_\nu(\Lambda)\leq U_T.
+\]
+
+\[
 R_\nu(\Lambda)=
 \int_{[c,\Lambda]}
 \bigl(e^{-Av}-e^{-A\Lambda}\bigr)\,d\mu_\nu(v),
