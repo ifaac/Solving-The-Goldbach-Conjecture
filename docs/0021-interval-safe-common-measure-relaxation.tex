@@ -209,6 +209,29 @@ r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
 \quad(d\in\cD_{\rm fin},\ J\subseteq\{1,\ldots,n\}).
 }
 \tag{4}
+\[
+q_{d,\nu}:=
+\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j},
+\qquad
+\max_{J\subseteq\{1,\ldots,n\}}
+\sum_{\nu\in J}q_{d,\nu}
+=
+\sum_{\nu=1}^n\max\{q_{d,\nu},0\}.
+\]
+\[
+\boxed{
+\forall J\subseteq\{1,\ldots,n\},\
+\sum_{\nu\in J}q_{d,\nu}\leq r_d
+\quad\Longleftrightarrow\quad
+\sum_{\nu=1}^n\max\{q_{d,\nu},0\}\leq r_d.
+}
+\tag{5}
+\]
+\[
+z_{d,\nu}\geq q_{d,\nu},\qquad z_{d,\nu}\geq0,
+\qquad
+\sum_{\nu=1}^n z_{d,\nu}\leq r_d.
+\tag{6}
 \]
 \[
 \mu_\nu\neq0,\qquad
@@ -270,16 +293,20 @@ n\leq N_*,
 \]
 \[
 \cP_{\mathbf b}=
-\left\{(m_{\nu j})\in\mathbb R_{\geq0}^{\,n\times m}:
+\left\{(m_{\nu j},z_{d,\nu})\in
+\mathbb R_{\geq0}^{\,n\times m}
+\times\mathbb R_{\geq0}^{\,\cD_{\rm fin}\times n}:
 \begin{array}{ll}
 m_{\nu j}=0&(j<b_\nu),\\
 m_{\nu,b_\nu}\geq1,&\\
 \displaystyle\sum_{j=1}^k
 \ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
 &(d\in\cD_{\rm fin},\ 1\leq\nu\leq n),\\
-\displaystyle\sum_{\nu\in J}\sum_{j=1}^k
-\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
-&(d\in\cD_{\rm fin},\ J\subseteq\{1,\ldots,n\}),\\
+\displaystyle z_{d,\nu}\geq
+\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j}
+&(d\in\cD_{\rm fin},\ 1\leq\nu\leq n),\\
+\displaystyle\sum_{\nu=1}^n z_{d,\nu}\leq r_d
+&(d\in\cD_{\rm fin}),\\
 \displaystyle\sum_{\nu=1}^n\sum_{j=1}^m m_{\nu j}\leq N_*&
 \end{array}
 \right\}.
