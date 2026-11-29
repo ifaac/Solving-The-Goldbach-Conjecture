@@ -43,6 +43,9 @@ x_d>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
 0<\varepsilon_z\leq\frac1{1000}.
 \]
 \[
+c_0>0,\qquad q\geq q(H,c_0,\varepsilon_z).
+\]
+\[
 \mathcal K=\bigcup_{i\in I}\mathcal K_i,
 \qquad
 \mathcal K_i\cap\mathcal K_j=\varnothing\quad(i\neq j),
@@ -52,7 +55,7 @@ M(\mathcal K')=
 \max_{\chi,\chi'\in\mathcal K'}
 \operatorname{cond}(\overline\chi\chi'),
 \qquad
-M(\mathcal K_i)\leq C\quad(i\in I).
+M(\mathcal K_i)\leq c_0^{-1}\quad(i\in I).
 \]
 \[
 \cZ_i=
@@ -62,9 +65,11 @@ M(\mathcal K_i)\leq C\quad(i\in I).
 \cZ=\bigsqcup_{i\in I}\cZ_i.
 \]
 \[
-\lambda_\rho=(1-\operatorname{Re}\rho)\log Q,
+\lambda_\rho=(1-\operatorname{Re}\rho)\log q,
 \qquad
-\min_{\rho\in\cZ}\lambda_\rho=\lambda_0.
+\min_{\rho\in\cZ_i}\lambda_\rho\geq c_0\quad(i\in I),
+ \qquad
+ \min_{\rho\in\cZ}\lambda_\rho=\lambda_0\geq c_0.
 \]
 \[
 \lambda_1\leq\lambda_2\leq\cdots
@@ -327,7 +332,7 @@ R_A^{\rm all}(\Lambda),
 \cC(x_T,y_T,z_T,\Lambda,0).
 \]
 \[
-\lambda_\rho=(1-\operatorname{Re}\rho)\log Q\geq0
+\lambda_\rho=(1-\operatorname{Re}\rho)\log q\geq0
 \quad\Longrightarrow\quad
 \lambda_w=0
 \text{ is an admissible common lower bound in Zhao's weighted estimate.}
