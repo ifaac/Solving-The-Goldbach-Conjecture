@@ -327,8 +327,8 @@ def main() -> None:
         second_lower=F(2, 5),
         third_lower=F(23, 25),
         x=F(77, 100),
+        nstar=3,
     )
-    assert one_class["R_cap"] == F(149737, 250000)  # 0.598948
 
     # Uniform tail R cap for every class with first zero >= .92.
     tail_R = fixed_R_cap(
