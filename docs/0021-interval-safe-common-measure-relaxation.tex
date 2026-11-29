@@ -95,11 +95,27 @@ h^{\rm u}_{d,k}(v)=
 +2\Delta_d(t_k)\bigl(\psi_d(v)-\psi_d(t_k)\bigr).
 \]
 \[
-\Phi_d^{\rm f}(\mu_\nu)
-=\int_{[c,t_k]}h^{\rm f}_{d,k}(v)\,d\mu_\nu(v),
+N_d(u;\sigma)=\sigma([c,u]),\qquad
+D_d(u;\sigma)=
+\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\sigma(v).
+\]
+\[
+\Phi_d^{\rm f}(\sigma)=
+(\Delta_d(u)^2-\varepsilon_z)N_d(u;\sigma)
++2\Delta_d(u)D_d(u;\sigma),
+\]
+\[
+\Phi_d^{\rm u}(\sigma)=
+(\Delta_d(u)^2-\xi_d-\varepsilon_z)N_d(u;\sigma)
++2\Delta_d(u)D_d(u;\sigma).
+\]
+\[
+\Phi_d^{\rm f}(\sigma)=
+\int_{[c,u]}h^{\rm f}_{d,u}(v)\,d\sigma(v),
 \qquad
-\Phi_d^{\rm u}(\mu)
-=\int_{[c,t_k]}h^{\rm u}_{d,k}(v)\,d\mu(v).
+\Phi_d^{\rm u}(\sigma)=
+\int_{[c,u]}h^{\rm u}_{d,u}(v)\,d\sigma(v),
+\qquad u=t_k.
 \]
 \[
 g(t)\geq0
