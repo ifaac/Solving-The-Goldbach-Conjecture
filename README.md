@@ -39,14 +39,14 @@
 - [0025 — Shifted high-suffix T budget (PDF)](docs/0025-high-suffix-shifted-T-budget.pdf)
 - [0025 — Shifted high-suffix T budget (LaTeX)](docs/0025-high-suffix-shifted-T-budget.tex) — applies Zhao’s unrestricted weighted-density estimate to classes 5 and later using their imported first-zero lower bound 0.857; in the branch λ₁,₁ ≥ 0.702 it certifies a T-only square contribution below 0.620, but does not close the full R+T packet-energy inequality.
 - [0026 — High-suffix pair energy (PDF)](docs/0026-high-suffix-pair-energy.pdf)
-- [0026 — High-suffix pair energy (LaTeX)](docs/0026-high-suffix-pair-energy.tex) — combines an unrestricted detector R-budget, shifted T caps and the countable common-order aligned-cap lemma to certify the contribution of classes 5 and later below 0.853217; the first four classes remain open.
+- [0026 — High-suffix pair energy (LaTeX)](docs/0026-high-suffix-pair-energy.tex) — combines an unrestricted detector R-budget, shifted T caps, uniform per-class caps and aggregate budgets to bound the contribution of classes 5 and later by 0.972785; the first four classes remain open.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
 - [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
 - [Low/medium prefix-class cap certificate](certificates/zhao_prefix_class_caps.json) and [verifier](scripts/verify_zhao_prefix_class_caps.py) — replay the two remaining first-zero bands and their exact T caps.
 - [Unrestricted aggregate T-budget verifier](scripts/verify_zhao_global_T_budget.py) — evaluates the rational upper bound for the union weighted sum at Λ = 733/500.
 - [High-suffix shifted T-budget verifier](scripts/verify_zhao_high_suffix_T_budget.py) — exactly replays the shifted unrestricted bound and the branchwise T-square cap fill using rational arithmetic only.
-- [High-suffix pair-energy verifier](scripts/verify_zhao_high_suffix_pair_energy.py) and [aligned-cap verifier](scripts/verify_zhao_high_suffix_aligned_energy.py) — exactly replay the aggregate detector bounds and the common-order R/T greedy majorant.
+- [High-suffix pair-energy verifier](scripts/verify_zhao_high_suffix_pair_energy.py) — exactly replays the aggregate detector bounds and the valid uniform-cap R+T estimate using rational arithmetic only.
 
 
 ## Primary references
