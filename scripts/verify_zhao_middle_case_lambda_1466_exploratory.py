@@ -260,6 +260,25 @@ def aggregate_T_budget(a: F) -> F:
     return k_u, c_upper, ceil_scaled(raw, 10**6)
 
 
+def unrestricted_count_upper(a: F, x: F, node: F) -> tuple[int, F, F, F]:
+    """Exact integer N(node) bound from Zhao's unrestricted detector."""
+    assert x >= F(3, 5)
+    assert x >= 4 * a / 5
+    den_lo, den_hi = g_negative_bounds(a / x)
+    gn_lo, gn_hi = g_positive_bounds((node - a) / x)
+    xi_lo = (8 * PHI * x / 15) / den_hi
+    xi_hi = (8 * PHI * x / 15) / den_lo
+    delta_lo = gn_lo / den_hi - xi_hi
+    gap_lo = delta_lo**2 - xi_hi - EPSILON
+    if delta_lo <= 0 or gap_lo <= 0:
+        raise ArithmeticError("unrestricted detector condition fails")
+    ratio_hi = (1 - xi_lo) / gap_lo
+    cap = max(0, ratio_hi.numerator // ratio_hi.denominator)
+    assert cap * gap_lo <= 1 - xi_lo
+    assert (cap + 1) * gap_lo > 1 - xi_lo
+    return cap, delta_lo, xi_hi, gap_lo
+
+
 def detector_row(a: F, b: F | None, x: F, node: F) -> int:
     """Fixed-class count cap; b supplies one known zero <= b when available."""
     assert x >= F(3, 5)
@@ -403,6 +422,19 @@ def main() -> None:
     total_energy_one_low = (one_low_R_cap + prefix_T_cap)**2 + tail_energy
     assert total_energy_i0_2 > 1 and total_energy_i0_1 > 1
 
+    print("UNRESTRICTED ACTIVE MESH PROBE at a=0.40, node=0.92")
+    for x_probe in (F(4, 5), F(9, 10), F(1), F(11, 10), F(6, 5),
+                    F(13, 10), F(7, 5), F(3, 2), F(8, 5), F(17, 10),
+                    F(9, 5), F(19, 10), F(2), F(21, 10), F(11, 5)):
+        try:
+            ncap, delta_probe, xi_probe, gap_probe = unrestricted_count_upper(
+                F(2, 5), x_probe, F(23, 25)
+            )
+            print("count probe x=", x_probe, "N <=", ncap,
+                  "Delta >=", delta_probe, "xi <=", xi_probe,
+                  "gap >=", gap_probe)
+        except (ArithmeticError, AssertionError):
+            print("count probe x=", x_probe, "inadmissible")
     print("MIDDLE CASE AT LAMBDA=733/500")
     print("allocation i0=2: raw branches =", two_class["R_small_count_upper"], two_class["R_large_count_upper"], "cap", two_class["R_cap"])
     print("allocation i0=1: raw branches =", one_class["R_small_count_upper"], one_class["R_large_count_upper"], "cap", one_class["R_cap"])
