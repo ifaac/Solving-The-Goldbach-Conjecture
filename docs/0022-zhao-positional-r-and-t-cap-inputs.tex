@@ -145,16 +145,36 @@ R_A^{\rm all}(\Lambda)
 \tag{4}
 \]
 \[
+\lambda_{i,1}\leq\lambda_{i,2}\leq\lambda_i^*<\Lambda,
+\qquad
+\lambda_{i,j}\geq\lambda_i^*\quad(j\geq3).
+\]
+\[
+\psi_i(v)=
+\frac{F_{x_i}(v-\lambda_{i,1})}{F_{x_i}(-\lambda_{i,1})},
+\qquad
+\xi_i=
+\frac{8\phi x_i}{15G(-\lambda_{i,1}/x_i)},
+\qquad
+\Delta_i=\psi_i(\Lambda)-\xi_i.
+\]
+\[
+x_i\geq\max\left\{\frac35,\frac{4\lambda_{i,1}}5\right\},
+\qquad
+\Delta_i^2\geq\varepsilon_z,
+\qquad
+N_i(\Lambda)\geq3.
+\]
+\[
 N_i=N_i(\Lambda),\qquad
 N^*\in\mathbb Z,\quad N^*\geq2,
-\qquad m=2,
-\qquad N_i(\Lambda)\geq3.
+\qquad m=2.
 \]
 \[
 R_{A,i}^{\leq N^*}(\Lambda)
 \leq
-\sum_{j=1}^m w_A(\lambda_j)
-+(N^*-m)w_A(\lambda^*).
+\sum_{j=1}^{2}w_A(\lambda_{i,j})
++(N^*-2)w_A(\lambda_i^*).
 \tag{5}
 \]
 \[
@@ -162,13 +182,15 @@ R_{A,i}^{\leq N^*}(\Lambda)
 \begin{aligned}
 R_{A,i}^{\geq N^*+1}(\Lambda)
 \leq{}&
-\sum_{j=1}^m w_A(\lambda_j)\\
+\sum_{j=1}^{2}w_A(\lambda_{i,j})\\
 &+
-\frac{w_A(\lambda^*)}{\psi(\lambda^*)-\psi(\Lambda)}
+\frac{w_A(\lambda_i^*)}
+{\psi_i(\lambda_i^*)-\psi_i(\Lambda)}
 \left\{
-\frac{1-(N^*+1)(\Delta(\Lambda)^2-\varepsilon_z)}
-{2\Delta(\Lambda)}
--\sum_{j=1}^m(\psi(\lambda_j)-\psi(\Lambda))
+\frac{1-(N^*+1)(\Delta_i^2-\varepsilon_z)}
+{2\Delta_i}
+-\sum_{j=1}^{2}
+(\psi_i(\lambda_{i,j})-\psi_i(\Lambda))
 \right\}.
 \end{aligned}}
 \tag{6}
