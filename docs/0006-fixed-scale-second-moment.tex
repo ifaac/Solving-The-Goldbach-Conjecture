@@ -28,6 +28,7 @@ m\geq2,\qquad
 \int_0^1\phi(t)\phi(1-t)\,dt=1,\\
 R=X^\vartheta,\qquad
 0<\vartheta<\frac{4m}{8m+1},\qquad
+R\geq10,\qquad
 \eta=R^{-1/(4m)},\qquad
 D=\frac{\eta X}{R^2}.
 \end{gathered}
@@ -117,11 +118,17 @@ S_X(\alpha)
 
 \[
 \begin{gathered}
-\alpha\in\mathfrak m_X(R)
-\Longrightarrow
+Q:=\left\lfloor\frac XR\right\rfloor,\qquad
+\alpha\in\mathfrak m_X(R),\\
 \exists(a,q)=1:\quad
-R<q\leq\frac XR,\qquad
-\left|\alpha-\frac aq\right|
+1\leq q\leq Q,\qquad
+\left\|\alpha-\frac aq\right\|
+\leq\frac1{q(Q+1)}
+<\frac{R}{qX},\\
+q\leq R\Longrightarrow\alpha\in\mathcal M_X(R),
+\qquad
+R<q\leq Q\leq\frac XR,\\
+\left\|\alpha-\frac aq\right\|
 \leq\frac1{q^2},\\
 S(t,\alpha)
 \ll
