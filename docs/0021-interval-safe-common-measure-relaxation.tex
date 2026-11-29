@@ -11,6 +11,7 @@
 \newcommand{\cP}{\mathcal P}
 \newcommand{\cQ}{\mathcal Q}
 \newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathfrak F}
 \begin{document}
 \[
 c=t_0<t_1<\cdots<t_m=H,
@@ -52,11 +53,16 @@ e^{-At_{j-1}}m_{\nu j}.
 \tag{1}
 \]
 \[
-d=(x,\lambda_0,t_k)\in\cD,\qquad
-1\leq k\leq m,\qquad
-\Delta_d(t_k)>0.
+\cD_{\rm fin}\subseteq
+\left\{(x,\lambda_0,t_k)\in\cD:
+x>0,\quad0\leq\lambda_0<t_k,\quad1\leq k\leq m
+\right\},
+\qquad
+|\cD_{\rm fin}|<\infty.
 \]
 \[
+d=(x,\lambda_0,t_k)\in\cD_{\rm fin},
+\qquad
 h^{\rm f}_{d,k}(v)=
 \Delta_d(t_k)^2-\varepsilon_z
 +2\Delta_d(t_k)\bigl(\psi_d(v)-\psi_d(t_k)\bigr),
@@ -74,11 +80,11 @@ h^{\rm u}_{d,k}(v)=
 =\int_{[c,t_k]}h^{\rm u}_{d,k}(v)\,d\mu(v).
 \]
 \[
-g\geq0
+g(t)\geq0
 \quad\Longrightarrow\quad
 G'(s)=-\int_0^2tg(t)e^{-st}\,dt<0
 \quad\Longrightarrow\quad
-\psi_d\text{ is decreasing}.
+\psi_d'(v)<0.
 \]
 \[
 v\in J_j,\quad j\leq k
@@ -144,12 +150,18 @@ d_*=(x_*,\lambda_*,H)\in\cD,\qquad
 \overline r_*\geq1-\xi_{d_*}.
 \]
 \[
-N(H;\mu)\leq\frac{1-\xi_{d_*}}{\eta_*}
+N_H=\mu([c,H]),
+\qquad
+N_H\leq\frac{1-\xi_{d_*}}{\eta_*}
 \leq\frac{\overline r_*}{\underline\eta_*},
 \qquad
-n\leq N_*:=
-\left\lfloor\frac{\overline r_*}{\underline\eta_*}\right\rfloor.
+N_*=\left\lfloor\frac{\overline r_*}{\underline\eta_*}\right\rfloor.
 \tag{5}
+\]
+\[
+n\leq N_*,
+\qquad
+\sum_{\nu=1}^n\sum_{j=1}^m m_{\nu j}\leq N_*.
 \]
 \[
 \cP_{\mathbf b}=
@@ -162,13 +174,14 @@ m_{\nu,b_\nu}\geq1,&\\
 &(d\in\cD_{\rm fin},\ 1\leq\nu\leq n),\\
 \displaystyle\sum_{\nu=1}^n\sum_{j=1}^k
 \ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
-&(d\in\cD_{\rm fin})
+&(d\in\cD_{\rm fin}),\\
+\displaystyle\sum_{\nu=1}^n\sum_{j=1}^m m_{\nu j}\leq N_*&
 \end{array}
 \right\}.
 \]
 \[
 U_{\mathbf b}:=
-\sup_{(m_{\nu j})\in\cP_{\mathbf b}}
+\max_{(m_{\nu j})\in\cP_{\mathbf b}}
 \sum_{\nu=1}^n
 \left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2.
 \tag{6}
@@ -179,7 +192,8 @@ U_{\mathbf b}:=
 \leq
 \max_{\substack{0\leq n\leq N_*\\
 1\leq b_1\leq\cdots\leq b_n\leq m}}
-U_{\mathbf b}.
+U_{\mathbf b},
+\qquad U_{\varnothing}=0.
 }
 \tag{7}
 \]
@@ -191,11 +205,5 @@ U_{\mathbf b}.
 \overline w_j\geq e^{-At_{j-1}},
 \qquad
 r_d\geq1-\xi_d.
-\]
-\[
-\boxed{
-\text{Every coefficient enclosure is directed outward; }
-\cP_{\mathbf b}\text{ contains every admissible zero packet in its branch.}
-}
 \]
 \end{document}
