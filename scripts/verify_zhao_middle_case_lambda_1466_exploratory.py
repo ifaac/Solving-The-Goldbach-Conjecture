@@ -324,7 +324,7 @@ def main() -> None:
         first_lower=F(2, 5),
         second_lower=F(2, 5),
         third_lower=F(23, 25),
-        x=F(77, 100),
+        x=F(1229, 1000),
         nstar=3,
     )
 
