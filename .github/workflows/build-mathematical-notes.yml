@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: latex-pdf-build-${{ github.ref }}
+  group: latex-pdf-build
   cancel-in-progress: true
 
 jobs:
