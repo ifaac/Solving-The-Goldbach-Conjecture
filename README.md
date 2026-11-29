@@ -18,6 +18,8 @@
 - [0007 — LaTeX source](docs/0007-singular-series-truncation.tex)
 - [0008 — Truncated singular series and exceptional zero pairs (PDF)](docs/0008-truncated-singular-series-exceptional-pairs.pdf)
 - [0008 — LaTeX source](docs/0008-truncated-singular-series-exceptional-pairs.tex)
+- [0009 — Higher-order archimedean factor (PDF)](docs/0009-higher-order-archimedean-factor.pdf)
+- [0009 — LaTeX source](docs/0009-higher-order-archimedean-factor.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
