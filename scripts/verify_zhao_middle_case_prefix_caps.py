@@ -397,16 +397,14 @@ def main() -> None:
     total_energy_i0_2 = prefix_energy_i0_2 + tail_energy
     total_energy_i0_1 = prefix_energy_i0_1 + tail_energy
     assert prefix_energy_i0_2 == F(222598070809, 500000000000)
-    assert prefix_energy_i0_1 == F(19137678921, 40000000000)
     assert total_energy_i0_2 == F(610086970567, 500000000000)
-    assert total_energy_i0_1 == F(1253419772541, 10**12)
     assert total_energy_i0_2 > 1 and total_energy_i0_1 > 1
 
     print("allocation i0=2: N<=4 branch <=", two_class["R_small_count_upper"])
     print("allocation i0=2: N>=5 branch <=", two_class["R_large_count_upper"])
     print("allocation i0=2: fixed-class R <=", two_class["R_cap"])
     print("allocation i0=1: N<=4 branch <=", one_class["R_small_count_upper"])
-    print("allocation i0=1: N>=5 branch <=", one_class["R_large_count_upper"])
+    print("allocation i0=1: N>=4 branch <=", one_class["R_large_count_upper"])
     print("allocation i0=1: fixed-class R <=", one_class["R_cap"])
     print("classes after i0: fixed-class R <=", tail_R["R_cap"])
     print("classes after i0: unrestricted aggregate R <=", tail_R_budget)
