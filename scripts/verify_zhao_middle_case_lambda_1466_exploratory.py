@@ -328,6 +328,23 @@ def main() -> None:
         nstar=3,
     )
 
+    # Allocation i0=1 with exactly one designated low zero.
+    one_low_3 = fixed_R_cap(
+        first_lower=F(2, 5),
+        second_lower=F(23, 25),
+        third_lower=F(23, 25),
+        x=F(1229, 1000),
+        nstar=3,
+    )
+    one_low_4 = fixed_R_cap(
+        first_lower=F(2, 5),
+        second_lower=F(23, 25),
+        third_lower=F(23, 25),
+        x=F(1229, 1000),
+        nstar=4,
+    )
+    one_low_R_cap = min(one_low_3["R_cap"], one_low_4["R_cap"])
+
     # Uniform tail R cap for every class with first zero >= .92.
     tail_R = fixed_R_cap(
         first_lower=F(23, 25),
@@ -383,11 +400,15 @@ def main() -> None:
     )**2
     total_energy_i0_2 = prefix_energy_i0_2 + tail_energy
     total_energy_i0_1 = prefix_energy_i0_1 + tail_energy
+    total_energy_one_low = (one_low_R_cap + prefix_T_cap)**2 + tail_energy
     assert total_energy_i0_2 > 1 and total_energy_i0_1 > 1
 
     print("MIDDLE CASE AT LAMBDA=733/500")
     print("allocation i0=2: raw branches =", two_class["R_small_count_upper"], two_class["R_large_count_upper"], "cap", two_class["R_cap"])
     print("allocation i0=1: raw branches =", one_class["R_small_count_upper"], one_class["R_large_count_upper"], "cap", one_class["R_cap"])
+    print("allocation i0=1, one low zero: N*=3 R <=", one_low_3["R_cap"])
+    print("allocation i0=1, one low zero: N*=4 R <=", one_low_4["R_cap"])
+    print("allocation i0=1, one low zero: cap-only energy <=", ceil_scaled(total_energy_one_low))
     print("tail R raw branches =", tail_R["R_small_count_upper"], tail_R["R_large_count_upper"], "cap", tail_R["R_cap"])
     print("prefix T rows =", list(prefix_T_rows), "envelope", prefix_T, "cap", prefix_T_cap)
     print("tail T rows =", list(tail_T_rows), "envelope", tail_T, "cap", tail_T_cap)
