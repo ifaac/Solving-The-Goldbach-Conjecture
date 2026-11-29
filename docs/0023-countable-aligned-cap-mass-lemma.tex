@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cQ}{\mathcal Q}
+\begin{document}
+\[
+a_1\geq a_2\geq\cdots\geq0,
+\qquad
+b_1\geq b_2\geq\cdots\geq0,
+\qquad
+a,b\in\ell^\infty.
+\]
+\[
+0\leq r_i\leq a_i,\qquad
+0\leq t_i\leq b_i,\qquad
+\sum_{i\geq1}r_i\leq U,\qquad
+\sum_{i\geq1}t_i\leq V.
+\]
+\[
+g_i^R=
+\min\left\{a_i,
+\left(U-\sum_{j<i}a_j\right)_+\right\},
+\qquad
+g_i^T=
+\min\left\{b_i,
+\left(V-\sum_{j<i}b_j\right)_+\right\}.
+\]
+\[
+\sum_{i=1}^kg_i^R
+=\min\left\{U,\sum_{i=1}^ka_i\right\},
+\qquad
+\sum_{i=1}^kg_i^T
+=\min\left\{V,\sum_{i=1}^kb_i\right\}.
+\tag{1}
+\]
+\[
+s_i=r_i+t_i,
+\qquad
+s_1^\downarrow\geq s_2^\downarrow\geq\cdots\geq0.
+\]
+\[
+\sum_{i=1}^ks_i^\downarrow
+=
+\sup_{\substack{J\subseteq\mathbb N\\|J|=k}}
+\sum_{i\in J}(r_i+t_i).
+\]
+\[
+\sum_{i=1}^ks_i^\downarrow
+\leq
+\min\left\{U,\sum_{i=1}^ka_i\right\}
++
+\min\left\{V,\sum_{i=1}^kb_i\right\}
+=
+\sum_{i=1}^k(g_i^R+g_i^T).
+\tag{2}
+\]
+\[
+(g_i^R+g_i^T)_{i\geq1}
+\text{ is nonincreasing and nonnegative}.
+\]
+\[
+s^\downarrow\prec_w g^R+g^T.
+\]
+\[
+\boxed{
+\sum_{i\geq1}(r_i+t_i)^2
+\leq
+\sum_{i\geq1}(g_i^R+g_i^T)^2.
+}
+\tag{3}
+\]
+\[
+\widehat a_i=\sup_{j\geq i}a_j,
+\qquad
+\widehat b_i=\sup_{j\geq i}b_j.
+\]
+\[
+\widehat a_1\geq\widehat a_2\geq\cdots\geq0,
+\qquad
+\widehat b_1\geq\widehat b_2\geq\cdots\geq0,
+\qquad
+a_i\leq\widehat a_i,\quad b_i\leq\widehat b_i.
+\]
+\[
+a_\infty=\sup_{i>K}a_i,\qquad
+b_\infty=\sup_{i>K}b_i,
+\qquad
+\widehat a_i=a_\infty,\quad
+\widehat b_i=b_\infty\quad(i>K)
+\]
+\[
+G_R=\sum_{i=1}^{K}g_i^R,\qquad
+G_T=\sum_{i=1}^{K}g_i^T,
+\qquad
+U_R^\infty=(U-G_R)_+,\quad
+U_T^\infty=(V-G_T)_+.
+\]
+\[
+q_R=
+\begin{cases}
+\lfloor U_R^\infty/a_\infty\rfloor,&a_\infty>0,\\
+0,&a_\infty=0,
+\end{cases}
+\qquad
+\rho_R=
+\begin{cases}
+U_R^\infty-q_Ra_\infty,&a_\infty>0,\\
+0,&a_\infty=0,
+\end{cases}
+\]
+\[
+q_T=
+\begin{cases}
+\lfloor U_T^\infty/b_\infty\rfloor,&b_\infty>0,\\
+0,&b_\infty=0,
+\end{cases}
+\qquad
+\rho_T=
+\begin{cases}
+U_T^\infty-q_Tb_\infty,&b_\infty>0,\\
+0,&b_\infty=0.
+\end{cases}
+\tag{4}
+\]
+\[
+g_{K+j}^R=
+\begin{cases}
+a_\infty,&1\leq j\leq q_R,\\
+\rho_R,&j=q_R+1,\\
+0,&j\geq q_R+2,
+\end{cases}
+\qquad
+g_{K+j}^T=
+\begin{cases}
+b_\infty,&1\leq j\leq q_T,\\
+\rho_T,&j=q_T+1,\\
+0,&j\geq q_T+2.
+\end{cases}
+\]
+\[
+C_\infty=\sum_{j\geq1}g_{K+j}^Rg_{K+j}^T.
+\]
+\[
+C_\infty=
+\begin{cases}
+q_Ra_\infty b_\infty+\rho_R\rho_T,&q_R=q_T,\\
+q_Ra_\infty b_\infty+\rho_Rb_\infty,&q_R<q_T,\\
+q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
+\end{cases}
+\tag{5}
+\]
+\[
+\boxed{
+\begin{aligned}
+\sum_{i\geq1}(g_i^R+g_i^T)^2
+={}&
+\sum_{i=1}^{K}(g_i^R+g_i^T)^2\\
+&+q_Ra_\infty^2+\rho_R^2
++q_Tb_\infty^2+\rho_T^2
++2C_\infty.
+\end{aligned}}
+\tag{6}
+\]
+\[
+\boxed{
+\cQ:=\sum_{i\geq1}(r_i+t_i)^2
+\leq
+\sum_{i=1}^{K}(g_i^R+g_i^T)^2
++q_Ra_\infty^2+\rho_R^2
++q_Tb_\infty^2+\rho_T^2
++2C_\infty.
+}
+\tag{7}
+\]
+\[
+a_i,b_i,U,V,a_\infty,b_\infty\in\mathbb Q_{\geq0}
+\quad\Longrightarrow\quad
+q_R,q_T\in\mathbb Z_{\geq0},
+\quad
+\rho_R,\rho_T,C_\infty\in\mathbb Q_{\geq0}.
+\]
+\end{document}
