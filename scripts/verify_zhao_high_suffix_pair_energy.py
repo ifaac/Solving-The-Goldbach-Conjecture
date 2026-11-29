@@ -142,7 +142,7 @@ def main() -> None:
 
     # Uniform fixed-class R cap from Zhao Lemma 3.3.
     # Every class nu>=5 has all zero defects >= LAMBDA_0=0.857.
-    # With detector scale x=2, split into N(u)<=2 and N(u)>=3.
+    # With detector scale x=27/20, split into N(u)<=2 and N(u)>=3.
     FIXED_X = F(27, 20)
     assert FIXED_X >= F(3, 5)
     assert FIXED_X >= 4 * LAMBDA_0 / 5
@@ -168,8 +168,8 @@ def main() -> None:
 
     # If N(u)>=3, the fixed-class detector gives
     # D <= [1-3(Delta^2-epsilon)]/(2 Delta).
-    # Also 1-psi(u) >= (G(-a/x)_lower-G((u-a)/x)_upper)/
-    #                       G(-a/x)_upper.
+    # The correctly normalized difference is
+    # psi(a)-psi(u) = (G(0)-G((u-a)/x))/G(-a/x).
     fixed_D_upper = (
         1 - 3 * (fixed_delta_lower**2 - EPSILON)
     ) / (2 * fixed_delta_lower)
@@ -232,8 +232,6 @@ def main() -> None:
     print("fixed-class uniform R cap <=", R_CAP)
     print("uniform-cap aligned greedy R fill: full caps =", q_r, "; remainder =", r_remainder)
     print("uniform-cap aligned greedy T fill: full caps =", q_t, "; remainder =", t_remainder)
-    print("aligned suffix energy <=", aligned_energy, "=", float(aligned_energy))
-    print("outward aligned suffix energy <=", aligned_energy_upper, "=", float(aligned_energy_upper))
     print("aligned suffix energy <=", aligned_energy, "=", float(aligned_energy))
     print("outward aligned suffix energy <=", aligned_energy_upper, "=", float(aligned_energy_upper))
 
