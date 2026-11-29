@@ -11,8 +11,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: latex-pdf-build
-  cancel-in-progress: false
+  group: latex-pdf-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -29,16 +29,31 @@ jobs:
           for source in docs/*.tex; do
             name="$(basename "$source" .tex)"
             latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build "$source"
-            cp "build/$name.pdf" "docs/$name.pdf"
           done
+      - name: Stage PDFs for changed LaTeX sources only
+        id: stage-pdfs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          changed_tex="$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA" -- 'docs/*.tex')"
+          while IFS= read -r source; do
+            [ -n "$source" ] || continue
+            name="$(basename "$source" .tex)"
+            cp "build/$name.pdf" "docs/$name.pdf"
+            git add "docs/$name.pdf"
+          done <<< "$changed_tex"
+          if ! git diff --cached --quiet; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Commit rendered PDFs
+        if: steps.stage-pdfs.outputs.has_changes == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/*.pdf
-          if ! git diff --cached --quiet; then
-            git commit -m "Build typeset mathematical notes"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          fi
+          git commit -m "Build typeset mathematical notes"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
