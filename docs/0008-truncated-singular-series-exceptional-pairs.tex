@@ -288,7 +288,7 @@ Q(N):=\lcm_{\chi\in\mathfrak R_1(N)}\cond(\chi).
 \]
 
 \[
-\#\{\mathfrak R_1(N)\}\leq 2^{C_1e^{2H}},
+|\mathfrak R_1(N)|\leq K\leq C_1e^{2H},
 \qquad
 Q(N)\mid C_\epsilon N.
 \]
@@ -408,22 +408,27 @@ m_\chi(\rho)Q^{-\delta_\rho/\theta'},\\
 
 \[
 \boxed{
-0<\theta'<0.28
-\quad\Longrightarrow\quad
-\mathcal L_{\theta'}(Q)\leq1-\epsilon_0
+\mathcal L_{\theta'}(Q)\leq1-\epsilon_0,\qquad 0<\theta'<0.28
 }
 \]
 
-\[
 \begin{gathered}
 \mathcal L_{\mathrm{exc}}(N):=
 \sum_{\substack{(\rho_j,\chi_j)\in\mathfrak E\\
 r_j\mid Q(N),\
-\cond(\chi_1\overline{\chi_2})<\epsilon^{-3}}}
+\cond(\chi_1\overline{\chi_2})<C_0(\epsilon)}}
 m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
-N^{-(\delta_{\rho_1}+\delta_{\rho_2})},\\
-\mathcal L_{\mathrm{exc}}(N)\leq(1+O_H((\log X)^{-1}))(1-\epsilon_0)
-\qquad(\theta'<0.28).
+N^{-(\delta_{\rho_1}+\delta_{\rho_2})}.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+\mathcal L_{\mathrm{exc}}(N)
+\leq
+(1+O_H((\log X)^{-1}))
+\mathcal L_{\theta'}(Q(N))
+\leq1-\epsilon_0+o(1).
 \end{gathered}
 \]
 
@@ -445,7 +450,6 @@ B C_1^2\epsilon e^{4H}\leq\frac{\epsilon_0}{4}
 N\mathfrak S(N)
 }
 \leq1-\frac{3\epsilon_0}{4}+o(1).
-\]
 \]
 
 \[
