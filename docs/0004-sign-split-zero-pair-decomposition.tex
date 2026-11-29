@@ -14,7 +14,6 @@
 \newcommand{\Ree}{\operatorname{Re}}
 \newcommand{\Imm}{\operatorname{Im}}
 \newcommand{\cond}{\operatorname{cond}}
-\newcommand{\e}{\operatorname e}
 \newcommand{\varphitot}{\varphi_{\!E}}
 \newcommand{\lcm}{\operatorname{lcm}}
 \begin{document}
@@ -36,7 +35,8 @@ s=\rho_1+\rho_2,\qquad
 H=|\gamma_1|+|\gamma_2|,\qquad
 u_q=\frac{T_q}{N},\\
 0<u_q\leq\frac14,\qquad
-G_{2m}\in C_c^\infty([-7/4,7/4]),\\
+G_{2m}\in C_c^\infty([-7/4,7/4]),\qquad
+G_{2m,T_q}(x):=T_q^{-1}G_{2m}(x/T_q),\\
 \int_{\R}x^jG_{2m}(x)\,dx=
 \begin{cases}
 1,&j=0,\\
@@ -203,7 +203,7 @@ H\leq u_q^{-1+\lambda}
 \[
 \mathcal P_1(\lambda):=
 \left\{
-\mathcal P_R:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R:
 \gamma_1\gamma_2\geq0,\
 u_q^{-1+\lambda}<H\leq u_q^{-1}
 \right\}.
