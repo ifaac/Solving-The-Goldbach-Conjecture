@@ -234,6 +234,7 @@ def main() -> None:
     for box_index, (a, b) in enumerate(BOXES, start=1):
         cumulative = active_zero_count_rows(a)
         prefix_T_one = detector_T_cap_known(a, (b,))
+        prefix_T_second = detector_T_cap_known(a, (F(23, 25),))
         prefix_T_two = detector_T_cap_known(a, (b, F(23, 25)))
 
         # (m,k)=(1,1): one low class containing one low zero.
@@ -278,7 +279,11 @@ def main() -> None:
 
         # (m,k)=(2,2): two low classes, one low zero in each.
         R_low = low_R_cap(a, 1)
-        total = 2 * (R_low + prefix_T_one) ** 2 + high_energy
+        prefix_energy = (
+            (R_low + prefix_T_one) ** 2
+            + (R_low + prefix_T_second) ** 2
+        )
+        total = prefix_energy + high_energy
         case_count += 1
         worst_total = max(worst_total, total)
         status = "CLOSED" if total < 1 else "OPEN"
@@ -286,8 +291,9 @@ def main() -> None:
             closed += 1
         print(
             f"box {box_index:02d} [{a},{b}] (m,k)=(2,2): "
-            f"lowR={R_low}, lowT={prefix_T_one}, H(1.24)={H[-1]}, "
-            f"highQ={ceil_scaled(high_energy)}, totalQ={ceil_scaled(total)} [{status}]"
+            f"lowR={R_low}, lowT1={prefix_T_one}, lowT2={prefix_T_second}, "
+            f"H(1.24)={H[-1]}, highQ={ceil_scaled(high_energy)}, "
+            f"totalQ={ceil_scaled(total)} [{status}]"
         )
 
     print("support cap rows =", len(LEVELS))
