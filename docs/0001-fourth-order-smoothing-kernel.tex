@@ -23,10 +23,20 @@
 
 \[
 \begin{gathered}
-\psi\in C_c^\infty((-1,1)),\qquad
-\psi(-t)=\psi(t)>0\quad (|t|<1),\\
+h(x):=
+\begin{cases}
+e^{-1/x},&x>0,\\
+0,&x\leq0,
+\end{cases}\\[1mm]
+\varphi(t):=
+\frac{h\!\left((7/8)^2-t^2\right)}
+{h\!\left((7/8)^2-t^2\right)+h\!\left(t^2-(3/4)^2\right)},\\[1mm]
+C_\varphi:=\int_{\R}\varphi(t)\,dt,\qquad
+\psi(t):=C_\varphi^{-1}\varphi(t),\\[1mm]
+\psi\in C_c^\infty((-1,1)),\quad
+\psi(-t)=\psi(t)>0\quad(|t|<7/8),\\
 \int_{\R}\psi(t)\,dt=1,\qquad
-\psi(t)=c>0\quad (|t|\leq 3/4),\\
+\psi(t)=c:=C_\varphi^{-1}>0\quad(|t|\leq3/4),\\
 \mu_{2j}:=\int_{\R}t^{2j}\psi(t)\,dt.
 \end{gathered}
 \]
@@ -47,7 +57,7 @@ G_4(t):=\frac{16}{7}\psi_{3/2}(t)-\frac97\psi_2(t)
 \begin{gathered}
 G_4\in C_c^\infty(\R),\qquad
 G_4(-t)=G_4(t),\qquad
-\supp G_4\subseteq[-2,2],\\[2mm]
+\supp G_4\subseteq[-7/4,7/4]\subseteq[-2,2],\\[2mm]
 \int_{\R}G_4(t)\,dt
 =\frac{16}{7}-\frac97=1,\\[2mm]
 \int_{\R}t^2G_4(t)\,dt
@@ -59,7 +69,7 @@ G_4(-t)=G_4(t),\qquad
 G_4(t)=\frac{16}{7}\frac{2c}{3}-\frac97\frac c2
 =\frac{37c}{42}>0\qquad (|t|\leq1),\\[2mm]
 G_4(t)=-\frac9{14}\psi(t/2)<0
-\qquad (3/2<|t|<2),\\[2mm]
+\qquad (3/2<|t|<7/4),\\[2mm]
 \|G_4\|_{L^1(\R)}\leq\frac{25}{7},\\[2mm]
 \|G_4^{(j)}\|_{L^1(\R)}
 \leq
