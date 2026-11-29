@@ -103,8 +103,13 @@ def main() -> None:
         for cap in raw_counts:
             current = max(current, cap)
             cumulative.append(current)
-        h_one_low = [max(0, cap - 1) for cap in cumulative]
-        h_two_low = [max(0, cap - 2) for cap in cumulative]
+        # The allocation fixes exactly m low zero positions at or below .92.
+        # Zhao's N(.92)<=2 case tree therefore gives no additional early high
+        # class at the base level.  At later nodes, subtract only these m
+        # distinguished positions; any further zeros of the low class(es)
+        # remain in N and merely make the resulting high-class count safer.
+        h_one_low = [0] + [max(0, cumulative[j] - 1) for j in range(1, 65)]
+        h_two_low = [0] + [max(0, cumulative[j] - 2) for j in range(1, 65)]
         assert all(h_one_low[i] <= h_one_low[i + 1] for i in range(64))
         assert all(h_two_low[i] <= h_two_low[i + 1] for i in range(64))
         worst_count = max(worst_count, cumulative[-1])
@@ -118,6 +123,8 @@ def main() -> None:
         print("  scales first/last =", scales[0], scales[-1])
         print("  count rows =", raw_counts)
         print("  cumulative rows =", cumulative)
+        print("  high-class rank bounds m=1 =", h_one_low)
+        print("  high-class rank bounds m=2 =", h_two_low)
         print("  minimum exact detector margin =", minimum_margin)
 
     print("PASS: exact-rational active unrestricted count mesh")
