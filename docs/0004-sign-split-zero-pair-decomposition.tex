@@ -14,6 +14,8 @@
 \newcommand{\Ree}{\operatorname{Re}}
 \newcommand{\Imm}{\operatorname{Im}}
 \newcommand{\cond}{\operatorname{cond}}
+\newcommand{\e}{\operatorname e}
+\newcommand{\varphitot}{\varphi_{\!E}}
 \newcommand{\lcm}{\operatorname{lcm}}
 \begin{document}
 \begin{center}
@@ -22,6 +24,10 @@
 
 \[
 \begin{gathered}
+\phi\in C_c^\infty((1/5,4/5)),\qquad
+\phi\geq0,\qquad
+\int_0^1\phi(t)\phi(1-t)\,dt=1,\\
+\e(x):=e^{2\pi ix},\qquad
 \rho_j=\beta_j+i\gamma_j,\qquad
 0<\beta_j\leq1,\qquad
 s=\rho_1+\rho_2,\qquad
@@ -164,7 +170,7 @@ A_q(N;\chi_1,\chi_2):=
 \,
 \overline{\mathfrak g_q(\chi_2\chi_0^{(q)})}
 }{
-\phi(q)^2
+\varphitot(q)^2
 }
 c_{\chi_1\chi_2\chi_0^{(q)},q}(N).
 \]
@@ -178,13 +184,16 @@ I_q(N;\rho_1,\rho_2).
 
 \[
 \mathcal P_-:=
-\left\{\mathcal P_R:\gamma_1\gamma_2<0\right\}.
+\left\{
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R:
+\gamma_1\gamma_2<0
+\right\}.
 \]
 
 \[
 \mathcal P_0(\lambda):=
 \left\{
-\mathcal P_R:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R:
 \gamma_1\gamma_2\geq0,\
 H\leq u_q^{-1+\lambda}
 \right\},
@@ -203,7 +212,7 @@ u_q^{-1+\lambda}<H\leq u_q^{-1}
 \[
 \mathcal P_\infty:=
 \left\{
-\mathcal P_R:
+((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R:
 \gamma_1\gamma_2\geq0,\
 H>u_q^{-1}
 \right\}.
