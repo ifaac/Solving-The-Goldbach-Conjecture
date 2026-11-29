@@ -216,6 +216,18 @@ A_q(N;\chi_1,\chi_2).
 \]
 
 \[
+\mathfrak S_R(\chi_1,\chi_2;N):=
+\sum_{\substack{q\leq R\\
+\lcm(\cond\chi_1,\cond\chi_2)\mid q}}
+A_q(N;\chi_1,\chi_2),
+\qquad
+\mathfrak S(\chi_1,\chi_2;N):=
+\sum_{\substack{q\geq1\\
+\lcm(\cond\chi_1,\cond\chi_2)\mid q}}
+A_q(N;\chi_1,\chi_2).
+\]
+
+\[
 \mathcal Z^{\mathrm{nt,nt}}(N;R):=
 \sum_{\mathcal P_R^{\mathrm{nt}}}
 A_q^\sharp(N;\rho_1,\chi_1,\rho_2,\chi_2)
@@ -241,7 +253,7 @@ I_q(N;\rho_1,\rho_2),\\
 \left\{
 ((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}:
 \gamma_1\gamma_2\geq0,\
-H\leq u_q^{-1+\lambda}
+H\leq\eta^{-1+\lambda}
 \right\},
 \qquad 0<\lambda<1.
 \]
@@ -251,7 +263,7 @@ H\leq u_q^{-1+\lambda}
 \left\{
 ((\rho_1,\chi_1),(\rho_2,\chi_2),q)\in\mathcal P_R^{\mathrm{nt}}:
 \gamma_1\gamma_2\geq0,\
-u_q^{-1+\lambda}<H\leq u_q^{-1}
+\eta^{-1+\lambda}<H\leq u_q^{-1}
 \right\}.
 \]
 
@@ -272,10 +284,15 @@ B_\phi(\rho_1,\rho_2)N^{s-1}.
 \]
 
 \[
-\mathcal Z_0^{\,B}:=
-\sum_{\mathcal P_0(\lambda)}
-A_q^\sharp(N;\rho_1,\chi_1,\rho_2,\chi_2)
-B_\phi(\rho_1,\rho_2)N^{s-1}.
+\begin{aligned}
+\mathcal Z_0^{\,B}
+&=
+\sum_{\substack{(\rho_j,\chi_j)\in\mathcal Z_R^{\mathrm{nt}}\\
+\gamma_1\gamma_2\geq0,\ H\leq\eta^{-1+\lambda}}}
+m_{\chi_1}(\rho_1)m_{\chi_2}(\rho_2)
+B_\phi(\rho_1,\rho_2)N^{s-1}
+\mathfrak S_R(\chi_1,\chi_2;N).
+\end{aligned}
 \]
 
 \[
@@ -311,7 +328,7 @@ N^{\sigma-1}u_q^{2m}(1+H)^{-A}\\
 &+
 \sum_{\mathcal P_0(\lambda)}
 |A_q^\sharp(N;\rho_1,\chi_1,\rho_2,\chi_2)|
-N^{\sigma-1}u_q^{2m\lambda}.
+N^{\sigma-1}\eta^{2m\lambda}.
 \end{aligned}
 \]
 
