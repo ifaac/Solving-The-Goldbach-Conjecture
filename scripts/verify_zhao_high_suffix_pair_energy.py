@@ -143,7 +143,7 @@ def main() -> None:
     # Uniform fixed-class R cap from Zhao Lemma 3.3.
     # Every class nu>=5 has all zero defects >= LAMBDA_0=0.857.
     # With detector scale x=2, split into N(u)<=2 and N(u)>=3.
-    FIXED_X = F(2)
+    FIXED_X = F(27, 20)
     assert FIXED_X >= F(3, 5)
     assert FIXED_X >= 4 * LAMBDA_0 / 5
     assert 2 / FIXED_X < A
@@ -174,7 +174,7 @@ def main() -> None:
         1 - 3 * (fixed_delta_lower**2 - EPSILON)
     ) / (2 * fixed_delta_lower)
     fixed_psi_difference_lower = (
-        fixed_den_lower - fixed_g_upper
+        F(8, 9) - fixed_g_upper
     ) / fixed_den_upper
     assert fixed_D_upper > 0
     assert fixed_psi_difference_lower > 0
@@ -189,7 +189,7 @@ def main() -> None:
     R_raw_upper = max(R_small_upper, R_large_upper)
     R_max_upper = ceil_scaled(R_raw_upper, 10**6)
     assert R_raw_upper <= R_max_upper
-    assert R_max_upper == F(130123, 10**6)  # 0.130123
+    assert R_max_upper == F(57667, 200000)  # 0.288335
 
     # sum (R_i+T_i)^2 <= Rmax*sumR + Tmax*(2*sumR+sumT).
     energy_raw_upper = (
@@ -198,7 +198,7 @@ def main() -> None:
     )
     energy_upper = ceil_scaled(energy_raw_upper, 10**6)
     assert energy_raw_upper <= energy_upper
-    assert energy_upper == F(214211, 250000)  # 0.856844
+    assert energy_upper == F(117001, 125000)  # 0.936008
     assert energy_upper < 1
 
     # Countable aligned-cap improvement.  Both R and T now have valid
@@ -211,7 +211,7 @@ def main() -> None:
 
     q_r, r_remainder = divmod(R_BUDGET, R_CAP)
     q_t, t_remainder = divmod(T_BUDGET, T_CAP)
-    assert q_r == 3
+    assert q_r == 1
     assert q_t == 80
     assert F(0) <= r_remainder < R_CAP
     assert F(0) <= t_remainder < T_CAP
@@ -222,9 +222,9 @@ def main() -> None:
         + (q_t - q_r - 1) * T_CAP**2
         + t_remainder**2
     )
-    assert aligned_energy == F(852847460069, 10**12)
+    assert aligned_energy == F(183609147931, 200000000000)
     aligned_energy_upper = ceil_scaled(aligned_energy, 10**6)
-    assert aligned_energy_upper == F(213212, 250000)  # 0.852848
+    assert aligned_energy_upper == F(459023, 500000)  # 0.918046
     assert aligned_energy < aligned_energy_upper < 1
 
     print("fixed-class uniform R cap: small branch <=", R_small_upper)
