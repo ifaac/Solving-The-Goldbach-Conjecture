@@ -20,6 +20,8 @@
 - [0008 — LaTeX source](docs/0008-truncated-singular-series-exceptional-pairs.tex)
 - [0009 — Higher-order archimedean factor (PDF)](docs/0009-higher-order-archimedean-factor.pdf)
 - [0009 — LaTeX source](docs/0009-higher-order-archimedean-factor.tex)
+- [0010 — Fourier-to-explicit-formula bridge (PDF)](docs/0010-fourier-explicit-formula-bridge.pdf)
+- [0010 — LaTeX source](docs/0010-fourier-explicit-formula-bridge.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
