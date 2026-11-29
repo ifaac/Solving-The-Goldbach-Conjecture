@@ -13,9 +13,19 @@ Let
 \[
 \lambda_{1,1}=\min_{\rho\in\cZ}\lambda_\rho,
 \qquad
-N(u)=\#\{\rho\in\cZ:\lambda_\rho\leq u\},
+N_{\mathcal Z}(u)=\#\{\rho\in\cZ:\lambda_\rho\leq u\},
 \]
-with zero multiplicity included. The following zero-location statements are
+with zero multiplicity included. If \(\mathcal Z\) is only a subfamily of
+all zeros modulo \(q\), write \(N_{\rm all}\) for the count over all
+characters. Then
+\[
+\lambda_{1,1}^{\rm all}\leq\lambda_{1,1},
+\qquad
+N_{\mathcal Z}(u)\leq N_{\rm all}(u).
+\]
+Thus every conditional cutoff in Zhao's all-character count lemma also
+bounds the selected union whenever its displayed hypothesis on
+\(\lambda_{1,1}\) holds. The following zero-location statements are
 Zhao, Lemma 2.4. They are imported input bounds, not consequences of the
 packet optimization developed in this repository.
 
@@ -24,23 +34,23 @@ packet optimization developed in this repository.
 \text{hypothesis on }\lambda_{1,1}
 &\text{cutoff }u
 &\text{certified count}\\ \hline
-\lambda_{1,1}\leq0.01&5.68&N(5.68)\leq1\\
-\lambda_{1,1}\leq0.10&3.08&N(3.08)\leq1\\
-\lambda_{1,1}\leq0.30&1.58&N(1.58)\leq1\\
-\lambda_{1,1}\leq0.40&1.29&N(1.29)\leq1\\
-\lambda_{1,1}\leq0.60&0.92&N(0.92)\leq2\\
+\lambda_{1,1}\leq0.01&5.68&N_{\mathcal Z}(5.68)\leq1\\
+\lambda_{1,1}\leq0.10&3.08&N_{\mathcal Z}(3.08)\leq1\\
+\lambda_{1,1}\leq0.30&1.58&N_{\mathcal Z}(1.58)\leq1\\
+\lambda_{1,1}\leq0.40&1.29&N_{\mathcal Z}(1.29)\leq1\\
+\lambda_{1,1}\leq0.60&0.92&N_{\mathcal Z}(0.92)\leq2\\
 \lambda_{1,1}\leq0.62&0.85\text{ or }0.91&
-N(0.85)\leq1\text{ or }N(0.91)\leq2\\
-\lambda_{1,1}\leq0.64&0.85&N(0.85)\leq2\\
-\lambda_{1,1}\leq0.68&0.74&N(0.74)\leq2
+N_{\mathcal Z}(0.85)\leq1\text{ or }N_{\mathcal Z}(0.91)\leq2\\
+\lambda_{1,1}\leq0.64&0.85&N_{\mathcal Z}(0.85)\leq2\\
+\lambda_{1,1}\leq0.68&0.74&N_{\mathcal Z}(0.74)\leq2
 \end{array}
 \tag{1}
 \]
 Irrespective of the value of the first zero, Zhao also proves
 \[
-N\!\left(1.09\log\frac1{\lambda_{1,1}}\right)\leq1,
+N_{\mathcal Z}\!\left(1.09\log\frac1{\lambda_{1,1}}\right)\leq1,
 \qquad
-N(0.702)\leq2,
+N_{\mathcal Z}(0.702)\leq2,
 \qquad
 \lambda_{i,1}\geq0.857\quad(i\geq5).
 \tag{2}
