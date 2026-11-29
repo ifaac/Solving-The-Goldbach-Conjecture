@@ -10,8 +10,6 @@
 \newcommand{\cZ}{\mathcal Z}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cC}{\mathcal C}
-\newcommand{\cR}{\mathcal R}
-\newcommand{\cT}{\mathcal T}
 \begin{document}
 \[
 A_0=\frac{10}{3},\qquad A=\frac{263}{80},
@@ -32,47 +30,47 @@ F_x(s)=G(s/x),\qquad
 \xi=\frac{\phi xg(0)}{2F_x(-\lambda_0)}
 =\frac{8\phi x}{15G(-\lambda_0/x)},
 \qquad
-\Delta=\psi(\Lambda)-\xi>0,
+\Delta(u)=\psi(u)-\xi,
 \qquad
-0\leq\lambda_0<\Lambda.
+w_A(v)=e^{-Av}-e^{-A\Lambda}.
 \]
 \[
+0\leq\lambda_0<\Lambda,\qquad
 x>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
 \qquad
-w_A(v)=e^{-Av}-e^{-A\Lambda}
-\quad(0\leq v\leq\Lambda).
+\Delta(\Lambda)>0.
+\]
+\[
+\cZ=\bigsqcup_{i\in I}\cZ_i,\qquad
+\lambda_\rho=(1-\operatorname{Re}\rho)\log Q,
+\qquad
+\lambda_\rho\geq\lambda_0\quad(\rho\in\cZ).
 \]
 \[
 N_i(u)=\#\{\rho\in\cZ_i:\lambda_\rho\leq u\},
-
 \qquad
 D_i(u)=
 \sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq u}}
 (\psi(\lambda_\rho)-\psi(u)).
 \]
 \[
-\mathcal Z=\bigsqcup_{i\in I}\mathcal Z_i,
-\qquad
-\lambda_\rho\geq\lambda_0
-\quad(\rho\in\mathcal Z).
-\]
-\[
-\boxed{
-(\Delta(u)^2-\varepsilon_z)N_i(u)+2\Delta(u)D_i(u)\leq1.
-}
-\tag{1}
-\]
-\[
-N(u)=\#\{\rho\in\mathcal Z:\lambda_\rho\leq u\},
+N(u)=\#\{\rho\in\cZ:\lambda_\rho\leq u\},
 \qquad
 D(u)=
-\sum_{\substack{\rho\in\mathcal Z\\\lambda_\rho\leq u}}
+\sum_{\substack{\rho\in\cZ\\\lambda_\rho\leq u}}
 (\psi(\lambda_\rho)-\psi(u)).
 \]
 \[
 \boxed{
-(\Delta(u)^2-\xi-\varepsilon_z)N(u)+2\Delta(u)D(u)
-\leq1-\xi.
+(\Delta(u)^2-\varepsilon_z)N_i(u)
++2\Delta(u)D_i(u)\leq1.
+}
+\tag{1}
+\]
+\[
+\boxed{
+(\Delta(u)^2-\xi-\varepsilon_z)N(u)
++2\Delta(u)D(u)\leq1-\xi.
 }
 \tag{2}
 \]
@@ -86,28 +84,26 @@ D_i(u)\geq
 \[
 0<\Delta_-\leq\Delta(u),\qquad
 0\leq D_-\leq D_i(u),
+\qquad B\in\mathbb Z_{\geq0}.
 \]
 \[
 \boxed{
 (B+1)\Delta_-^2+2\Delta_-D_- -1>0
 \quad\Longrightarrow\quad
-N_i(u)\leq B
+N_i(u)\leq B.
 }
 \tag{3}
 \]
 \[
-B\in\mathbb Z_{\geq0},
-\qquad
-\varepsilon_z>0\text{ sufficiently small}.
+\exists\varepsilon_0>0\quad
+\forall\varepsilon_z\in(0,\varepsilon_0):
+\quad N_i(u)\leq B.
 \]
 \[
 m\in\{1,2\},\qquad
 \lambda_0\leq\lambda_1,\ldots,\lambda_m\leq\lambda^*<\Lambda,
 \qquad
 \lambda_j^{\rm later}\geq\lambda^*.
-\[
-\lambda_j\geq\lambda_0\quad(1\leq j\leq m).
-\]
 \]
 \[
 \boxed{
@@ -118,7 +114,7 @@ R_A^{\rm all}(\Lambda)
 &+
 \frac{w_A(\lambda^*)}{\psi(\lambda^*)-\psi(\Lambda)}
 \left\{
-\frac{1-\xi}{2\Delta}
+\frac{1-\xi}{2\Delta(\Lambda)}
 -\sum_{j=1}^m(\psi(\lambda_j)-\psi(\Lambda))
 \right\}.
 \end{aligned}}
@@ -127,8 +123,7 @@ R_A^{\rm all}(\Lambda)
 \[
 N_i=N_i(\Lambda),\qquad
 N^*\in\mathbb Z,\quad N^*\geq2,
-\qquad
-m\leq N^*.
+\qquad m\leq N^*.
 \]
 \[
 R_{A,i}^{\leq N^*}(\Lambda)
@@ -146,7 +141,8 @@ R_{A,i}^{\geq N^*+1}(\Lambda)
 &+
 \frac{w_A(\lambda^*)}{\psi(\lambda^*)-\psi(\Lambda)}
 \left\{
-\frac{1-(N^*+1)(\Delta^2-\varepsilon_z)}{2\Delta}
+\frac{1-(N^*+1)(\Delta(\Lambda)^2-\varepsilon_z)}
+{2\Delta(\Lambda)}
 -\sum_{j=1}^m(\psi(\lambda_j)-\psi(\Lambda))
 \right\}.
 \end{aligned}}
@@ -158,15 +154,13 @@ R_{A,i}^{\rm fixed}(\Lambda)
 \max\left\{
 R_{A,i}^{\leq N^*}(\Lambda),
 R_{A,i}^{\geq N^*+1}(\Lambda)
-\right\}.
-\]
-\[
+\right\},
+\qquad
 R_i(\Lambda)\leq R_{A,i}^{\rm fixed}(\Lambda).
 \]
 \[
 N(\Lambda)\leq2,\quad
-\lambda_\rho\geq\lambda_{\min}
-\quad(\rho\in\mathcal Z)
+\lambda_\rho\geq\lambda_{\min}\quad(\rho\in\cZ)
 \quad\Longrightarrow\quad
 R_A^{\rm all}(\Lambda)
 \leq2(e^{-A\lambda_{\min}}-e^{-A\Lambda}).
@@ -178,13 +172,6 @@ R_A^{\rm all}(\Lambda),
 2(e^{-A\lambda_{\min}}-e^{-A\Lambda})
 \right\}.
 \tag{7}
-\]
-\[
-U_R=
-\max\left\{
-R_A^{\rm all}(\Lambda),
-2(e^{-A\lambda_{\min}}-e^{-A\Lambda})
-\right\}.
 \]
 \[
 \begin{aligned}
@@ -213,31 +200,9 @@ k_{\rm u}=2(2\phi+3x+y+z).
 \]
 \[
 \boxed{
-\sum_{\rho\in\cZ}e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0)
-}
-\tag{8}
-\]
-\[
-\boxed{
-\sum_{\rho\in\cZ}e^{-k_{\rm u}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0)
-}
-\tag{9}
-\]
-\[
-U_T=(1+\varepsilon_z)e^{-(A-k_{\rm u})\Lambda}
-\cC(x,y,z,\Lambda,\lambda_0),
-\qquad k_{\rm u}\leq A.
-\]
-\[
-\sum_{\rho\in\cZ}e^{-A\max\{\lambda_\rho,\Lambda\}}\leq U_T.
-\]
-\[
-\boxed{
-\sum_{\rho\in\cZ}
+\sum_{\rho\in\cZ_i}
 e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0)
+\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0).
 }
 \tag{8}
 \]
@@ -245,7 +210,7 @@ e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
 \boxed{
 \sum_{\rho\in\cZ}
 e^{-k_{\rm u}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0)
+\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0).
 }
 \tag{9}
 \]
@@ -259,6 +224,11 @@ k\leq A
 \tag{10}
 \]
 \[
+U_T=(1+\varepsilon_z)e^{-(A-k_{\rm u})\Lambda}
+\cC(x,y,z,\Lambda,\lambda_0),
+\qquad k_{\rm u}\leq A.
+\]
+\[
 x=\frac{29}{1000},\qquad
 y=\frac{83}{1000},\qquad
 z=\frac{52}{1000},
@@ -268,13 +238,8 @@ k_{\rm f}=\frac{833}{750},
 A_0-k_{\rm f}=\frac{1667}{750}>2.22.
 \]
 \[
-b_A=2.22-(A_0-A)
-=\frac{2609}{1200}.
+b_A=2.22-(A_0-A)=\frac{2609}{1200}.
 \tag{11}
-\]
-\[
-T_i(\Lambda)=
-\sum_{\rho\in\cZ_i}e^{-A\max\{\lambda_\rho,\Lambda\}}.
 \]
 \[
 \mathcal P=
@@ -292,22 +257,9 @@ T_i(\Lambda)=
 \lambda_{i,1}\leq b.
 \]
 \[
-D_i(w_\ell)\geq\psi(b)-\psi(w_\ell)
-\qquad(0\leq\ell\leq L).
+T_i(\Lambda)=
+\sum_{\rho\in\cZ_i}e^{-A\max\{\lambda_\rho,\Lambda\}}.
 \]
-\[
-0<\Delta_{-,\ell}\leq\psi(w_\ell)-\xi,
-\qquad
-0\leq D_{-,\ell}\leq\psi(b)-\psi(w_\ell).
-\]
-\[
-\boxed{
-(B_\ell+1)\Delta_{-,\ell}^{\,2}
-+2\Delta_{-,\ell}D_{-,\ell}>1
-\quad\Longrightarrow\quad
-N_i(w_\ell)\leq B_\ell.
-}
-
 \[
 \Lambda=w_0<w_1<\cdots<w_L=5.2,
 \qquad
@@ -336,12 +288,12 @@ c_A(\Lambda;a,b):=
 \widetilde B_0e^{-A\Lambda}
 +\sum_{\ell=1}^L
 (\widetilde B_\ell-\widetilde B_{\ell-1})e^{-Aw_{\ell-1}}
-+100e^{-5.2b_A},
++100e^{-5.2b_A}.
 \]
 \[
 \widetilde B_\ell=\min_{j\geq\ell}B_j,
 \qquad
-\widetilde B_0\leq\cdots\leq\widetilde B_L,
+\widetilde B_0\leq\cdots\leq\widetilde B_L.
 \]
 \[
 c_A^\infty(\Lambda):=
@@ -349,39 +301,24 @@ c_A^\infty(\Lambda):=
 +\sum_{\ell=1}^L
 (\widetilde B_\ell^\infty-\widetilde B_{\ell-1}^\infty)e^{-Aw_{\ell-1}}
 +100e^{-5.2b_A}.
-]
-\[
-c_A(\Lambda;a,b):=
-\widetilde B_0e^{-A\Lambda}
-+\sum_{\ell=1}^L
-(\widetilde B_\ell-\widetilde B_{\ell-1})e^{-Aw_{\ell-1}}
-+100e^{-5.2b_A},
 \]
 \[
-c_A^\infty(\Lambda):=
-\widetilde B_0^\infty e^{-A\Lambda}
-+\sum_{\ell=1}^L
-(\widetilde B_\ell^\infty-\widetilde B_{\ell-1}^\infty)
-e^{-Aw_{\ell-1}}
-+100e^{-5.2b_A}.
-\]
-\[
-C_A(\Lambda;a,b)=
+C_A(\Lambda)=
 \max\left\{
 c_A^\infty(\Lambda),
-\max_{[a',b']\in\mathcal P}c_A(\Lambda;a',b')
+\max_{[a,b]\in\mathcal P}c_A(\Lambda;a,b)
 \right\}.
 \tag{13}
 \]
 \[
-T_i(\Lambda)\leq C_A(\Lambda;a,b)
-\quad\text{if}\quad
-\lambda_{i,1}\in[a,b]\subseteq[0.92,\Lambda].
+\lambda_{i,1}\in[a,b]\subseteq[0.92,\Lambda]
+\quad\Longrightarrow\quad
+T_i(\Lambda)\leq C_A(\Lambda).
 \]
 \[
-T_i(\Lambda)\leq c_A^\infty(\Lambda)
-\quad\text{if}\quad
-\lambda_{i,1}>\Lambda.
+\lambda_{i,1}>\Lambda
+\quad\Longrightarrow\quad
+T_i(\Lambda)\leq c_A^\infty(\Lambda).
 \]
 \[
 \sum_iR_i(\Lambda)\leq U_R,
