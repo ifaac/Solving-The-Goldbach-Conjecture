@@ -46,7 +46,9 @@ A_0=\frac{10}{3},\qquad A=\frac{263}{80},
 \mu_\nu=
 \sum_{(\chi,\rho)\in\cZ_\nu}\delta_{\lambda_{\chi,\rho}},
 \qquad
-\mu=\sum_{\nu\in I}\mu_\nu.
+\mu=\sum_{\nu\in I}\mu_\nu,
+\qquad
+\lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu\geq c.
 \]
 \[
 g(t)=\frac{(2-t)^3(4+6t+t^2)}{30}\mathbf1_{[0,2]}(t),
@@ -70,6 +72,9 @@ x\geq\frac45\lambda_0,\quad
 \Delta_d(u)\geq\sqrt{\xi_d+\varepsilon_z}\right\}.
 \]
 \[
+I_d=\{\nu\in I:\lambda_{\nu,1}\geq\lambda_0\}.
+\]
+\[
 0<\xi_d<\psi_d(u)
 \leq\frac{G(0)}{G(-\lambda_0/x)}\leq1.
 \]
@@ -91,48 +96,40 @@ D_d(u;\sigma)=
 \[
 \boxed{
 \Phi_d^{\rm f}(\mu_\nu)\leq1
-\quad(d\in\cD,\ \nu\in I).
+\quad(d\in\cD,\ \nu\in I_d).
 }
 \tag{1}
 \]
 \[
+\mathcal K_{d,J}=\bigcup_{\nu\in J}\mathcal K_\nu,
+\qquad
+\mu_J=\sum_{\nu\in J}\mu_\nu,
+\qquad
+J\subseteq I_d.
+\]
+\[
 \boxed{
-\Phi_d^{\rm u}(\mu)\leq1-\xi_d
-\quad(d\in\cD).
+\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
+\quad(d\in\cD,\ J\subseteq I_d).
 }
 \tag{2}
 \]
 \[
-\mathcal K_J=\bigcup_{\nu\in J}\mathcal K_\nu,
-\qquad
-\mu_J=\sum_{\nu\in J}\mu_\nu,
-\qquad J\subseteq I.
-\]
-\[
-\boxed{
-\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
-\quad(d\in\cD,\ J\subseteq I).
-}
-\tag{3}
-\]
-
-\[
 \Phi_d^{\rm u}(\mu_J)
 =\sum_{\nu\in J}\Phi_d^{\rm u}(\mu_\nu),
 \qquad
-\max_{J\subseteq I}\Phi_d^{\rm u}(\mu_J)
-=\sum_{\nu\in I}\max\{\Phi_d^{\rm u}(\mu_\nu),0\}.
+\max_{J\subseteq I_d}\Phi_d^{\rm u}(\mu_J)
+=\sum_{\nu\in I_d}\max\{\Phi_d^{\rm u}(\mu_\nu),0\}.
 \]
 \[
 \boxed{
-\forall J\subseteq I,\quad
-\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
-\quad\Longleftrightarrow\quad
-\sum_{\nu\in I}\max\{\Phi_d^{\rm u}(\mu_\nu),0\}
-\leq1-\xi_d.
+\sum_{\nu\in I_d}\max\{\Phi_d^{\rm u}(\mu_\nu),0\}
+\leq1-\xi_d
+\quad(d\in\cD).
 }
-\tag{4}
-\]\[
+\tag{3}
+\]
+\[
 c\leq u_1<u_2\leq H,\qquad
 \delta_\psi=\psi_d(u_1)-\psi_d(u_2)\geq0.
 \]
@@ -142,7 +139,7 @@ N_d(u_1;\sigma)\delta_\psi
 \leq D_d(u_2;\sigma)-D_d(u_1;\sigma)
 \leq N_d(u_2;\sigma)\delta_\psi.
 }
-\tag{5}
+\tag{6}
 \]
 \[
 c\leq a<b\leq u,\qquad
@@ -156,15 +153,15 @@ m_\sigma(a,b)=\sigma((a,b]).
 \leq
 (\psi_d(a)-\psi_d(u))m_\sigma(a,b).
 }
-\tag{6}
+\tag{7}
 \]
 \[
 \cF_{\rm pos}(Q,H,c)=
 \left\{
 (\mu_\nu)_{\nu\in I}\in\mathcal M_+([c,H])^I:
 \begin{array}{l}
-\Phi_d^{\rm f}(\mu_\nu)\leq1\quad(d\in\cD,\ \nu\in I),\\
-\displaystyle\sum_{\nu\in I}
+\Phi_d^{\rm f}(\mu_\nu)\leq1\quad(d\in\cD,\ \nu\in I_d),\\
+\displaystyle\sum_{\nu\in I_d}
 \max\{\Phi_d^{\rm u}(\mu_\nu),0\}\leq1-\xi_d
 \quad(d\in\cD)
 \end{array}
@@ -190,7 +187,7 @@ S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \cQ_A((\mu_\nu)_\nu)
 =\sum_{\nu\in I}S_{\nu,A}^{\,2}
 =\sum_{\nu\in I}\bigl(R_\nu(\Lambda)+T_\nu(\Lambda)\bigr)^2.
-\tag{7}
+\tag{8}
 \]
 \[
 H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
@@ -218,13 +215,13 @@ H_c=\max\left\{5.68,\ 1.09\log\frac1c\right\}.
 \Longrightarrow\quad
 \cQ_A((\mu_\nu)_\nu)\leq1-\kappa(A,c).
 \end{gathered}
-\tag{8}
+\tag{9}
 \]
 \[
 \mathsf Z\!\left(\frac{263}{80}\right)
 \quad\Longrightarrow\quad
 E(X)\ll_\varepsilon X^{183/263+\varepsilon}.
-\tag{9}
+\tag{10}
 \]
 \[
 \frac{23}{33}-\frac{183}{263}=\frac{10}{8679}>0.
