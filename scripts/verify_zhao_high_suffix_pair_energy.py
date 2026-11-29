@@ -198,38 +198,42 @@ def main() -> None:
     )
     energy_upper = ceil_scaled(energy_raw_upper, 10**6)
     assert energy_raw_upper <= energy_upper
-    assert energy_upper == F(194557, 200000)  # 0.972785
+    assert energy_upper == F(214211, 250000)  # 0.856844
     assert energy_upper < 1
 
-    # Valid countable aligned-cap improvement.  Use only uniform caps for
-    # every class in the suffix; do not identify first-zero bins with class
-    # indices.  Note 0023 then permits both budgets to be greedily filled
-    # from the same first position.
+    # Countable aligned-cap improvement.  Both R and T now have valid
+    # uniform per-class caps for every class in the suffix.  Note 0023
+    # permits the two greedy fills to be aligned in the same class order.
     R_BUDGET = R_suffix_upper
     T_BUDGET = T_sum_upper
     R_CAP = R_max_upper
     T_CAP = T_max_upper
 
-    assert R_BUDGET > R_CAP
-    r_remainder = R_BUDGET - R_CAP
-    assert F(0) < r_remainder < R_CAP
+    q_r, r_remainder = divmod(R_BUDGET, R_CAP)
     q_t, t_remainder = divmod(T_BUDGET, T_CAP)
+    assert q_r == 3
     assert q_t == 80
+    assert F(0) <= r_remainder < R_CAP
     assert F(0) <= t_remainder < T_CAP
 
     aligned_energy = (
-        (R_CAP + T_CAP) ** 2
+        q_r * (R_CAP + T_CAP) ** 2
         + (r_remainder + T_CAP) ** 2
-        + (q_t - 2) * T_CAP**2
+        + (q_t - q_r - 1) * T_CAP**2
         + t_remainder**2
     )
-    assert aligned_energy == F(940067815271, 10**12)
+    assert aligned_energy == F(852847460069, 10**12)
     aligned_energy_upper = ceil_scaled(aligned_energy, 10**6)
-    assert aligned_energy_upper == F(940068, 10**6)
+    assert aligned_energy_upper == F(213212, 250000)  # 0.852848
     assert aligned_energy < aligned_energy_upper < 1
 
-    print("uniform-cap aligned greedy R fill =", R_CAP, r_remainder)
+    print("fixed-class uniform R cap: small branch <=", R_small_upper)
+    print("fixed-class uniform R cap: large branch <=", R_large_upper)
+    print("fixed-class uniform R cap <=", R_CAP)
+    print("uniform-cap aligned greedy R fill: full caps =", q_r, "; remainder =", r_remainder)
     print("uniform-cap aligned greedy T fill: full caps =", q_t, "; remainder =", t_remainder)
+    print("aligned suffix energy <=", aligned_energy, "=", float(aligned_energy))
+    print("outward aligned suffix energy <=", aligned_energy_upper, "=", float(aligned_energy_upper))
     print("aligned suffix energy <=", aligned_energy, "=", float(aligned_energy))
     print("outward aligned suffix energy <=", aligned_energy_upper, "=", float(aligned_energy_upper))
 
