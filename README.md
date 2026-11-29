@@ -39,3 +39,4 @@ All mathematical PDFs contain mathematical notation and equations only. Their co
 - [0014 — Fourth-moment square-root transfer (LaTeX)](docs/0014-fourth-moment-square-root-transfer.tex)
 - [0015 — Zhao–Li–Liu transfer obstruction (PDF)](docs/0015-zhao-liu-transfer-obstruction.pdf)
 - [0015 — Zhao–Li–Liu transfer obstruction (LaTeX)](docs/0015-zhao-liu-transfer-obstruction.tex)
+- [0016 — Zhao uniform-modulus aggregation (LaTeX)](docs/0016-zhao-uniform-modulus-aggregation.tex)
