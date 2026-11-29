@@ -5,7 +5,7 @@ Uses the verified unrestricted count mesh to convert global zero counts
 into class-rank lower bounds for the first zero of the high-class suffix.
 For each support threshold v, it replays:
   * fixed-class R bounds with N*=3,4,5,6 and takes the best certified cap;
-  * fixed-class T count rows on the 1.466, 1.55, ..., 5.2 mesh.
+  * fixed-class T count rows with a separately selected scale at each mesh node.
 The support caps are replaced by their suffix maxima, producing
 nonincreasing cap arrays in class-rank order.  The countable aligned-cap
 lemma is then replayed by exact rational greedy filling.
@@ -94,13 +94,39 @@ def fixed_R_support_cap(v: F) -> tuple[F, int, F]:
     return min(candidates, key=lambda x: x[0])
 
 
+def choose_fixed_T_scale(a: F, node: F) -> F:
+    """Coarse scale selection; the chosen scale is replayed exactly."""
+    af, nf = float(a), float(node)
+    best_x = None
+    best_delta_sq = -1.0
+    for numerator in range(60, 401, 5):
+        x = F(numerator, 100)
+        xf = float(x)
+        if x < max(F(3, 5), F(4, 5) * a):
+            continue
+        den = C.g_float(-af / xf)
+        if den <= 0:
+            continue
+        psi = C.g_float((nf - af) / xf) / den
+        xi = (8.0 * (1.0 / 3.0) * xf / 15.0) / den
+        delta = psi - xi
+        if delta * delta > best_delta_sq and delta * delta > float(M.EPSILON):
+            best_delta_sq = delta * delta
+            best_x = x
+    if best_x is None:
+        raise ArithmeticError(f"no fixed-class T detector scale for a={a}, u={node}")
+    return best_x
+
+
 def fixed_T_support_cap(v: F) -> tuple[F, tuple[int, ...]]:
-    rows = tuple(
-        M.detector_row(v, None, F(2), node)
-        for node in MESH
-    )
-    raw = M.t_envelope(rows)
-    return ceil_scaled(raw), rows
+    rows = []
+    for node in MESH:
+        x = choose_fixed_T_scale(v, node)
+        # Exact rational replay of the selected scale.
+        rows.append(M.detector_row(v, None, x, node))
+    rows_tuple = tuple(rows)
+    raw = M.t_envelope(rows_tuple)
+    return ceil_scaled(raw), rows_tuple
 
 
 def greedy_aligned_energy(
