@@ -12,6 +12,7 @@
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\cond}{\operatorname{cond}}
 \newcommand{\e}{\operatorname e}
+\newcommand{\ord}{\operatorname{ord}}
 \begin{document}
 
 \[
@@ -23,34 +24,61 @@
 N\in2\mathbb N,\qquad X/2\leq N\leq X,\\
 0<\epsilon_s<1,\qquad
 0<\theta'<\frac7{25}<\theta<\frac25,\\
-0<\epsilon_P<\theta-\theta',\qquad
-P\in(X^{\theta-\epsilon_P},X^\theta),\\
-\frac12<\beta_i\leq1,\qquad
-\rho_i=\beta_i+i\gamma_i,\qquad
-\delta_i:=1-\beta_i,\qquad
-|\gamma_i|\leq T.
+0<\epsilon_P<
+\min\{\epsilon_{\mathrm{cut}},\,\theta-\theta',\,4/9-\theta\},\\
+P\in(X^{\theta-\epsilon_P},X^\theta),\qquad
+X_1:=X^{1-\epsilon_{\mathrm{cut}}},\qquad
+Q:=X/P.
 \end{gathered}
 \]
 
 \[
+S(\alpha):=
+\sum_{X_1<p\leq X}\log p\,\e(p\alpha).
+\]
+
+\[
+\begin{gathered}
+\mathfrak M:=
+\bigcup_{q\leq P}
+\bigcup_{\substack{a\pmod q\\(a,q)=1}}
+\left[
+\frac aq-\frac1{qQ},\,
+\frac aq+\frac1{qQ}
+\right],\\
+\mathfrak m:=[1/Q,1+1/Q]\setminus\mathfrak M.
+\end{gathered}
+\]
+
+\[
+R_1(N):=\int_{\mathfrak M}S(\alpha)^2\e(-N\alpha)\,d\alpha,
+\qquad
+R_2(N):=\int_{\mathfrak m}S(\alpha)^2\e(-N\alpha)\,d\alpha.
+\]
+
+\[
+\begin{gathered}
+\frac12<\beta\leq1,\qquad
+\rho=\beta+i\gamma,\qquad
+\delta:=1-\beta,\qquad
+|\gamma|\leq T,\\
 \mathcal E(H,P,T,X):=
 \{(1,\chi_0)\}
 \cup
 \left\{
 (\rho,\chi):
 \begin{array}{l}
-\chi\ {\rm primitive},\quad r=\cond(\chi)\leq P,\\
+\chi\ \mathrm{primitive},\quad r=\cond(\chi)\leq P,\\
 L(\rho,\chi)=0,\quad
-1-\dfrac H{\log X}\leq\Re\rho<1,\\
-|\Im\rho|\leq T
+1-\dfrac H{\log X}\leq\beta<1,\quad
+|\gamma|\leq T
 \end{array}
-\right\}.
-\]
-
-\[
-\mathcal R:=\mathcal E\setminus\{(1,\chi_0)\},
-\qquad
-K:=|\mathcal R|\leq Ce^{2H}\leq K(\epsilon_s).
+\right\},\\
+\mathcal R:=\mathcal E\setminus\{(1,\chi_0)\},\qquad
+m_\chi(\rho):=\ord_{s=\rho}L(s,\chi),\\
+K:=\sum_{(\rho,\chi)\in\mathcal R}m_\chi(\rho)
+\leq Ce^{2H}\leq K(\epsilon_s).
+\end{gathered}
 \]
 
 \[
@@ -66,23 +94,25 @@ B(\rho_i,\rho_j):=
 \]
 
 \[
+\begin{gathered}
 B(\rho_i,\rho_j)=
-\int_0^1t^{\rho_i-1}(1-t)^{\rho_j-1}\,dt,
-\qquad
+\int_0^1t^{\rho_i-1}(1-t)^{\rho_j-1}\,dt,\\
 |B(\rho_i,\rho_j)|
-\leq1+O_H((\log X)^{-1}).
+\leq B(\beta_i,\beta_j)
+=1+O_H((\log X)^{-1}).
+\end{gathered}
 \]
 
 \[
 \mathfrak S(N):=
 \prod_{p\mid N}\left(1+\frac1{p-1}\right)
-\prod_{p\nmid N}\left(1-\frac1{(p-1)^2}\right)
-\gg1.
+\prod_{p\nmid N}\left(1-\frac1{(p-1)^2}\right),
+\qquad
+C_*:=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)>0.
 \]
 
 \[
-R_1(N):=
-\int_{\mathfrak M}S(\alpha)^2\e(-N\alpha)\,d\alpha.
+\mathfrak S(N)\geq C_*.
 \]
 
 \[
@@ -90,6 +120,7 @@ R_1(N):=
 R_1(N)=
 \sum_{(\rho_i,\chi_i)\in\mathcal E}
 \sum_{(\rho_j,\chi_j)\in\mathcal E}
+m_{\chi_i}(\rho_i)m_{\chi_j}(\rho_j)
 A(\rho_i)A(\rho_j)
 \mathfrak S(\chi_i,\chi_j;N)
 B(\rho_i,\rho_j)
@@ -103,7 +134,8 @@ N^{\rho_i+\rho_j-1}.
 \]
 
 \[
-\eta:=\frac{\epsilon_s}{4(K+1)^2},
+\eta:=
+\frac{\epsilon_s C_*}{4(K+1)^2},
 \qquad
 C_1:=C(\eta),
 \qquad
@@ -127,6 +159,7 @@ r_j\nmid C_1N
 \[
 \boxed{
 \sum_{\mathrm{generic}\ (i,j)}
+m_i m_j
 |A(\rho_i)A(\rho_j)|
 |\mathfrak S(\chi_i,\chi_j;N)|
 |B(\rho_i,\rho_j)|
@@ -189,6 +222,7 @@ S_0(q;\theta'):=\\
 r_i\mid q,\ r_j\mid q\\
 \cond(\chi_i\overline{\chi_j})<C_0
 }}
+m_{\chi_i}(\rho_i)m_{\chi_j}(\rho_j)
 q^{-(\delta_i+\delta_j)/\theta'}.
 \end{gathered}
 \]
@@ -196,7 +230,7 @@ q^{-(\delta_i+\delta_j)/\theta'}.
 \[
 A:=\frac1{\theta'},\qquad
 \lambda_i:=\delta_i\log q,\qquad
-S_0(q;\theta')=\sum\nolimits' e^{-A(\lambda_i+\lambda_j)}.
+S_0(q;\theta')=\sum\nolimits' m_i m_j e^{-A(\lambda_i+\lambda_j)}.
 \]
 
 \[
@@ -217,12 +251,18 @@ C_3:=C_0^{K-1}.
 \]
 
 \[
+\delta_\chi\gg\frac1{\sqrt{\cond(\chi)}\log^2(3\cond(\chi))},
+\qquad
 \chi\sim\chi_0
 \quad\Longrightarrow\quad
-\cond(\chi)<C_3
+\delta_\chi\gg_{\epsilon_s,H}1.
+\]
+
+\[
+\chi\sim\chi_0
 \quad\Longrightarrow\quad
-1-\Re\rho\gg_{\epsilon_s,H}1
-\quad((\rho,\chi)\in\mathcal R).
+\text{no zero of }L(s,\chi)\text{ belongs to }\mathcal E(H,P,T,X)
+\quad(X\text{ sufficiently large}).
 \]
 
 \[
@@ -231,7 +271,7 @@ C_3:=C_0^{K-1}.
 S_\nu(q):=
 \sum_{\substack{(\rho,\chi)\in\mathcal E\\
 \chi\in\mathcal H_\nu}}
-e^{-\lambda_\rho/\theta'}.
+m_\chi(\rho)e^{-\delta_\rho\log(q)/\theta'}.
 \]
 
 \[
@@ -254,7 +294,7 @@ S_0(q;\theta')\leq1-2\epsilon_s,
 \[
 \mathcal P_{\mathrm{Pintz}}
 \quad\Longleftarrow\quad
-\text{Theorems C--K and the zero-free/Deuring--Heilbronn estimates}.
+\text{Pintz, Theorems C--K, Section 9 numerical bounds, and the cited zero-free estimates}.
 \]
 
 \[
@@ -274,6 +314,7 @@ q^{-\Delta_{ij}/\theta'}.
 \[
 \boxed{
 \sum_{\mathrm{exceptional}\ (i,j)}
+m_i m_j
 |A(\rho_i)A(\rho_j)|
 |\mathfrak S(\chi_i,\chi_j;N)|
 |B(\rho_i,\rho_j)|
