@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cZ}{\mathcal Z}
+\begin{document}
+
+\section*{High-suffix pair-energy certificate at \(A=263/80\)}
+
+This note combines an unrestricted detector bound for the aggregate
+\(R\)-mass with the shifted \(T\)-budget of Note 0025. The conclusion
+concerns only the classes \(\nu\geq5\); the first four classes still
+require separate estimates.
+
+Put
+\[
+A=\frac{263}{80},\quad
+L=\frac{733}{500},\quad
+u=\frac{36}{25},\quad
+a=\frac{857}{1000},\quad
+x=\frac{781}{1000}.
+\]
+By Zhao's zero-location lemma, every zero in every class \(\nu\geq5\)
+has defect \(\lambda_{\nu,j}\geq a\). For a finite suffix union
+\[
+\cK_{5,N}=\bigcup_{\nu=5}^{N}\cK_\nu,
+\]
+the unrestricted form of Zhao's Lemma 3.3 applies. We use its detector
+with lower support parameter \(a\), cutoff \(u\), and scale \(x\).
+The hypotheses are
+\[
+x\geq\frac{4a}{5},\qquad x\geq\frac35,\qquad \frac2x<A.
+\]
+Write
+\[
+G(s)=\int_0^2\frac{(2-t)^3(4+6t+t^2)}{30}e^{-st}\,dt,
+\]
+\[
+\psi(v)=\frac{G((v-a)/x)}{G(-a/x)},\qquad
+\xi=\frac{8x}{45G(-a/x)},\qquad
+\Delta=\psi(u)-\xi,
+\]
+and
+\[
+D=\sum_{\substack{\rho\in\cZ(\cK_{5,N},H)\\\lambda_\rho\leq u}}
+       \bigl(\psi(\lambda_\rho)-\psi(u)\bigr).
+\]
+The exact-rational verifier proves
+\[
+\Delta>0,\qquad
+\Delta^2-\xi-\frac1{10^8}>0.
+\]
+Thus Zhao's unrestricted detector inequality gives
+\[
+(\Delta^2-\xi-\varepsilon)N(u)+2\Delta D\leq1-\xi,
+\qquad \varepsilon=\frac1{10^8},
+\]
+and hence
+\[
+D\leq\frac{1-\xi}{2\Delta}.
+\]
+
+The kernel comparison used in Zhao's \(R\)-estimate remains valid with
+exponent \(A\): since \(2/x<A\), the function
+\[
+v\longmapsto
+\frac{e^{-Av}-e^{-Au}}{\psi(v)-\psi(u)}
+\]
+is nonincreasing on \([a,u)\). Therefore
+\[
+\sum_{\nu=5}^{N}R_\nu(u)
+\leq
+\frac{e^{-Aa}-e^{-Au}}{\psi(a)-\psi(u)}D.
+\]
+The exact-rational outward enclosures in
+\texttt{scripts/verify\_zhao\_high\_suffix\_pair\_energy.py}
+give
+\[
+\boxed{\sum_{\nu\geq5}R_\nu(u)\leq0.534902.}
+\tag{1}
+\]
+Here the infinite suffix is obtained by applying the estimate to each
+finite union and taking the monotone limit.
+
+\section*{Transfer of the \(T\)-bounds to the lower cutoff}
+
+For every \(\lambda\geq0\),
+\[
+e^{-A\max\{\lambda,u\}}
+\leq e^{A(L-u)}e^{-A\max\{\lambda,L\}}.
+\]
+The same factor therefore transfers both the individual and aggregate
+\(T\)-bounds from \(L\) to \(u\). Since
+\[
+L-u=\frac{13}{500},
+\qquad
+e^{A(L-u)}\leq1.089235,
+\]
+Note 0025 and the high-class certificate imply
+\[
+\boxed{\max_{\nu\geq5}T_\nu(u)\leq0.093267,}
+\qquad
+\boxed{\sum_{\nu\geq5}T_\nu(u)\leq7.488182.}
+\tag{2}
+\]
+Also, decreasing the cutoff cannot increase the \(R\)-mass:
+\[
+R_\nu(u)\leq R_\nu(L)\leq0.361836
+\qquad(\nu\geq5).
+\tag{3}
+\]
+
+\section*{The high-suffix energy}
+
+Using (1)--(3), with all masses nonnegative,
+\[
+\begin{aligned}
+\sum_{\nu\geq5}(R_\nu(u)+T_\nu(u))^2
+&\leq
+\left(\max_{\nu\geq5}R_\nu(u)\right)
+       \sum_{\nu\geq5}R_\nu(u)\\
+&\quad+
+\left(\max_{\nu\geq5}T_\nu(u)\right)
+       \left(2\sum_{\nu\geq5}R_\nu(u)
+                    +\sum_{\nu\geq5}T_\nu(u)\right)\\
+&\leq
+0.361836\cdot0.534902\\
+&\quad+
+0.093267\,(2\cdot0.534902+7.488182)\\
+&\leq\frac{39669}{40000}
+=0.991725<1.
+\end{aligned}
+\]
+Thus
+\[
+\boxed{
+\sum_{\nu\geq5}
+\left(\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho}\right)^2
+\leq0.991725.
+}
+\tag{4}
+\]
+Every displayed decimal in (1)--(4) is an outward-rounded rational
+upper bound, replayed by the exact-arithmetic verifier.
+
+\medskip
+\textbf{Logical boundary.}
+This closes the pair-energy contribution of the high-class suffix
+\(\nu\geq5\), subject to Zhao's imported zero-location and detector
+lemmas and the verified classwise high-class caps. It does not bound
+the contribution of the first four classes together with their
+cross-interactions with the suffix. Consequently it does not yet
+establish the full packet-energy inequality of Note 0020, nor the
+claimed exceptional-set exponent.
+
+\end{document}
