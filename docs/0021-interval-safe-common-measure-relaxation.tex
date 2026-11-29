@@ -10,9 +10,27 @@
 \newcommand{\cD}{\mathfrak D}
 \newcommand{\cP}{\mathcal P}
 \newcommand{\cQ}{\mathcal Q}
-\newcommand{\cK}{\mathcal K}
-\newcommand{\cF}{\mathfrak F}
 \begin{document}
+\[
+A>0,\qquad \varepsilon_z>0,\qquad
+g(t)=\frac{(2-t)^3(4+6t+t^2)}{30}\mathbf1_{[0,2]}(t),
+\qquad \phi=\frac13.
+\]
+\[
+G(s)=\int_0^2g(t)e^{-st}\,dt,\qquad
+\psi_d(v)=\frac{G((v-\lambda_0)/x)}{G(-\lambda_0/x)},
+\]
+\[
+\xi_d=\frac{8\phi x}{15G(-\lambda_0/x)},
+\qquad
+\Delta_d(u)=\psi_d(u)-\xi_d,
+\qquad
+d=(x,\lambda_0,u).
+\]
+\[
+\cD=\{(x,\lambda_0,u):
+x>0,\quad0\leq\lambda_0<u\leq H,\quad\Delta_d(u)>0\}.
+\]
 \[
 c=t_0<t_1<\cdots<t_m=H,
 \qquad
