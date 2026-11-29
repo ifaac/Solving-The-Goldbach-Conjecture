@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\operatorname e}
+\newcommand{\lcm}{\operatorname{lcm}}
+\begin{document}
+
+\[
+\boxed{\mathcal T_R(\chi_1,\chi_2;N)}
+\]
+
+\[
+\begin{gathered}
+\chi_i\ \text{primitive}\pmod{r_i},\qquad
+q_0:=\lcm(r_1,r_2),\qquad
+q_0\mid q,\\
+\chi_0^{(q)}(n):=
+\begin{cases}
+1,&(n,q)=1,\\
+0,&(n,q)>1,
+\end{cases}\\
+c_{\chi,q}(N):=
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\chi(a)\e(aN/q),\qquad
+\tau_q(\chi):=
+\sum_{a=1}^{q}\chi(a)\e(a/q).
+\end{gathered}
+\]
+
+\[
+b(q):=
+\frac{
+c_{\chi_1\chi_2\chi_0^{(q)},q}(-N)\,
+\tau_q(\overline{\chi_1}\chi_0^{(q)})\,
+\tau_q(\overline{\chi_2}\chi_0^{(q)})
+}{
+\varphi(q)^2
+}.
+\]
+
+\[
+\mathfrak S(\chi_1,\chi_2;N):=
+\sum_{\substack{q\geq1\\q_0\mid q}}b(q),
+\qquad
+\mathfrak S_R(\chi_1,\chi_2;N):=
+\sum_{\substack{q\leq R\\q_0\mid q}}b(q),
+\qquad
+\mathcal T_R:=\mathfrak S-\mathfrak S_R.
+\]
+
+\[
+t=hk,\qquad
+h:=\prod_{\substack{p\mid t\\p\mid N}}p,\qquad
+k:=\prod_{\substack{p\mid t\\p\nmid N}}p.
+\]
+
+\[
+b(q_0t)\neq0
+\quad\Longrightarrow\quad
+(t,q_0)=1,\qquad \mu^2(t)=1.
+\]
+
+\[
+\boxed{
+b(q_0t)=
+b(q_0)\frac{\mu(k)}{\varphi(k)^2\varphi(h)}
+\qquad
+\bigl(b(q_0t)\neq0\bigr).
+}
+\]
+
+\[
+w_{N,q_0}(t):=
+\frac{\mu^2(t)\mathbf 1_{(t,q_0)=1}}
+{\varphi(h(t))\varphi(k(t))^2}.
+\]
+
+\[
+|b(q_0t)|=|b(q_0)|w_{N,q_0}(t).
+\]
+
+\[
+W_{N,q_0}(z):=
+\sum_{t\geq1}w_{N,q_0}(t)t^z
+=
+\prod_{\substack{p\nmid q_0\\p\mid N}}
+\left(1+\frac{p^z}{p-1}\right)
+\prod_{\substack{p\nmid q_0\\p\nmid N}}
+\left(1+\frac{p^z}{(p-1)^2}\right),
+\qquad \Re z<1.
+\]
+
+\[
+W_{N,q_0}(0)
+\leq
+\prod_{p\mid N}\left(1+\frac1{p-1}\right)
+\prod_{p>2}\left(1+\frac1{(p-1)^2}\right)
+\ll\frac{N}{\varphi(N)}.
+\]
+
+\[
+\left.
+\frac{d^j}{dz^j}\log W_{N,q_0}(z)
+\right|_{z=0}
+\ll_j
+1+\sum_{p\mid N}\frac{(\log p)^j}{p-1}
+\ll_j
+\bigl(1+\log\log(3N)\bigr)^j.
+\]
+
+\[
+\boxed{
+W_{N,q_0}^{(j)}(0)
+\ll_j
+\frac{N}{\varphi(N)}
+\bigl(1+\log\log(3N)\bigr)^j.
+}
+\]
+
+\[
+\sum_{t>Y}w_{N,q_0}(t)
+\leq
+\frac{W_{N,q_0}^{(j)}(0)}{(\log Y)^j},
+\qquad Y>1.
+\]
+
+\[
+\boxed{
+|\mathcal T_R(\chi_1,\chi_2;N)|
+\ll_j
+|b(q_0)|\frac{N}{\varphi(N)}
+\left(
+\frac{1+\log\log(3N)}
+{\log(R/q_0)}
+\right)^j,
+\qquad R>q_0.
+}
+\]
+
+\[
+\sum_{t\geq1}|b(q_0t)|
+\ll
+|\mathfrak S(\chi_1,\chi_2;N)|
+\leq \mathfrak S(N).
+\]
+
+\[
+\boxed{
+|\mathcal T_R(\chi_1,\chi_2;N)|
+\ll_j
+\mathfrak S(N)\frac{N}{\varphi(N)}
+\left(
+\frac{1+\log\log(3N)}
+{\log(R/q_0)}
+\right)^j.
+}
+\]
+
+\[
+q_0\leq R^{1-\delta},\qquad
+R=N^\vartheta,\qquad
+0<\delta<1,\quad \vartheta>0
+\]
+
+\[
+\boxed{
+|\mathcal T_R(\chi_1,\chi_2;N)|
+\ll_{j,\delta,\vartheta}
+\mathfrak S(N)\frac{N}{\varphi(N)}
+\left(
+\frac{1+\log\log(3N)}{\log N}
+\right)^j.
+}
+\]
+
+\[
+q_0>R^{1-\delta}
+\quad\Longrightarrow\quad
+\log(R/q_0)<\delta\log R.
+\]
+
+\[
+\mathfrak S_R(\chi_1,\chi_2;N)
+=
+\mathfrak S(\chi_1,\chi_2;N)
+-
+\mathcal T_R(\chi_1,\chi_2;N).
+\]
+
+\[
+\begin{gathered}
+\left|\mathfrak S(\chi_1,\chi_2;N)\right|
+\leq \mathfrak S(N),\\
+\left|\mathfrak S(\chi_1,\chi_2;N)\right|
+\leq\varepsilon
+\quad\text{unless}\\
+r_1\mid C(\varepsilon)N,\qquad
+r_2\mid C(\varepsilon)N,\qquad
+\operatorname{cond}(\chi_1\overline{\chi_2})<\varepsilon^{-3}.
+\end{gathered}
+\]
+
+\end{document}
