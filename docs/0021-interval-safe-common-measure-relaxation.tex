@@ -181,9 +181,13 @@ m_{\nu,b_\nu}\geq1,&\\
 \]
 \[
 U_{\mathbf b}:=
-\max_{(m_{\nu j})\in\cP_{\mathbf b}}
+\begin{cases}
+\displaystyle\max_{(m_{\nu j})\in\cP_{\mathbf b}}
 \sum_{\nu=1}^n
-\left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2.
+\left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2,
+&\cP_{\mathbf b}\neq\varnothing,\\[6pt]
+0,&\cP_{\mathbf b}=\varnothing.
+\end{cases}
 \tag{6}
 \]
 \[
@@ -197,13 +201,5 @@ U_{\mathbf b},
 }
 \tag{7}
 \]
-\[
-\underline h^{\rm f}_{d,k,j}\leq h^{\rm f}_{d,k}(t_j),
-\qquad
-\underline h^{\rm u}_{d,k,j}\leq h^{\rm u}_{d,k}(t_j),
-\qquad
-\overline w_j\geq e^{-At_{j-1}},
-\qquad
-r_d\geq1-\xi_d.
-\]
+
 \end{document}
