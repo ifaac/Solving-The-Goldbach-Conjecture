@@ -505,6 +505,18 @@ b_A=2.22-(A_0-A)=\frac{2609}{1200},
 \right\}.
 \]
 \[
+x_\ell=2\quad(0\leq\ell\leq L),
+\qquad
+\varepsilon_z=\frac1{10^8},
+\]
+\[
+(w_0,\ldots,w_L)=
+\left(
+\frac{733}{500},\frac{31}{20},\frac{33}{20},\frac95,
+2,\frac{23}{10},\frac{13}{5},3,\frac72,4,\frac92,\frac{26}{5}
+\right).
+\]
+\[
 \lambda_{i,1}\in[a,b]\subseteq[0.857,\Lambda]
 \quad\Longrightarrow\quad
 \lambda_\rho\geq a\quad(\rho\in\cZ_i),
@@ -548,6 +560,12 @@ D_{-,\ell}\geq0,
 \qquad
 0<\varepsilon_z<\Delta_{-,\ell}^{\,2}.
 \]
+For the rational certificate below, the lower bounds
+\(\Delta_{-,\ell}\) and \(D_{-,\ell}\) are computed by outward rational
+Taylor enclosures of the defining \(G\)-integrals. The resulting integer
+rows are recorded, interval by interval, in
+\texttt{certificates/zhao_high_class_caps.json}; they are replayed by
+\texttt{scripts/verify_zhao_high_class_caps.py}.
 \[
 \boxed{
 (B_\ell+1)(\Delta_{-,\ell}^{\,2}-\varepsilon_z)
@@ -656,11 +674,11 @@ c_A(\Lambda;a,b):=
 \widetilde B_0\leq\cdots\leq\widetilde B_L.
 \]
 \[
-x_\ell^\infty>\max\left\{\frac2A,\frac{4\Lambda}{5}\right\},
+x_\ell^\infty=2>\max\left\{\frac2A,\frac{4\Lambda}{5}\right\},
 \qquad
 0<\Delta_{-,\ell}^\infty\leq\Delta_\ell^\infty,
 \qquad
-0<\varepsilon_z<(\Delta_{-,\ell}^\infty)^2.
+\varepsilon_z=\frac1{10^8}<(\Delta_{-,\ell}^\infty)^2.
 \]
 \[
 (B_\ell^\infty+1)
@@ -694,11 +712,17 @@ r_A(\Lambda;a,b):=
 R_i(\Lambda)\leq r_A(\Lambda;a,b).
 \]
 \[
-a_\infty:=
-\max_{[a,b]\in\mathcal P}r_A(\Lambda;a,b),
+a_\infty:=\frac{361836}{10^6},
 \qquad
-b_\infty:=C_A(\Lambda).
+b_\infty:=\frac{85626}{10^6}.
 \]
+\[
+\max_{[a,b]\in\mathcal P}r_A(\Lambda;a,b)\leq a_\infty,
+\qquad
+C_A(\Lambda)\leq b_\infty.
+\]
+These two rational upper bounds follow from the exact row replay in
+\texttt{certificates/zhao_high_class_caps.json}.
 \[
 i\geq5
 \quad\Longrightarrow\quad
