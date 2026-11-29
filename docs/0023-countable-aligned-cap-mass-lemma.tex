@@ -71,8 +71,12 @@ g_i^T=
 \tag{2}
 \]
 \[
-s_i=r_i+t_i,
-\qquad
+s_i=r_i+t_i,\qquad
+\sum_{i\geq1}s_i\leq U_R+U_T<\infty.
+\]
+Let \(s^\downarrow\) denote the nonincreasing rearrangement of the sequence
+\((s_i)_{i\geq1}\). Thus
+\[
 s_1^\downarrow\geq s_2^\downarrow\geq\cdots\geq0.
 \]
 \[
@@ -190,6 +194,15 @@ q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
 \end{aligned}}
 \tag{8}
 \]
+\[
+\sum_{i\geq1}(r_i+t_i)^2
+=\sum_{i\geq1}(s_i^\downarrow)^2
+\leq\sum_{i\geq1}(g_i^R+g_i^T)^2.
+\]
+The last inequality is the standard convex-function consequence of weak
+submajorization, applied to the increasing convex function \(t\mapsto t^2\);
+the countable statement follows by monotone convergence from finite
+truncations.
 \[
 a_i,b_i,a_\infty,b_\infty,U_R,U_T\in\mathbb Q_{\geq0}
 \quad\Longrightarrow\quad
