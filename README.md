@@ -38,6 +38,7 @@
 - [0024 — Zhao zero-location case tree (LaTeX)](docs/0024-zhao-zero-location-case-tree.tex) — records the source's first-zero count cutoffs and justifies taking the first four ordered character classes as the exceptional prefix.
 - [0025 — Shifted high-suffix T budget (PDF)](docs/0025-high-suffix-shifted-T-budget.pdf)
 - [0025 — Shifted high-suffix T budget (LaTeX)](docs/0025-high-suffix-shifted-T-budget.tex) — applies Zhao’s unrestricted weighted-density estimate to classes 5 and later using their imported first-zero lower bound 0.857; in the branch λ₁,₁ ≥ 0.702 it certifies a T-only square contribution below 0.620, but does not close the full R+T packet-energy inequality.
+- [0026 — High-suffix pair energy (PDF)](docs/0026-high-suffix-pair-energy.pdf)
 - [0026 — High-suffix pair energy (LaTeX)](docs/0026-high-suffix-pair-energy.tex) — combines an unrestricted detector R-budget, shifted T caps and the countable common-order aligned-cap lemma to certify the contribution of classes 5 and later below 0.853217; the first four classes remain open.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
