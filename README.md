@@ -32,7 +32,7 @@
 - [0018 — Zhao packet-to-density test (LaTeX)](docs/0018-zhao-packet-to-density-test.tex)
 - [0019 — Zhao packet and aligned-majorization improvement (LaTeX)](docs/0019-zhao-packet-aligned-majorization.tex)
 - [0020 — Position-preserving zero-measure packet model (LaTeX)](docs/0020-position-preserving-packet-model.tex) — applies Zhao’s fixed-class estimate and unrestricted union estimate only to classes whose first zero is at least the detector’s lower parameter. Zhao explicitly allows the unrestricted underlying character set to be a union of classes; the union constraints are exactly equivalent to a positive-part budget.
-- [0021 — Interval-safe common-measure relaxation (LaTeX)](docs/0021-interval-safe-common-measure-relaxation.tex) — uses the first-zero bin ordering to select only detector-active classes, encodes all their unrestricted union cuts with positive-part auxiliary variables, and reduces each compact rational branch to exact vertex enumeration.
+- [0021 — Interval-safe common-measure relaxation (LaTeX)](docs/0021-interval-safe-common-measure-relaxation.tex) — uses the first-zero bin ordering to certify a safe active suffix for each detector, encodes all unrestricted union cuts on that suffix with positive-part auxiliary variables, and reduces each compact rational branch to exact vertex enumeration.
 
 
 ## Primary references
