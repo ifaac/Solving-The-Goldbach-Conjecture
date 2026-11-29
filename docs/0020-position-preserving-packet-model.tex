@@ -126,23 +126,39 @@ S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \tag{5}
 \]
 \[
-\boxed{
-\text{Position-preserving feasible set: (1)--(4) on the same measures }
-\{\mu_\nu\}_{\nu\in I}.
-}
+\[
+\mathfrak F_{\rm pos}
+=\left\{(\mu_\nu)_{\nu\in I}\geq0:
+\text{\rm (1)--(4) hold for every admissible }d
+\right\}.
 \]
 \[
-\boxed{
-\text{Projected cap-and-mass relaxation: retain only bounds on }
-R_\nu,\ T_\nu,\ \sum_\nu R_\nu,\ \sum_\nu T_\nu.
-}
+\Pi_\Lambda((\mu_\nu)_\nu)
+=\left((R_\nu(\Lambda),T_\nu(\Lambda))_\nu,
+\sum_\nu R_\nu(\Lambda),\sum_\nu T_\nu(\Lambda)\right).
 \]
 \[
-\boxed{
-\mathsf Z\!\left(\frac{263}{80}\right)
+\Pi_\Lambda(\mathfrak F_{\rm pos})
+\subseteq\mathfrak F_{\rm cap/mass}.
+\]
+\[
+\begin{gathered}
+\forall c>0\ \exists\kappa(A,c)>0\
+\forall H\geq H_c\ \forall C\geq1\
+\exists Q_0(A,c,H,C),\\
+Q\geq Q_0,\quad
+\min_{\rho\in\cZ_\nu}\lambda_\rho\geq c,\quad
+\max_{\chi,\chi'\in\cK_\nu}
+\operatorname{cond}((\chi\overline{\chi'})^*)\leq C
+\\
+\Longrightarrow\quad
+\mathcal Q_A\leq1-\kappa(A,c).
+\end{gathered}
+\]
+\[
+A=\frac{263}{80}
 \quad\Longrightarrow\quad
 E(X)\ll_\varepsilon X^{183/263+\varepsilon}.
-}
 \]
 \[
 \frac{23}{33}-\frac{183}{263}=\frac{10}{8679}>0.
