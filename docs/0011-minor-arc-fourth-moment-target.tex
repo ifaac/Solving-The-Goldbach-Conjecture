@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\operatorname e}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\M}{\mathfrak M}
+\begin{document}
+\[
+\boxed{\mathcal Q_{4}^{\mathrm{minor}}}
+\]
+\[
+X\geq X_0,\qquad R=X^{\vartheta},\qquad
+0<\vartheta<\frac12,\qquad
+\phi\in C_c^\infty((1/5,4/5)),\qquad \phi\geq0.
+\]
+\[
+S_X(\alpha):=\sum_{n\geq1}\Lambda(n)\phi(n/X)\e(n\alpha).
+\]
+\[
+\M_X(R):=\bigcup_{q\leq R}\bigcup_{(a,q)=1}
+\left\{\alpha\in\T:
+\left\|\alpha-\frac aq\right\|\leq\frac{R}{qX}\right\},
+\qquad \m_X(R):=\T\setminus\M_X(R).
+\]
+\[
+\sup_{\alpha\in\m_X(R)}|S_X(\alpha)|
+\ll_\phi (XR^{-1/2}+X^{4/5})(\log X)^4.
+\tag{1}
+\]
+\[
+\int_0^1|S_X(\alpha)|^2\,d\alpha
+=\sum_{n\geq1}\Lambda(n)^2\phi(n/X)^2
+\ll_\phi X\log X.
+\tag{2}
+\]
+\[
+\begin{aligned}
+\int_{\m_X(R)}|S_X(\alpha)|^4\,d\alpha
+&\leq
+\left(\sup_{\alpha\in\m_X(R)}|S_X(\alpha)|^2\right)
+\int_0^1|S_X(\alpha)|^2\,d\alpha\\
+&\ll_\phi
+\left(\frac{X^3}{R}+X^{13/5}\right)(\log X)^9.
+\end{aligned}
+\tag{3}
+\]
+\[
+E_{\m}(N):=\int_{\m_X(R)}S_X(\alpha)^2\e(-N\alpha)\,d\alpha.
+\]
+\[
+\sum_{N\in\Z}|E_{\m}(N)|^2
+=\int_{\m_X(R)}|S_X(\alpha)|^4\,d\alpha.
+\tag{4}
+\]
+\[
+\#\left\{N\in[X/2,X]\cap\Z:|E_{\m}(N)|\geq cX\right\}
+\ll_{\phi,c}
+\left(\frac XR+X^{3/5}\right)(\log X)^9,
+\qquad c>0.
+\tag{5}
+\]
+\[
+R=X^{\vartheta}
+\Longrightarrow
+\#\left\{N\in[X/2,X]\cap\Z:|E_{\m}(N)|\geq cX\right\}
+\ll_{\phi,c}
+\left(X^{1-\vartheta}+X^{3/5}\right)(\log X)^9.
+\tag{6}
+\]
+\[
+\vartheta>\frac25
+\Longrightarrow X^{3/5}\geq X^{1-\vartheta}.
+\tag{7}
+\]
+\[
+\eta=R^{-1/(4m)},\qquad
+\eta^{4m}=R^{-1},\qquad
+0<\vartheta<\frac{4m}{8m+1}
+\Longrightarrow \eta^{4m}+R^{-1}=2R^{-1}.
+\tag{8}
+\]
+\[
+\boxed{
+\int_{\m_X(R)}|S_X(\alpha)|^4\,d\alpha
+\ll X^{3-\sigma}(\log X)^C,
+\qquad \sigma>\frac25.
+}
+\tag{9}
+\]
+\[
+\boxed{
+\#\left\{N\in[X/2,X]\cap\Z:|E_{\m}(N)|\geq cX\right\}
+\ll_c X^{1-\sigma}(\log X)^C.
+}
+\tag{10}
+\]
+\[
+\boxed{\mathcal Q_{4}^{\mathrm{minor}}:\quad\sigma>\frac25.}
+\]
+\[
+\int_{\m_X(R)}|S_X(\alpha)|^4\,d\alpha
+\not\ll X^{3-\sigma}(\log X)^C
+\quad\text{for any }\sigma>\frac25
+\quad\text{by (1)--(3) alone.}
+\]
+\end{document}
