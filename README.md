@@ -32,7 +32,7 @@
 - [0018 — Zhao packet-to-density test (LaTeX)](docs/0018-zhao-packet-to-density-test.tex)
 - [0019 — Zhao packet and aligned-majorization improvement (LaTeX)](docs/0019-zhao-packet-aligned-majorization.tex)
 - [0020 — Position-preserving zero-measure packet model (LaTeX)](docs/0020-position-preserving-packet-model.tex)
-- [0021 — Interval-safe common-measure relaxation (LaTeX)](docs/0021-interval-safe-common-measure-relaxation.tex) — retains the unrestricted detector constraint for every subcollection of packet classes, compresses the subset constraints into positive-part budgets with auxiliary variables, and reduces each compact rational branch to a finite exact rational vertex enumeration.
+- [0021 — Interval-safe common-measure relaxation (LaTeX)](docs/0021-interval-safe-common-measure-relaxation.tex) — combines the fixed-class detector inequalities with the single unrestricted inequality for the full selected zero family, then derives a finite rational outer relaxation and an exact vertex-enumeration target.
 
 
 ## Primary references
