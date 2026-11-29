@@ -10,6 +10,7 @@
 \setlength{\parskip}{7pt}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\e}{\operatorname e}
 \begin{document}
@@ -23,8 +24,7 @@ m\geq2,\qquad
 x_j:=\frac94+\frac{7(j-1)}{4(m-1)},\qquad
 a_j:=\sqrt{x_j},
 \qquad 1\leq j\leq m,\\[1mm]
-\frac94=x_1<x_2<\cdots<x_m=4,
-\qquad
+\frac94=x_1<x_2<\cdots<x_m=4,\qquad
 \frac32=a_1<a_2<\cdots<a_m=2.
 \end{gathered}
 \]
@@ -86,9 +86,9 @@ G_{2m}(t):=\sum_{j=1}^{m}\lambda_j\psi_{a_j}(t)
 G_{2m}\in C_c^\infty(\R),\qquad
 G_{2m}(-t)=G_{2m}(t),\qquad
 \supp G_{2m}\subseteq[-7/4,7/4]\subseteq[-2,2],\\[2mm]
-\int_{\R}G_{2m}(t)\,dt=1,\\[2mm]
+\int_{\R}G_{2m}(t)\,dt=1,\\
 \int_{\R}t^{2r}G_{2m}(t)\,dt=0,
-\qquad 1\leq r\leq m-1,\\[2mm]
+\qquad 1\leq r\leq m-1,\\
 \int_{\R}t^{2m}G_{2m}(t)\,dt
 =(-1)^{m+1}\mu_{2m}\prod_{j=1}^{m}x_j.
 \end{gathered}
@@ -126,36 +126,40 @@ G_{2m}(t)=c\sum_{j=1}^{m}\frac{\lambda_j}{a_j}>0
 \[
 \int_{\R}t^2G_{2m}(t)\,dt=0,\qquad
 \int_{\R}G_{2m}(t)\,dt=1
-\qquad(m\geq2),
-\]
-\[
-G_{2m}\not\geq0,\qquad G_{2m}\not\leq0.
+\qquad(m\geq2).
 \]
 
 \[
-\widehat G_{2m}(\xi):=
-\int_{\R}G_{2m}(t)e^{-2\pi i t\xi}\,dt.
+G_{2m}\not\equiv0,\qquad
+\int_{\R}t^2G_{2m}(t)\,dt=0
+\quad\Longrightarrow\quad
+G_{2m}\text{ changes sign}.
 \]
 
 \[
-\boxed{
-\widehat G_{2m}(\xi)
-=
-1-
-\frac{(2\pi)^{2m}\mu_{2m}\prod_{j=1}^{m}x_j}{(2m)!}\,
-\xi^{2m}
-+O_m(|\xi|^{2m+2}).
-}
+\e(x):=e^{2\pi ix},\qquad
+c_q(n):=
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\e\!\left(\frac{an}{q}\right).
 \]
 
 \[
-\widehat G_{2m}(\xi)=1+O_m(|\xi|^{2m}),
-\qquad
-\widehat G_{2m}(\xi)\ll_{A,m}(1+|\xi|)^{-A}.
+T_q:=\frac{\eta Nq}{R},\qquad
+0<\eta\leq1,\qquad
+R\geq1,\qquad
+10R^2\leq\eta N.
 \]
 
 \[
 G_{2m,T}(x):=\frac1T G_{2m}(x/T),\qquad T\geq1.
+\]
+
+\[
+b_{R,m}(n):=
+\sum_{q\leq R}c_q(n)G_{2m,T_q}(n),
+\qquad
+\widehat b_{R,m}(\alpha):=
+\sum_{n\in\Z}b_{R,m}(n)\e(-\alpha n).
 \]
 
 \[
@@ -166,24 +170,83 @@ G_{2m,T}(x):=\frac1T G_{2m}(x/T),\qquad T\geq1.
 \]
 
 \[
+\widehat b_{R,m}(\alpha)
+=
+\sum_{q\leq R}
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\mathcal P_{m,T_q}\!\left(\alpha-\frac aq\right).
+\]
+
+\[
+\mathcal M(R):=
+\bigcup_{q\leq R}
+\bigcup_{\substack{a\pmod q\\(a,q)=1}}
+\left\{
+\alpha\in\T:
+\left\|\alpha-\frac aq\right\|
+\leq\frac{R}{qN}
+\right\},
+\qquad
+\mathfrak m(R):=\T\setminus\mathcal M(R).
+\]
+
+\[
+\begin{gathered}
+\mathcal P_{m,T}(\beta)
+=
+\widehat G_{2m}\bigl(T\|\beta\|\bigr)
++O_{A,m}(T^{-A}),\\
 \mathcal P_{m,T}(\beta)
 =
 1+O_m\!\left((T\|\beta\|)^{2m}\right)
 +O_{A,m}(T^{-A}),
-\qquad T\|\beta\|\leq1.
+\qquad T\|\beta\|\leq1,\\
+|\mathcal P_{m,T}(\beta)|
+\ll_{A,m}(1+T\|\beta\|)^{-A}+T^{-A}.
+\end{gathered}
 \]
 
 \[
+\begin{gathered}
+\alpha=\frac{a_0}{q_0}+\beta\in\mathcal M(R),\qquad
+|\beta|\leq\frac{R}{q_0N},\\
+T_{q_0}|\beta|\leq\eta,\\
+(q,a)\neq(q_0,a_0),\quad q,q_0\leq R
+\quad\Longrightarrow\quad
+\left\|\alpha-\frac aq\right\|
+\geq\frac{1}{2qq_0},\\
+T_q\left\|\alpha-\frac aq\right\|
+\geq\frac{\eta N}{2R^2}.
+\end{gathered}
+\]
+
+\[
+\boxed{
 \widehat b_{R,m}(\alpha)
 =
 1+O_m(\eta^{2m})
 +O_{A,m}\!\left(
 R^2\left(\frac{\eta N}{R^2}\right)^{-A}
 \right),
-\qquad \alpha\in\mathfrak M(R).
+\qquad \alpha\in\mathcal M(R).
+}
 \]
 
 \[
+\begin{gathered}
+\alpha\in\mathfrak m(R),\qquad
+\frac{a_0}{q_0}\text{ nearest to }\alpha,\\
+T_{q_0}\left\|\alpha-\frac{a_0}{q_0}\right\|>\eta,\\
+(q,a)\neq(q_0,a_0)
+\quad\Longrightarrow\quad
+\left\|\alpha-\frac aq\right\|\geq\frac1{2qq_0},\\
+T_q\left\|\alpha-\frac aq\right\|
+\geq\frac{\eta N}{2R^2}.
+\end{gathered}
+\]
+
+\[
+\boxed{
 \widehat b_{R,m}(\alpha)
 =
 O_m(1)
@@ -191,16 +254,15 @@ O_m(1)
 R^2\left(\frac{\eta N}{R^2}\right)^{-A}
 \right),
 \qquad \alpha\in\mathfrak m(R).
+}
 \]
 
 \[
 \eta=R^{-1/(4m)},\qquad
 10R^{2+1/(4m)}\leq N,\qquad
 R=N^\vartheta,\qquad
-0<\vartheta<\frac{4m}{8m+1}.
-\]
-
-\[
+0<\vartheta<\frac{4m}{8m+1},
+\qquad
 \lim_{m\to\infty}\frac{4m}{8m+1}=\frac12.
 \]
 
