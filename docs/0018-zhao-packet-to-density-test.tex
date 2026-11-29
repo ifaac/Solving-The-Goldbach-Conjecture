@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\[
+\lambda(\rho):=(1-\Re\rho)\log q,\qquad
+\cZ_q(h,H):=
+\{\rho:\ L(\rho,\chi)=0\text{ for some }\chi\bmod q,\ 
+c_0\leq\lambda(\rho)\leq h\log q,\ |\Im\rho|\leq H\}.
+\]
+\[
+\mathcal K_\chi:=\{\chi\},\qquad
+\cZ_\chi:=\{\rho:\ L(\rho,\chi)=0,\ c_0\leq\lambda(\rho)\leq H,\ |\Im\rho|\leq H\}.
+\]
+\[
+\operatorname{cond}(\chi\overline\chi)=1\leq c_0^{-1}
+\qquad(0<c_0\leq1).
+\]
+\[
+\sum_{\chi\bmod q}
+\left(
+\sum_{\substack{\rho:\ L(\rho,\chi)=0\\
+c_0\leq\lambda(\rho)\leq h\log q\\|\Im\rho|\leq H}}
+e^{-10\lambda(\rho)/3}
+\right)^2
+\leq1-c_1.
+\tag{1}
+\]
+\[
+\sum_{\substack{\rho:\ L(\rho,\chi)=0\\
+c_0\leq\lambda(\rho)\leq h\log q\\|\Im\rho|\leq H}}
+e^{-10\lambda(\rho)/3}
+\leq1.
+\tag{2}
+\]
+\[
+e^{-10\lambda(\rho)/3}
+\geq e^{-10h\log q/3}=q^{-10h/3}
+\qquad(\lambda(\rho)\leq h\log q).
+\]
+\[
+\#\{\rho:\ L(\rho,\chi)=0,\ c_0\leq\lambda(\rho)\leq h\log q,\
+|\Im\rho|\leq H\}
+\leq q^{10h/3}.
+\tag{3}
+\]
+\[
+\boxed{
+\#\cZ_q(h,H)\leq \varphi(q)q^{10h/3}
+\leq q^{1+10h/3}.
+}
+\tag{4}
+\]
+\[
+\boxed{
+\sum_{q\leq Q}\#\cZ_q(h,H)
+\ll Q^{2+10h/3}.
+}
+\tag{5}
+\]
+\[
+\mathcal Z_*(1-h;Q,H)
+\ll_\varepsilon (Q^2H^{6/5})^{20h/9+\varepsilon}.
+\tag{6}
+\]
+\[
+\boxed{
+Q^{2+10h/3}\quad\text{is not competitive with}\quad
+Q^{40h/9}H^{8h/3}
+\text{ for small }h.
+}
+\tag{7}
+\]
+\[
+\boxed{
+\begin{gathered}
+\text{(4)--(5) are only a crude consequence for the strip }
+c_0\leq\lambda\leq h\log q,\\
+\text{at a fixed height }H,\text{ and with no useful saving in the}\\
+\text{number of moduli. They do not replace the family density input (6).}
+\end{gathered}}
+\tag{8}
+\]
+\[
+\boxed{
+\text{The range }\lambda<c_0\text{ is not covered by the packet hypothesis (1).}
+}
+\tag{9}
+\]
+\end{document}
