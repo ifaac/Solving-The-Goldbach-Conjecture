@@ -16,6 +16,8 @@
 - [0006 — LaTeX source](docs/0006-fixed-scale-second-moment.tex)
 - [0007 — Singular-series truncation estimate (PDF)](docs/0007-singular-series-truncation.pdf)
 - [0007 — LaTeX source](docs/0007-singular-series-truncation.tex)
+- [0008 — Truncated singular series and exceptional zero pairs (PDF)](docs/0008-truncated-singular-series-exceptional-pairs.pdf)
+- [0008 — LaTeX source](docs/0008-truncated-singular-series-exceptional-pairs.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
