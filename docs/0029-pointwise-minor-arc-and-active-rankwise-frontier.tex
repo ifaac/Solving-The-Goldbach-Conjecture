@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Pointwise minor arcs and the active rankwise frontier}\\[4pt]
+Goldbach research note \hfill 29 November 2026
+\end{center}
+
+\section*{1. The pointwise target is strictly stronger than an exceptional-set bound}
+
+Let
+\[
+e(t)=e^{2\pi i t},\qquad
+S_w(\alpha)=\sum_{p\ {\rm prime}}(\log p)\,w(p/X)e(p\alpha),
+\]
+where \(w\in C^\infty_0((0,1))\) is nonnegative.  For a chosen major/minor
+arc decomposition \(\T=\M(P)\sqcup\m(P)\), write
+\[
+R_+(n;X)=\int_{\T}S_w(\alpha)^2e(-n\alpha)\,d\alpha
+\]
+and
+\[
+R_{+,\M}(n;X)=\int_{\M(P)}S_w(\alpha)^2e(-n\alpha)\,d\alpha,\qquad
+R_{+,\m}(n;X)=\int_{\m(P)}S_w(\alpha)^2e(-n\alpha)\,d\alpha.
+\]
+Then
+\[
+R_+(n;X)=R_{+,\M}(n;X)+R_{+,\m}(n;X),
+\]
+and
+\[
+R_+(n;X)=
+\sum_{\substack{p+q=n\\p,q\ {\rm prime}}}
+(\log p)(\log q)w(p/X)w(q/X)\geq0.
+\]
+
+For a dyadic interval \(X/2<n\leq X\), the standard major-arc and
+pointwise minor-arc targets are
+\[
+\inf_{\substack{X/2<n\leq X\\2\mid n}}
+\Re R_{+,\M}(n;X)\geq c_wX
+\tag{A}
+\]
+and
+\[
+\sup_{\substack{X/2<n\leq X\\2\mid n}}
+|R_{+,\m}(n;X)|<\frac{c_w}{2}X.
+\tag{B}
+\]
+If both hold, then every even \(n\) in the dyadic interval has
+\(R_+(n;X)>0\), and hence has a Goldbach representation.
+
+The task is therefore not merely to make the minor-arc coefficient small
+for almost all \(n\).  It is to prove (B) uniformly for every even \(n\).
+
+\section*{2. What a fourth-moment estimate proves, and what it cannot prove}
+
+Parseval gives the exact identity
+\[
+\sum_{n\in\mathbb Z}|R_{+,\m}(n;X)|^2
+=\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha.
+\tag{1}
+\]
+If \(n\) is exceptional, so that \(R_+(n;X)=0\), then (A) implies
+\[
+|R_{+,\m}(n;X)|=|R_{+,\M}(n;X)|\geq c_wX.
+\]
+Consequently,
+\[
+\#\{X/2<n\leq X:\ 2\mid n,\ n\ {\rm exceptional}\}
+\leq \frac{1}{c_w^2X^2}
+\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha.
+\tag{2}
+\]
+
+In particular, the Li--Liu conditional fourth-moment estimate recorded in
+Note 0014,
+\[
+\int_{\m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha
+\ll_{w,\Theta}X^{5/2}(\log X)^{100},
+\tag{3}
+\]
+would yield
+\[
+\cE(X)-\cE(X/2)
+\ll_{w,\Theta}X^{1/2}(\log X)^{100},
+\tag{4}
+\]
+under its stated uniform zero-location hypothesis
+\[
+Q_\Theta:\qquad
+\Re\rho\leq\Theta<\frac{11}{12}
+\]
+for every nontrivial zero of every primitive Dirichlet \(L\)-function.
+This is a conditional exceptional-set estimate, not a proof of
+\(Q_\Theta\), and not a proof that the exceptional set is empty.
+
+The distinction is unavoidable from (1)--(4) alone.  A single coefficient
+of size \(c_wX\) contributes only \(c_w^2X^2\) to the left side of (1),
+which is compatible with an upper bound of size
+\(X^{5/2}(\log X)^{100}\).  Thus a fourth-moment bound of this size does
+not imply (B).  The required new ingredient must control the individual
+Fourier coefficients uniformly, or exploit additional arithmetic
+structure not present in the global \(L^4\) estimate.
+
+\section*{3. Active first-zero branch: exact-rational rankwise replay}
+
+The current computational branch treats
+\[
+\frac25\leq\lambda_{1,1}\leq\frac35,
+\]
+partitioned into 21 first-zero boxes.  For each box, the unrestricted
+detector mesh contains 65 levels from \(0.92\) to \(1.24\).  The count
+mesh converts certified upper bounds for the number of zeros below each
+level into upper bounds for the number of later character classes whose
+first zero can lie below that level.  It does not identify a first-zero
+interval with a class rank.
+
+The active rankwise verifier then:
+\begin{itemize}
+\item forms support-dependent fixed-class \(R\)- and \(T\)-caps;
+\item replaces the support caps by nonincreasing suffix majorants;
+\item applies the countable aligned-cap lemma of Note 0023;
+\item fills the aggregate \(R\)- and \(T\)-budgets by the exact greedy
+      relaxation; and
+\item checks all three allowed low-zero allocations.
+\end{itemize}
+
+The allocations are:
+\[
+\begin{array}{c|l}
+(m,k)&\text{low-zero allocation}\\ \hline
+(1,1)&\text{one low zero in one low class}\\
+(2,1)&\text{two low zeros in one low class}\\
+(2,2)&\text{two low classes, one low zero in each}
+\end{array}
+\]
+
+The scale-selection routines use floating-point scans only to shortlist
+candidate rational detector scales.  Every selected scale used in a
+certificate is then replayed with rational transform enclosures and
+rational arithmetic.  This verifies the displayed bounds for the
+selected scales; it does not claim that the scale search has found a
+global optimum.
+
+\subsection*{Run 51 result}
+
+The repository's GitHub Actions workflow
+\href{https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46310278234}{run 51}
+completed successfully on 29 November 2026.  Its active-rankwise verifier
+reported the following 63 allocation/box combinations:
+
+\[
+\begin{array}{c|r|r|r}
+\text{allocation}&\text{checked}&\text{upper bound }<1&
+                         \text{upper bound }\geq1\\ \hline
+(1,1)&21&21&0\\
+(2,1)&21&13&8\\
+(2,2)&21&9&12\\ \hline
+\text{total}&63&43&20
+\end{array}
+\tag{5}
+\]
+
+The largest certified upper bound among these combinations is
+\[
+\frac{227499}{200000}=1.137495,
+\tag{6}
+\]
+occurring in the first box
+\([2/5,81/200]\) with allocation \((2,2)\).
+
+For allocation \((2,1)\), the eight boxes not closed by the current
+cap-only relaxation are
+\[
+\begin{gathered}
+[2/5,81/200],\ [81/200,41/100],\
+[41/100,21/50],\ [21/50,43/100],\\
+[43/100,11/25],\ [11/25,9/20],\
+[9/20,23/50],\ [23/50,47/100].
+\end{gathered}
+\tag{7}
+\]
+For allocation \((2,2)\), the twelve boxes not closed are
+\[
+\begin{gathered}
+[2/5,81/200],\ [81/200,41/100],\
+[41/100,21/50],\ [21/50,43/100],\\
+[43/100,11/25],\ [11/25,9/20],\
+[9/20,23/50],\ [23/50,47/100],\\
+[47/100,12/25],\ [12/25,49/100],\
+[49/100,1/2],\ [1/2,51/100].
+\end{gathered}
+\tag8}
+
+Here \emph{closed} means only that the computed upper bound for the
+relaxed packet energy is below one in that branch.  \emph{Open} means
+that the current upper bound fails to prove this inequality.  It does
+not mean that the actual packet energy is at least one.  The 43
+sub-unity rows are branch-local results conditional on the imported
+Zhao zero-location, fixed-class and unrestricted estimates; they do not
+close the remaining branches of Zhao's case analysis.
+
+\section*{4. What remains}
+
+There are two distinct outstanding problems.
+
+\begin{enumerate}
+\item \textbf{The pointwise additive problem.}
+      Prove (B), or a replacement strong enough to force
+      \(R_{+,\M}(n;X)+R_{+,\m}(n;X)>0\) for every even \(n\) in
+      every sufficiently large dyadic interval.  An exceptional-set
+      estimate, even one of square-root size, is not sufficient.
+
+\item \textbf{The active packet-energy problem.}
+      Close the 20 allocation/box rows in (5), especially the low-zero
+      allocations \((2,1)\) and \((2,2)\).  The current independent
+      rankwise caps do not retain all position-preserving coupling
+      information between the \(R\)- and \(T\)-masses.  A sharper
+      joint constraint is needed; the open rows are not evidence that
+      the underlying inequalities are false.
+\end{enumerate}
+
+These problems must not be conflated.  The first concerns additive
+Fourier coefficients of prime exponential sums.  The second concerns
+zero-packet masses in the conditional exceptional-set argument.
+Progress on one does not automatically solve the other.
+
+\section*{Reproducibility and logical status}
+
+The relevant repository artifacts are:
+\begin{itemize}
+\item \texttt{docs/0014-fourth-moment-square-root-transfer.tex}
+      (fourth-moment to exceptional-set transfer and the pointwise target);
+\item \texttt{docs/0023-countable-aligned-cap-mass-lemma.tex}
+      (the aligned-cap inequality);
+\item \texttt{docs/0024-zhao-zero-location-case-tree.tex}
+      (imported zero-location case tree);
+\item \texttt{docs/0027-rankwise-zero-count-and-cap-alignment.tex}
+      (rankwise inference requirements);
+\item \texttt{docs/0028-middle-case-prefix-caps.tex}
+      (the earlier middle-branch caps);
+\item \texttt{scripts/verify\_zhao\_active\_count\_mesh.py}
+      (21 boxes by 65 detector levels);
+\item \texttt{scripts/verify\_zhao\_active\_rank\_caps.py}
+      (three allocations and aligned-cap replay).
+\end{itemize}
+
+The current verifier workflow runs every \texttt{scripts/verify\_*.py}
+script.  Run 51 is a successful replay of the repository's rational
+certificates as of commit
+\href{https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/65b2ad4455cae5eb4c50ca6054627858fb2087fa}{65b2ad4}.
+It validates the computations described here, not the truth of the
+imported analytic theorems and not the strong Goldbach conjecture.
+
+\end{document}
