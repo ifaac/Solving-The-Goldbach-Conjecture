@@ -140,8 +140,56 @@ def main() -> None:
     assert T_max_upper == F(93267, 10**6)  # 0.093267
     assert T_sum_upper == F(3744091, 500000)  # 7.488182
 
-    # R_i(1.44) <= R_i(1.466), so the existing classwise cap remains valid.
-    R_max_upper = F(361836, 10**6)
+    # Uniform fixed-class R cap from Zhao Lemma 3.3.
+    # Every class nu>=5 has all zero defects >= LAMBDA_0=0.857.
+    # With detector scale x=2, split into N(u)<=2 and N(u)>=3.
+    FIXED_X = F(2)
+    assert FIXED_X >= F(3, 5)
+    assert FIXED_X >= 4 * LAMBDA_0 / 5
+    assert 2 / FIXED_X < A
+
+    fixed_den_lower, fixed_den_upper = g_negative_bounds(LAMBDA_0 / FIXED_X)
+    fixed_g_lower, fixed_g_upper = g_positive_bounds(
+        (LAMBDA_NEW - LAMBDA_0) / FIXED_X
+    )
+    fixed_xi_upper = (8 * PHI * FIXED_X / 15) / fixed_den_lower
+    fixed_delta_lower = (
+        fixed_g_lower / fixed_den_upper - fixed_xi_upper
+    )
+    assert fixed_delta_lower > 0
+    assert fixed_delta_lower**2 > EPSILON
+
+    # If N(u)<=2, each summand in R is at most w_A(LAMBDA_0).
+    fixed_weight_upper = (
+        exp_negative_bounds(A * LAMBDA_0)[1]
+        - exp_negative_bounds(A * LAMBDA_NEW)[0]
+    )
+    R_small_upper = 2 * fixed_weight_upper
+
+    # If N(u)>=3, the fixed-class detector gives
+    # D <= [1-3(Delta^2-epsilon)]/(2 Delta).
+    # Also 1-psi(u) >= (G(-a/x)_lower-G((u-a)/x)_upper)/
+    #                       G(-a/x)_upper.
+    fixed_D_upper = (
+        1 - 3 * (fixed_delta_lower**2 - EPSILON)
+    ) / (2 * fixed_delta_lower)
+    fixed_psi_difference_lower = (
+        fixed_den_lower - fixed_g_upper
+    ) / fixed_den_upper
+    assert fixed_D_upper > 0
+    assert fixed_psi_difference_lower > 0
+
+    # Since 2/x < A, the ratio
+    # (exp(-A*v)-exp(-A*u))/(psi(v)-psi(u))
+    # is nonincreasing for v in [a,u], hence is at most its value at a.
+    fixed_weight_ratio_upper = (
+        fixed_weight_upper / fixed_psi_difference_lower
+    )
+    R_large_upper = fixed_weight_ratio_upper * fixed_D_upper
+    R_raw_upper = max(R_small_upper, R_large_upper)
+    R_max_upper = ceil_scaled(R_raw_upper, 10**6)
+    assert R_raw_upper <= R_max_upper
+    assert R_max_upper == F(130123, 10**6)  # 0.130123
 
     # sum (R_i+T_i)^2 <= Rmax*sumR + Tmax*(2*sumR+sumT).
     energy_raw_upper = (
