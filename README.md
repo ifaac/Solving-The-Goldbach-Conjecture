@@ -23,6 +23,8 @@
 - [0010 — Fourier-to-explicit-formula bridge (PDF)](docs/0010-fourier-explicit-formula-bridge.pdf)
 - [0010 — LaTeX source](docs/0010-fourier-explicit-formula-bridge.tex)
 - [0011 — LaTeX source](docs/0011-minor-arc-fourth-moment-target.tex)
+- [0012 — Conditional minor-arc benchmark (PDF)](docs/0012-conditional-minor-arc-benchmark.pdf)
+- [0012 — LaTeX source](docs/0012-conditional-minor-arc-benchmark.tex)
 
 All mathematical PDFs contain mathematical notation and equations only. Their corresponding LaTeX sources are authoritative.
 
