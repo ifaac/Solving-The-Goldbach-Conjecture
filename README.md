@@ -38,6 +38,7 @@
 - [0024 — Zhao zero-location case tree (LaTeX)](docs/0024-zhao-zero-location-case-tree.tex) — records the source's first-zero count cutoffs and justifies taking the first four ordered character classes as the exceptional prefix.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
+- [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
 
 
 ## Primary references
