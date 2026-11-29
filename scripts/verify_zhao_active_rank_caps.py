@@ -80,12 +80,32 @@ def active_high_rank_counts(cumulative: list[int], m: int) -> list[int]:
     return H
 
 
-def fixed_R_support_cap(v: F) -> tuple[F, int, F]:
-    """Best exact-rational R cap over a finite admissible detector-scale grid."""
-    candidates: list[tuple[F, int, F]] = []
+def choose_fixed_R_scales(v: F, node: F = U, top_n: int = 3) -> tuple[F, ...]:
+    """Float scan selects a few scales; every retained scale is replayed exactly."""
+    vf, uf = float(v), float(node)
+    scored: list[tuple[float, F]] = []
     for x in R_SCALE_CANDIDATES:
         if x < max(F(3, 5), F(4, 5) * v) or 2 / x >= A:
             continue
+        xf = float(x)
+        den = C.g_float(-vf / xf)
+        if den <= 0:
+            continue
+        psi = C.g_float((uf - vf) / xf) / den
+        xi = (8.0 * (1.0 / 3.0) * xf / 15.0) / den
+        delta = psi - xi
+        if delta > math.sqrt(float(M.EPSILON)):
+            scored.append((delta * delta, x))
+    scored.sort(reverse=True, key=lambda item: item[0])
+    if not scored:
+        raise ArithmeticError(f"no admissible fixed-class R scale for support {v}")
+    return tuple(x for _, x in scored[:top_n])
+
+
+def fixed_R_support_cap(v: F) -> tuple[F, int, F]:
+    """Best exact-rational R cap among the top detector scales in a coarse scan."""
+    candidates: list[tuple[F, int, F]] = []
+    for x in choose_fixed_R_scales(v):
         for nstar in NSTAR_VALUES:
             result = M.fixed_R_cap(
                 first_lower=v,
@@ -95,8 +115,6 @@ def fixed_R_support_cap(v: F) -> tuple[F, int, F]:
                 nstar=nstar,
             )
             candidates.append((result["R_cap"], nstar, result["R_raw_upper"]))
-    if not candidates:
-        raise ArithmeticError(f"no admissible fixed-class R scale for support {v}")
     return min(candidates, key=lambda x: x[0])
 
 
@@ -235,18 +253,14 @@ def detector_T_cap_known(a: F, known_upper: tuple[F, ...]) -> F:
 
 
 def low_R_cap(a: F, m_same_class: int) -> F:
-    """Low class R cap optimized over exact-rational scales and N-star splits."""
+    """Low-class R cap over the top coarse-scanned detector scales."""
     second = a if m_same_class == 2 else F(23, 25)
     candidates = []
-    for x in R_SCALE_CANDIDATES:
-        if x < max(F(3, 5), F(4, 5) * a) or 2 / x >= A:
-            continue
+    for x in choose_fixed_R_scales(a, U, top_n=3):
         for nstar in (3, 4, 5, 6):
             candidates.append(
                 M.fixed_R_cap(a, second, F(23, 25), x, nstar=nstar)["R_cap"]
             )
-    if not candidates:
-        raise ArithmeticError("no admissible low-class R detector")
     return min(candidates)
 
 
