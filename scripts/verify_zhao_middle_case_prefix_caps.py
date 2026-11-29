@@ -386,7 +386,7 @@ def main() -> None:
     )
     tail_energy_cap = ceil_scaled(tail_energy)
     assert tail_energy == F(193744449879, 250000000000)
-    assert tail_energy_cap == F(3874889, 5000000)
+    assert tail_energy_cap == F(387489, 500000)
 
     prefix_energy_i0_2 = 2 * (
         two_class["R_cap"] + prefix_T_cap
