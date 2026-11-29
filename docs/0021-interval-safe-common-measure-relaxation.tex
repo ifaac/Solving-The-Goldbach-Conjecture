@@ -7,371 +7,174 @@
 \usepackage{microtype}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\newcommand{\cD}{\mathfrak D}
-\newcommand{\cZ}{\mathcal Z}
-\newcommand{\cP}{\mathcal P}
 \newcommand{\cQ}{\mathcal Q}
-\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cI}{\mathcal I}
 \begin{document}
 \[
-A=\frac{263}{80},\qquad \varepsilon_z>0,\qquad
-Q\in\mathbb Z_{\geq2},\quad C\geq1,\quad 0<c,\quad
-H\geq H_c:=\max\left\{5.68,1.09\log\frac1c\right\}.
+A=\frac{263}{80},\qquad
+\Lambda>0,\qquad
+K\in\mathbb Z_{\geq0}.
 \]
 \[
-g(t)=\frac{(2-t)^3(4+6t+t^2)}{30}\mathbf1_{[0,2]}(t),
-\qquad \phi=\frac13.
-\]
-\[
-G(s)=\int_0^2g(t)e^{-st}\,dt,\qquad
-\psi_d(v)=\frac{G((v-\lambda_0)/x)}{G(-\lambda_0/x)},
-\]
-\[
-\xi_d=\frac{8\phi x}{15G(-\lambda_0/x)},
+\lambda_{1,1}\leq\lambda_{2,1}\leq\cdots,
 \qquad
-\Delta_d(u)=\psi_d(u)-\xi_d,
+\lambda_{i,1}=\inf\operatorname{supp}\mu_i.
+\]
+\[
+\lambda_{i,1}\geq\lambda_\infty
+\qquad(i>K).
+\]
+\[
+R_i(\Lambda)=
+\int_{[c,\Lambda]}
+\bigl(e^{-Av}-e^{-A\Lambda}\bigr)\,d\mu_i(v),
+\]
+\[
+T_i(\Lambda)=
+\int_{[c,H]}e^{-A\max\{v,\Lambda\}}\,d\mu_i(v),
 \qquad
-d=(x,\lambda_0,u).
+S_{i,A}=R_i(\Lambda)+T_i(\Lambda).
 \]
 \[
-\cD=\{(x,\lambda_0,u):
-x\geq\frac45\lambda_0,\quad
-0\leq\lambda_0<u\leq H,\quad
-\Delta_d(u)\geq\sqrt{\xi_d+\varepsilon_z}\}.
+\cQ_A=\sum_{i\geq1}S_{i,A}^{\,2}
+=\sum_{i\geq1}\bigl(R_i(\Lambda)+T_i(\Lambda)\bigr)^2.
 \]
 \[
-0<\xi_d<\psi_d(u)
-\leq\frac{G(0)}{G(-\lambda_0/x)}\leq1.
-\]
-\[
-I=\{1,\ldots,n\},\qquad n\geq1,\qquad
-\mathfrak X(Q)=\operatorname{Hom}((\mathbb Z/Q\mathbb Z)^\times,\mathbb C^\times),
-\]
-\[
-\varnothing\neq\cK_\nu\subseteq\mathfrak X(Q)\quad(\nu\in I).
-\]
-\[
-\cK_\nu\cap\cK_{\nu'}=\varnothing\quad(\nu\neq\nu'),
+0\leq R_i(\Lambda)\leq\widehat a_i,\qquad
+0\leq T_i(\Lambda)\leq\widehat b_i,
 \qquad
-\max_{\chi,\chi'\in\cK_\nu}
-\operatorname{cond}((\chi\overline{\chi'})^*)\leq C.
-\]
-\[
-\operatorname{Zeros}_{H,Q}(\chi^*)=
-\left\{\rho:\ L(\rho,\chi^*)=0,\ 
-1-\frac{H}{\log Q}\leq\Re\rho\leq1,\ 
-|\Im\rho|\leq H\right\}_{\rm mult}.
-\]
-\[
-\cZ_\nu=
-\bigsqcup_{\chi\in\cK_\nu}
-\left(\{\chi\}\times\operatorname{Zeros}_{H,Q}(\chi^*)\right),
+\sum_{i\geq1}R_i(\Lambda)\leq U_R,
 \qquad
-\lambda_{\chi,\rho}=(1-\Re\rho)\log Q\geq c.
-\]
-\[
-c=t_0<t_1<\cdots<t_m=H,
-\qquad
-J_1=[c,t_1],\quad
-J_j=(t_{j-1},t_j]\quad(2\leq j\leq m).
-\]
-\[
-\cZ_\nu=\{(\chi_{\nu,\ell},\rho_{\nu,\ell})\}_{\ell=1}^{N_\nu}
-\quad\text{as a multiset},
-\]
-\[
-1\leq N_\nu<\infty,\qquad
-\lambda_{\nu,\ell}=(1-\Re\rho_{\nu,\ell})\log Q,
-\qquad
-\mu_\nu=\sum_{\ell=1}^{N_\nu}\delta_{\lambda_{\nu,\ell}},
-\]
-\[
-c\leq\lambda_{\nu,1}\leq\cdots\leq\lambda_{\nu,N_\nu}\leq H,
-\qquad
-\mu=\sum_{\nu\in I}\mu_\nu,
-\qquad
-\lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu,
-\qquad
-I_d=\{\nu\in I:\lambda_{\nu,1}\geq\lambda_0\},
-\]
-\[
-\mathcal K_{d,J}=\bigcup_{\nu\in J}\mathcal K_\nu,
-\qquad
-\mu_J=\sum_{\nu\in J}\mu_\nu
-\quad(J\subseteq I_d),
-\]
-\[
-m_{\nu j}=\mu_\nu(J_j)\in\mathbb Z_{\geq0}.
-\]
-\[
-S_{\nu,A}=\int_{[c,H]}e^{-Av}\,d\mu_\nu(v)
-=\sum_{j=1}^m\int_{J_j}e^{-Av}\,d\mu_\nu(v).
-\]
-\[
-e^{-At_j}m_{\nu j}
-\leq
-\int_{J_j}e^{-Av}\,d\mu_\nu(v)
-\leq
-e^{-At_{j-1}}m_{\nu j}.
-\]
-\[
-\overline w_j\in\mathbb Q,\qquad
-\overline w_j\geq e^{-At_{j-1}},
-\qquad
-\overline S_\nu=\sum_{j=1}^m\overline w_jm_{\nu j}.
-\]
-\[
-0\leq S_{\nu,A}\leq\overline S_\nu,
-\qquad
-\boxed{
-\cQ_A=\sum_\nu S_{\nu,A}^{\,2}
-\leq\sum_\nu\overline S_\nu^{\,2}.
-}
+\sum_{i\geq1}T_i(\Lambda)\leq U_T.
 \tag{1}
 \]
 \[
-\cD_{\rm fin}\subseteq
-\left\{(x,\lambda_0,t_k)\in\cD:
-x>0,\quad0\leq\lambda_0<t_k,\quad1\leq k\leq m
-\right\},
+\widehat a_i=
+\begin{cases}
+a_i,&1\leq i\leq K,\\
+a_\infty,&i>K,
+\end{cases}
 \qquad
-|\cD_{\rm fin}|<\infty.
+\widehat b_i=
+\begin{cases}
+b_i,&1\leq i\leq K,\\
+b_\infty,&i>K.
+\end{cases}
 \]
 \[
-d=(x,\lambda_0,t_k)\in\cD_{\rm fin},
+a_i^\downarrow=\sup_{j\geq i}\widehat a_j,
 \qquad
-h^{\rm f}_{d,k}(v)=
-\Delta_d(t_k)^2-\varepsilon_z
-+2\Delta_d(t_k)\bigl(\psi_d(v)-\psi_d(t_k)\bigr),
-\]
-\[
-h^{\rm u}_{d,k}(v)=
-\Delta_d(t_k)^2-\xi_d-\varepsilon_z
-+2\Delta_d(t_k)\bigl(\psi_d(v)-\psi_d(t_k)\bigr).
-\]
-\[
-N_d(u;\sigma)=\sigma([c,u]),\qquad
-D_d(u;\sigma)=
-\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\sigma(v).
-\]
-\[
-\Phi_d^{\rm f}(\sigma)=
-(\Delta_d(u)^2-\varepsilon_z)N_d(u;\sigma)
-+2\Delta_d(u)D_d(u;\sigma),
-\]
-\[
-\Phi_d^{\rm u}(\sigma)=
-(\Delta_d(u)^2-\xi_d-\varepsilon_z)N_d(u;\sigma)
-+2\Delta_d(u)D_d(u;\sigma).
-\]
-\[
-\Phi_d^{\rm f}(\sigma)=
-\int_{[c,t_k]}h^{\rm f}_{d,k}(v)\,d\sigma(v),
-\qquad
-\Phi_d^{\rm u}(\sigma)=
-\int_{[c,t_k]}h^{\rm u}_{d,k}(v)\,d\sigma(v).
-\]
-\[
-\boxed{
-\Phi_d^{\rm f}(\mu_\nu)\leq1
-\quad(d\in\cD_{\rm fin},\ \nu\in I_d),
-\qquad
-\Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
-\quad(d\in\cD_{\rm fin},\ J\subseteq I_d).
-}
+b_i^\downarrow=\sup_{j\geq i}\widehat b_j.
 \tag{2}
 \]
 \[
-g(t)\geq0
-\quad\Longrightarrow\quad
-G'(s)=-\int_0^2tg(t)e^{-st}\,dt<0
-\quad\Longrightarrow\quad
-\psi_d'(v)<0.
-\]
-\[
-v\in J_j,\quad j\leq k
-\quad\Longrightarrow\quad
-h^{\rm f}_{d,k}(v)\geq h^{\rm f}_{d,k}(t_j),
+a_1^\downarrow\geq a_2^\downarrow\geq\cdots\geq a_\infty,
 \qquad
-h^{\rm u}_{d,k}(v)\geq h^{\rm u}_{d,k}(t_j).
+b_1^\downarrow\geq b_2^\downarrow\geq\cdots\geq b_\infty.
 \]
 \[
-\mu_\nu\neq0,\qquad
-\lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu,
-\qquad
-\lambda_{1,1}\leq\lambda_{2,1}\leq\cdots\leq\lambda_{n,1}.
+g_i^R=
+\min\left\{a_i^\downarrow,
+\left(U_R-\sum_{j<i}a_j^\downarrow\right)_+\right\},
 \]
 \[
-b_\nu=j
-\quad\Longleftrightarrow\quad
-\lambda_{\nu,1}\in J_j,
-\qquad
-1\leq b_1\leq b_2\leq\cdots\leq b_n\leq m.
-\]
-\[
-\lambda_{\nu,1}\in J_{b_\nu}
-\quad\Longrightarrow\quad
-\lambda_{\nu,1}\geq t_{b_\nu-1}.
-\]
-\[
-I_d(\mathbf b)=
-\{\nu\in\{1,\ldots,n\}:t_{b_\nu-1}\geq\lambda_0\},
-\qquad
-I_d(\mathbf b)\subseteq I_d.
-\]
-\[
-\ell^{\rm f}_{d,k,j}\in\mathbb Q,\qquad
-\ell^{\rm f}_{d,k,j}\leq h^{\rm f}_{d,k}(t_j),
-\]
-\[
-\ell^{\rm u}_{d,k,j}\in\mathbb Q,\qquad
-\ell^{\rm u}_{d,k,j}\leq h^{\rm u}_{d,k}(t_j),
-\qquad
-r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
-\]
-\[
-\boxed{
-\sum_{j=1}^k\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
-\quad(d\in\cD_{\rm fin},\ \nu\in I_d(\mathbf b)).
-}
+g_i^T=
+\min\left\{b_i^\downarrow,
+\left(U_T-\sum_{j<i}b_j^\downarrow\right)_+\right\}.
 \tag{3}
 \]
 \[
 \boxed{
-\sum_{\nu\in J}\sum_{j=1}^k
-\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
-\quad(d\in\cD_{\rm fin},\ J\subseteq I_d(\mathbf b)).
+\cQ_A\leq\sum_{i\geq1}(g_i^R+g_i^T)^2.
 }
 \tag{4}
 \]
 \[
-q_{d,\nu}=
-\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j},
-\qquad
-\max_{J\subseteq I_d(\mathbf b)}\sum_{\nu\in J}q_{d,\nu}
-=\sum_{\nu\in I_d(\mathbf b)}\max\{q_{d,\nu},0\}.
+G_R=\sum_{i=1}^{K}g_i^R,\qquad
+G_T=\sum_{i=1}^{K}g_i^T,
 \]
 \[
-\boxed{
-\sum_{\nu\in I_d(\mathbf b)}\max\{q_{d,\nu},0\}\leq r_d
-\quad(d\in\cD_{\rm fin}).
-}
+U_R^\infty=(U_R-G_R)_+,\qquad
+U_T^\infty=(U_T-G_T)_+.
+\]
+\[
+q_R=
+\begin{cases}
+\left\lfloor U_R^\infty/a_\infty\right\rfloor,&a_\infty>0,\\
+0,&a_\infty=0,
+\end{cases}
+\qquad
+\rho_R=
+\begin{cases}
+U_R^\infty-q_Ra_\infty,&a_\infty>0,\\
+0,&a_\infty=0,
+\end{cases}
+\]
+\[
+q_T=
+\begin{cases}
+\left\lfloor U_T^\infty/b_\infty\right\rfloor,&b_\infty>0,\\
+0,&b_\infty=0,
+\end{cases}
+\qquad
+\rho_T=
+\begin{cases}
+U_T^\infty-q_Tb_\infty,&b_\infty>0,\\
+0,&b_\infty=0.
+\end{cases}
 \tag{5}
 \]
 \[
-m_{\nu j}=0\quad(j<b_\nu),
-\qquad
-m_{\nu,b_\nu}\geq1.
+C_\infty=
+\begin{cases}
+q_Ra_\infty b_\infty+\rho_R\rho_T,&q_R=q_T,\\
+q_Ra_\infty b_\infty+\rho_Rb_\infty,&q_R<q_T,\\
+q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
+\end{cases}
 \tag{6}
 \]
 \[
-d_*=(x_*,0,t_m)\in\cD_{\rm fin},
-\qquad t_m=H,\qquad k=m.
-\]
-\[
-\eta_*=\Delta_{d_*}(H)^2-\xi_{d_*}-\varepsilon_z>0,
-\qquad
-0\leq\xi_{d_*}<1,
-\qquad
-I_{d_*}=I,
-\qquad
-t_{b_\nu-1}\geq c>0=\lambda_0\quad(\nu\in I),
-\qquad
-I_{d_*}(\mathbf b)=I.
-\]
-\[
-\underline\eta_*\in\mathbb Q,\quad
-0<\underline\eta_*\leq\eta_*,
-\qquad
-\overline r_*\in\mathbb Q,\quad
-\overline r_*\geq1-\xi_{d_*}.
-\]
-\[
-N_H=\mu([c,H])=N_{d_*}(H;\mu)\in\mathbb Z_{\geq0},
-\qquad
-D_{d_*}(H;\mu)\geq0,
-\]
-\[
-\eta_*N_H
-\leq
-\Phi_{d_*}^{\rm u}(\mu)
-\leq1-\xi_{d_*},
-\]
-\[
-N_H\leq\frac{1-\xi_{d_*}}{\eta_*}
-\leq\frac{\overline r_*}{\underline\eta_*},
-\qquad
-N_*=\left\lfloor\frac{\overline r_*}{\underline\eta_*}\right\rfloor.
+\boxed{
+\begin{aligned}
+\cQ_A\leq{}&
+\sum_{i=1}^{K}(g_i^R+g_i^T)^2
++q_Ra_\infty^2+\rho_R^2
++q_Tb_\infty^2+\rho_T^2
++2C_\infty.
+\end{aligned}}
 \tag{7}
 \]
 \[
-n\leq N_*,
+\sum_{i\geq1}R_i(\Lambda)\leq U_R,\qquad
+\sum_{i\geq1}T_i(\Lambda)\leq U_T.
+\]
+\[
+\lambda_{i,1}\geq\lambda_\infty\quad(i>K)
+\quad\Longrightarrow\quad
+\widehat a_i=a_\infty,\quad
+\widehat b_i=b_\infty\quad(i>K).
+\]
+\[
+\mathsf{Majorant}(\widehat a)_i=
+\sup_{j\geq i}\widehat a_j,\qquad
+\mathsf{Majorant}(\widehat b)_i=
+\sup_{j\geq i}\widehat b_j.
+\]
+\[
+\text{If }a_i,b_i,U_R,U_T,a_\infty,b_\infty\in\mathbb Q_{\geq0},
+\text{ then the right side of (7) lies in }\mathbb Q_{\geq0}.
+\]
+\[
+q_R,q_T\in\mathbb Z_{\geq0},
 \qquad
-\sum_{\nu=1}^n\sum_{j=1}^m m_{\nu j}\leq N_*.
-\]
-\[
-\cP_{\mathbf b}=
-\left\{(m_{\nu j},z_{d,\nu})\in
-\mathbb R_{\geq0}^{\,n\times m}
-\times\mathbb R_{\geq0}^{\,\cD_{\rm fin}\times n}:
-\begin{array}{ll}
-m_{\nu j}=0&(j<b_\nu),\\
-m_{\nu,b_\nu}\geq1,&\\
-\displaystyle\sum_{j=1}^k
-\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
-&(d\in\cD_{\rm fin},\ \nu\in I_d(\mathbf b)),\\
-z_{d,\nu}=0
-&(d\in\cD_{\rm fin},\ \nu\notin I_d(\mathbf b)),\\
-\displaystyle z_{d,\nu}\geq
-\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j}
-&(d\in\cD_{\rm fin},\ \nu\in I_d(\mathbf b)),\\
-\displaystyle\sum_{\nu=1}^n z_{d,\nu}\leq r_d
-&(d\in\cD_{\rm fin}),\\
-\displaystyle\sum_{\nu=1}^n\sum_{j=1}^m m_{\nu j}\leq N_*&
-\end{array}
-\right\}.
-\]
-\[
-U_{\mathbf b}:=
-\begin{cases}
-\displaystyle\max_{(m_{\nu j},z_{d,\nu})\in\cP_{\mathbf b}}
-\sum_{\nu=1}^n
-\left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2,
-&\cP_{\mathbf b}\neq\varnothing,\\[6pt]
-0,&\cP_{\mathbf b}=\varnothing.
-\end{cases}
-\tag{8}
-\]
-\[
-F(m)=
-\sum_{\nu=1}^n
-\left(\sum_{j=1}^m\overline w_jm_{\nu j}\right)^2,
+0\leq\rho_R<a_\infty\ (a_\infty>0),
 \qquad
-\nabla^2F=
-2\,\operatorname{diag}_{1\leq\nu\leq n}
-(\overline{\mathbf w}\,\overline{\mathbf w}^{\,T})
-\oplus0_z
-\succeq0.
+0\leq\rho_T<b_\infty\ (b_\infty>0).
 \]
 \[
-\cP_{\mathbf b}\text{ is a compact rational polytope},
-\qquad
-U_{\mathbf b}
-=\max_{v\in\operatorname{Vert}(\cP_{\mathbf b})}F(v)
-\in\mathbb Q
-\quad(\cP_{\mathbf b}\neq\varnothing).
-\tag{9}
+\text{No bound on }\sum_i\mu_i([c,H])
+\text{ is required in (1)--(7).}
 \]
-\[
-\boxed{
-\cQ_A
-\leq
-\max_{\substack{0\leq n\leq N_*\\
-1\leq b_1\leq\cdots\leq b_n\leq m}}
-U_{\mathbf b},
-\qquad U_{\varnothing}=0.
-}
-\tag{10}
-\]
-
 \end{document}
