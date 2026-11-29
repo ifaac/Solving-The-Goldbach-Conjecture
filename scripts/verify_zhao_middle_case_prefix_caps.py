@@ -403,7 +403,7 @@ def main() -> None:
     print("allocation i0=2: N<=4 branch <=", two_class["R_small_count_upper"])
     print("allocation i0=2: N>=5 branch <=", two_class["R_large_count_upper"])
     print("allocation i0=2: fixed-class R <=", two_class["R_cap"])
-    print("allocation i0=1: N<=4 branch <=", one_class["R_small_count_upper"])
+    print("allocation i0=1: N<=3 branch <=", one_class["R_small_count_upper"])
     print("allocation i0=1: N>=4 branch <=", one_class["R_large_count_upper"])
     print("allocation i0=1: fixed-class R <=", one_class["R_cap"])
     print("classes after i0: fixed-class R <=", tail_R["R_cap"])
