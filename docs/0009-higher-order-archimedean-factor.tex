@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\begin{document}
+
+\[
+\boxed{\mathcal A_{2m}^{\phi}}
+\]
+
+\[
+\begin{gathered}
+m\geq2,\qquad
+G\in C_c^\infty(\R),\qquad
+G(-x)=G(x),\qquad
+\supp G\subseteq[-7/4,7/4],\\
+\int_{\R}G(x)\,dx=1,\qquad
+\int_{\R}x^jG(x)\,dx=0
+\quad(1\leq j\leq2m-1),\\
+\phi\in C_c^\infty((1/5,4/5)),\qquad
+\phi\geq0,\qquad
+\int_0^1\phi(t)\phi(1-t)\,dt=1.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+N>0,\qquad T>0,\qquad
+u:=\frac TN\leq\frac14,\qquad
+G_T(x):=\frac1T G(x/T),\\
+\rho_j=\beta_j+i\gamma_j,\qquad
+0<\beta_j\leq1,\qquad
+s:=\rho_1+\rho_2,\qquad
+\sigma:=\Ree s,\qquad
+\tau:=\Imm s=\gamma_1+\gamma_2,\\
+H:=|\gamma_1|+|\gamma_2|.
+\end{gathered}
+\]
+
+\[
+B_\phi(\rho_1,\rho_2):=
+\int_0^1
+\phi(t)\phi(1-t)
+t^{\rho_1-1}(1-t)^{\rho_2-1}\,dt.
+\]
+
+\[
+\begin{aligned}
+I_T^\phi(N;\rho_1,\rho_2)
+:={}&
+\int_0^\infty\!\!\int_0^\infty
+\phi(u_1/N)\phi(u_2/N)
+u_1^{\rho_1-1}u_2^{\rho_2-1}\\
+&\qquad\qquad\cdot
+G_T(N-u_1-u_2)\,du_1\,du_2.
+\end{aligned}
+\]
+
+\[
+\begin{gathered}
+v:=u_1+u_2,\qquad
+t:=\frac{u_1}{u_1+u_2},\qquad
+du_1\,du_2=v\,dv\,dt,\\
+J_v(\rho_1,\rho_2):=
+\int_0^1
+\phi(vt/N)\phi(v(1-t)/N)
+t^{\rho_1-1}(1-t)^{\rho_2-1}\,dt,\\
+F_{\rho_1,\rho_2}(v):=
+\begin{cases}
+v^{s-1}J_v(\rho_1,\rho_2),&v>0,\\
+0,&v\leq0,
+\end{cases}\\
+I_T^\phi(N;\rho_1,\rho_2)
+=\int_{\R}G_T(x)F_{\rho_1,\rho_2}(N-x)\,dx.
+\end{gathered}
+\]
+
+\[
+J_v(\rho_1,\rho_2)=0
+\quad\left(v\notin(2N/5,8N/5)\right),
+\qquad
+\supp F_{\rho_1,\rho_2}\subseteq[2N/5,8N/5].
+\]
+
+\[
+\begin{gathered}
+J_v^{(k)}(\rho_1,\rho_2)
+=
+\int_0^1
+\sum_{a=0}^{k}\binom ka
+\left(\frac tN\right)^a
+\left(\frac{1-t}{N}\right)^{k-a}\\
+\qquad\cdot
+\phi^{(a)}(vt/N)
+\phi^{(k-a)}(v(1-t)/N)
+t^{\rho_1-1}(1-t)^{\rho_2-1}\,dt,\\
+|J_v^{(k)}(\rho_1,\rho_2)|
+\ll_{\phi,k}N^{-k}.
+\end{gathered}
+\]
+
+\[
+\left|
+\frac{d^a}{dv^a}v^{s-1}
+\right|
+\ll_a
+N^{\sigma-1-a}(1+|\tau|)^a
+\qquad
+(2N/5\leq v\leq8N/5).
+\]
+
+\[
+\boxed{
+\sup_{2N/5\leq v\leq8N/5}
+|F_{\rho_1,\rho_2}^{(k)}(v)|
+\ll_{\phi,k}
+N^{\sigma-1-k}(1+|\tau|)^k.
+}
+\]
+
+\[
+\begin{gathered}
+\int_{\R}x^jG_T(x)\,dx
+=T^j\int_{\R}x^jG(x)\,dx,\\
+\int_{\R}G_T(x)\,dx=1,\qquad
+\int_{\R}x^jG_T(x)\,dx=0
+\quad(1\leq j\leq2m-1),\\
+\int_{\R}|x|^{2m}|G_T(x)|\,dx
+=T^{2m}\int_{\R}|x|^{2m}|G(x)|\,dx.
+\end{gathered}
+\]
+
+\[
+\begin{aligned}
+F(N-x)
+={}&
+\sum_{j=0}^{2m-1}
+\frac{(-x)^j}{j!}F^{(j)}(N)\\
+&+
+\frac{(-x)^{2m}}{(2m-1)!}
+\int_0^1(1-\lambda)^{2m-1}
+F^{(2m)}(N-\lambda x)\,d\lambda.
+\end{aligned}
+\]
+
+\[
+|x|\leq\frac74T,\qquad
+u\leq\frac14
+\quad\Longrightarrow\quad
+\frac9{16}N\leq N-\lambda x\leq\frac{23}{16}N
+\subseteq[2N/5,8N/5].
+\]
+
+\[
+F(N)=B_\phi(\rho_1,\rho_2)N^{s-1}.
+\]
+
+\[
+\boxed{
+I_T^\phi(N;\rho_1,\rho_2)
+=
+B_\phi(\rho_1,\rho_2)N^{s-1}
++
+O_{\phi,m,G}\!\left(
+N^{\sigma-1}\bigl(u(1+|\tau|)\bigr)^{2m}
+\right).
+}
+\]
+
+\[
+\begin{gathered}
+\Phi(t):=\gamma_1\log t+\gamma_2\log(1-t),\\
+\Phi'(t)=\frac{\gamma_1}{t}-\frac{\gamma_2}{1-t},\\
+\gamma_1\gamma_2<0,\qquad
+t\in[1/8,7/8]
+\quad\Longrightarrow\quad
+|\Phi'(t)|\asymp H,\\
+|\Phi^{(j)}(t)|\ll_j H
+\qquad(j\geq1).
+\end{gathered}
+\]
+
+\[
+\boxed{
+|J_v^{(k)}(\rho_1,\rho_2)|
+\ll_{A,k,\phi}
+N^{-k}(1+H)^{-A},
+\qquad
+\gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\boxed{
+\sup_{2N/5\leq v\leq8N/5}
+|F_{\rho_1,\rho_2}^{(2m)}(v)|
+\ll_{A,m,\phi}
+N^{\sigma-1-2m}(1+H)^{-A},
+\qquad
+\gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\boxed{
+I_T^\phi(N;\rho_1,\rho_2)
+=
+B_\phi(\rho_1,\rho_2)N^{s-1}
++
+O_{A,m,\phi,G}\!\left(
+N^{\sigma-1}u^{2m}(1+H)^{-A}
+\right),
+\qquad \gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\boxed{
+|B_\phi(\rho_1,\rho_2)|
+\ll_{A,\phi}(1+H)^{-A},
+\qquad
+\gamma_1\gamma_2<0.
+}
+\]
+
+\[
+\begin{aligned}
+I_T^\phi(N;\rho_1,\rho_2)
+&=
+N^{s-1}
+\int_{\R}
+G(y)(1-uy)^{s-1}
+J_{N(1-uy)}(\rho_1,\rho_2)\,dy.
+\end{aligned}
+\]
+
+\[
+\begin{gathered}
+\gamma_1\gamma_2\geq0
+\quad\Longrightarrow\quad
+|\tau|=H,\\
+\Psi(y):=\tau\log(1-uy),\\
+\Psi'(y)=-\frac{\tau u}{1-uy},\\
+|\Psi'(y)|\asymp Hu,\qquad
+|\Psi^{(j)}(y)|\ll_j Hu^j
+\quad(j\geq2),\\
+|y|\leq7/4,\qquad u\leq1/4
+\quad\Longrightarrow\quad
+9/16\leq1-uy\leq23/16.
+\end{gathered}
+\]
+
+\[
+\frac{d^k}{dy^k}J_{N(1-uy)}(\rho_1,\rho_2)
+=(-T)^kJ_v^{(k)}(\rho_1,\rho_2)
+\big|_{v=N(1-uy)}
+\ll_{\phi,k}u^k.
+\]
+
+\[
+\boxed{
+I_T^\phi(N;\rho_1,\rho_2)
+\ll_{A,\phi,G}
+N^{\sigma-1}(1+Hu)^{-A},
+\qquad \gamma_1\gamma_2\geq0.
+}
+\]
+
+\[
+\boxed{
+I_T^\phi(N;\rho_1,\rho_2)
+\ll_{A,m,\phi,G}
+N^{\sigma-1}(1+Hu)^{-A}
+\qquad
+(\gamma_1\gamma_2\in\R).
+}
+\]
+
+\end{document}
