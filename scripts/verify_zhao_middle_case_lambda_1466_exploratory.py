@@ -202,8 +202,8 @@ def unrestricted_R_budget(a: F, x: F) -> F:
     detector_gap = delta_lo**2 - xi_hi - EPSILON
     if delta_lo <= 0 or detector_gap <= 0:
         raise ArithmeticError("unrestricted detector lacks a positive Delta margin")
-    assert delta_lo > F(32978, 100000)
-    assert detector_gap > F(3476, 10**8)
+    assert delta_lo > F(283, 1000)
+    assert detector_gap > F(13, 100000)
     psi_diff_lo = (F(8, 9) - gu_hi) / den_hi
     ea_lo, ea_hi = exp_negative_bounds(A * a)
     eu_lo, eu_hi = exp_negative_bounds(A * U)
