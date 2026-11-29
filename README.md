@@ -43,6 +43,7 @@
 - [0027 — Rankwise zero-count and cap alignment (LaTeX)](docs/0027-rankwise-zero-count-and-cap-alignment.tex) — formalizes how unrestricted zero-count bounds can generate valid rankwise class caps and records why first-zero interval rows cannot simply be treated as successive class positions.
 - [0028 — Middle-case prefix caps (LaTeX)](docs/0028-middle-case-prefix-caps.tex) — separates the one-class (N*=3) and two-class (N*=4) low-zero allocations, certifies local R/T caps, and compares cutoffs 1.44 and 1.466; the independent-cap totals still exceed 1, so the position-preserving subfamily optimization remains open.
 - [0029 — Pointwise minor-arc and active rankwise frontier (LaTeX)](docs/0029-pointwise-minor-arc-and-active-rankwise-frontier.tex) — separates the pointwise Fourier-coefficient target from exceptional-set bounds and records the active first-zero branch replay, its closed/open allocation counts, and remaining gaps.
+- [0030 — Joint packet-energy closure in the active Goldbach branch (LaTeX)](docs/0030-active-branch-joint-packet-closure.tex) — uses Zhao's logarithmic zero cutoff to strengthen the second low-zero position and closes all feasible allocations in the [0.40, 0.60] first-zero branch.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
 - [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
@@ -52,6 +53,7 @@
 - [High-suffix pair-energy verifier](scripts/verify_zhao_high_suffix_pair_energy.py) — exactly replays the aggregate detector bounds and the valid uniform-cap R+T estimate using rational arithmetic only.
 - [Active unrestricted count-mesh verifier](scripts/verify_zhao_active_count_mesh.py) — checks 21 active first-zero boxes at 65 detector levels each; floating-point scans shortlist rational scales that are then replayed with rational enclosures.
 - [Active rankwise R/T cap verifier](scripts/verify_zhao_active_rank_caps.py) — replays the three low-zero allocations, support caps, and countable aligned-cap greedy energy used in Note 0029.
+- [Active joint packet verifier](scripts/verify_zhao_active_joint_packet.py) — builds classwise joint-mass LP bounds, rationalizes candidate duals, checks every dual inequality exactly, and closes the active branch allocations.
 
 
 ## Primary references
