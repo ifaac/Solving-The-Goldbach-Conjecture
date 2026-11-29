@@ -206,6 +206,33 @@ d\longmapsto
 \qquad(0<u\leq A,\ d>0),
 \]
 because \(t\mapsto t/(1-e^{-td})\) is increasing for \(t>0\).
+\[
+\psi_i(\lambda)-\psi_i(\Lambda)
+=
+\frac1{F_{x_i}(-\lambda_{i,1})}
+\int_0^{2/x_i}
+x_i g(x_i t)e^{-(\Lambda-\lambda_{i,1})t}
+\bigl(e^{(\Lambda-\lambda)t}-1\bigr)\,dt.
+\]
+Consequently,
+\[
+\frac{\psi_i(\lambda)-\psi_i(\Lambda)}
+{e^{A(\Lambda-\lambda)}-1}
+=
+\frac1{F_{x_i}(-\lambda_{i,1})}
+\int_0^{2/x_i}
+x_i g(x_i t)e^{-(\Lambda-\lambda_{i,1})t}
+\frac{e^{(\Lambda-\lambda)t}-1}
+{e^{A(\Lambda-\lambda)}-1}\,dt.
+\]
+Since \(2/x_i<A\), the integrand ratio increases as \(\lambda\)
+increases. Hence
+\[
+\lambda\longmapsto
+\frac{e^{-A\lambda}-e^{-A\Lambda}}
+{\psi_i(\lambda)-\psi_i(\Lambda)}
+\quad\text{is nonincreasing}.
+\]
 \]
 Thus the comparison of the fixed-class density inequality with the
 coefficient-\(A\) exponential weight is valid for this detector.
