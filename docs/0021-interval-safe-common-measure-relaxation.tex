@@ -133,10 +133,22 @@ The row arrays and exact rational replay are in
 \texttt{certificates/zhao_high_class_caps.json} and
 \texttt{scripts/verify_zhao_high_class_caps.py}.
 \[
+a_1=a_2=a_3=a_4=U_R,
+\]
+\[
+b_1=b_2=\frac{124610}{10^6},
+\qquad
+b_3=b_4=\frac{89412}{10^6}.
+\]
+\[
 a_\nu\geq R_\nu(\Lambda),\qquad
 b_\nu\geq T_\nu(\Lambda)
-\quad(1\leq\nu\leq4),
+\quad(1\leq\nu\leq4).
 \]
+The bounds on \(b_1,\ldots,b_4\) are the low/medium exact rows in
+\texttt{certificates/zhao_prefix_class_caps.json}; those on \(a_1,\ldots,a_4\)
+use only the unrestricted R budget.
+
 The four prefix-class bounds \(a_1,\ldots,a_4,b_1,\ldots,b_4\)
 remain separate certificate inputs and are not supplied by the high-class
 certificate above. Consequently this note proves the countable
@@ -147,6 +159,12 @@ yet certify the final value of \(\cQ_A\).
 \qquad
 \sum_{\nu\geq1}T_\nu(\Lambda)\leq U_T.
 \]
+\[
+U_T\leq\frac{20961597}{10^6}.
+\]
+This is the rational replay of the unrestricted weighted-density estimate
+at \(\Lambda=733/500\), recorded in
+\texttt{scripts/verify_zhao_global_T_budget.py}.
 
 \[
 R_\nu(\Lambda)=
@@ -308,4 +326,30 @@ q_R,q_T\in\mathbb Z_{\geq0},
 \mathsf{Majorant}(\widehat b)_\nu
 =\sup_{j\geq\nu}\widehat b_j.
 \]
+\[
+G_T=\frac{428044}{10^6},
+\qquad
+U_T^\infty\leq\frac{20533553}{10^6},
+\qquad
+q_T=239,
+\qquad
+r_T=\frac{68939}{10^6}
+\]
+for the extremal greedy T-fill using the displayed upper budget.
+Its T-only square contribution is
+\[
+\begin{aligned}
+E_T={}&
+2\left(\frac{124610}{10^6}\right)^2
++2\left(\frac{89412}{10^6}\right)^2\\
+&+239\left(\frac{85626}{10^6}\right)^2
++\left(\frac{68939}{10^6}\right)^2\\
+={}&1.804099939773>1.
+\end{aligned}
+\]
+Therefore the cap-plus-two-aggregate-budgets majorant is not sharp enough
+to prove \(\cQ_A<1\). This is a limitation of this relaxation, not a lower
+bound on the actual zero-packet energy. The remaining proof must use the
+position-preserving subfamily inequalities (3)--(4) of Note 0020.
+
 \end{document}
