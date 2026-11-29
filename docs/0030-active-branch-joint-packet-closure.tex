@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Joint packet-energy closure in the active Goldbach branch}\\[4pt]
+Research note 0030 \hfill 29 November 2026
+\end{center}
+
+\section*{1. Scope and imported zero-location input}
+
+This note closes the active first-zero range
+\[
+\frac25\leq\lambda_{1,1}\leq\frac35
+\]
+in the zero-packet calculation used in Zhao's exceptional-set argument.
+It is a branch result conditional on the cited zero-location, detector,
+and weighted-density lemmas. It is not a proof of the strong Goldbach
+conjecture.
+
+Write \(N(u)\) for the number, with multiplicity, of zero defects at most
+\(u\) in Zhao's selected zero family. Zhao's Lemma 2.4 gives, throughout
+the active range,
+\[
+N\!\left(\frac{23}{25}\right)\leq2,
+\qquad
+N\!\left(\frac{109}{100}
+          \log\frac1{\lambda_{1,1}}\right)\leq1.
+\tag{1}
+\]
+The second inequality is stated in Zhao's lemma independently of the
+value of \(\lambda_{1,1}\). See
+\href{https://arxiv.org/abs/2511.05631}{Zhao, arXiv:2511.05631},
+Lemma 2.4.
+
+Partition \([2/5,3/5]\) into the 21 boxes
+\[
+[a,b]=[0.40,0.405],\ [0.405,0.41],\ldots,[0.59,0.60].
+\]
+For each box define the rational cutoff
+\[
+u_b=\frac{109}{100}
+       \sum_{j=1}^{24}\frac{(1-b)^j}{j}.
+\tag{2}
+\]
+Since
+\[
+\sum_{j=1}^{24}\frac{(1-b)^j}{j}
+\leq-\log b
+\leq-\log\lambda_{1,1},
+\]
+we have
+\[
+N(u_b)\leq1.
+\tag{3}
+\]
+If \(N(23/25)=2\), the second zero defect therefore satisfies
+\[
+\lambda_2>u_b.
+\tag{4}
+\]
+For the first three boxes, exact rational evaluation gives
+\[
+u_b>\frac{23}{25}.
+\]
+Equations (1) and (3) then force \(N(23/25)\leq1\), so both allocations
+with two low zeros are impossible in those boxes.
+
+For the other 18 boxes, \(u_b<23/25\). The possible allocations of the
+one or two zeros counted by \(N(23/25)\) are exactly
+\[
+\begin{array}{c|l}
+(m,k)&\text{allocation}\\ \hline
+(1,1)&\text{one low zero in one low class}\\
+(2,1)&\text{two low zeros in the same class}\\
+(2,2)&\text{one low zero in each of two classes.}
+\end{array}
+\tag{5}
+\]
+Here \(m\) is the number of low zeros and \(k\) is the number of classes
+containing them.
+
+\section*{2. Joint classwise bound}
+
+At the coefficient
+\[
+A=\frac{263}{80},\qquad
+\Lambda=\frac{733}{500},
+\]
+define for each character class
+\[
+S_i=\sum_{\rho\in\cZ_i}e^{-A\lambda_\rho}
+    =R_i(\Lambda)+T_i(\Lambda).
+\tag{6}
+\]
+The required packet inequality is
+\[
+\sum_i S_i^2<1.
+\tag{7}
+\]
+
+The earlier independent \(R_i\)- and \(T_i\)-caps were not strong enough
+in the low-zero allocations. We instead bound \(S_i\) directly by a
+linear optimization problem over the zero masses in defect intervals.
+
+For a class whose defects are all at least \(v\), the LP uses:
+
+\begin{itemize}
+\item the fixed-class detector inequality from Zhao's Lemma 3.3 at
+      each detector cutoff;
+\item in the high-class suffix, the unrestricted single-class form of
+      the same detector inequality;
+\item the fixed-class weighted-density estimate from Zhao's Lemma 3.1;
+\item outward rational Taylor bounds for the Laplace transform and
+      exponential weights; and
+\item a separate \(100e^{-5.2b_A}\) upper bound for the tail beyond
+      defect \(5.2\), with \(b_A=2609/1200<A-k_{\rm f}\).
+\end{itemize}
+
+The objective coefficient on a defect interval \((\ell,r]\) is
+bounded above by \(e^{-A\ell}\), while each detector and density
+coefficient is bounded below using the right endpoint \(r\). Thus every
+feasible zero measure satisfies the resulting rational LP constraints
+and its \(S_i\) is at most the LP objective.
+
+For the low prefix, a known zero with upper bound \(b_0\) is included in
+the detector count only at cutoffs \(u\geq b_0\). At earlier cutoffs its
+contribution is omitted, which is the safe direction. The improved lower
+bound \(u_b\) from (4) is used only in the objective contribution
+\(e^{-A\lambda_2}\leq e^{-Au_b}\).
+
+The LP solver supplies candidate dual multipliers only. Each multiplier
+is rounded upward to a multiple of \(10^{-12}\); the verifier then checks,
+using exact rational arithmetic, that
+\[
+y_j\geq0,\qquad
+\sum_j y_j\,a_{ji}\geq c_i\quad\text{for every variable }i,
+\tag{8}
+\]
+and computes the exact dual objective. No floating-point LP objective
+is used as an upper bound. The verifier checks 65 high-class support LPs
+and 63 low-prefix LPs in this way.
+
+The resulting joint support-cap function is nonincreasing after taking
+its suffix majorant. At the support endpoints its first and last caps are
+\[
+S_i\leq0.215234761\quad(v=0.92),
+\qquad
+S_i\leq0.115541039\quad(v=1.24).
+\tag{9}
+\]
+
+\section*{3. Coupling the high-class suffix}
+
+For the classes after the low prefix, retain the previous aggregate bounds
+\[
+\sum_i R_i(\Lambda)\leq U_R=0.476446,
+\qquad
+\sum_i T_i(\Lambda)\leq U_T=6.773918.
+\tag{10}
+\]
+Let \(a_i,b_i,c_i\) be nonincreasing rankwise caps for \(R_i,T_i,S_i\),
+respectively. For every \(k\), the separate budgets and the aligned-cap
+lemma give
+\[
+\sum_{i=1}^k S_i^\downarrow
+\leq
+\min\left\{U_R,\sum_{i=1}^k a_i\right\}
++
+\min\left\{U_T,\sum_{i=1}^k b_i\right\},
+\tag{11}
+\]
+where \(S^\downarrow\) is the nonincreasing rearrangement of the
+\(S_i\). The joint caps also give
+\[
+\sum_{i=1}^k S_i^\downarrow\leq\sum_{i=1}^k c_i.
+\tag{12}
+\]
+Take the pointwise minimum of the two cumulative upper bounds and its
+least concave majorant. If \((\gamma_i)\) are the nonincreasing slopes
+of that majorant, then \(S^\downarrow\) is weakly submajorized by
+\(\gamma\). Hence, by convexity of \(t\mapsto t^2\),
+\[
+\sum_i S_i^2
+\leq\sum_i\gamma_i^2.
+\tag{13}
+\]
+The script carries out this majorization and the finite tail fill with
+exact rational arithmetic. The finite prefix length is chosen long enough
+to exhaust both aggregate budgets; the verifier checks that the remaining
+budgets are exactly zero.
+
+\section*{4. Active-branch result}
+
+The exact-dual verifier closes all feasible allocations in the active
+range. The outward upper bounds below are rounded up to nine decimal
+places.
+
+\[
+\begin{array}{c|c|c|c}
+\text{allocation}&\text{feasible boxes}&
+ \text{worst box}&\text{packet-energy upper bound}\\ \hline
+(1,1)&21&[0.40,0.405]&0.872926518\\
+(2,1)&18&[0.42,0.43]&0.857402844\\
+(2,2)&18&[0.42,0.43]&0.912992795
+\end{array}
+\tag{14}
+\]
+The two \(m=2\) allocations are impossible in the first three boxes by
+(3). Thus all 63 allocation/box combinations are accounted for:
+21 one-zero cases close, 18 same-class two-zero cases close, 18
+separate-class two-zero cases close, and 6 impossible cases are excluded
+by the zero-location input.
+
+The reproducible verifier is
+\texttt{scripts/verify\_zhao\_active\_joint\_packet.py}.
+It uses SciPy only to propose candidate LP duals; exact rational
+feasibility and objective checks decide whether a result is accepted.
+The workflow pins SciPy 1.17.0.
+
+\section*{5. Logical boundary}
+
+This note closes the \([0.40,0.60]\) first-zero branch of the packet
+calculation, conditional on Zhao's imported zero-location, detector,
+and weighted-density lemmas. It does not by itself finish the other
+first-zero ranges in Zhao's case split.
+
+More importantly, a zero-packet estimate for the exceptional set is not
+a pointwise Goldbach representation theorem. The remaining additive
+problem is still to control the individual minor-arc coefficient
+\[
+\sup_{\substack{X/2<n\leq X\\2\mid n}}
+\left|
+\int_{\mathfrak m(P)}
+S_w(\alpha)^2e(-n\alpha)\,d\alpha
+\right|
+\]
+strongly enough to dominate no major-arc main term. The fourth-moment
+bound alone gives an exceptional-set estimate and cannot rule out a
+single exceptional even integer.
+
+Accordingly, this is a substantial branch closure, not a proof of
+strong Goldbach.
+
+\end{document}
