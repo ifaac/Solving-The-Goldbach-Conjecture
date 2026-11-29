@@ -8,10 +8,8 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newcommand{\T}{\mathbb T}
-\newcommand{\Z}{\mathbb Z}
 \newcommand{\m}{\mathfrak m}
 \newcommand{\M}{\mathfrak M}
-\newcommand{\E}{\mathcal E}
 \newcommand{\cZ}{\mathcal Z}
 \begin{document}
 \[
@@ -19,25 +17,22 @@ e(t):=e^{2\pi i t},
 \qquad L:=\log X.
 \]
 \[
-E(X):=\#\{n\leq X:\ 2\mid n,\ n>2,\ n\neq p_1+p_2\}.
+E(X):=\#\{2<n\leq X:\ 2\mid n,\ n\neq p_1+p_2\}.
 \]
 \[
 \boxed{E(X)\ll X^{7/10}}
-\tag{Z}
+\tag{Z1}
 \]
 \[
-q\geq q_0,\qquad
-\rho=\beta+i\gamma,\qquad
-\lambda(\rho):=(1-\beta)\log q,
-\qquad |\gamma|\leq H.
+q,H\geq1,\qquad
+\varrho=\beta+i\gamma,\qquad
+1-\frac{H}{\log q}\leq\beta\leq1,\quad |\gamma|\leq H,
 \]
 \[
+\lambda(\varrho):=(1-\beta)\log q,
+\qquad
 \cZ(\chi,H):=
-\left\{
-\rho:\ L(\rho,\chi)=0,\ 
-1-\frac{H}{\log q}\leq\Re\rho<1,\ 
-|\Im\rho|\leq H
-\right\}.
+\{\varrho:L(\varrho,\chi)=0,\ \lambda(\varrho)\leq H,\ |\Im\varrho|\leq H\}.
 \]
 \[
 \cZ_i:=\bigcup_{\chi\in\mathcal K_i}\cZ(\chi,H),
@@ -45,62 +40,55 @@ q\geq q_0,\qquad
 \mathcal K_i\cap\mathcal K_j=\varnothing\quad(i\neq j).
 \]
 \[
-\lambda_{i,1}\leq\lambda_{i,2}\leq\cdots,
-\qquad
-\lambda_{i,j}:=\lambda(\rho_{i,j}).
-\]
-\[
-\begin{gathered}
-\max_{\chi,\chi'\in\mathcal K_i}
+\max_{(\chi,\chi')\in\mathcal K_i^2}
 \operatorname{cond}(\chi\overline{\chi'})
 \leq c_0^{-1},
 \qquad
-\min_{\rho\in\cZ_i}\lambda(\rho)\geq c_0,
-\\
+\min_{\varrho\in\cZ_i}\lambda(\varrho)\geq c_0.
+\tag{Z2}
+\]
+\[
+\boxed{
 \sum_{i\geq1}
 \left(
-\sum_{\rho\in\cZ_i}e^{-10\lambda(\rho)/3}
+\sum_{\varrho\in\cZ_i}
+e^{-10\lambda(\varrho)/3}
 \right)^2
-\leq 1-c_1.
-\end{gathered}
-\tag{ZP}
+\leq1-c_1
+}
+\tag{Z3}
+\]
+\[
+q\geq q(H,c_0),
+\qquad c_1=c_1(c_0)>0.
 \]
 \[
 \begin{gathered}
-H=O(1),\qquad
-\lambda(\rho)\leq H
-\quad\Longleftrightarrow\quad
-1-\Re\rho\leq\frac{H}{\log q}.
-\\
-\Theta<1,\qquad
-\Re\rho>\Theta
-\quad\Longleftrightarrow\quad
-\lambda(\rho)<(1-\Theta)\log q.
+\text{The modulus }q\text{ is single and common to all character sets }\mathcal K_i,\\
+H\text{ is fixed, and the zero region has width }H/\log q.
 \end{gathered}
 \]
 \[
-S_w(\alpha):=
-\sum_p(\log p)w(p/X)e(p\alpha),
-\qquad
-w\in C^\infty_0((0,1)).
+S_w(\alpha):=\sum_p(\log p)w(p/X)e(p\alpha),
+\qquad w\in C^\infty_0((0,1)).
 \]
 \[
 \mathfrak M(P):=
 \bigcup_{q\leq P}
 \bigcup_{\substack{a\;(\mathrm{mod}\ q)\\(a,q)=1}}
-\left\{\alpha\in\T:
-\left\|\alpha-\frac aq\right\|_{\T}\leq\frac{P}{qX}
+\left\{\alpha\in\mathbb T:
+\left\|\alpha-\frac aq\right\|_{\mathbb T}\leq\frac{P}{qX}
 \right\},
 \qquad
-\m(P):=\T\setminus\mathfrak M(P).
+\mathfrak m(P):=\mathbb T\setminus\mathfrak M(P).
 \]
 \[
 Q_\Theta:\qquad
-\Re\rho\leq\Theta
+\Re\varrho\leq\Theta
 \quad
 \left(
-L(\rho,\chi)=0,\ 
-\rho\text{ nontrivial},\
+L(\varrho,\chi)=0,\ 
+\varrho\text{ nontrivial},\
 \chi\text{ primitive}
 \right).
 \]
@@ -108,10 +96,10 @@ L(\rho,\chi)=0,\
 \boxed{
 Q_\Theta,\quad \frac12\leq\Theta<\frac{11}{12}
 \quad\Longrightarrow\quad
-\int_{\m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha
+\int_{\mathfrak m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha
 \ll_{w,\Theta}X^{5/2}(\log X)^{100}
 }
-\tag{LL}
+\tag{LL1}
 \]
 \[
 \boxed{
@@ -119,54 +107,60 @@ Q_\Theta
 \quad\Longrightarrow\quad
 E(X)\ll_\Theta X^{1/2}(\log X)^{100}.
 }
+\tag{LL2}
 \]
 \[
 \begin{array}{c|c|c}
-&\mathrm{ZP}&\mathrm{LL}\\ \hline
-\mathrm{object}
+&\mathrm{Zhao}&\mathrm{Li\text{--}Liu}\\ \hline
+\mathrm{zero\ input}
 &
-\{\rho:\lambda(\rho)\leq H\}
+\lambda=(1-\beta)\log q\leq H
 &
-S_w|_{\m(P)}
+\Re\varrho\leq\Theta\text{ for every primitive }\chi
 \\
-\mathrm{averaging}
+\mathrm{moduli}
+&
+\text{one common modulus }q
+&
+\text{uniform family of moduli}
+\\
+\mathrm{analytic\ output}
 &
 \displaystyle\sum_i
-\left(\sum_{\rho\in\cZ_i}e^{-10\lambda(\rho)/3}\right)^2
+\left(\sum_{\varrho\in\cZ_i}e^{-10\lambda(\varrho)/3}\right)^2
+\leq1-c_1
 &
-\displaystyle\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
+\displaystyle\int_{\mathfrak m(P)}|S_w|^4
+\ll X^{5/2}(\log X)^{100}
 \\
-\mathrm{uniformity}
+\mathrm{exceptional\ set}
 &
-q\ \mathrm{fixed},\ H=O(1)
+X^{7/10}
 &
-\chi\ \mathrm{primitive},\ q\ \mathrm{arbitrary}
+X^{1/2}(\log X)^{100}
 \end{array}
 \]
 \[
 \boxed{
-H=O(1)
-\quad\not\Rightarrow\quad
-(1-\Theta)\log q=O(1)
-\qquad(q\to\infty).
+\text{(Z3) is not a zero-free half-plane statement (}Q_\Theta\text{).}
 }
 \tag{1}
 \]
 \[
 \boxed{
-\mathrm{ZP}\ \not\vdash\ Q_\Theta
-\quad\text{from the displayed hypotheses alone}.
+\text{(Z3) alone supplies no bound for }
+\int_{\mathfrak m(P)}|S_w(\alpha)|^4\,d\alpha.
 }
 \tag{2}
 \]
 \[
 \begin{gathered}
-\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
+\int_{\mathfrak m(P)}|S_w(\alpha)|^4\,d\alpha
 \ll X^{5/2-\delta}
 \\
 \Downarrow
 \\
-\sum_{n\in\mathbb Z}|R_{+,\m}(n;X)|^2
+\sum_{n\in\mathbb Z}|R_{+,\mathfrak m}(n;X)|^2
 \ll X^{5/2-\delta}
 \\
 \Downarrow
@@ -177,18 +171,17 @@ E(X)\ll X^{1/2-\delta}(\log X)^C.
 \]
 \[
 \boxed{
-\mathrm{ZP}
+\text{Missing transfer:}\qquad
+\text{single-modulus zero-packet inequality (Z3)}
 \ \overset{?}{\Longrightarrow}\
-\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
-\ll X^{5/2-\delta}
+\text{uniform minor-arc fourth moment}.
 }
 \tag{4}
 \]
 \[
 \boxed{
-(Z)+(LL)\ \not\Rightarrow\
-E(X)\ll X^{1/2}(\log X)^C
-\quad\text{unconditionally}.
+X^{7/10}\text{ and }X^{1/2}(\log X)^{100}
+\text{ arise from distinct inputs; their exponents cannot be interpolated.}
 }
 \tag{5}
 \]
