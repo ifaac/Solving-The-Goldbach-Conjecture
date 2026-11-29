@@ -139,8 +139,8 @@ Using (1)--(3), with all masses nonnegative,
 0.361836\cdot0.500363\\
 &\quad+
 0.093267\,(2\cdot0.500363+7.488182)\\
-&\leq\frac{39669}{40000}
-=0.991725<1.
+&\leq\frac{194557}{200000}
+=0.972785<1.
 \end{aligned}
 \]
 Thus
@@ -155,95 +155,24 @@ Thus
 Every displayed decimal in (1)--(4) is an outward-rounded rational
 upper bound, replayed by the exact-arithmetic verifier.
 
-\section*{Common-order alignment: the sharper suffix energy}
-
-The preceding bound \(0.991725\) used only a product of a maximum and
-an aggregate budget. We can retain the positions of the classes and
-apply the countable aligned-cap lemma in Note 0023.
-
-The nine high-class first-zero intervals in
-\texttt{certificates/zhao\_high\_class\_caps.json} give the following
-outward integer cap numerators (each column is divided by \(10^{12}\)):
-\[
-\begin{array}{c|r|r}
-i&10^{12}a_i&10^{12}b_i(L)\\ \hline
-1&361835904551&85625654411\\
-2&175656463325&78593696365\\
-3&141690874582&78232039612\\
-4&112873660600&77615520043\\
-5&88424450313&77471418671\\
-6&67681158333&77164390510\\
-7&50082055659&77050037927\\
-8&35150558034&75742118091\\
-9&11734285362&72163330899
-\end{array}
-\]
-For classes beyond the ninth interval, \(R_i(L)=0\), while the uniform
-\(T\)-cap is
-\[
-10^{12}b_\infty(L)=74885341165.
-\]
-Thus the \(a_i\) are already nonincreasing in the common first-zero
-order. For \(T\), take the suffix majorant: the ninth cap is replaced
-by \(b_\infty(L)\), since this is larger than \(b_9(L)\). This is
-necessary for the hypotheses of Note 0023.
-
-Set
-\[
-F=\frac{217847}{200000},\qquad
-U_R=\frac{500363}{10^6},\qquad
-U_T=F\cdot\frac{1718679}{250000}
-=\frac{374409064113}{50000000000}.
-\]
-The factor \(F\) transfers all \(T\)-caps from \(L\) to \(u\), while
-the \(R\)-caps remain valid at \(u\) by monotonicity. Apply the
-countable aligned-cap lemma with these nine finite caps, the uniform
-tail caps \(a_\infty=0\), \(b_\infty=F\cdot74885341165/10^{12}\),
-and the separate aggregate budgets \(U_R,U_T\).
-
-The exact greedy fill exhausts the \(R\)-budget in the first two
-positions:
-\[
-g_1^R=\frac{361835904551}{10^{12}},\qquad
-g_2^R=\frac{138527095449}{10^{12}},\qquad
-g_i^R=0\quad(i\geq3).
-\]
-For \(T\), the first nine positions are filled to their respective
-suffix-majorant caps; the uniform tail then receives 82 full caps and
-one remainder
-\[
-r_T=\frac{276559447543029}{8000000000000000}.
-\]
-The resulting exact rational sum is
-\[
-\sum_{i\geq1}(g_i^R+g_i^T)^2
-=
-\frac{3412865963123475669071685243125811}
-{4000000000000000000000000000000000}
-<\frac{853217}{10^6}.
-\]
-The exact-rational replay is
-\texttt{scripts/verify\_zhao\_high\_suffix\_aligned\_energy.py}.
-Consequently, the sharper high-suffix result is
-\[
-\boxed{
-\sum_{\nu\geq5}
-\left(\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho}\right)^2
-\leq0.853217.
-}
-\tag{5}
-\]
-
 \medskip
 \textbf{Logical boundary.}
-This bounds the contribution of classes \(\nu\geq5\), subject to
-Zhao's imported zero-location and detector lemmas and the exact
-classwise cap certificates. The remaining part of the full energy is
-the sum of the first four class contributions; there are no cross-terms
-between distinct class indices in this packet-energy sum. To obtain a
-strict total bound below \(1\), the first-four contribution must
-therefore be bounded by less than \(0.146783\). This is the next
-unresolved target. No full packet-energy inequality or Goldbach proof
-has been established.
+This establishes the uniform-cap high-suffix bound
+\[
+\sum_{\nu\geq5}
+\left(\sum_{\rho\in\cZ_\nu}e^{-A\lambda_\rho}\right)^2
+\leq0.972785,
+\]
+subject to Zhao's imported zero-location and detector lemmas and the
+verified uniform high-class caps and aggregate budgets. The nine rows
+of the high-class certificate are bounds indexed by first-zero
+intervals; they are not a sequence of per-class caps and are not used
+as such here. To close the full packet-energy inequality, the
+contribution of the first four classes must be bounded by less than
+\[
+1-0.972785=0.027215.
+\]
+That is the remaining unresolved target. No full packet-energy
+inequality or Goldbach proof has been established.
 
 \end{document}
