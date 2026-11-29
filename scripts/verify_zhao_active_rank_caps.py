@@ -21,6 +21,7 @@ itself establish the full theorem or the other zero-location branches.
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction as F
 
 import verify_zhao_middle_case_lambda_1466_exploratory as M
