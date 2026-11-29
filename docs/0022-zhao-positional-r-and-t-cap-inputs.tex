@@ -307,13 +307,13 @@ b_A=2.22-(A_0-A)=\frac{2609}{1200},
 \qquad
 \mathcal P=
 \left\{
-[0.92,1],\ [1,1.05],\ [1.05,1.10],\
+[0.857,1],\ [1,1.05],\ [1.05,1.10],\
 [1.10,1.15],\ [1.15,1.20],\ [1.20,1.25],\
 [1.25,1.30],\ [1.30,1.40],\ [1.40,1.466]
 \right\}.
 \]
 \[
-\lambda_{i,1}\in[a,b]\subseteq[0.92,\Lambda]
+\lambda_{i,1}\in[a,b]\subseteq[0.857,\Lambda]
 \quad\Longrightarrow\quad
 \lambda_\rho\geq a\quad(\rho\in\cZ_i),
 \qquad
@@ -327,20 +327,28 @@ b_A=2.22-(A_0-A)=\frac{2609}{1200},
 \Delta_\ell=\psi_\ell(w_\ell)-\xi_\ell.
 \]
 \[
-x_\ell>\max\left\{\frac2A,\frac{4a}{5}\right\},
+x_\ell\geq\max\left\{\frac35,\frac{4a}{5}\right\},
 \qquad
 \Delta_\ell>0.
 \]
 \[
 D_{i,\ell}(w_\ell)=
 \sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq w_\ell}}
-(\psi_\ell(\lambda_\rho)-\psi_\ell(w_\ell))
-\geq\psi_\ell(b)-\psi_\ell(w_\ell).
+(\psi_\ell(\lambda_\rho)-\psi_\ell(w_\ell)).
+\]
+\[
+D_{-,\ell}=
+\begin{cases}
+0,&w_\ell<b,\\
+\psi_\ell(b)-\psi_\ell(w_\ell),&w_\ell\geq b,
+\end{cases}
+\qquad
+D_{i,\ell}(w_\ell)\geq D_{-,\ell}.
 \]
 \[
 0<\Delta_{-,\ell}\leq\Delta_\ell,
 \qquad
-0\leq D_{-,\ell}\leq\psi_\ell(b)-\psi_\ell(w_\ell),
+D_{-,\ell}\geq0,
 \qquad
 0<\varepsilon_z<\Delta_{-,\ell}^{\,2}.
 \]
@@ -421,7 +429,8 @@ c_A^\infty(\Lambda),
 \tag{13}
 \]
 \[
-i>K\quad\Longrightarrow\quad \lambda_{i,1}\geq0.92.
+K=4,\qquad
+\lambda_{i,1}\geq0.857\quad(i\geq5).
 \]
 \[
 \lambda_{i,1}\in[a,b]\subseteq[0.92,\Lambda]
