@@ -8,65 +8,73 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
 \newcommand{\cR}{\mathcal R}
 \newcommand{\cT}{\mathcal T}
-\newcommand{\cI}{\mathcal I}
 \begin{document}
 \[
 A=\frac{263}{80},\qquad
 \Lambda>0,\qquad
-K\in\mathbb Z_{\geq0}.
+K\in\mathbb Z_{\geq0},\qquad
+0<c\leq\lambda_{\nu,j}\leq H.
+\]
+\[
+\lambda_{\nu,j}=(1-\operatorname{Re}\rho_{\nu,j})\log Q,
+\qquad
+\mu_\nu=\sum_j\delta_{\lambda_{\nu,j}},
+\qquad
+\lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu.
 \]
 \[
 \lambda_{1,1}\leq\lambda_{2,1}\leq\cdots,
 \qquad
-\lambda_{i,1}=\inf\operatorname{supp}\mu_i.
+\lambda_{\nu,1}\geq\lambda_\infty
+\quad(\nu>K).
 \]
 \[
-\lambda_{i,1}\geq\lambda_\infty
-\qquad(i>K).
-\]
-\[
-R_i(\Lambda)=
+R_\nu(\Lambda)=
 \int_{[c,\Lambda]}
-\bigl(e^{-Av}-e^{-A\Lambda}\bigr)\,d\mu_i(v),
+\bigl(e^{-Av}-e^{-A\Lambda}\bigr)\,d\mu_\nu(v),
 \]
 \[
-T_i(\Lambda)=
-\int_{[c,H]}e^{-A\max\{v,\Lambda\}}\,d\mu_i(v),
+T_\nu(\Lambda)=
+\int_{[c,H]}e^{-A\max\{v,\Lambda\}}\,d\mu_\nu(v),
 \qquad
-S_{i,A}=R_i(\Lambda)+T_i(\Lambda).
+S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \]
 \[
-\cQ_A=\sum_{i\geq1}S_{i,A}^{\,2}
-=\sum_{i\geq1}\bigl(R_i(\Lambda)+T_i(\Lambda)\bigr)^2.
+S_{\nu,A}=\int_{[c,H]}e^{-Av}\,d\mu_\nu(v),
+\qquad
+\cQ_A=\sum_{\nu\geq1}S_{\nu,A}^{\,2}.
 \]
 \[
-0\leq R_i(\Lambda)\leq\widehat a_i,\qquad
-0\leq T_i(\Lambda)\leq\widehat b_i,
+0\leq R_\nu(\Lambda)\leq\widehat a_\nu,
 \qquad
-\sum_{i\geq1}R_i(\Lambda)\leq U_R,
+0\leq T_\nu(\Lambda)\leq\widehat b_\nu,
+\]
+\[
+\sum_{\nu\geq1}R_\nu(\Lambda)\leq U_R,
 \qquad
-\sum_{i\geq1}T_i(\Lambda)\leq U_T.
+\sum_{\nu\geq1}T_\nu(\Lambda)\leq U_T.
 \tag{1}
 \]
 \[
-\widehat a_i=
+\widehat a_\nu=
 \begin{cases}
-a_i,&1\leq i\leq K,\\
-a_\infty,&i>K,
+a_\nu,&1\leq\nu\leq K,\\
+a_\infty,&\nu>K,
 \end{cases}
 \qquad
-\widehat b_i=
+\widehat b_\nu=
 \begin{cases}
-b_i,&1\leq i\leq K,\\
-b_\infty,&i>K.
+b_\nu,&1\leq\nu\leq K,\\
+b_\infty,&\nu>K.
 \end{cases}
 \]
 \[
-a_i^\downarrow=\sup_{j\geq i}\widehat a_j,
+a_\nu^\downarrow=\sup_{j\geq\nu}\widehat a_j,
 \qquad
-b_i^\downarrow=\sup_{j\geq i}\widehat b_j.
+b_\nu^\downarrow=\sup_{j\geq\nu}\widehat b_j.
 \tag{2}
 \]
 \[
@@ -75,25 +83,25 @@ a_1^\downarrow\geq a_2^\downarrow\geq\cdots\geq a_\infty,
 b_1^\downarrow\geq b_2^\downarrow\geq\cdots\geq b_\infty.
 \]
 \[
-g_i^R=
-\min\left\{a_i^\downarrow,
-\left(U_R-\sum_{j<i}a_j^\downarrow\right)_+\right\},
+g_\nu^R=
+\min\left\{a_\nu^\downarrow,
+\left(U_R-\sum_{j<\nu}a_j^\downarrow\right)_+\right\},
 \]
 \[
-g_i^T=
-\min\left\{b_i^\downarrow,
-\left(U_T-\sum_{j<i}b_j^\downarrow\right)_+\right\}.
+g_\nu^T=
+\min\left\{b_\nu^\downarrow,
+\left(U_T-\sum_{j<\nu}b_j^\downarrow\right)_+\right\}.
 \tag{3}
 \]
 \[
 \boxed{
-\cQ_A\leq\sum_{i\geq1}(g_i^R+g_i^T)^2.
+\cQ_A\leq\sum_{\nu\geq1}(g_\nu^R+g_\nu^T)^2.
 }
 \tag{4}
 \]
 \[
-G_R=\sum_{i=1}^{K}g_i^R,\qquad
-G_T=\sum_{i=1}^{K}g_i^T,
+G_R=\sum_{\nu=1}^{K}g_\nu^R,\qquad
+G_T=\sum_{\nu=1}^{K}g_\nu^T,
 \]
 \[
 U_R^\infty=(U_R-G_R)_+,\qquad
@@ -106,7 +114,7 @@ q_R=
 0,&a_\infty=0,
 \end{cases}
 \qquad
-\rho_R=
+r_R=
 \begin{cases}
 U_R^\infty-q_Ra_\infty,&a_\infty>0,\\
 0,&a_\infty=0,
@@ -119,7 +127,7 @@ q_T=
 0,&b_\infty=0,
 \end{cases}
 \qquad
-\rho_T=
+r_T=
 \begin{cases}
 U_T^\infty-q_Tb_\infty,&b_\infty>0,\\
 0,&b_\infty=0.
@@ -129,9 +137,9 @@ U_T^\infty-q_Tb_\infty,&b_\infty>0,\\
 \[
 C_\infty=
 \begin{cases}
-q_Ra_\infty b_\infty+\rho_R\rho_T,&q_R=q_T,\\
-q_Ra_\infty b_\infty+\rho_Rb_\infty,&q_R<q_T,\\
-q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
+q_Ra_\infty b_\infty+r_Rr_T,&q_R=q_T,\\
+q_Ra_\infty b_\infty+r_Rb_\infty,&q_R<q_T,\\
+q_Ta_\infty b_\infty+a_\infty r_T,&q_T<q_R.
 \end{cases}
 \tag{6}
 \]
@@ -139,42 +147,29 @@ q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
 \boxed{
 \begin{aligned}
 \cQ_A\leq{}&
-\sum_{i=1}^{K}(g_i^R+g_i^T)^2
-+q_Ra_\infty^2+\rho_R^2
-+q_Tb_\infty^2+\rho_T^2
+\sum_{\nu=1}^{K}(g_\nu^R+g_\nu^T)^2
++q_Ra_\infty^2+r_R^2
++q_Tb_\infty^2+r_T^2
 +2C_\infty.
 \end{aligned}}
 \tag{7}
 \]
 \[
-\sum_{i\geq1}R_i(\Lambda)\leq U_R,\qquad
-\sum_{i\geq1}T_i(\Lambda)\leq U_T.
-\]
-\[
-\lambda_{i,1}\geq\lambda_\infty\quad(i>K)
+a_\nu,b_\nu,U_R,U_T,a_\infty,b_\infty\in\mathbb Q_{\geq0}
 \quad\Longrightarrow\quad
-\widehat a_i=a_\infty,\quad
-\widehat b_i=b_\infty\quad(i>K).
-\]
-\[
-\mathsf{Majorant}(\widehat a)_i=
-\sup_{j\geq i}\widehat a_j,\qquad
-\mathsf{Majorant}(\widehat b)_i=
-\sup_{j\geq i}\widehat b_j.
-\]
-\[
-\text{If }a_i,b_i,U_R,U_T,a_\infty,b_\infty\in\mathbb Q_{\geq0},
-\text{ then the right side of (7) lies in }\mathbb Q_{\geq0}.
-\]
-\[
 q_R,q_T\in\mathbb Z_{\geq0},
-\qquad
-0\leq\rho_R<a_\infty\ (a_\infty>0),
-\qquad
-0\leq\rho_T<b_\infty\ (b_\infty>0).
+\quad r_R,r_T,C_\infty\in\mathbb Q_{\geq0}.
 \]
 \[
-\text{No bound on }\sum_i\mu_i([c,H])
-\text{ is required in (1)--(7).}
+0\leq r_R<a_\infty\quad(a_\infty>0),
+\qquad
+0\leq r_T<b_\infty\quad(b_\infty>0).
+\]
+\[
+\mathsf{Majorant}(\widehat a)_\nu
+=\sup_{j\geq\nu}\widehat a_j,
+\qquad
+\mathsf{Majorant}(\widehat b)_\nu
+=\sup_{j\geq\nu}\widehat b_j.
 \]
 \end{document}
