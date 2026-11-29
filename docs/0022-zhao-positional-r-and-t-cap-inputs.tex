@@ -197,6 +197,15 @@ N_i(\Lambda)\geq N^*+1
 d\longmapsto
 \frac{e^{ud}-1}{e^{Ad}-1}
 \quad\text{is nonincreasing on }[0,\infty).
+\[
+\frac{d}{dd}
+\log\left(\frac{e^{ud}-1}{e^{Ad}-1}\right)
+=
+\frac{u}{1-e^{-ud}}-\frac{A}{1-e^{-Ad}}
+\leq0
+\qquad(0<u\leq A,\ d>0),
+\]
+because \(t\mapsto t/(1-e^{-td})\) is increasing for \(t>0\).
 \]
 Thus the comparison of the fixed-class density inequality with the
 coefficient-\(A\) exponential weight is valid for this detector.
@@ -413,6 +422,26 @@ D_{-,\ell}\geq0,
 \quad\Longrightarrow\quad
 N_i(w_\ell)\leq B_\ell.
 }
+\]
+\[
+\text{At }\ell=0,\quad
+w_0=\Lambda,\quad
+D_{-,0}=\psi_0(b)-\psi_0(\Lambda),
+\]
+\[
+N_i(\Lambda)\leq B_0.
+\]
+Since every zero in the class has \(\lambda_\rho\geq a\),
+\[
+\boxed{
+R_i(\Lambda)
+=
+\sum_{\lambda_\rho\leq\Lambda}
+(e^{-A\lambda_\rho}-e^{-A\Lambda})
+\leq
+B_0(e^{-Aa}-e^{-A\Lambda}).
+}
+\tag{14}
 \]
 \[
 T_i(\Lambda)=
