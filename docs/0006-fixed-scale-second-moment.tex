@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\e}{\operatorname e}
+\newcommand{\M}{\mathcal M}
+\newcommand{\m}{\mathfrak m}
+\begin{document}
+
+\[
+\boxed{\mathcal E_{2m}(X)}
+\]
+
+\[
+\begin{gathered}
+m\geq2,\qquad
+\phi\in C_c^\infty((1/5,4/5)),\qquad
+\phi\geq0,\qquad
+\int_0^1\phi(t)\phi(1-t)\,dt=1,\\
+R=X^\vartheta,\qquad
+0<\vartheta<\frac{4m}{8m+1},\qquad
+\eta=R^{-1/(4m)},\qquad
+D=\frac{\eta X}{R^2}.
+\end{gathered}
+\]
+
+\[
+D=X^{\,1-\vartheta(2+1/(4m))}\longrightarrow\infty,
+\qquad
+T_q:=\frac{\eta Xq}{R},
+\qquad
+1\leq q\leq R,
+\qquad
+T_q\geq RD.
+\]
+
+\[
+\begin{gathered}
+G:=G_{2m}\in C_c^\infty(\R),\qquad
+G(-t)=G(t),\qquad
+\supp G\subseteq[-7/4,7/4],\\
+\int_{\R}G(t)\,dt=1,\qquad
+\int_{\R}t^jG(t)\,dt=0
+\quad(1\leq j\leq2m-1).
+\end{gathered}
+\]
+
+\[
+G_T(t):=T^{-1}G(t/T),\qquad
+c_q(n):=
+\sum_{\substack{a\pmod q\\(a,q)=1}}
+\e\!\left(\frac{an}{q}\right).
+\]
+
+\[
+b_{R,m}(n):=\sum_{q\leq R}c_q(n)G_{T_q}(n),
+\qquad
+\widehat b_{R,m}(\alpha):=
+\sum_{n\in\Z}b_{R,m}(n)\e(-\alpha n).
+\]
+
+\[
+\supp b_{R,m}
+\subseteq
+\left[-\frac{7}{4}\eta X,\frac{7}{4}\eta X\right].
+\]
+
+\[
+\begin{gathered}
+\mathcal M_X(R):=
+\bigcup_{q\leq R}
+\bigcup_{\substack{a\pmod q\\(a,q)=1}}
+\left\{
+\alpha\in\T:
+\left\|\alpha-\frac aq\right\|
+\leq\frac{R}{qX}
+\right\},\\
+\mathfrak m_X(R):=\T\setminus\mathcal M_X(R),
+\qquad
+10R^2\leq\eta X.
+\end{gathered}
+\]
+
+\[
+\boxed{
+\widehat b_{R,m}(\alpha)=
+\begin{cases}
+1+O_{A,G}(\eta^{2m}+R^2D^{-A}),
+&\alpha\in\mathcal M_X(R),\\[1mm]
+O_{A,G}(1+R^2D^{-A}),
+&\alpha\in\mathfrak m_X(R).
+\end{cases}
+}
+\]
+
+\[
+S_X(\alpha):=
+\sum_{n\geq1}\Lambda(n)\phi(n/X)\e(\alpha n),
+\qquad
+S(t,\alpha):=
+\sum_{n\leq t}\Lambda(n)\e(\alpha n).
+\]
+
+\[
+S_X(\alpha)
+=-\frac1X\int_0^X S(t,\alpha)\phi'(t/X)\,dt.
+\]
+
+\[
+\begin{gathered}
+\alpha\in\mathfrak m_X(R)
+\Longrightarrow
+\exists(a,q)=1:\quad
+R<q\leq\frac XR,\qquad
+\left|\alpha-\frac aq\right|
+\leq\frac1{q^2},\\
+S(t,\alpha)
+\ll
+\left(tq^{-1/2}+t^{4/5}+(tq)^{1/2}\right)
+(\log t)^4,
+\qquad X/5\leq t\leq4X/5.
+\end{gathered}
+\]
+
+\[
+\boxed{
+\sup_{\alpha\in\mathfrak m_X(R)}
+|S_X(\alpha)|
+\ll_\phi
+\left(XR^{-1/2}+X^{4/5}\right)(\log X)^4.
+}
+\]
+
+\[
+\begin{aligned}
+\int_0^1|S_X(\alpha)|^2\,d\alpha
+&=\sum_{n\geq1}\Lambda(n)^2\phi(n/X)^2\\
+&\ll_\phi X\log X.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\int_{\mathfrak m_X(R)}|S_X(\alpha)|^4\,d\alpha
+&\leq
+\left(
+\sup_{\alpha\in\mathfrak m_X(R)}|S_X(\alpha)|^2
+\right)
+\int_0^1|S_X(\alpha)|^2\,d\alpha\\
+&\ll_\phi
+\left(\frac{X^3}{R}+X^{13/5}\right)(\log X)^9.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\int_{\mathcal M_X(R)}
+|S_X(\alpha)|^4|1-\widehat b_{R,m}(\alpha)|^2\,d\alpha
+&\ll_{\phi,G,m}
+\left(\eta^{4m}+R^4D^{-2A}\right)
+X^3\log X.
+\end{aligned}
+\]
+
+\[
+R^2D^{-A}\ll\eta^{2m}
+\quad\Longrightarrow\quad
+R^4D^{-2A}\ll\eta^{4m}.
+\]
+
+\[
+\int_{\mathfrak m_X(R)}
+|S_X(\alpha)|^4|1-\widehat b_{R,m}(\alpha)|^2\,d\alpha
+\ll_{\phi,G,m}
+\left(\frac{X^3}{R}+X^{13/5}\right)(\log X)^9.
+\]
+
+\[
+r_{\phi,X}(N):=
+\sum_{\substack{n_1,n_2\geq1\\n_1+n_2=N}}
+\Lambda(n_1)\Lambda(n_2)
+\phi(n_1/X)\phi(n_2/X).
+\]
+
+\[
+\mathcal R_{\phi,X,R,m}(N):=
+\int_0^1S_X(\alpha)^2
+\widehat b_{R,m}(\alpha)\e(-N\alpha)\,d\alpha.
+\]
+
+\[
+\mathcal E_{\phi,X,R,m}(N):=
+r_{\phi,X}(N)-\mathcal R_{\phi,X,R,m}(N).
+\]
+
+\[
+\begin{aligned}
+\sum_{N\in\Z}
+|\mathcal E_{\phi,X,R,m}(N)|^2
+&=
+\int_0^1
+|S_X(\alpha)|^4
+|1-\widehat b_{R,m}(\alpha)|^2\,d\alpha\\
+&\ll_{\phi,G,m}
+\left(
+R^{-1}+X^{-2/5}+\eta^{4m}
+\right)X^3(\log X)^9.
+\end{aligned}
+\]
+
+\[
+\eta=R^{-1/(4m)}
+\quad\Longrightarrow\quad
+\eta^{4m}=R^{-1}.
+\]
+
+\[
+\boxed{
+\sum_{N\in\Z}
+|\mathcal E_{\phi,X,R,m}(N)|^2
+\ll_{\phi,G,m}
+\left(R^{-1}+X^{-2/5}\right)X^3(\log X)^9,
+\qquad
+0<\vartheta<\frac{4m}{8m+1}.
+}
+\]
+
+\[
+X^{13/5}(\log X)^9
+\not=o\!\left(X^3R^{-1}(\log X)^9\right)
+\qquad
+\left(\vartheta>\frac25\right).
+\]
+
+\[
+\lim_{m\to\infty}\frac{4m}{8m+1}=\frac12.
+\]
+
+\end{document}
