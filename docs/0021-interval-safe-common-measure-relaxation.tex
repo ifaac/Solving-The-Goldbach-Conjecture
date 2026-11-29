@@ -177,7 +177,7 @@ D_d(u;\sigma)=
 \quad(d\in\cD_{\rm fin},\ \nu\in I_d),
 \qquad
 \Phi_d^{\rm u}(\mu_J)\leq1-\xi_d
-\quad(d\in\cD_{\rm fin},\ J\subseteq I_d).
+\quad(d\in\cD_{\rm fin},\ J\subseteq I_d(\mathbf b)).
 }
 \tag{2}
 \]
@@ -196,44 +196,6 @@ h^{\rm f}_{d,k}(v)\geq h^{\rm f}_{d,k}(t_j),
 h^{\rm u}_{d,k}(v)\geq h^{\rm u}_{d,k}(t_j).
 \]
 \[
-\ell^{\rm f}_{d,k,j}\in\mathbb Q,\qquad
-\ell^{\rm f}_{d,k,j}\leq h^{\rm f}_{d,k}(t_j),
-\]
-\[
-\ell^{\rm u}_{d,k,j}\in\mathbb Q,\qquad
-\ell^{\rm u}_{d,k,j}\leq h^{\rm u}_{d,k}(t_j),
-\qquad
-r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
-\]
-\[
-\boxed{
-\sum_{j=1}^k\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
-\quad(d\in\cD_{\rm fin},\ \nu\in I_d).
-}
-\tag{3}
-\]
-\[
-\boxed{
-\sum_{\nu\in J}\sum_{j=1}^k
-\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
-\quad(d\in\cD_{\rm fin},\ J\subseteq I_d).
-}
-\tag{4}
-\]
-\[
-q_{d,\nu}=
-\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j},
-\qquad
-\max_{J\subseteq I_d}\sum_{\nu\in J}q_{d,\nu}
-=\sum_{\nu\in I_d}\max\{q_{d,\nu},0\}.
-\]
-\[
-\boxed{
-\sum_{\nu\in I_d}\max\{q_{d,\nu},0\}\leq r_d
-\quad(d\in\cD_{\rm fin}).
-}
-\tag{5}
-\]
 \[
 \mu_\nu\neq0,\qquad
 \lambda_{\nu,1}=\inf\operatorname{supp}\mu_\nu,
@@ -257,6 +219,44 @@ I_d(\mathbf b)=
 \{\nu\in\{1,\ldots,n\}:t_{b_\nu-1}\geq\lambda_0\},
 \qquad
 I_d(\mathbf b)\subseteq I_d.
+\]
+\ell^{\rm f}_{d,k,j}\in\mathbb Q,\qquad
+\ell^{\rm f}_{d,k,j}\leq h^{\rm f}_{d,k}(t_j),
+\]
+\[
+\ell^{\rm u}_{d,k,j}\in\mathbb Q,\qquad
+\ell^{\rm u}_{d,k,j}\leq h^{\rm u}_{d,k}(t_j),
+\qquad
+r_d\in\mathbb Q,\quad r_d\geq1-\xi_d.
+\]
+\[
+\boxed{
+\sum_{j=1}^k\ell^{\rm f}_{d,k,j}m_{\nu j}\leq1
+\quad(d\in\cD_{\rm fin},\ \nu\in I_d(\mathbf b)).
+}
+\tag{3}
+\]
+\[
+\boxed{
+\sum_{\nu\in J}\sum_{j=1}^k
+\ell^{\rm u}_{d,k,j}m_{\nu j}\leq r_d
+\quad(d\in\cD_{\rm fin},\ J\subseteq I_d).
+}
+\tag{4}
+\]
+\[
+q_{d,\nu}=
+\sum_{j=1}^k\ell^{\rm u}_{d,k,j}m_{\nu j},
+\qquad
+\max_{J\subseteq I_d(\mathbf b)}\sum_{\nu\in J}q_{d,\nu}
+=\sum_{\nu\in I_d(\mathbf b)}\max\{q_{d,\nu},0\}.
+\]
+\[
+\boxed{
+\sum_{\nu\in I_d(\mathbf b)}\max\{q_{d,\nu},0\}\leq r_d
+\quad(d\in\cD_{\rm fin}).
+}
+\tag{5}
 \]
 \[
 m_{\nu j}=0\quad(j<b_\nu),
