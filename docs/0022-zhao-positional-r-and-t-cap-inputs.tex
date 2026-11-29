@@ -38,13 +38,32 @@ w_A(v)=e^{-Av}-e^{-A\Lambda}.
 0\leq\lambda_0<\Lambda,\qquad
 x_d>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
 \qquad
-\Delta(\Lambda)^2\geq\xi+\varepsilon_z.
+\Delta(\Lambda)^2\geq\xi+\varepsilon_z,
+\qquad
+0<\varepsilon_z\leq\frac1{1000}.
+\]
+\[
+\mathcal K=\bigcup_{i\in I}\mathcal K_i,
+\qquad
+\mathcal K_i\cap\mathcal K_j=\varnothing\quad(i\neq j),
+\]
+\[
+M(\mathcal K')=
+\max_{\chi,\chi'\in\mathcal K'}
+\operatorname{cond}(\overline\chi\chi'),
+\qquad
+M(\mathcal K_i)\leq C\quad(i\in I).
 \]
 \[
 \cZ=\bigsqcup_{i\in I}\cZ_i,\qquad
-\lambda_\rho=(1-\operatorname{Re}\rho)\log Q,
+\cZ_i=
+\bigsqcup_{\chi\in\mathcal K_i}
+\{(\chi,\rho):L(\rho,\chi)=0\},
 \qquad
-\lambda_\rho\geq\lambda_0\quad(\rho\in\cZ).
+\lambda_\rho=(1-\operatorname{Re}\rho)\log Q.
+\]
+\[
+\min_{\rho\in\cZ}\lambda_\rho\geq\lambda_0.
 \]
 \[
 N_i(u)=\#\{\rho\in\cZ_i:\lambda_\rho\leq u\},
@@ -103,11 +122,11 @@ N_i(u)\leq B.
 \quad N_i(u)\leq B.
 \]
 \[
-m\in\{1,2\},\qquad
-\lambda_0\leq\lambda_1\leq\cdots\leq\lambda_m
+m=2,\qquad
+\lambda_0\leq\lambda_1\leq\lambda_2
 \leq\lambda^*<\Lambda,
 \qquad
-\lambda_j\geq\lambda^*\quad(j\geq m+1).
+\lambda_j\geq\lambda^*\quad(j\geq3).
 \]
 \[
 \boxed{
@@ -127,7 +146,8 @@ R_A^{\rm all}(\Lambda)
 \[
 N_i=N_i(\Lambda),\qquad
 N^*\in\mathbb Z,\quad N^*\geq2,
-\qquad m\leq N^*.
+\qquad m=2,
+\qquad N_i(\Lambda)\geq3.
 \]
 \[
 R_{A,i}^{\leq N^*}(\Lambda)
@@ -171,10 +191,12 @@ R_A^{\rm all}(\Lambda)
 \]
 \[
 U_R=
-\max\left\{
+\begin{cases}
+2(e^{-A\lambda_{\min}}-e^{-A\Lambda}),
+&N(\Lambda)\leq2,\\
 R_A^{\rm all}(\Lambda),
-2(e^{-A\lambda_{\min}}-e^{-A\Lambda})
-\right\}.
+&N(\Lambda)\geq3.
+\end{cases}
 \tag{7}
 \]
 \[
@@ -247,9 +269,14 @@ b_A=2.22-(A_0-A)=\frac{2609}{1200},
 \tag{11}
 \]
 \[
-\mathcal C(x_T,y_T,z_T,5.2)^2<9946<10^4,
+\mathcal C(x_T,y_T,z_T,5.2)^2<9946,
 \qquad
-\mathcal C(x_T,y_T,z_T,5.2)<100.
+\left(1+\frac1{1000}\right)^2\,9946<10^4.
+\]
+\[
+0<\varepsilon_z\leq\frac1{1000}
+\quad\Longrightarrow\quad
+(1+\varepsilon_z)\mathcal C(x_T,y_T,z_T,5.2)<100.
 \]
 
 \[
