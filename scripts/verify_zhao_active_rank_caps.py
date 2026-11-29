@@ -34,7 +34,7 @@ BOXES = C.BOXES
 PREFIX_X = M.PREFIX_X
 MESH = M.MESH
 NSTAR_VALUES = (3, 4, 5, 6)
-FIXED_X_RANK = F(2)
+R_SCALE_CANDIDATES = tuple(F(n, 10) for n in (8, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 26, 28, 30))
 LOW_X_ONE = F(1229, 1000)
 LOW_X_TWO = F(1213, 1000)
 SCALE = 10**6
@@ -81,17 +81,22 @@ def active_high_rank_counts(cumulative: list[int], m: int) -> list[int]:
 
 
 def fixed_R_support_cap(v: F) -> tuple[F, int, F]:
-    """Best outward cap from Zhao's fixed-class split with all zeros >= v."""
+    """Best exact-rational R cap over a finite admissible detector-scale grid."""
     candidates: list[tuple[F, int, F]] = []
-    for nstar in NSTAR_VALUES:
-        result = M.fixed_R_cap(
-            first_lower=v,
-            second_lower=v,
-            third_lower=v,
-            x=FIXED_X_RANK,
-            nstar=nstar,
-        )
-        candidates.append((result["R_cap"], nstar, result["R_raw_upper"]))
+    for x in R_SCALE_CANDIDATES:
+        if x < max(F(3, 5), F(4, 5) * v) or 2 / x >= A:
+            continue
+        for nstar in NSTAR_VALUES:
+            result = M.fixed_R_cap(
+                first_lower=v,
+                second_lower=v,
+                third_lower=v,
+                x=x,
+                nstar=nstar,
+            )
+            candidates.append((result["R_cap"], nstar, result["R_raw_upper"]))
+    if not candidates:
+        raise ArithmeticError(f"no admissible fixed-class R scale for support {v}")
     return min(candidates, key=lambda x: x[0])
 
 
@@ -230,13 +235,18 @@ def detector_T_cap_known(a: F, known_upper: tuple[F, ...]) -> F:
 
 
 def low_R_cap(a: F, m_same_class: int) -> F:
-    """Low class R cap for one or two distinguished zeros in the same class."""
+    """Low class R cap optimized over exact-rational scales and N-star splits."""
     second = a if m_same_class == 2 else F(23, 25)
-    x = LOW_X_TWO if m_same_class == 2 else LOW_X_ONE
-    candidates = [
-        M.fixed_R_cap(a, second, F(23, 25), x, nstar=nstar)["R_cap"]
-        for nstar in (3, 4, 5, 6)
-    ]
+    candidates = []
+    for x in R_SCALE_CANDIDATES:
+        if x < max(F(3, 5), F(4, 5) * a) or 2 / x >= A:
+            continue
+        for nstar in (3, 4, 5, 6):
+            candidates.append(
+                M.fixed_R_cap(a, second, F(23, 25), x, nstar=nstar)["R_cap"]
+            )
+    if not candidates:
+        raise ArithmeticError("no admissible low-class R detector")
     return min(candidates)
 
 
