@@ -28,7 +28,8 @@ N\in2\mathbb N,\qquad X/2\leq N\leq X,\\
 \min\{\epsilon_{\mathrm{cut}},\,\theta-\theta',\,4/9-\theta\},\\
 P\in(X^{\theta-\epsilon_P},X^\theta),\qquad
 X_1:=X^{1-\epsilon_{\mathrm{cut}}},\qquad
-Q:=X/P.
+P_0:=X^\theta,\qquad Q:=X/P,\\
+H=H(\epsilon_s),\qquad T=T(\epsilon_s).
 \end{gathered}
 \]
 
@@ -42,7 +43,7 @@ S(\alpha):=
 \[
 \begin{gathered}
 \exists\ \beta_1>1-h/\log X,\qquad
-\cond(\chi_1)\leq X^{4/9-\epsilon_{\mathrm{DH}}},\qquad
+\cond(\chi_1)\leq P_0\leq X^{4/9-\epsilon_{\mathrm{DH}}},\qquad
 \epsilon_{\mathrm{DH}}:=10^{-3}\\
 \Longrightarrow
 E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
@@ -82,23 +83,24 @@ R_2(N):=\int_{\mathfrak m}S(\alpha)^2\e(-N\alpha)\,d\alpha.
 \rho=\beta+i\gamma,\qquad
 \delta:=1-\beta,\qquad
 |\gamma|\leq T,\\
-\mathcal E(H,P,T,X):=
+\mathcal E_Y(H,T,X):=
 \{(1,\chi_0)\}
 \cup
 \left\{
 (\rho,\chi):
 \begin{array}{l}
-\chi\ \mathrm{primitive},\quad r=\cond(\chi)\leq P,\\
+\chi\ \mathrm{primitive},\quad r=\cond(\chi)\leq Y,\\
 L(\rho,\chi)=0,\quad
 1-\dfrac H{\log X}\leq\beta<1,\quad
 |\gamma|\leq T
 \end{array}
 \right\},\\
-\mathcal R:=\mathcal E\setminus\{(1,\chi_0)\},\qquad
+\mathcal E_P(N):=\mathcal E_{P(N)}(H,T,X),\qquad\mathcal E_*:=\mathcal E_{P_0}(H,T,X),\\
+\mathcal R_*:=\mathcal E_*\setminus\{(1,\chi_0)\},\\
 m_\chi(\rho):=\ord_{s=\rho}L(s,\chi),\\
 r_i:=\cond(\chi_i),\qquad m_i:=m_{\chi_i}(\rho_i),\\
 \delta_\rho:=1-\Re\rho,\\
-K:=\sum_{(\rho,\chi)\in\mathcal R}m_\chi(\rho)
+K:=\sum_{(\rho,\chi)\in\mathcal R_*}m_\chi(\rho)
 \leq Ce^{2H}\leq K(\epsilon_s).
 \end{gathered}
 \]
@@ -140,8 +142,8 @@ C_*:=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)>0.
 \[
 \boxed{
 R_1(N)=
-\sum_{(\rho_i,\chi_i)\in\mathcal E}
-\sum_{(\rho_j,\chi_j)\in\mathcal E}
+\sum_{(\rho_i,\chi_i)\in\mathcal E_P(N)}
+\sum_{(\rho_j,\chi_j)\in\mathcal E_P(N)}
 m_{\chi_i}(\rho_i)m_{\chi_j}(\rho_j)
 A(\rho_i)A(\rho_j)
 \mathfrak S(\chi_i,\chi_j;N)
@@ -180,7 +182,7 @@ r_j\nmid C_1N
 
 \[
 \boxed{
-\sum_{\mathrm{generic}\ (i,j)}
+\sum_{\substack{\mathrm{generic}\ (i,j)\\(\rho_i,\chi_i),(\rho_j,\chi_j)\in\mathcal E_P(N)}}
 m_i m_j
 |A(\rho_i)A(\rho_j)|
 |\mathfrak S(\chi_i,\chi_j;N)|
@@ -193,7 +195,7 @@ N^{\Re(\rho_i+\rho_j)-1}
 
 \[
 \mathcal R'(N):=
-\{(\rho_i,\chi_i)\in\mathcal R:r_i\mid C_1N\}.
+\{(\rho_i,\chi_i)\in\mathcal R_*:r_i\mid C_1N\}.
 \]
 
 \[
@@ -240,7 +242,7 @@ r_i\mid q,\quad r_j\mid q
 \begin{gathered}
 S_0(q;\theta'):=\\
 \sum_{\substack{
-(\rho_i,\chi_i),(\rho_j,\chi_j)\in\mathcal E\\
+(\rho_i,\chi_i),(\rho_j,\chi_j)\in\mathcal E_*\\
 (\rho_i,\rho_j)\neq(1,1)\\
 r_i\mid q,\ r_j\mid q\\
 \cond(\chi_i\overline{\chi_j})<C_0
@@ -284,7 +286,7 @@ C_3:=C_0^{K-1}.
 \[
 \chi\sim\chi_0
 \quad\Longrightarrow\quad
-\text{no zero of }L(s,\chi)\text{ belongs to }\mathcal E(H,P,T,X)
+\text{no zero of }L(s,\chi)\text{ belongs to }\mathcal E_P(N)
 \quad(X\text{ sufficiently large}).
 \]
 
@@ -292,7 +294,7 @@ C_3:=C_0^{K-1}.
 \mathcal H_1,\ldots,\mathcal H_M,\qquad M\leq K,
 \qquad
 S_\nu(q):=
-\sum_{\substack{(\rho,\chi)\in\mathcal E\\
+\sum_{\substack{(\rho,\chi)\in\mathcal E_*\\
 \chi\in\mathcal H_\nu}}
 m_\chi(\rho)e^{-\delta_\rho\log(q)/\theta'}.
 \]
