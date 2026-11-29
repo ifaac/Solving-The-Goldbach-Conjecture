@@ -38,7 +38,7 @@ w_A(v)=e^{-Av}-e^{-A\Lambda}.
 0\leq\lambda_0<\Lambda,\qquad
 x_d>\max\left\{\frac2A,\frac{4\lambda_0}{5}\right\},
 \qquad
-\Delta(\Lambda)>0.
+\Delta(\Lambda)^2\geq\xi+\varepsilon_z.
 \]
 \[
 \cZ=\bigsqcup_{i\in I}\cZ_i,\qquad
@@ -105,7 +105,9 @@ N_i(u)\leq B.
 \[
 m\in\{1,2\},\qquad
 \lambda_0\leq\lambda_1\leq\cdots\leq\lambda_m
-\leq\lambda^*<\Lambda\leq\lambda_{m+1}\leq\lambda_{m+2}\leq\cdots.
+\leq\lambda^*<\Lambda,
+\qquad
+\lambda_j\geq\lambda^*\quad(j\geq m+1).
 \]
 \[
 \boxed{
@@ -176,25 +178,19 @@ R_A^{\rm all}(\Lambda),
 \tag{7}
 \]
 \[
-\begin{aligned}
-\cB(t,\lambda,\lambda_0):={}&
-\frac{\phi}{2}
-\frac{1-e^{-2(\lambda+\lambda_0)t}}{\lambda+\lambda_0}
-+\frac{1-e^{-\lambda t}}{\lambda(\lambda+\lambda_0)}\\
-&+
-\frac{e^{-2(\lambda+\lambda_0)t}-e^{-\lambda t}}
-{(\lambda+\lambda_0)(\lambda+2\lambda_0)}.
-\end{aligned}
+\cB_0(u,\Lambda)=
+\frac{1-e^{-2u\Lambda}}{6\Lambda}
++\frac{(1-e^{-u\Lambda})^2}{\Lambda^2}.
 \]
 \[
-\cC(x_T,y_T,z_T,\Lambda,\lambda_0)
+\cC(x_T,y_T,z_T,\Lambda)
 =
 \frac1{x_Tz_T}\left(\frac12+\frac{\phi+x_T}{y_T}\right)
 \sqrt{
-\cB(\phi+x_T+y_T,\Lambda,\lambda_0)
-\cB(z_T,\Lambda,\lambda_0)
+\cB_0(\phi+x_T+y_T,\Lambda)
+\cB_0(z_T,\Lambda)
 }.
-\]
+]
 \[
 k_{\rm f}=2(\phi+3x_T+y_T+z_T),
 \qquad
@@ -202,17 +198,15 @@ k_{\rm u}=2(2\phi+3x_T+y_T+z_T).
 \]
 \[
 \boxed{
-\sum_{\rho\in\cZ_i}
-e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x_T,y_T,z_T,\Lambda,\lambda_0).
+\sum_{\rho\in\cZ_i} e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
+\leq(1+\varepsilon_z)\cC(x_T,y_T,z_T,\Lambda).
 }
 \tag{8}
 \]
 \[
 \boxed{
-\sum_{\rho\in\cZ}
-e^{-k_{\rm u}\max\{\lambda_\rho,\Lambda\}}
-\leq(1+\varepsilon_z)\cC(x_T,y_T,z_T,\Lambda,\lambda_0).
+\sum_{\rho\in\cZ} e^{-k_{\rm u}\max\{\lambda_\rho,\Lambda\}}
+\leq(1+\varepsilon_z)\cC(x_T,y_T,z_T,\Lambda).
 }
 \tag{9}
 \]
@@ -222,12 +216,12 @@ k\leq A
 \sum_{\rho\in\cZ}e^{-A\max\{\lambda_\rho,\Lambda\}}
 \leq
 (1+\varepsilon_z)e^{-(A-k)\Lambda}
-\cC(x_T,y_T,z_T,\Lambda,\lambda_0).
+\cC(x_T,y_T,z_T,\Lambda).
 \tag{10}
 \]
 \[
 U_T=(1+\varepsilon_z)e^{-(A-k_{\rm u})\Lambda}
-\cC(x_T,y_T,z_T,\Lambda,\lambda_0),
+\cC(x_T,y_T,z_T,\Lambda),
 \qquad k_{\rm u}\leq A.
 \]
 \[
@@ -238,15 +232,26 @@ z_T=\frac{52}{1000},
 k_{\rm f}=\frac{833}{750},
 \qquad
 k_{\rm u}=\frac{1333}{750},
-\qquad
+\]
+\[
 A_0-k_{\rm f}=\frac{1667}{750}>2.22,
+\qquad
+A-k_{\rm f}=\frac{13061}{6000}>0,
 \qquad
 A-k_{\rm u}=\frac{9061}{6000}>0.
 \]
 \[
-b_A=2.22-(A_0-A)=\frac{2609}{1200}.
+b_A=2.22-(A_0-A)=\frac{2609}{1200},
+\qquad
+0<b_A<A-k_{\rm f}.
 \tag{11}
 \]
+\[
+\mathcal C(x_T,y_T,z_T,5.2)^2<9946<10^4,
+\qquad
+\mathcal C(x_T,y_T,z_T,5.2)<100.
+\]
+
 \[
 \Lambda=\frac{733}{500},
 \qquad
