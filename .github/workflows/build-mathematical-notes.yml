@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/*.tex"
       - ".github/workflows/build-mathematical-notes.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
