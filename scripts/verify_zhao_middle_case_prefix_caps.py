@@ -202,6 +202,8 @@ def unrestricted_R_budget(a: F, x: F) -> F:
     detector_gap = delta_lo**2 - xi_hi - EPSILON
     if delta_lo <= 0 or detector_gap <= 0:
         raise ArithmeticError("unrestricted detector lacks a positive Delta margin")
+    assert delta_lo > F(32978, 100000)
+    assert detector_gap > F(3476, 10**8)
     psi_diff_lo = (F(8, 9) - gu_hi) / den_hi
     ea_lo, ea_hi = exp_negative_bounds(A * a)
     eu_lo, eu_hi = exp_negative_bounds(A * U)
@@ -252,9 +254,11 @@ def aggregate_T_budget(a: F) -> F:
         * B_upper(z_t, U, lam_w)
     )
     c_upper = ceil_sqrt_scaled(c2_upper, 10**9)
+    assert k_u == F(39851, 15000)
+    assert c_upper == F(2151528723, 125000000)
     decay_upper = exp_negative_bounds((A - k_u) * U)[1]
     raw = (1 + EPSILON) * decay_upper * c_upper
-    return ceil_scaled(raw, 10**6)
+    return k_u, c_upper, ceil_scaled(raw, 10**6)
 
 
 def detector_row(a: F, b: F | None, x: F, node: F) -> int:
@@ -340,7 +344,7 @@ def main() -> None:
         unrestricted_R_budget(F(23, 25), F(191, 200))
     )
     assert tail_R_budget == F(411320, 10**6)
-    tail_T_budget = aggregate_T_budget(F(23, 25))
+    tail_k_u, tail_C_upper, tail_T_budget = aggregate_T_budget(F(23, 25))
     assert tail_T_budget == F(69401, 10**4)  # 6.9401
 
     # T cap for each of the at-most-two prefix classes: all its zeros are
@@ -406,6 +410,8 @@ def main() -> None:
     print("allocation i0=1: fixed-class R <=", one_class["R_cap"])
     print("classes after i0: fixed-class R <=", tail_R["R_cap"])
     print("classes after i0: unrestricted aggregate R <=", tail_R_budget)
+    print("classes after i0: unrestricted aggregate T k_u =", tail_k_u)
+    print("classes after i0: unrestricted aggregate T C <=", tail_C_upper)
     print("classes after i0: unrestricted aggregate T <=", tail_T_budget)
     print("prefix detector count rows =", list(prefix_T_rows))
     print("prefix first-zero interval [0.4,0.92]: T <=", prefix_T_cap)
