@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Q}{\mathcal Q}
+\begin{document}
+\[
+e(t):=e^{2\pi i t},\qquad L:=\log X.
+\]
+\[
+\mathfrak M(P):=
+\bigcup_{q\leq P}
+\bigcup_{\substack{a\;(\mathrm{mod}\ q)\\(a,q)=1}}
+\left\{\alpha\in\T:
+\left\|\alpha-\frac aq\right\|_{\T}\leq\frac{P}{qX}\right\},
+\qquad
+\mathfrak m(P):=\T\setminus\mathfrak M(P).
+\]
+\[
+\cZ_q(\chi;H):=
+\left\{\varrho=\beta+i\gamma:
+L(\varrho,\chi)=0,\ 
+(1-\beta)\log q\leq H,\ |\gamma|\leq H
+\right\}.
+\]
+\[
+\cZ_{q,i}:=\bigcup_{\chi\in\cK_{q,i}}\cZ_q(\chi;H),
+\qquad
+\cK_{q,i}\cap\cK_{q,j}=\varnothing\quad(i\neq j).
+\]
+\[
+\max_{(\chi,\chi')\in\cK_{q,i}^{\,2}}
+\operatorname{cond}(\chi\overline{\chi'})
+\leq c_0^{-1},
+\qquad
+\min_{\varrho\in\cZ_{q,i}}
+(1-\Re\varrho)\log q\geq c_0.
+\tag{1}
+\]
+\[
+\mathcal A(q):=
+\sum_{i\geq1}
+\left(
+\sum_{\varrho\in\cZ_{q,i}}
+e^{-10(1-\Re\varrho)\log q/3}
+\right)^2.
+\]
+\[
+q\geq q(H,c_0)
+\quad\Longrightarrow\quad
+\mathcal A(q)\leq1-c_1,
+\qquad c_1=c_1(c_0)>0.
+\tag{2}
+\]
+\[
+\Q(P):=\{q\in\mathbb N:q_0\leq q\leq P\},
+\qquad q_0\geq q(H,c_0).
+\]
+\[
+\sum_{q\in\Q(P)}\mathcal A(q)
+\leq (1-c_1)\#\Q(P)
+\leq (1-c_1)P.
+\tag{3}
+\]
+\[
+\boxed{
+\sup_{q\in\Q(P)}\mathcal A(q)\leq1-c_1
+\quad\not\Longrightarrow\quad
+\sum_{q\in\Q(P)}\mathcal A(q)\ll1.
+}
+\tag{4}
+\]
+\[
+S_w(\alpha):=\sum_p(\log p)w(p/X)e(p\alpha),
+\qquad w\in C^\infty_0((0,1)).
+\]
+\[
+R_{+,\mathfrak m}(n;X):=
+\int_{\mathfrak m(P)}S_w(\alpha)^2e(-n\alpha)\,d\alpha.
+\]
+\[
+\sum_{n\in\mathbb Z}|R_{+,\mathfrak m}(n;X)|^2
+=
+\int_{\mathfrak m(P)}|S_w(\alpha)|^4\,d\alpha.
+\tag{5}
+\]
+\[
+\boxed{
+\text{(2) is a per-modulus zero-packet estimate, whereas (5) is a
+global additive-frequency identity.}
+}
+\tag{6}
+\]
+\[
+\boxed{
+\begin{gathered}
+\text{A transfer requires an explicit family of weights }W_q(X,\alpha),\\
+\text{a character-to-arc correspondence, and a bound for the resulting}\\
+\text{weighted aggregate over }q\leq P;\\
+\text{none of these follows from (2) alone.}
+\end{gathered}}
+\tag{7}
+\]
+\[
+\boxed{
+\text{The quantifier }(\forall q\geq q_0)\ \mathcal A(q)\leq1-c_1
+\text{ is not an estimate for }\sum_{q\leq P}\mathcal A(q).
+}
+\tag{8}
+\]
+\end{document}
