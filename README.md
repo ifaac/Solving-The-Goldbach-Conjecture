@@ -33,6 +33,9 @@
 - [0019 — Zhao packet and aligned-majorization improvement (LaTeX)](docs/0019-zhao-packet-aligned-majorization.tex)
 - [0020 — Position-preserving zero-measure packet model (LaTeX)](docs/0020-position-preserving-packet-model.tex) — applies Zhao’s fixed-class estimate and unrestricted union estimate only to classes whose first zero is at least the detector’s lower parameter. Zhao explicitly allows the unrestricted underlying character set to be a union of classes; the union constraints are exactly equivalent to a positive-part budget.
 - [0021 — Interval-safe common-measure relaxation (LaTeX)](docs/0021-interval-safe-common-measure-relaxation.tex) — gives the exact common-order finite-prefix and uniform-tail reduction from classwise R/T caps and unrestricted aggregate budgets, without assuming a global bound on the total number of zeros.
+- [0022 — Zhao positional R/T cap inputs (LaTeX)](docs/0022-zhao-positional-r-and-t-cap-inputs.tex) — separates Zhao’s fixed-class and unrestricted zero-density inequalities, derives the positional count-to-Abel caps, and records the exact weighted-kernel tail bound.
+- [0023 — Countable aligned cap-mass lemma (LaTeX)](docs/0023-countable-aligned-cap-mass-lemma.tex) — proves the common-order weak-submajorization bound and reduces the uniform tail to an exact greedy fill.
+- [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 
 
 ## Primary references
