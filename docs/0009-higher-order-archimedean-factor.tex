@@ -186,6 +186,18 @@ t\in[1/8,7/8]
 |\Phi'(t)|\asymp H,\\
 |\Phi^{(j)}(t)|\ll_j H
 \qquad(j\geq1),\\
+A_{v,k}(t):=
+\sum_{a=0}^{k}\binom ka
+\left(\frac tN\right)^a
+\left(\frac{1-t}{N}\right)^{k-a}
+\phi^{(a)}(vt/N)
+\phi^{(k-a)}(v(1-t)/N)
+t^{\beta_1-1}(1-t)^{\beta_2-1},\\
+\supp A_{v,k}\subset[1/8,7/8],\qquad
+\|A_{v,k}^{(\ell)}\|_\infty
+\ll_{\phi,k,\ell}N^{-k},\\
+H\geq1
+\quad\Longrightarrow\quad
 e^{i\Phi(t)}
 =\frac1{i\Phi'(t)}\frac d{dt}e^{i\Phi(t)},\\
 \int A(t)e^{i\Phi(t)}\,dt
@@ -260,12 +272,14 @@ J_{N(1-uy)}(\rho_1,\rho_2)\,dy.
 |y|\leq7/4,\qquad u\leq1/4
 \quad\Longrightarrow\quad
 9/16\leq1-uy\leq23/16,\\
+A_u(y):=G(y)(1-uy)^{\sigma-1}J_{N(1-uy)}(\rho_1,\rho_2),\\
+\|A_u^{(k)}\|_{L^1(\R)}\ll_{k,\phi,G}1,\\
 Hu\geq1
 \quad\Longrightarrow\quad
 e^{i\Psi(y)}
 =\frac1{i\Psi'(y)}\frac d{dy}e^{i\Psi(y)},\\
-\int A(y)e^{i\Psi(y)}\,dy
-=-\int\frac d{dy}\left(\frac{A(y)}{i\Psi'(y)}\right)e^{i\Psi(y)}\,dy.
+\int A_u(y)e^{i\Psi(y)}\,dy
+=-\int\frac d{dy}\left(\frac{A_u(y)}{i\Psi'(y)}\right)e^{i\Psi(y)}\,dy.
 \end{gathered}
 \]
 
