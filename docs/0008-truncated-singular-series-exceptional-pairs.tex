@@ -22,7 +22,7 @@
 \[
 \begin{gathered}
 N\in2\mathbb N,\qquad X/2\leq N\leq X,\\
-0<\epsilon_s<\epsilon_{\mathrm P}/2,\qquad
+0<\epsilon_{\mathrm{Pintz}}<1,\qquad 0<\epsilon_s<\epsilon_{\mathrm{Pintz}}/2,\\
 0<\theta'<\frac7{25}<\theta<\frac25,\\
 0<\epsilon_P<
 \min\{\epsilon_{\mathrm{cut}},\,\theta-\theta',\,4/9-\theta\},\\
@@ -55,7 +55,8 @@ E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
 L(s,\chi)\neq0
 \quad
 \left(1-\frac{c_0}{\log X}\leq s\leq1,\quad
-\cond(\chi)\leq P_0\right).
+\cond(\chi)\leq P_0\right),\\
+\delta_\rho\geq\frac{c_0}{\log X}\quad((\rho,\chi)\in\mathcal E_*\setminus\{(1,\chi_0)\}).
 \]
 
 \[
@@ -71,6 +72,18 @@ L(s,\chi)\neq0
 \end{gathered}
 \]
 
+\[
+R(N):=
+\sum_{\substack{p+p'=N\\p,p'\geq X_1}}\log p\,\log p'
+=R_1(N)+R_2(N).
+\]
+
+\[
+\mathcal E(X):=
+\{N\in[X/2,X]\cap2\mathbb N:N\ne p+p'
+\text{ for primes }p,p'\}.
+\]
+ 
 \[
 R_1(N):=\int_{\mathfrak M}S(\alpha)^2\e(-N\alpha)\,d\alpha,
 \qquad
