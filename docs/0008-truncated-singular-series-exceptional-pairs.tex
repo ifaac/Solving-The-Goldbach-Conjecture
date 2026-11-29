@@ -22,14 +22,15 @@
 \[
 \begin{gathered}
 N\in2\mathbb N,\qquad X/2\leq N\leq X,\\
-0<\epsilon_s<1,\qquad
+0<\epsilon_s<\epsilon_{\mathrm P}/2,\qquad
 0<\theta'<\frac7{25}<\theta<\frac25,\\
 0<\epsilon_P<
 \min\{\epsilon_{\mathrm{cut}},\,\theta-\theta',\,4/9-\theta\},\\
-P\in(X^{\theta-\epsilon_P},X^\theta),\qquad
+P=P(N)\in(X^{\theta-\epsilon_P},X^\theta),\qquad
 X_1:=X^{1-\epsilon_{\mathrm{cut}}},\qquad
 P_0:=X^\theta,\qquad Q:=X/P,\\
-H=H(\epsilon_s),\qquad T=T(\epsilon_s).
+H=H(\epsilon_s),\qquad T=T(\epsilon_s),\\
+\epsilon_{\mathrm{DH}}:=10^{-3},\qquad h=h(\epsilon_{\mathrm{DH}}).
 \end{gathered}
 \]
 
@@ -43,8 +44,7 @@ S(\alpha):=
 \[
 \begin{gathered}
 \exists\ \beta_1>1-h/\log X,\qquad
-\cond(\chi_1)\leq P_0\leq X^{4/9-\epsilon_{\mathrm{DH}}},\qquad
-\epsilon_{\mathrm{DH}}:=10^{-3}\\
+\cond(\chi_1)\leq P_0\leq X^{4/9-\epsilon_{\mathrm{DH}}},\\
 \Longrightarrow
 E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
 \end{gathered}
@@ -55,7 +55,7 @@ E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
 L(s,\chi)\neq0
 \quad
 \left(1-\frac{c_0}{\log X}\leq s\leq1,\quad
-\cond(\chi)\leq P\right).
+\cond(\chi)\leq P_0\right).
 \]
 
 \[
@@ -97,9 +97,10 @@ L(\rho,\chi)=0,\quad
 \right\},\\
 \mathcal E_P(N):=\mathcal E_{P(N)}(H,T,X),\qquad\mathcal E_*:=\mathcal E_{P_0}(H,T,X),\\
 \mathcal R_*:=\mathcal E_*\setminus\{(1,\chi_0)\},\\
+\mathcal R:=\mathcal R_*,\\
 m_\chi(\rho):=\ord_{s=\rho}L(s,\chi),\\
 r_i:=\cond(\chi_i),\qquad m_i:=m_{\chi_i}(\rho_i),\\
-\delta_\rho:=1-\Re\rho,\\
+\delta_\rho:=1-\Re\rho,\qquad \delta_i:=\delta_{\rho_i},\\
 K:=\sum_{(\rho,\chi)\in\mathcal R_*}m_\chi(\rho)
 \leq Ce^{2H}\leq K(\epsilon_s).
 \end{gathered}
@@ -168,6 +169,24 @@ C_0:=\eta^{-3}.
 
 \[
 \begin{gathered}
+\mathcal P_{\mathrm{gen}}(N):=
+\left\{(i,j)\in\mathcal E_P(N)^2:
+\begin{array}{l}
+r_i\nmid C_1N\ \lor\
+r_j\nmid C_1N\\
+\lor\ \cond(\chi_i\chi_j)\geq C_0
+\end{array}
+\right\},\\
+\mathcal P_{\mathrm{exc}}(N):=
+\left\{(i,j)\in\mathcal E_P(N)^2:
+r_i\mid C_1N,\quad r_j\mid C_1N,\quad
+\cond(\chi_i\chi_j)<C_0
+\right\}.
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
 \left[
 r_i\nmid C_1N
 \ \lor\
@@ -182,7 +201,7 @@ r_j\nmid C_1N
 
 \[
 \boxed{
-\sum_{\substack{\mathrm{generic}\ (i,j)\\(\rho_i,\chi_i),(\rho_j,\chi_j)\in\mathcal E_P(N)}}
+\sum_{(i,j)\in\mathcal P_{\mathrm{gen}}(N)}
 m_i m_j
 |A(\rho_i)A(\rho_j)|
 |\mathfrak S(\chi_i,\chi_j;N)|
@@ -202,6 +221,7 @@ N^{\Re(\rho_i+\rho_j)-1}
 \mathcal M(\mathcal R'):=
 \left\{
 N\in[X/2,X]\cap2\mathbb N:
+\forall(\rho_i,\chi_i)\in\mathcal R_*:\quad
 r_i\mid C_1N
 \Longleftrightarrow
 (\rho_i,\chi_i)\in\mathcal R'
@@ -218,8 +238,9 @@ q(\mathcal R')\mid C_1N\qquad(N\in\mathcal M(\mathcal R')).
 \[
 q(\mathcal R')>X^{\theta'}
 \quad\Longrightarrow\quad
-|\mathcal M(\mathcal R')|
-\ll_{\epsilon_s,H}X^{1-\theta'}.
+\frac{q(\mathcal R')}{(q(\mathcal R'),C_1)}\mid N,\\
+\frac{q(\mathcal R')}{(q(\mathcal R'),C_1)}>\frac{X^{\theta'}}{C_1},\\
+|\mathcal M(\mathcal R')|\ll_{\epsilon_s,H}X^{1-\theta'}.
 \]
 
 \[
@@ -338,7 +359,7 @@ q^{-\Delta_{ij}/\theta'}.
 
 \[
 \boxed{
-\sum_{\mathrm{exceptional}\ (i,j)}
+\sum_{(i,j)\in\mathcal P_{\mathrm{exc}}(N)}
 m_i m_j
 |A(\rho_i)A(\rho_j)|
 |\mathfrak S(\chi_i,\chi_j;N)|
