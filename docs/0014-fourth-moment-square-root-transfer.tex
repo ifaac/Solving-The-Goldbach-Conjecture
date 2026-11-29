@@ -8,7 +8,6 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newcommand{\T}{\mathbb T}
-\newcommand{\e}{\operatorname e}
 \newcommand{\m}{\mathfrak m}
 \newcommand{\M}{\mathfrak M}
 \newcommand{\Z}{\mathbb Z}
@@ -16,91 +15,89 @@
 \[
 e(t):=e^{2\pi i t},
 \qquad
-w\in C_c^\infty((0,1)),
+L:=\log X.
+\]
+\[
+w\in C^\infty_0((0,1)),
 \qquad
-0\leq w\leq1.
-\]
-\[
-S_X(\alpha):=
-\sum_{p\ {\rm prime}}(\log p)\,w(p/X)\,e(p\alpha).
-\]
-\[
-\M_X\subset\T,
+0\leq w\leq1,
 \qquad
-\m_X:=\T\setminus\M_X.
+w(t)=1\quad(t\in[1/8,7/8]).
 \]
 \[
-R_X(n):=\int_{\T}S_X(\alpha)^2e(-n\alpha)\,d\alpha,
+S_w(\alpha):=
+\sum_{p\ {\rm prime}}(\log p)\,w(p/X)e(p\alpha).
+\]
+\[
+P=X^\kappa,
 \qquad
-R_{\M}(n):=\int_{\M_X}S_X(\alpha)^2e(-n\alpha)\,d\alpha,
+\frac49<\kappa<\frac9{20},
 \]
 \[
-R_{\m}(n):=\int_{\m_X}S_X(\alpha)^2e(-n\alpha)\,d\alpha.
+\M(P):=
+\bigcup_{q\leq P}
+\ \bigcup_{\substack{a\;({\rm mod}\ q)\\(a,q)=1}}
+\left\{
+\alpha\in\T:
+\left\|\alpha-\frac aq\right\|_{\T}
+\leq\frac{P}{qX}
+\right\},
+\qquad
+\m(P):=\T\setminus\M(P).
 \]
 \[
-R_X(n)=
+R_+(n;X):=
+\int_{\T}S_w(\alpha)^2e(-n\alpha)\,d\alpha
+=
 \sum_{\substack{p+q=n\\p,q\ {\rm prime}}}
 (\log p)(\log q)w(p/X)w(q/X).
 \]
 \[
-n\ {\rm even},\quad n>2,\quad n\not=p+q
-\quad\Longrightarrow\quad
-R_X(n)=0
-\quad\Longrightarrow\quad
-R_{\m}(n)=-R_{\M}(n).
+R_{+,\M}(n;X):=
+\int_{\M(P)}S_w(\alpha)^2e(-n\alpha)\,d\alpha,
+\qquad
+R_{+,\m}(n;X):=
+\int_{\m(P)}S_w(\alpha)^2e(-n\alpha)\,d\alpha.
+\]
+\[
+R_+(n;X)=R_{+,\M}(n;X)+R_{+,\m}(n;X).
 \]
 \[
 \boxed{
 \inf_{\substack{X/2\leq n\leq X\\2\mid n}}
-\Re R_{\M}(n)\geq c_0X
+\Re R_{+,\M}(n;X)\geq c_wX
 }
 \tag{A}
 \]
 \[
 \boxed{
-\int_{\m_X}|S_X(\alpha)|^4\,d\alpha
-\ll X^{5/2}(\log X)^A
+\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha
+\ll_{w,\Theta}X^{5/2}L^{100}
 }
 \tag{B}
 \]
 \[
 \begin{aligned}
-\sum_{n\in\Z}|R_{\m}(n)|^2
-&=\int_{\m_X}|S_X(\alpha)^2|^2\,d\alpha\\
-&=\int_{\m_X}|S_X(\alpha)|^4\,d\alpha\\
-&\ll X^{5/2}(\log X)^A.
+\sum_{n\in\Z}|R_{+,\m}(n;X)|^2
+&=\int_{\m(P)}|S_w(\alpha)^2|^2\,d\alpha\\
+&=\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha\\
+&\ll_{w,\Theta}X^{5/2}L^{100}.
 \end{aligned}
 \]
 \[
 \begin{aligned}
-\#\{X/2\leq n\leq X:\ 2\mid n,\ n\neq p+q\}
-&\leq
-\#\{n\in\Z:|R_{\m}(n)|\geq c_0X\}\\
-&\ll X^{-2}\sum_{n\in\Z}|R_{\m}(n)|^2\\
-&\ll X^{1/2}(\log X)^A.
+\#\{X/2<n\leq X:\ 2\mid n,\ n\neq p+q\}
+&\ll_w
+X^{-2}\sum_{n\in\Z}|R_{+,\m}(n;X)|^2\\
+&\ll_{w,\Theta}X^{1/2}L^{100}.
 \end{aligned}
 \]
 \[
 \boxed{
-\text{\rm (A)}+\text{\rm (B)}
-\quad\Longrightarrow\quad
-E_+(X)-E_+(X/2)
-\ll X^{1/2}(\log X)^A.
-}
-\]
-\[
-\boxed{
 (Q_\Theta),\quad \frac12\leq\Theta<\frac{11}{12}
 \quad\Longrightarrow\quad
-\int_{\m_X}|S_X(\alpha)|^4\,d\alpha
-\ll X^{5/2}(\log X)^{100}
-}
-\]
-\[
-\boxed{
-(Q_\Theta),\quad \frac12\leq\Theta<\frac{11}{12}
-\quad\Longrightarrow\quad
-E_+(X)\ll_\Theta X^{1/2}(\log X)^{100}.
+\int_{\m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha
+\ll_{w,\Theta}X^{5/2}L^{100}
 }
 \]
 \[
@@ -115,33 +112,40 @@ L(\rho,\chi)=0,\
 \]
 \[
 \boxed{
-\text{\rm The implication above does not establish }E_+(X)=0.
+(Q_\Theta)
+\quad\Longrightarrow\quad
+E_+(X)\ll_\Theta X^{1/2}(\log X)^{100}.
 }
 \]
-
 \[
 \boxed{
-\sup_{\substack{X/2\leq n\leq X\\2\mid n}}
-|R_{\m}(n)|\leq\frac{c_0}{2}X
+\text{\rm (A)}+\text{\rm (B)}
+\quad\Longrightarrow\quad
+E_+(X)-E_+(X/2)\ll_{w,\Theta}X^{1/2}L^{100}.
+}
+\]
+\[
+\boxed{
+\sup_{\substack{X/2<n\leq X\\2\mid n}}
+|R_{+,\m}(n;X)|<\frac{c_w}{2}X
 }
 \tag{C}
 \]
 \[
 \text{\rm (A)}+\text{\rm (C)}
 \quad\Longrightarrow\quad
-\Re R_X(n)=\Re R_{\M}(n)+\Re R_{\m}(n)\geq\frac{c_0}{2}X>0.
-\]
-\[
-\boxed{
-\text{\rm (A)}+\text{\rm (C)}
-\quad\Longrightarrow\quad
-\forall n\in[X/2,X]\cap2\mathbb Z,\ n>2:
+\forall n\in(X/2,X]\cap2\mathbb Z:
 \quad n=p+q.
+\]
+\[
+\boxed{
+\text{\rm (B) does not imply (C).}
 }
 \]
 \[
 \boxed{
-\text{\rm The fourth-moment estimate (B) is an averaged }L^2
-\text{\rm control of }R_{\m}(n),\text{\rm not the uniform estimate (C).}
+(Q_\Theta)\text{\rm\ with }\Theta\geq\frac12
+\text{\rm\ does not imply }E_+(X)=0.
 }
+\]
 \end{document}
