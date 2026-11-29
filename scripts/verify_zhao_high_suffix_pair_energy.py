@@ -180,6 +180,11 @@ def main() -> None:
     assert aligned_energy_upper == F(940068, 10**6)
     assert aligned_energy < aligned_energy_upper < 1
 
+    print("uniform-cap aligned greedy R fill =", R_CAP, r_remainder)
+    print("uniform-cap aligned greedy T fill: full caps =", q_t, "; remainder =", t_remainder)
+    print("aligned suffix energy <=", aligned_energy, "=", float(aligned_energy))
+    print("outward aligned suffix energy <=", aligned_energy_upper, "=", float(aligned_energy_upper))
+
     print("detector parameters: lambda_0 =", LAMBDA_0, "; u =", LAMBDA_NEW, "; x =", X)
     print("xi lower/upper =", xi_lower, xi_upper)
     print("Delta lower =", delta_lower)
