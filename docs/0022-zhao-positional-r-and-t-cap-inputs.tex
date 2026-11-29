@@ -547,16 +547,27 @@ e^{-A\lambda_\rho}
 \leq
 \bigl(N_i(w_\ell)-N_i(w_{\ell-1})\bigr)e^{-Aw_{\ell-1}}.
 \]
+Put
 \[
-N_i(w_\ell)\leq\widetilde B_\ell
-\quad\Longrightarrow\quad
-T_i(\Lambda)
-\leq
-\widetilde B_0e^{-A\Lambda}
-+\sum_{\ell=1}^L
-(\widetilde B_\ell-\widetilde B_{\ell-1})e^{-Aw_{\ell-1}}
-+\sum_{\lambda_\rho>w_L}e^{-A\lambda_\rho}.
+f_\ell=e^{-Aw_\ell},
+\qquad
+N_\ell=N_i(w_\ell).
 \]
+The complete finite-range contribution is bounded by
+\[
+\begin{aligned}
+f_0N_0+\sum_{\ell=1}^Lf_{\ell-1}(N_\ell-N_{\ell-1})
+&=f_{L-1}N_L+
+\sum_{\ell=1}^{L-1}(f_{\ell-1}-f_\ell)N_\ell\\
+&\leq f_{L-1}\widetilde B_L+
+\sum_{\ell=1}^{L-1}(f_{\ell-1}-f_\ell)\widetilde B_\ell\\
+&=f_0\widetilde B_0+
+\sum_{\ell=1}^L
+(\widetilde B_\ell-\widetilde B_{\ell-1})f_{\ell-1}.
+\end{aligned}
+\]
+Here \(N_\ell\leq\widetilde B_\ell\) follows from monotonicity of \(N_i\)
+and \(N_i(w_j)\leq B_j\) for every \(j\geq\ell\).
 \[
 \boxed{
 T_i(\Lambda)
