@@ -10,34 +10,65 @@
 \newcommand{\cQ}{\mathcal Q}
 \begin{document}
 \[
-a_1\geq a_2\geq\cdots\geq0,
+K\in\mathbb Z_{\geq0},
 \qquad
-b_1\geq b_2\geq\cdots\geq0,
+\widehat a_i=
+\begin{cases}
+a_i,&1\leq i\leq K,\\
+a_\infty,&i>K,
+\end{cases}
 \qquad
-a,b\in\ell^\infty.
+\widehat b_i=
+\begin{cases}
+b_i,&1\leq i\leq K,\\
+b_\infty,&i>K.
+\end{cases}
 \]
 \[
-0\leq r_i\leq a_i,\qquad
-0\leq t_i\leq b_i,\qquad
-\sum_{i\geq1}r_i\leq U,\qquad
-\sum_{i\geq1}t_i\leq V.
+a_i,b_i,a_\infty,b_\infty\in\mathbb R_{\geq0},
+\qquad
+a_\infty,b_\infty<\infty.
+\]
+\[
+a_i^\downarrow=\sup_{j\geq i}\widehat a_j,
+\qquad
+b_i^\downarrow=\sup_{j\geq i}\widehat b_j.
+\tag{1}
+\]
+\[
+a_1^\downarrow\geq a_2^\downarrow\geq\cdots\geq a_\infty,
+\qquad
+b_1^\downarrow\geq b_2^\downarrow\geq\cdots\geq b_\infty,
+\]
+\[
+\widehat a_i\leq a_i^\downarrow,\qquad
+\widehat b_i\leq b_i^\downarrow,\qquad
+a_i^\downarrow=a_\infty,\quad
+b_i^\downarrow=b_\infty\quad(i>K).
+\]
+\[
+0\leq r_i\leq a_i^\downarrow,\qquad
+0\leq t_i\leq b_i^\downarrow,\qquad
+\sum_{i\geq1}r_i\leq U_R,\qquad
+\sum_{i\geq1}t_i\leq U_T.
 \]
 \[
 g_i^R=
-\min\left\{a_i,
-\left(U-\sum_{j<i}a_j\right)_+\right\},
-\qquad
+\min\left\{a_i^\downarrow,
+\left(U_R-\sum_{j<i}a_j^\downarrow\right)_+\right\},
+\]
+\[
 g_i^T=
-\min\left\{b_i,
-\left(V-\sum_{j<i}b_j\right)_+\right\}.
+\min\left\{b_i^\downarrow,
+\left(U_T-\sum_{j<i}b_j^\downarrow\right)_+\right\}.
 \]
 \[
 \sum_{i=1}^kg_i^R
-=\min\left\{U,\sum_{i=1}^ka_i\right\},
+=\min\left\{U_R,\sum_{i=1}^ka_i^\downarrow\right\},
 \qquad
 \sum_{i=1}^kg_i^T
-=\min\left\{V,\sum_{i=1}^kb_i\right\}.
-\tag{1}
+=\min\left\{U_T,\sum_{i=1}^kb_i^\downarrow\right\}.
+\tag{2}
 \]
 \[
 s_i=r_i+t_i,
@@ -53,12 +84,12 @@ s_1^\downarrow\geq s_2^\downarrow\geq\cdots\geq0.
 \[
 \sum_{i=1}^ks_i^\downarrow
 \leq
-\min\left\{U,\sum_{i=1}^ka_i\right\}
+\min\left\{U_R,\sum_{i=1}^ka_i^\downarrow\right\}
 +
-\min\left\{V,\sum_{i=1}^kb_i\right\}
+\min\left\{U_T,\sum_{i=1}^kb_i^\downarrow\right\}
 =
 \sum_{i=1}^k(g_i^R+g_i^T).
-\tag{2}
+\tag{3}
 \]
 \[
 (g_i^R+g_i^T)_{i\geq1}
@@ -73,33 +104,14 @@ s^\downarrow\prec_w g^R+g^T.
 \leq
 \sum_{i\geq1}(g_i^R+g_i^T)^2.
 }
-\tag{3}
-\]
-\[
-\widehat a_i=\sup_{j\geq i}a_j,
-\qquad
-\widehat b_i=\sup_{j\geq i}b_j.
-\]
-\[
-\widehat a_1\geq\widehat a_2\geq\cdots\geq0,
-\qquad
-\widehat b_1\geq\widehat b_2\geq\cdots\geq0,
-\qquad
-a_i\leq\widehat a_i,\quad b_i\leq\widehat b_i.
-\]
-\[
-a_\infty=\sup_{i>K}a_i,\qquad
-b_\infty=\sup_{i>K}b_i,
-\qquad
-\widehat a_i=a_\infty,\quad
-\widehat b_i=b_\infty\quad(i>K)
+\tag{4}
 \]
 \[
 G_R=\sum_{i=1}^{K}g_i^R,\qquad
 G_T=\sum_{i=1}^{K}g_i^T,
 \qquad
-U_R^\infty=(U-G_R)_+,\quad
-U_T^\infty=(V-G_T)_+.
+U_R^\infty=(U_R-G_R)_+,\qquad
+U_T^\infty=(U_T-G_T)_+.
 \]
 \[
 q_R=
@@ -126,7 +138,7 @@ q_T=
 U_T^\infty-q_Tb_\infty,&b_\infty>0,\\
 0,&b_\infty=0.
 \end{cases}
-\tag{4}
+\tag{5}
 \]
 \[
 g_{K+j}^R=
@@ -153,7 +165,7 @@ q_Ra_\infty b_\infty+\rho_R\rho_T,&q_R=q_T,\\
 q_Ra_\infty b_\infty+\rho_Rb_\infty,&q_R<q_T,\\
 q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
 \end{cases}
-\tag{5}
+\tag{6}
 \]
 \[
 \boxed{
@@ -165,24 +177,24 @@ q_Ta_\infty b_\infty+a_\infty\rho_T,&q_T<q_R.
 +q_Tb_\infty^2+\rho_T^2
 +2C_\infty.
 \end{aligned}}
-\tag{6}
-\]
-\[
-\boxed{
-\cQ:=\sum_{i\geq1}(r_i+t_i)^2
-\leq
-\sum_{i=1}^{K}(g_i^R+g_i^T)^2
-+q_Ra_\infty^2+\rho_R^2
-+q_Tb_\infty^2+\rho_T^2
-+2C_\infty.
-}
 \tag{7}
 \]
 \[
-a_i,b_i,U,V,a_\infty,b_\infty\in\mathbb Q_{\geq0}
+\boxed{
+\begin{aligned}
+\cQ:=\sum_{i\geq1}(r_i+t_i)^2
+\leq{}&
+\sum_{i=1}^{K}(g_i^R+g_i^T)^2
++q_Ra_\infty^2+\rho_R^2\\
+&+q_Tb_\infty^2+\rho_T^2+2C_\infty.
+\end{aligned}}
+\tag{8}
+\]
+\[
+a_i,b_i,a_\infty,b_\infty,U_R,U_T\in\mathbb Q_{\geq0}
 \quad\Longrightarrow\quad
 q_R,q_T\in\mathbb Z_{\geq0},
-\quad
+\qquad
 \rho_R,\rho_T,C_\infty\in\mathbb Q_{\geq0}.
 \]
 \end{document}
