@@ -44,10 +44,17 @@ w_A(v)=e^{-Av}-e^{-A\Lambda}
 \]
 \[
 N_i(u)=\#\{\rho\in\cZ_i:\lambda_\rho\leq u\},
+
 \qquad
 D_i(u)=
 \sum_{\substack{\rho\in\cZ_i\\\lambda_\rho\leq u}}
 (\psi(\lambda_\rho)-\psi(u)).
+\]
+\[
+\mathcal Z=\bigsqcup_{i\in I}\mathcal Z_i,
+\qquad
+\lambda_\rho\geq\lambda_0
+\quad(\rho\in\mathcal Z).
 \]
 \[
 \boxed{
@@ -98,6 +105,9 @@ m\in\{1,2\},\qquad
 \lambda_0\leq\lambda_1,\ldots,\lambda_m\leq\lambda^*<\Lambda,
 \qquad
 \lambda_j^{\rm later}\geq\lambda^*.
+\[
+\lambda_j\geq\lambda_0\quad(1\leq j\leq m).
+\]
 \]
 \[
 \boxed{
@@ -151,6 +161,9 @@ R_{A,i}^{\geq N^*+1}(\Lambda)
 \right\}.
 \]
 \[
+R_i(\Lambda)\leq R_{A,i}^{\rm fixed}(\Lambda).
+\]
+\[
 N(\Lambda)\leq2,\quad
 \lambda_\rho\geq\lambda_{\min}
 \quad(\rho\in\mathcal Z)
@@ -165,6 +178,13 @@ R_A^{\rm all}(\Lambda),
 2(e^{-A\lambda_{\min}}-e^{-A\Lambda})
 \right\}.
 \tag{7}
+\]
+\[
+U_R=
+\max\left\{
+R_A^{\rm all}(\Lambda),
+2(e^{-A\lambda_{\min}}-e^{-A\Lambda})
+\right\}.
 \]
 \[
 \begin{aligned}
@@ -190,6 +210,28 @@ R_A^{\rm all}(\Lambda),
 k_{\rm f}=2(\phi+3x+y+z),
 \qquad
 k_{\rm u}=2(2\phi+3x+y+z).
+\]
+\[
+\boxed{
+\sum_{\rho\in\cZ}e^{-k_{\rm f}\max\{\lambda_\rho,\Lambda\}}
+\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0)
+}
+\tag{8}
+\]
+\[
+\boxed{
+\sum_{\rho\in\cZ}e^{-k_{\rm u}\max\{\lambda_\rho,\Lambda\}}
+\leq(1+\varepsilon_z)\cC(x,y,z,\Lambda,\lambda_0)
+}
+\tag{9}
+\]
+\[
+U_T=(1+\varepsilon_z)e^{-(A-k_{\rm u})\Lambda}
+\cC(x,y,z,\Lambda,\lambda_0),
+\qquad k_{\rm u}\leq A.
+\]
+\[
+\sum_{\rho\in\cZ}e^{-A\max\{\lambda_\rho,\Lambda\}}\leq U_T.
 \]
 \[
 \boxed{
@@ -250,6 +292,23 @@ T_i(\Lambda)=
 \lambda_{i,1}\leq b.
 \]
 \[
+D_i(w_\ell)\geq\psi(b)-\psi(w_\ell)
+\qquad(0\leq\ell\leq L).
+\]
+\[
+0<\Delta_{-,\ell}\leq\psi(w_\ell)-\xi,
+\qquad
+0\leq D_{-,\ell}\leq\psi(b)-\psi(w_\ell).
+\]
+\[
+\boxed{
+(B_\ell+1)\Delta_{-,\ell}^{\,2}
++2\Delta_{-,\ell}D_{-,\ell}>1
+\quad\Longrightarrow\quad
+N_i(w_\ell)\leq B_\ell.
+}
+
+\[
 \Lambda=w_0<w_1<\cdots<w_L=5.2,
 \qquad
 N_i(w_\ell)\leq B_\ell,
@@ -272,6 +331,25 @@ T_i(\Lambda)
 }
 \tag{12}
 \]
+\[
+c_A(\Lambda;a,b):=
+\widetilde B_0e^{-A\Lambda}
++\sum_{\ell=1}^L
+(\widetilde B_\ell-\widetilde B_{\ell-1})e^{-Aw_{\ell-1}}
++100e^{-5.2b_A},
+\]
+\[
+\widetilde B_\ell=\min_{j\geq\ell}B_j,
+\qquad
+\widetilde B_0\leq\cdots\leq\widetilde B_L,
+\]
+\[
+c_A^\infty(\Lambda):=
+\widetilde B_0^\infty e^{-A\Lambda}
++\sum_{\ell=1}^L
+(\widetilde B_\ell^\infty-\widetilde B_{\ell-1}^\infty)e^{-Aw_{\ell-1}}
++100e^{-5.2b_A}.
+]
 \[
 c_A(\Lambda;a,b):=
 \widetilde B_0e^{-A\Lambda}
