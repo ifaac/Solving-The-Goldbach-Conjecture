@@ -28,5 +28,7 @@
     "classes_3_4": "89412/1000000",
     "reason": "N_all(0.702)<=2 implies at most two ordered character classes can have first-zero defect below 0.702; the fifth and later are >=0.857."
   },
+  "prefix_R_bound": "R_i(Lambda)<=U_R for i=1,2,3,4, since R_i>=0 and sum_i R_i<=U_R",
+  "prefix_pairing": "b_1=b_2=124610/1000000; b_3=b_4=89412/1000000; all four a_i may safely be set to U_R."
   "verification": "Run scripts/verify_zhao_prefix_class_caps.py. The row arrays and T bounds are recomputed by exact Fraction arithmetic."
 }
