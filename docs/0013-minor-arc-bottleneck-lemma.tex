@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\e}{\operatorname e}
+\begin{document}
+\[
+S_X(\alpha):=\sum_{n\geq1}\Lambda(n)\phi(n/X)\e(n\alpha),
+\qquad
+\phi\in C_c^\infty((0,1)).
+\]
+\[
+\m_X\subseteq\T,
+\qquad
+\sup_{\alpha\in\m_X}|S_X(\alpha)|
+\ll X^{1-\delta} (\log X)^B,
+\qquad
+\int_0^1|S_X(\alpha)|^2\,d\alpha
+\ll X(\log X)^C.
+\tag{1}
+\]
+\[
+E_X(n):=\int_{\m_X}S_X(\alpha)^2\e(-n\alpha)\,d\alpha.
+\]
+\[
+\begin{aligned}
+\sum_{n\in\mathbb Z}|E_X(n)|^2
+&=\int_{\m_X}|S_X(\alpha)|^4\,d\alpha\\
+&\leq
+\left(\sup_{\alpha\in\m_X}|S_X(\alpha)|^2\right)
+\int_0^1|S_X(\alpha)|^2\,d\alpha\\
+&\ll X^{3-2\delta}(\log X)^{2B+C}.
+\end{aligned}
+\tag{2}
+\]
+\[
+\#\{n\in I_X:|E_X(n)|\geq cX\}
+\ll_c X^{1-2\delta}(\log X)^{2B+C},
+\qquad I_X\subseteq[X/2,X].
+\tag{3}
+\]
+\[
+\sup_{\alpha\in\m_X}|S_X(\alpha)|
+\ll
+\left(XR^{-1/2}+X^{4/5}\right)(\log X)^B,
+\qquad R=X^{\vartheta}.
+\tag{4}
+\]
+\[
+\delta=\min\left(\frac{\vartheta}{2},\frac15\right).
+\]
+\[
+\#\{n\in I_X:|E_X(n)|\geq cX\}
+\ll
+\left(X^{1-\vartheta}+X^{3/5}\right)
+(\log X)^{2B+C}.
+\tag{5}
+\]
+\[
+\vartheta\geq\frac25
+\quad\Longrightarrow\quad
+X^{1-\vartheta}\leq X^{3/5}.
+\]
+\[
+\boxed{
+\#\{n\in I_X:|E_X(n)|\geq cX\}
+\ll X^{3/5}(\log X)^{2B+C}.
+}
+\tag{6}
+\]
+\[
+\boxed{
+\text{Changing only the smoothing-kernel moment order does not improve (6).}
+}
+\]
+\[
+\boxed{
+\text{A power improvement requires a stronger minor-arc }L^\infty
+\text{ or }L^4\text{ estimate, or a different coefficient argument.}
+}
+\]
+\end{document}
