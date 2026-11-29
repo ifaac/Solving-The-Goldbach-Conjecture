@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{remark}[proposition]{Remark}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\m}{\mathfrak m}
+\title{A Signed Fourth-Order Smoothing Kernel\\\large An exploratory refinement of the major-arc approximation}
+\author{Goldbach Research Notebook}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an even, compactly supported, signed smoothing kernel with unit mass and vanishing second moment. Its Fourier transform has fourth-order contact with its value at the origin. Substitution into the smoothing step of Bhowmik--Grimmelt's major-arc argument suggests replacing the quadratic major-arc error by a fourth-order error. The resulting second-moment estimate and parameter balance are recorded as candidate extensions, with the remaining proof obligations stated explicitly. No conclusion toward the strong Goldbach conjecture is claimed.
+\end{abstract}
+
+\section{Kernel construction}
+
+Choose an even function $\psi\in C_c^\infty((-1,1))$ such that
+\begin{equation}\label{eq:psi-mass}
+\psi\geq 0,\qquad \int_{\R}\psi(t)\,dt=1,
+\end{equation}
+and such that, for some $c>0$,
+\begin{equation}\label{eq:psi-flat}
+\psi(t)=c\qquad (|t|\leq 3/4).
+\end{equation}
+For $a>0$, set
+\begin{equation}\label{eq:dilation}
+\psi_a(t)=\frac1a\psi\!\left(\frac ta\right),
+\end{equation}
+and define
+\begin{equation}\label{eq:G4}
+\boxed{G_4(t)=\frac{16}{7}\psi_{3/2}(t)-\frac97\psi_2(t).}
+\end{equation}
+
+\begin{proposition}\label{prop:kernel}
+The function $G_4$ is real-valued, even, belongs to $C_c^\infty(\R)$, and satisfies
+\begin{align}
+\supp G_4&\subseteq[-2,2],\label{eq:support}\\
+\int_{\R}G_4(t)\,dt&=1,\label{eq:mass}\\
+\int_{\R}t^2G_4(t)\,dt&=0.\label{eq:moment}
+\end{align}
+Moreover,
+\begin{equation}\label{eq:flat-value}
+G_4(t)=\frac{37c}{42}>0\qquad (|t|\leq1).
+\end{equation}
+If $\psi(t)>0$ for $0<|t|<1$, then $G_4(t)<0$ for $3/2<|t|<2$.
+\end{proposition}
+
+\begin{proof}
+Reality, parity, smoothness, and the support assertion follow from the corresponding properties of $\psi$ and the dilations \eqref{eq:dilation}. Since dilation preserves total mass,
+\[
+\int_{\R}G_4(t)\,dt=\frac{16}{7}-\frac97=1.
+\]
+Writing $m_2=\int_{\R}t^2\psi(t)\,dt$, the second moment of $\psi_a$ is $a^2m_2$. Hence
+\[
+\int_{\R}t^2G_4(t)\,dt
+=\frac{16}{7}\left(\frac32\right)^2m_2-\frac97(2)^2m_2=0.
+\]
+For $|t|\leq1$, the flatness assumption \eqref{eq:psi-flat} gives
+\[
+\psi_{3/2}(t)=\frac{2c}{3},\qquad \psi_2(t)=\frac c2,
+\]
+so
+\[
+G_4(t)=\frac{16}{7}\frac{2c}{3}-\frac97\frac c2=\frac{37c}{42}.
+\]
+For $3/2<|t|<2$, the first dilate vanishes while the second is positive, proving the final assertion.
+\end{proof}
+
+\begin{remark}[Normalization in the cited source]
+As printed in Definition 7.1 of Bhowmik--Grimmelt, the smoothing function is required to satisfy
+\[
+G\geq0,\qquad G(t)=1\quad (|t|\leq1),\qquad \int_{\R}G(t)\,dt=1.
+\]
+These three conditions are incompatible, since they imply
+\[
+\int_{\R}G(t)\,dt\geq\int_{-1}^{1}1\,dt=2.
+\]
+The intended condition therefore needs clarification. The construction above uses the consistent conditions \eqref{eq:psi-mass}--\eqref{eq:psi-flat}; it does not rely on the incompatible normalization as printed.
+\end{remark}
+
+\section{Fourier expansion}
+
+Use the convention
+\begin{equation}\label{eq:FT}
+\widehat G_4(\xi)=\int_{\R}G_4(t)e^{-2\pi i\xi t}\,dt.
+\end{equation}
+
+\begin{lemma}\label{lem:fourth-order}
+As $\xi\to0$,
+\begin{equation}\label{eq:fourth-order}
+\boxed{\widehat G_4(\xi)=1+O_{G_4}(|\xi|^4).}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Evenness implies that all odd moments vanish. Taylor expansion of $e^{-2\pi i\xi t}$ through degree three, together with \eqref{eq:mass} and \eqref{eq:moment}, cancels the linear, quadratic, and cubic terms. The constant term is $1$. Compact support bounds the fourth-order remainder uniformly after integration.
+\end{proof}
+
+For $T\geq1$, put
+\begin{equation}\label{eq:scaled-kernel}
+G_{4,T}(x)=T^{-1}G_4(x/T).
+\end{equation}
+Poisson summation gives the same discrete-Fourier representation as in Bhowmik--Grimmelt. For $T\|\beta\|\leq1$, the nearest Poisson term is
+\begin{equation}\label{eq:local-Poisson}
+1+O_{G_4}\bigl((T\|\beta\|)^4\bigr)+O_{A,G_4}(T^{-A}),
+\end{equation}
+while repeated integration by parts gives rapid decay away from the nearest integer.
+
+\section{Major-arc approximation}
+
+Retain the notation of Bhowmik--Grimmelt, and set
+\begin{equation}\label{eq:Tq}
+T_q=\frac{\eta Nq}{R},\qquad 0<\eta\leq1.
+\end{equation}
+Assume
+\begin{equation}\label{eq:separation}
+10R^2\leq\eta N.
+\end{equation}
+Define $b_R$ and $\widehat b_R$ as in equations (7.3)--(7.4) of that paper, replacing its smoothing function by $G_4$.
+
+\begin{proposition}[Candidate signed-kernel analogue of Lemma 7.2]\label{prop:major-arcs}
+For $\alpha\in\M(R)$,
+\begin{equation}\label{eq:major-arc-bound}
+\widehat b_R(\alpha)=1+O_{G_4}(\eta^4)
++O_{A,G_4}\!\left(R^2\left(\frac{\eta N}{R^2}\right)^{-A}\right).
+\end{equation}
+For $\alpha\in\m(R)$,
+\begin{equation}\label{eq:minor-arc-bound}
+\widehat b_R(\alpha)=O_{G_4}(1)
++O_{A,G_4}\!\left(R^2\left(\frac{\eta N}{R^2}\right)^{-A}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof outline]
+On a major arc centered at a reduced fraction $a_0/q_0$, write $\alpha=a_0/q_0+\beta$, where $|\beta|\leq R/(q_0N)$. Then $T_{q_0}|\beta|\leq\eta$, and \eqref{eq:local-Poisson} gives the main term in \eqref{eq:major-arc-bound}. For every other reduced pair $(a,q)$ with $q\leq R$, Farey separation gives
+\[
+\|\alpha-a/q\|\gg\frac1{qq_0},\qquad
+T_q\|\alpha-a/q\|\gg\frac{\eta N}{R^2}.
+\]
+There are $O(R^2)$ such pairs, and the rapid-decay estimate bounds their total contribution. The minor-arc estimate follows in the same way, using $\|\alpha-a/q\|$ outside the major arcs. All implied constants may depend on the fixed signed kernel through its smooth seminorms and $L^1$ norm.
+\end{proof}
+
+\section{Second-moment consequence}
+
+Let $S_\phi(\alpha)$ and $r_\phi(N)$ be as in Section 7 of Bhowmik--Grimmelt. Parseval gives
+\begin{align}
+&\sum_{N\leq X}\left|r_\phi(N)-\int_0^1S_\phi(\alpha)^2\widehat b_R(\alpha)e(-N\alpha)\,d\alpha\right|^2\notag\\
+&\qquad\leq \int_0^1|S_\phi(\alpha)|^4|1-\widehat b_R(\alpha)|^2\,d\alpha.
+\label{eq:parseval}
+\end{align}
+On the major arcs, \eqref{eq:major-arc-bound}, together with
+\begin{equation}\label{eq:S2}
+|S_\phi(\alpha)|\leq X,\qquad
+\int_0^1|S_\phi(\alpha)|^2\,d\alpha\ll X\log X,
+\end{equation}
+gives
+\begin{equation}\label{eq:major-second-moment}
+\int_{\M(R)}|S_\phi(\alpha)|^4|1-\widehat b_R(\alpha)|^2\,d\alpha
+\ll_{G_4}\eta^8X^3\log X,
+\end{equation}
+up to the negligible Farey-separation tail.
+
+On the minor arcs, the same Vinogradov--Vaughan estimate used in the published argument gives
+\begin{equation}\label{eq:minor-fourth-moment}
+\int_{\m(R)}|S_\phi(\alpha)|^4\,d\alpha
+\ll\left(\frac{X^3}{R}+X^{13/5}\right)(\log X)^5.
+\end{equation}
+Thus the following is the candidate fourth-order analogue of equation (7.8):
+\begin{equation}\label{eq:candidate-L73}
+\boxed{
+\sum_{N\leq X}\left|r_\phi(N)-\int_0^1S_\phi(\alpha)^2\widehat b_R(\alpha)e(-N\alpha)\,d\alpha\right|^2
+\ll_{G_4}\left(R^{-1}+X^{-2/5}+\eta^8\right)X^3(\log X)^5.
+}
+\end{equation}
+The estimate is subject to the same range restrictions on $N$, $R$, and $\eta$ as the source lemma, including \eqref{eq:separation} throughout the summation range.
+
+\section{Parameter balance}
+
+Balancing $R^{-1}$ and $\eta^8$ gives
+\begin{equation}\label{eq:eta-balance}
+\eta=R^{-1/8}.
+\end{equation}
+Substituting into \eqref{eq:separation} for $N\asymp X$ yields
+\begin{equation}\label{eq:range}
+10R^{17/8}\leq X.
+\end{equation}
+Consequently, a fixed exponent
+\begin{equation}\label{eq:vartheta}
+R=X^\vartheta,\qquad \vartheta<\frac8{17},
+\end{equation}
+is admissible for this separation condition. The published choice $\eta=R^{-1/4}$ yields $\vartheta<4/9$.
+
+Since the term $X^{-2/5}$ in \eqref{eq:candidate-L73} remains, the enlarged admissible range for $R$ does not by itself improve the final mean-square exponent or Pintz's exceptional-set exponent. In particular, it does not prove that every even integer has a Goldbach representation.
+
+\section{Proof obligations}
+
+\begin{enumerate}[label=(\arabic*)]
+\item Verify the Poisson tail and all constants in the signed-kernel form of Lemma 7.2, uniformly over the complete range of $N$, $R$, and $\eta$.
+\item Audit the signed-kernel form of Lemma 7.3, including the precise summation range and all Farey-separation tails.
+\item Check every later use of the smoothing function in the fully explicit formula, including the archimedean-factor estimate and Proposition 7.5.
+\item Re-check the Section 8 argument under the signed-kernel hypotheses.
+\item Determine whether the wider $R$-range changes the contribution of the zero pairs. No such improvement has been established here.
+\end{enumerate}
+
+\begin{remark}[Status]
+The kernel construction and the fourth-order Fourier expansion are proved above. The transfer of all subsequent estimates to the signed kernel remains an audit obligation. Equations \eqref{eq:major-arc-bound} and \eqref{eq:candidate-L73} are candidate extensions, not theorems established in the cited paper. No improvement to the Goldbach exceptional-set exponent is claimed.
+\end{remark}
+
+\section*{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item G. Bhowmik and L. Grimmelt, \textquotedblleft The exceptional set of the Goldbach problem\textquotedblright, \emph{Analysis Mathematica} \textbf{52} (2026), 767--808. \href{https://doi.org/10.1007/s10476-026-00191-z}{doi:10.1007/s10476-026-00191-z}. See Section 7, especially Definition 7.1 and Lemmas 7.2--7.3.
+\item J. Pintz, \textquotedblleft A new explicit formula in the additive theory of primes with applications. II. The exceptional set in Goldbach's problem\textquotedblright, 2018. \href{https://arxiv.org/abs/1804.09084}{arXiv:1804.09084}.
+\end{enumerate}
+
+\end{document}
