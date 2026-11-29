@@ -60,25 +60,17 @@ x>0,\quad0\leq\lambda_0<u\leq H,\quad\Delta_d(u)>0\right\}.
 \[
 N_d(u;\sigma)=\sigma([c,u]),\qquad
 D_d(u;\sigma)=
-\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\sigma(v),
+\int_{[c,u]}(\psi_d(v)-\psi_d(u))\,d\sigma(v).
 \]
 \[
-N_{\nu,d}(u)=N_d(u;\mu_\nu),\qquad
-D_{\nu,d}(u)=D_d(u;\mu_\nu),
+\Phi_d^{\rm f}(\sigma)=
+(\Delta_d(u)^2-\varepsilon_z)N_d(u;\sigma)
++2\Delta_d(u)D_d(u;\sigma),
 \]
 \[
-N_d(u)=N_d(u;\mu),\qquad
-D_d(u)=D_d(u;\mu).
-]
-\[
-\Phi_d^{\rm f}(\mu_\nu)=
-(\Delta_d(u)^2-\varepsilon_z)N_{\nu,d}(u)
-+2\Delta_d(u)D_{\nu,d}(u),
-\]
-\[
-\Phi_d^{\rm u}(\mu)=
-(\Delta_d(u)^2-\xi_d-\varepsilon_z)N_d(u)
-+2\Delta_d(u)D_d(u).
+\Phi_d^{\rm u}(\sigma)=
+(\Delta_d(u)^2-\xi_d-\varepsilon_z)N_d(u;\sigma)
++2\Delta_d(u)D_d(u;\sigma).
 \]
 \[
 \boxed{
@@ -97,29 +89,23 @@ D_d(u)=D_d(u;\mu).
 \[
 I=J\sqcup J^c,\qquad
 \mu_J=\sum_{\nu\in J}\mu_\nu,\qquad
-\mu_{J^c}=\sum_{\nu\in J^c}\mu_\nu,
-\]
-\[
-N_d=N_{J,d}+N_{J^c,d},\qquad
-D_d=D_{J,d}+D_{J^c,d}.
+\mu_{J^c}=\sum_{\nu\in J^c}\mu_\nu.
 \]
 \[
 \boxed{
-\begin{aligned}
 \Phi_d^{\rm u}(\mu_{J^c})
-\leq{}&1-\xi_d-\Phi_d^{\rm u}(\mu_J)\\
-&\qquad(d\in\cD,\ J\subseteq I).
-\end{aligned}}
+\leq1-\xi_d-\Phi_d^{\rm u}(\mu_J)
+\quad(d\in\cD,\ J\subseteq I).
+}
 \tag{3}
 \]
 \[
 \cF_{\rm pos}(Q,H,c)=
 \left\{
-(\mu_\nu)_{\nu\in I}\in
-\mathcal M_+([c,H])^I:
+(\mu_\nu)_{\nu\in I}\in\mathcal M_+([c,H])^I:
 \begin{array}{l}
 \Phi_d^{\rm f}(\mu_\nu)\leq1\quad(d\in\cD,\ \nu\in I),\\
-\Phi_d^{\rm u}(\sum_\nu\mu_\nu)\leq1-\xi_d\quad(d\in\cD)
+\Phi_d^{\rm u}(\sum_{\nu\in I}\mu_\nu)\leq1-\xi_d\quad(d\in\cD)
 \end{array}
 \right\}.
 \]
@@ -137,7 +123,7 @@ S_{\nu,A}=R_\nu(\Lambda)+T_\nu(\Lambda).
 \[
 \Pi_\Lambda((\mu_\nu)_\nu)=
 \left((R_\nu(\Lambda),T_\nu(\Lambda))_{\nu\in I},
-\sum_\nu R_\nu(\Lambda),\sum_\nu T_\nu(\Lambda)\right).
+\sum_{\nu\in I}R_\nu(\Lambda),\sum_{\nu\in I}T_\nu(\Lambda)\right).
 \]
 \[
 \cQ_A((\mu_\nu)_\nu)
