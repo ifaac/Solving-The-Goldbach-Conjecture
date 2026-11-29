@@ -1,0 +1,28 @@
+name: Verify rational certificates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/verify_*.py"
+      - ".github/workflows/verify-rational-certificates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rational-certificates
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact rational certificates
+        run: |
+          python scripts/verify_zhao_weighted_cap.py
