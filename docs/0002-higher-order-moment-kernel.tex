@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\operatorname e}
+\begin{document}
+\begin{center}
+{\Large $\mathcal K_{2m}$}
+\end{center}
+
+\[
+\begin{gathered}
+m\geq2,\qquad
+x_j:=\frac94+\frac{7(j-1)}{4(m-1)},\qquad
+a_j:=\sqrt{x_j},
+\qquad 1\leq j\leq m,\\[1mm]
+\frac94=x_1<x_2<\cdots<x_m=4,
+\qquad
+\frac32=a_1<a_2<\cdots<a_m=2.
+\end{gathered}
+\]
+
+\[
+\lambda_j:=
+\prod_{\substack{1\leq\ell\leq m\\\ell\neq j}}
+\frac{-x_\ell}{x_j-x_\ell},
+\qquad
+\sum_{j=1}^{m}\lambda_jP(x_j)=P(0)
+\quad(\deg P\leq m-1).
+\]
+
+\[
+\sum_{j=1}^{m}\lambda_jx_j^r=
+\begin{cases}
+1,&r=0,\\
+0,&1\leq r\leq m-1,
+\end{cases}
+\qquad
+\sum_{j=1}^{m}\lambda_jx_j^m
+=(-1)^{m+1}\prod_{j=1}^{m}x_j.
+\]
+
+\[
+\begin{gathered}
+h(x):=
+\begin{cases}
+e^{-1/x},&x>0,\\
+0,&x\leq0,
+\end{cases}\\[1mm]
+\varphi(t):=
+\frac{h\!\left((7/8)^2-t^2\right)}
+{h\!\left((7/8)^2-t^2\right)+h\!\left(t^2-(3/4)^2\right)},\\[1mm]
+C_\varphi:=\int_{\R}\varphi(t)\,dt,\qquad
+\psi(t):=C_\varphi^{-1}\varphi(t),\\[1mm]
+\psi\in C_c^\infty((-1,1)),\quad
+\psi(-t)=\psi(t)>0\quad(|t|<7/8),\\
+\int_{\R}\psi(t)\,dt=1,\qquad
+\psi(t)=c:=C_\varphi^{-1}>0\quad(|t|\leq3/4),\\
+\mu_{2r}:=\int_{\R}t^{2r}\psi(t)\,dt.
+\end{gathered}
+\]
+
+\[
+\psi_a(t):=\frac1a\psi\!\left(\frac ta\right),
+\qquad
+\int_{\R}t^{2r}\psi_a(t)\,dt=a^{2r}\mu_{2r}.
+\]
+
+\[
+\boxed{
+G_{2m}(t):=\sum_{j=1}^{m}\lambda_j\psi_{a_j}(t)
+}
+\]
+
+\[
+\begin{gathered}
+G_{2m}\in C_c^\infty(\R),\qquad
+G_{2m}(-t)=G_{2m}(t),\qquad
+\supp G_{2m}\subseteq[-7/4,7/4]\subseteq[-2,2],\\[2mm]
+\int_{\R}G_{2m}(t)\,dt=1,\\[2mm]
+\int_{\R}t^{2r}G_{2m}(t)\,dt=0,
+\qquad 1\leq r\leq m-1,\\[2mm]
+\int_{\R}t^{2m}G_{2m}(t)\,dt
+=(-1)^{m+1}\mu_{2m}\prod_{j=1}^{m}x_j.
+\end{gathered}
+\]
+
+\[
+\sum_{j=1}^{m}\frac{\lambda_j}{x_j+s}
+=
+\frac1s\left(
+1-\prod_{j=1}^{m}\frac{x_j}{x_j+s}
+\right)>0
+\qquad(s>0).
+\]
+
+\[
+\begin{aligned}
+\sum_{j=1}^{m}\frac{\lambda_j}{a_j}
+&=\sum_{j=1}^{m}\frac{\lambda_j}{\sqrt{x_j}}\\
+&=\frac1\pi\int_0^\infty
+s^{-1/2}\sum_{j=1}^{m}\frac{\lambda_j}{x_j+s}\,ds\\
+&=\frac1\pi\int_0^\infty
+s^{-3/2}\left(
+1-\prod_{j=1}^{m}\frac{x_j}{x_j+s}
+\right)ds>0.
+\end{aligned}
+\]
+
+\[
+\boxed{
+G_{2m}(t)=c\sum_{j=1}^{m}\frac{\lambda_j}{a_j}>0
+\qquad(|t|\leq1).
+}
+\]
+
+\[
+\int_{\R}t^2G_{2m}(t)\,dt=0,\qquad
+\int_{\R}G_{2m}(t)\,dt=1
+\qquad(m\geq2),
+\]
+\[
+G_{2m}\not\geq0,\qquad G_{2m}\not\leq0.
+\]
+
+\[
+\widehat G_{2m}(\xi):=
+\int_{\R}G_{2m}(t)e^{-2\pi i t\xi}\,dt.
+\]
+
+\[
+\boxed{
+\widehat G_{2m}(\xi)
+=
+1-
+\frac{(2\pi)^{2m}\mu_{2m}\prod_{j=1}^{m}x_j}{(2m)!}\,
+\xi^{2m}
++O_m(|\xi|^{2m+2}).
+}
+\]
+
+\[
+\widehat G_{2m}(\xi)=1+O_m(|\xi|^{2m}),
+\qquad
+\widehat G_{2m}(\xi)\ll_{A,m}(1+|\xi|)^{-A}.
+\]
+
+\[
+G_{2m,T}(x):=\frac1T G_{2m}(x/T),\qquad T\geq1.
+\]
+
+\[
+\mathcal P_{m,T}(\beta):=
+\sum_{n\in\Z}G_{2m,T}(n)\e(\beta n)
+=
+\sum_{k\in\Z}\widehat G_{2m}\bigl(T(k-\beta)\bigr).
+\]
+
+\[
+\mathcal P_{m,T}(\beta)
+=
+1+O_m\!\left((T\|\beta\|)^{2m}\right)
++O_{A,m}(T^{-A}),
+\qquad T\|\beta\|\leq1.
+\]
+
+\[
+\widehat b_{R,m}(\alpha)
+=
+1+O_m(\eta^{2m})
++O_{A,m}\!\left(
+R^2\left(\frac{\eta N}{R^2}\right)^{-A}
+\right),
+\qquad \alpha\in\mathfrak M(R).
+\]
+
+\[
+\widehat b_{R,m}(\alpha)
+=
+O_m(1)
++O_{A,m}\!\left(
+R^2\left(\frac{\eta N}{R^2}\right)^{-A}
+\right),
+\qquad \alpha\in\mathfrak m(R).
+\]
+
+\[
+\eta=R^{-1/(4m)},\qquad
+10R^{2+1/(4m)}\leq N,\qquad
+R=N^\vartheta,\qquad
+0<\vartheta<\frac{4m}{8m+1}.
+\]
+
+\[
+\lim_{m\to\infty}\frac{4m}{8m+1}=\frac12.
+\]
+
+\end{document}
