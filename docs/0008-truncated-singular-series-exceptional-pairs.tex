@@ -33,8 +33,28 @@ Q:=X/P.
 \]
 
 \[
+X_1=X^{1-\epsilon_{\mathrm{cut}}},
+\qquad
 S(\alpha):=
 \sum_{X_1<p\leq X}\log p\,\e(p\alpha).
+\]
+
+\[
+\begin{gathered}
+\exists\ \beta_1>1-h/\log X,\qquad
+\cond(\chi_1)\leq X^{4/9-\epsilon_{\mathrm{DH}}},\qquad
+\epsilon_{\mathrm{DH}}:=10^{-3}\\
+\Longrightarrow
+E(X)\ll_{\epsilon_{\mathrm{DH}}}X^{3/5+\epsilon_{\mathrm{DH}}}.
+\end{gathered}
+\]
+
+\[
+\text{Otherwise}\qquad
+L(s,\chi)\neq0
+\quad
+\left(1-\frac{c_0}{\log X}\leq s\leq1,\quad
+\cond(\chi)\leq P\right).
 \]
 
 \[
@@ -76,6 +96,8 @@ L(\rho,\chi)=0,\quad
 \right\},\\
 \mathcal R:=\mathcal E\setminus\{(1,\chi_0)\},\qquad
 m_\chi(\rho):=\ord_{s=\rho}L(s,\chi),\\
+r_i:=\cond(\chi_i),\qquad m_i:=m_{\chi_i}(\rho_i),\\
+\delta_\rho:=1-\Re\rho,\\
 K:=\sum_{(\rho,\chi)\in\mathcal R}m_\chi(\rho)
 \leq Ce^{2H}\leq K(\epsilon_s).
 \end{gathered}
@@ -187,7 +209,8 @@ r_i\mid C_1N
 \[
 q(\mathcal R'):=\lcm\{r_i:(\rho_i,\chi_i)\in\mathcal R'\},
 \qquad
-\#\{\mathcal M(\mathcal R')\}\leq2^K.
+\#\{\mathcal M(\mathcal R'):\mathcal R'\subseteq\mathcal R\}\leq2^K,\\
+q(\mathcal R')\mid C_1N\qquad(N\in\mathcal M(\mathcal R')).
 \]
 
 \[
