@@ -8,17 +8,17 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \newcommand{\cZ}{\mathcal Z}
-\newcommand{\cK}{\mathcal K}
 \begin{document}
 \[
 \lambda(\rho):=(1-\Re\rho)\log q,\qquad
-\cZ_q(h,H):=
-\{\rho:\ L(\rho,\chi)=0\text{ for some }\chi\bmod q,\ 
-c_0\leq\lambda(\rho)\leq h\log q,\ |\Im\rho|\leq H\}.
+\cZ_q(H_0):=
+\{\rho:\ L(\rho,\chi)=0\text{ for some }\chi\bmod q,\
+c_0\leq\lambda(\rho)\leq H_0,\ |\Im\rho|\leq H_0\}.
 \]
 \[
 \mathcal K_\chi:=\{\chi\},\qquad
-\cZ_\chi:=\{\rho:\ L(\rho,\chi)=0,\ c_0\leq\lambda(\rho)\leq H,\ |\Im\rho|\leq H\}.
+\cZ_\chi:=\{\rho:\ L(\rho,\chi)=0,\
+c_0\leq\lambda(\rho)\leq H_0,\ |\Im\rho|\leq H_0\}.
 \]
 \[
 \operatorname{cond}(\chi\overline\chi)=1\leq c_0^{-1}
@@ -27,72 +27,58 @@ c_0\leq\lambda(\rho)\leq h\log q,\ |\Im\rho|\leq H\}.
 \[
 \sum_{\chi\bmod q}
 \left(
-\sum_{\substack{\rho:\ L(\rho,\chi)=0\\
-c_0\leq\lambda(\rho)\leq h\log q\\|\Im\rho|\leq H}}
-e^{-10\lambda(\rho)/3}
+\sum_{\rho\in\cZ_\chi}e^{-10\lambda(\rho)/3}
 \right)^2
-\leq1-c_1.
+\leq1-c_1,
+\qquad q\geq q(H_0,c_0).
 \tag{1}
 \]
 \[
-\sum_{\substack{\rho:\ L(\rho,\chi)=0\\
-c_0\leq\lambda(\rho)\leq h\log q\\|\Im\rho|\leq H}}
-e^{-10\lambda(\rho)/3}
-\leq1.
+\sum_{\rho\in\cZ_\chi}e^{-10\lambda(\rho)/3}\leq1,
+\qquad
+e^{-10\lambda(\rho)/3}\geq e^{-10H_0/3}.
+\]
+\[
+\#\cZ_\chi\leq e^{10H_0/3},
+\qquad
+\boxed{\#\cZ_q(H_0)\leq q\,e^{10H_0/3}.}
 \tag{2}
 \]
 \[
-e^{-10\lambda(\rho)/3}
-\geq e^{-10h\log q/3}=q^{-10h/3}
-\qquad(\lambda(\rho)\leq h\log q).
-\]
-\[
-\#\{\rho:\ L(\rho,\chi)=0,\ c_0\leq\lambda(\rho)\leq h\log q,\
-|\Im\rho|\leq H\}
-\leq q^{10h/3}.
+\boxed{
+\sum_{q_0\leq q\leq Q}\#\cZ_q(H_0)
+\ll_{H_0,c_0} Q^2.
+}
 \tag{3}
 \]
 \[
-\boxed{
-\#\cZ_q(h,H)\leq \varphi(q)q^{10h/3}
-\leq q^{1+10h/3}.
-}
+\mathcal Z_*(1-h;Q,T)
+\ll_\varepsilon (Q^2T^{6/5})^{20h/9+\varepsilon},
+\qquad 0\leq h\leq\frac12.
 \tag{4}
 \]
 \[
 \boxed{
-\sum_{q\leq Q}\#\cZ_q(h,H)
-\ll Q^{2+10h/3}.
-}
+\begin{gathered}
+\text{(2)--(3) count only zeros with }
+(1-\Re\rho)\log q\leq H_0,\ |\Im\rho|\leq H_0,\\
+\text{where }H_0\text{ is fixed before }q\geq q(H_0,c_0).\\
+\text{They give no bound for the full band }
+\Re\rho\geq1-h\text{ when }h\log q>H_0,\\
+\text{nor for heights }T\text{ growing with }X.
+\end{gathered}}
 \tag{5}
 \]
 \[
-\mathcal Z_*(1-h;Q,H)
-\ll_\varepsilon (Q^2H^{6/5})^{20h/9+\varepsilon}.
+\boxed{
+\text{The fixed-height packet theorem yields at most a }Q^2
+\text{ family count in its fixed zero box,}
+}
+\]
+\[
+\boxed{
+\text{not the conductor--height--real-part density estimate (4).}
+}
 \tag{6}
-\]
-\[
-\boxed{
-Q^{2+10h/3}\quad\text{is not competitive with}\quad
-Q^{40h/9}H^{8h/3}
-\text{ for small }h.
-}
-\tag{7}
-\]
-\[
-\boxed{
-\begin{gathered}
-\text{(4)--(5) are only a crude consequence for the strip }
-c_0\leq\lambda\leq h\log q,\\
-\text{at a fixed height }H,\text{ and with no useful saving in the}\\
-\text{number of moduli. They do not replace the family density input (6).}
-\end{gathered}}
-\tag{8}
-\]
-\[
-\boxed{
-\text{The range }\lambda<c_0\text{ is not covered by the packet hypothesis (1).}
-}
-\tag{9}
 \]
 \end{document}
