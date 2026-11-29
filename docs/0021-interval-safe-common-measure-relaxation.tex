@@ -49,22 +49,53 @@ K=4,\qquad
 \right\}.
 \]
 \[
-\widetilde B_\ell(a,b)=
-\min_{j\geq\ell}B_j(a,b),
+b_A=\frac{2609}{1200},
 \qquad
-\widetilde B_0(a,b)\leq\cdots\leq\widetilde B_L(a,b).
+\Lambda=\frac{733}{500},
+\qquad
+w_0=\Lambda<w_1<\cdots<w_L=5.2.
 \]
+For each first-zero interval \([a,b]\in\mathcal P\), let
 \[
-r_A(\Lambda;a,b)=
-\widetilde B_0(a,b)(e^{-Aa}-e^{-A\Lambda}),
+B_\ell(a,b)\in\mathbb Z_{\geq0}
+\qquad(0\leq\ell\leq L)
 \]
+be the certified cumulative count caps from the positional detector, and set
+\[
+\widetilde B_\ell(a,b)=
+\min_{j\geq\ell}B_j(a,b).
+\]
+For the uniform branch \(\lambda_{\nu,1}\geq\Lambda\), let
+\[
+B_\ell^\infty\in\mathbb Z_{\geq0},
+\qquad
+\widetilde B_\ell^\infty=
+\min_{j\geq\ell}B_j^\infty.
+\]
+The finite-interval and uniform-tail envelopes are then
 \[
 c_A(\Lambda;a,b)=
 \widetilde B_0(a,b)e^{-A\Lambda}
 +\sum_{\ell=1}^L
-(\widetilde B_\ell(a,b)-\widetilde B_{\ell-1}(a,b))e^{-Aw_{\ell-1}}
+(\widetilde B_\ell(a,b)-\widetilde B_{\ell-1}(a,b))
+e^{-Aw_{\ell-1}}
++100e^{-5.2b_A},
+\]
+\[
+c_A^\infty(\Lambda)=
+\widetilde B_0^\infty e^{-A\Lambda}
++\sum_{\ell=1}^L
+(\widetilde B_\ell^\infty-\widetilde B_{\ell-1}^\infty)
+e^{-Aw_{\ell-1}}
 +100e^{-5.2b_A}.
 \]
+
+
+\[
+r_A(\Lambda;a,b)=
+\widetilde B_0(a,b)(e^{-Aa}-e^{-A\Lambda}),
+\]
+
 The difference form above is justified by summation by parts, not by
 bounding each interval increment separately. If \(N_\ell=N(w_\ell)\) and
 \(f_\ell=e^{-Aw_\ell}\), then
