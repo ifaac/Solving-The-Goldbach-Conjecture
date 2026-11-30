@@ -35,9 +35,30 @@ The exact character decomposition of Note 0048 is
 +\sum_{r=0}^{k-3}2^{-r-1}\overlineM_{k-r}(s).
 \tag{1}
 \]
-The weights are geometric. We now prove that, under the
-formally verified Dirichlet GRH of Note 0045, all but the top
-$O(\log\log N)$ conductors contribute $o(1)$ to (1).
+The weights are geometric. For every $j\geq3$, exactly half
+of the odd characters modulo $2^j$ have primitive conductor $2^j$;
+the other half are induced from odd characters modulo $2^{j-1}$.
+Since induction leaves the Dirichlet $L$-function unchanged, we
+obtain the exact one-step recurrence
+\[
+\boxed{
+\cA_{2^j}(s)=\frac12\overlineM_j(s)
++\frac12\cA_{2^{j-1}}(s).
+}
+\tag{1a}
+\]
+Iterating gives, for $1\leq R\leq k-2$,
+\[
+\boxed{
+\cA_{2^k}(s)=
+\sum_{r=0}^{R-1}2^{-r-1}\overlineM_{k-r}(s)
++2^{-R}\cA_{2^{k-R}}(s).
+}
+\tag{1b}
+\]
+We will show that the last term is negligible for
+$R\asymp\log\log N$ using the formally verified Dirichlet GRH of
+Note 0045.
 
 \section*{2. A uniform logarithmic-derivative bound}
 
@@ -137,11 +158,13 @@ characters. Hence the lemma gives, uniformly for $3\leq j\leq k$,
 0\leq\overlineM_j(c/L)\leq C_cL^4.
 \tag{6}
 \]
-The conductor-four term in (1) is likewise
+More generally, for every $2\leq h\leq k$, all odd characters
+modulo $2^h$ are induced from primitive odd characters of
+conductors $q\leq2^h$. Their $L$-functions are unchanged under
+induction, so the same lemma gives
 \[
-\frac4N\left|\frac{L'}{L}
-\left(\frac12+\frac cL,\chi_4\right)\right|^2
-=O_c(L^4/N)=o(1).
+0\leq\cA_{2^h}(c/L)\leq C_cL^4
+\qquad(2\leq h\leq k).
 \tag{7}
 \]
 
@@ -149,19 +172,20 @@ Set
 \[
 R_k=\left\lceil6\log_2 L\right\rceil.
 \]
-For sufficiently large $k$, $R_k\leq k-2$. The omitted
-geometric tail in (1) is, by (6),
+For sufficiently large $k$, $1\leq R_k\leq k-2$. Applying
+the exact recurrence (1b) with $R=R_k$, the entire omitted
+low-conductor contribution, including the conductor-four
+endpoint, is exactly $2^{-R_k}\cA_{2^{k-R_k}}(c/L)$. By (7),
 \[
 \begin{aligned}
 0\leq
-\sum_{r=R_k}^{k-3}2^{-r-1}\overlineM_{k-r}(c/L)
-&\leq C_cL^4\sum_{r=R_k}^{\infty}2^{-r-1}\\
-&=C_cL^42^{-R_k}\\
+2^{-R_k}\cA_{2^{k-R_k}}(c/L)
+&\leq C_cL^4\,2^{-R_k}\\
 &\leq C_cL^{-2}.
 \end{aligned}
 \tag{8}
 \]
-Combining (1), (7), and (8) proves the reduction
+Consequently
 \[
 \boxed{
 \cA_{2^k}(c/L)
@@ -171,8 +195,10 @@ Combining (1), (7), and (8) proves the reduction
 }
 \tag{9}
 \]
-The only analytic hypothesis used in this reduction is
-Dirichlet GRH, which Note 0045 records as formally verified.
+This tail identity is exact before the final estimate; no
+conductor has been dropped or counted twice. The only analytic
+hypothesis used is Dirichlet GRH, which Note 0045 records as
+formally verified.
 
 \section*{4. What the reduction accomplishes}
 
