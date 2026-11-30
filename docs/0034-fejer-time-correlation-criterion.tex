@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries A Fej\'er time-correlation criterion for spectral non-concentration}\\[4pt]
+Research note 0034 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The spectral measure of the Goldbach vector}
+
+Assume the Li--Liu setup at an even modulus $N$ satisfying
+$\mathrm{GRH}(N)$. Let $T_N$ be compact and self-adjoint on
+$\cH_N$, let $v_N$ be the Goldbach Riesz vector, and put
+$Q_N=\|v_N\|^2$. Let $P_0$ be the orthogonal projection onto
+$\ker T_N$, and set
+\[
+u_N=(I-P_0)v_N.
+\]
+For each nonzero eigenvalue $\lambda$, let $P_\lambda$ be its full
+spectral projection and set $W_\lambda=\|P_\lambda v_N\|^2$.
+The finite positive measure
+\[
+\nu_N=\frac1{Q_N}\sum_{\lambda\ne0}W_\lambda\,\delta_\lambda
+\tag{1}
+\]
+has total mass at most one. Its largest atom is exactly the
+basis-invariant block concentration from Note 0033:
+\[
+\sup_{\lambda\ne0}\nu_N(\{\lambda\})
+=\rho_N^{\mathrm{block}}.
+\tag{2}
+\]
+If $Q_N=0$ or $T_N=0$, the quadratic-form error is zero and the
+discussion below is unnecessary.
+
+Define the normalized scalar time-correlation
+\[
+\Phi_N(t)=\frac1{Q_N}
+\langle e^{itT_N}u_N,u_N\rangle
+=\frac1{Q_N}\sum_{\lambda\ne0}
+W_\lambda e^{it\lambda}.
+\tag{3}
+\]
+Since $T_N$ is self-adjoint, $e^{itT_N}$ is unitary and
+$|\Phi_N(t)|\leq1$.
+
+\section*{2. The Fej\'er atom inequality}
+
+For $L>0$, define the nonnegative Fej\'er kernel on the real line by
+\[
+F_L(y)=\frac1L\left|\int_0^L e^{ity}\,dt\right|^2
+=
+\begin{cases}
+\displaystyle\frac{4\sin^2(Ly/2)}{Ly^2},&y\ne0,\\[6pt]
+L,&y=0.
+\end{cases}
+\tag{4}
+\]
+Its triangular Fourier representation is
+\[
+F_L(y)=
+\int_{-L}^{L}\left(1-\frac{|t|}{L}\right)e^{ity}\,dt.
+\tag{5}
+\]
+
+\textbf{Theorem 1 (Fej\'er bound for every nonzero spectral block).}
+For every $L>0$ and every nonzero eigenvalue $\lambda$ of $T_N$,
+\[
+\boxed{
+\frac{W_\lambda}{Q_N}
+\leq
+\frac1L\int_{-L}^{L}|\Phi_N(t)|\,dt.
+}
+\tag{6}
+\]
+Consequently,
+\[
+\boxed{
+\rho_N^{\mathrm{block}}
+\leq
+\frac1L\int_{-L}^{L}|\Phi_N(t)|\,dt.
+}
+\tag{7}
+\]
+
+\emph{Proof.}
+Using (1), (3), and (5), and then Fubini's theorem for the finite
+measure $\nu_N$, we obtain
+\[
+\begin{aligned}
+\int_{-L}^{L}
+\left(1-\frac{|t|}{L}\right)e^{-it\lambda}\Phi_N(t)\,dt
+&=\int_{\mathbb R}F_L(x-\lambda)\,d\nu_N(x).
+\end{aligned}
+\tag{8}
+\]
+The right side is real and nonnegative. At $x=\lambda$,
+$F_L(0)=L$, and all other contributions are nonnegative. Therefore
+the right side is at least $L\nu_N(\{\lambda\})=LW_\lambda/Q_N$.
+Taking absolute values on the left and using
+$0\leq1-|t|/L\leq1$ proves (6). Taking the supremum over nonzero
+eigenvalues proves (7). \hfill$\square$
+
+The estimate is invariant under every choice of eigenbasis and
+requires no eigenvalue simplicity or spectral-gap assumption.
+
+\section*{3. A sufficient long-time correlation hypothesis}
+
+Let $\varepsilon>0$ and choose
+\[
+L_N=(\log N)^{4+\varepsilon}.
+\tag{9}
+\]
+The following is a sufficient analytic input:
+\[
+\boxed{
+\int_{-L_N}^{L_N}|\Phi_N(t)|\,dt\leq C_\varepsilon
+}
+\tag{10}
+\]
+with a constant independent of all sufficiently large even
+$N$ satisfying $\mathrm{GRH}(N)$. By (7)--(9), (10) gives
+\[
+\rho_N^{\mathrm{block}}
+\leq C_\varepsilon(\log N)^{-4-\varepsilon}.
+\tag{11}
+\]
+Combining (11) with Note 0033 and the Li--Liu estimates
+\[
+Q_N\leq Q_\infty,\qquad
+\|T_N\|_{\mathrm{HS}}\leq C_{\mathrm{HS}}(\log N)^2,
+\]
+we obtain
+\[
+|r(N)|
+\leq
+Q_\infty C_{\mathrm{HS}}\sqrt{C_\varepsilon}\,
+(\log N)^{-\varepsilon/2}
+=o(1).
+\tag{12}
+\]
+The prime-power margin in Note 0033 is eventually bounded below by
+a positive constant. Thus (12) would imply a genuine prime-pair
+representation for every sufficiently large even $N$ satisfying
+the imported GRH hypothesis.
+
+\section*{4. What remains unproved}
+
+The trivial estimate $|\Phi_N(t)|\leq1$ gives only
+$\int_{-L}^{L}|\Phi_N(t)|\,dt\leq2L$, which yields no
+non-concentration. The substantive missing input is cancellation
+in the spectral time-correlation (3), uniformly over the growing
+window $|t|\leq(\log N)^{4+\varepsilon}$ and uniformly in the
+modulus $N$.
+
+The operator $T_N$ is built from the residual kernel
+$\mathcal E_N=\mathcal P_N-\mathcal D_N-\mathcal K_N$.
+Accordingly, $\Phi_N(t)$ involves the unitary functional calculus
+of the full residual operator, not merely the character component
+$\mathcal P_N$ or the diagonal $\mathcal D_N$ separately. Bounds
+for the three components followed by the triangle inequality do
+not establish (10): they discard the cancellation that is the
+central unresolved issue.
+
+The criterion (10) is therefore a reformulation into a concrete
+long-time correlation estimate, not a proof that this estimate
+holds. It is independent of the Zhao zero-packet certificates and
+does not follow from the GRH Hilbert--Schmidt bound alone.
+
+\section*{References and status}
+
+\begin{enumerate}
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University Mathematical Research Center,
+      13 November 2026, especially the operator construction and
+      quadratic-form identity:
+      \href{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}
+      {official manuscript page}.
+\item C. Zeng, \emph{Conditional Approaches to the Binary Goldbach
+      Conjecture: Spectral Hypotheses and a Directional Spectral
+      Non-Concentration Assumption}, November 2026:
+      \href{https://hexagonmath.org/2611.00803v1}{preprint page}.
+\end{enumerate}
+
+The Fej\'er atom inequality is proved here. The uniform correlation
+bound (10) is an open hypothesis. This note is a conditional
+criterion, not a proof of strong Goldbach.
+
+\end{document}
