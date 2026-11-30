@@ -142,24 +142,78 @@ Those are external claims; this repository has not independently
 rebuilt or audited that development. No part of the present note relies
 on the claimed refutation of R.
 
-\section*{5. Revised research target}
+\section*{5. The kernel-level bottleneck}
 
-The spectral route is now reduced to one clean analytic statement:
+Li and Liu define the analytic residual by the exact subtraction
+\[
+\mathcal E_N(s,z)
+=\mathcal P_N(s,z)-\mathcal D_N(s+z)-\mathcal K_N(s,z),
+\tag{11}
+\]
+where $\mathcal P_N$ is the odd-character correlation,
+$\mathcal D_N$ is its exact diagonal Dirichlet series, and
+$\mathcal K_N$ is the continued Beta-function model. In the Hermitian
+operator kernel the second variable is conjugated and the weight is
+\[
+\frac{\mathcal E_N(s,\bar z)}{(1+s)(1+\bar z)}.
+\tag{12}
+\]
+The character term has the Gram form
+\[
+\mathcal P_N(s,\bar z)
+=\frac{2}{\varphi(N)}
+\sum_{\chi\in\mathcal X_N^-}
+g_\chi(s)\,\overline{g_\chi(\bar z)},
+\qquad
+g_\chi(s)=\frac{L'}{L}\left(\frac12+s,\chi\right).
+\tag{13}
+\]
+The residual is Hermitian but is not asserted to be positive.
+
+Because $T_N$ is self-adjoint,
+\[
+\|T_N\|=
+\sup_{\|f\|_{\mathcal H_N}=1}
+|\langle T_Nf,f\rangle|.
+\tag{14}
+\]
+Thus (11) asks for uniform cancellation between the character
+correlation, the exact diagonal, and the continuous model as operators,
+not just at the one vector that encodes the chosen Goldbach weight.
+Separate bounds on the three pieces followed by the triangle inequality
+give the published GRH baseline $\|T_N\|\ll(\log N)^2$; that procedure
+does not retain the cancellation required by (11).
+
+A particularly clean diagnostic subsequence is $N=2^k$. Its singular
+series is exactly $\cS(2^k)=2C_2$, since no odd prime divides $2^k$.
+Consequently (11) would already force
+\[
+\|T_{2^k}\|\longrightarrow0
+\tag{15}
+\]
+along sufficiently large powers of two satisfying $\mathrm{GRH}(2^k)$.
+The known $O((\log N)^2)$ estimate does not approach this requirement.
+Any proposed kernel estimate should therefore be tested first against
+this constant-singular-series subsequence.
+
+\section*{6. Revised research target}
+
+The spectral route is reduced to one clean analytic statement:
 \[
 \boxed{
 \|T_N\|=o(\cS(N))
 \quad\text{uniformly over sufficiently large even }N
 \text{ satisfying }\mathrm{GRH}(N).
 }
-\tag{11}
+\tag{16}
 \]
 Any proposed proof must estimate the actual operator norm, not merely
 its Hilbert--Schmidt norm, finitely many eigenvalues, a numerical
 truncation, or an average over moduli. A finite computation can test
-conjectural bounds but cannot establish the uniform limit (11).
+conjectural bounds but cannot establish the uniform limit (16).
 
 This target is logically separate from the Zhao zero-packet certificates
-in Notes 0022--0030. No implication from those certificates to (11) has
+in Notes 0022--0030. No implication from those certificates to (16) has
 been proved. The circle-method pointwise target in Note 0029 remains an
 independent possible route.
 
