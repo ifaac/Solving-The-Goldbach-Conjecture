@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Reciprocal Fourier diagonalization of the fixed-target Type-II sum}\\[3pt]
+Research note 0067 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Purpose}
+Note 0066 reduces the Type-II target to
+\[
+V_n-W_n=o(n)
+\]
+for every sufficiently large even $n$. This note applies finite Fourier
+inversion directly to the short cofactor weight. The modular inverses
+satisfy a reciprocity identity, and that identity separates the
+Fourier expansion into an equal-frequency diagonal and an
+off-diagonal with a single reciprocal phase.
+
+Everything through the Parseval estimates below is an exact finite
+identity or a proved bound. The final reciprocal-prime cancellation
+estimate is not established here.
+
+\section*{2. The supported cofactor function}
+Keep the cutoffs $U,B_1,B_2$ and the coefficient
+\[
+c_U(a)=\sum_{\substack{d\mid a\\d>U}}\mu(d)
+\]
+from Note 0066. Define a finitely supported function on the positive
+integers by
+\[
+f_n(a)=
+\begin{cases}
+c_U(a),&B_1<a\leq B_2,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+For a prime $r>\sqrt n$, regard $f_n$ as a function on
+$\mathbb Z/r\mathbb Z$ by taking the least nonnegative representative.
+This is unambiguous because $B_2<\sqrt n<r$.
+
+For $h\in\{0,\ldots,r-1\}$ define its normalized discrete Fourier
+transform
+\[
+\widehat f_{n,r}(h)=\frac1r
+\sum_{x\bmod r}f_n(x)\e\left(-\frac{hx}{r}\right).
+\]
+Fourier inversion gives
+\[
+f_n(x)=\sum_{h=0}^{r-1}\widehat f_{n,r}(h)
+\e\left(\frac{hx}{r}\right).
+\tag{2.1}
+\]
+
+Let $\bar p_q$ denote the least positive inverse of $p$ modulo $q$,
+and $\bar q_p$ the least positive inverse of $q$ modulo $p$.
+For $(p,q)\in\mathcal D_n$, the short-residue converse in Note 0066
+shows that if both $f_n(I(n,p,q))$ and $f_n(I(n,q,p))$ are nonzero,
+then the corresponding cofactors satisfy $ap+bq=n$. In particular
+the extra conditions $ap\leq n$ and $bq\leq n$ in the row
+coefficients are automatic. Therefore
+\[
+\boxed{
+V_n=\sum_{(p,q)\in\mathcal D_n}
+(\log p)(\log q)\,
+f_n(I(n,p,q))f_n(I(n,q,p)).
+}
+\tag{2.2}
+\]
+This also holds when either factor vanishes, since both sides then
+have zero contribution for that ordered prime pair.
+
+\section*{3. Reciprocal-modulus reciprocity}
+\textbf{Lemma.} For distinct primes $p,q$,
+\[
+\boxed{
+\frac{\bar p_q}{q}+\frac{\bar q_p}{p}
+\equiv\frac1{pq}\pmod1.
+}
+\tag{3.1}
+\]
+
+\emph{Proof.}
+Write
+\[
+p\bar p_q=1+\ell q,\qquad q\bar q_p=1+mp
+\]
+for integers $\ell,m$. Then
+\[
+p\bar p_q+q\bar q_p-1
+\]
+is divisible by $p$ and by $q$. Since $(p,q)=1$, it is divisible
+by $pq$. Dividing by $pq$ proves (3.1). \hfill$\square$
+
+Since
+\[
+I(n,p,q)\equiv n\bar p_q\pmod q,\qquad
+I(n,q,p)\equiv n\bar q_p\pmod p,
+\]
+the phase in the product of the two Fourier expansions obeys
+\[
+\begin{aligned}
+n\frac{h\bar p_q}{q}+n\frac{k\bar q_p}{p}
+&\equiv n h\left(\frac{\bar p_q}{q}
+                 +\frac{\bar q_p}{p}\right)
+   +n(k-h)\frac{\bar q_p}{p}\\
+&\equiv \frac{nh}{pq}
+   +\frac{n(k-h)\bar q_p}{p}\pmod1.
+\end{aligned}
+\tag{3.2}
+\]
+The important feature is that the second phase depends on the
+frequency difference $k-h$, not on two unrelated inverse residues.
+
+\section*{4. Exact diagonal/off-diagonal decomposition}
+Substitute (2.1) into (2.2), and use (3.2). This gives
+\[
+\boxed{V_n=V_n^{\rm diag}+V_n^{\rm off},}
+\tag{4.1}
+\]
+where
+\[
+\begin{aligned}
+V_n^{\rm diag}
+={}&\sum_{(p,q)\in\mathcal D_n}(\log p)(\log q)
+\sum_{0\leq h<\min(p,q)}
+\widehat f_{n,q}(h)\widehat f_{n,p}(h)
+\e\left(\frac{nh}{pq}\right),
+\end{aligned}
+\tag{4.2}
+\]
+and
+\[
+\begin{aligned}
+V_n^{\rm off}
+={}&\sum_{(p,q)\in\mathcal D_n}(\log p)(\log q)
+\sum_{\substack{0\leq h<q,\ 0\leq k<p\\k\ne h}}
+\widehat f_{n,q}(h)\widehat f_{n,p}(k)\\
+&\hspace{35mm}\times
+\e\left(\frac{nh}{pq}\right)
+\e\left(\frac{n(k-h)\bar q_p}{p}\right).
+\end{aligned}
+\tag{4.3}
+\]
+The diagonal uses equal integer frequency representatives $h=k$
+in the overlapping range $0\leq h<\min(p,q)$. All remaining
+frequency pairs are in the off-diagonal. The split is exact; it
+does not assert that the diagonal equals the wide-arc term $W_n$.
+
+Equivalently, on writing $\Delta=k-h$, the off-diagonal phase is
+\[
+\e\left(\frac{n\Delta\bar q_p}{p}\right),
+\qquad \Delta\ne0.
+\tag{4.4}
+\]
+Thus the off-diagonal is a bilinear reciprocal-exponential sum
+over distinct large primes, with coefficients given by shifted
+correlations of the finite Fourier transforms of $f_n$.
+
+\section*{5. Parseval control of each modulus}
+The divisor bound gives, for every $\varepsilon>0$,
+\[
+|c_U(a)|\leq\tau(a)\ll_\varepsilon a^\varepsilon.
+\]
+Finite Parseval, with the normalization in (2.1), yields
+\[
+\begin{aligned}
+\sum_{h=0}^{r-1}|\widehat f_{n,r}(h)|^2
+&=\frac1r\sum_{x\bmod r}|f_n(x)|^2\\
+&=\frac1r\sum_{B_1<a\leq B_2}|c_U(a)|^2\\
+&\ll_\varepsilon \frac{B_2^{1+2\varepsilon}}r.
+\end{aligned}
+\tag{5.1}
+\]
+For every prime $r>\sqrt n$, since $B_2\leq n^{1/3}$,
+\[
+\boxed{
+\|\widehat f_{n,r}\|_2
+\ll_\varepsilon n^{-1/12+\varepsilon}.
+}
+\tag{5.2}
+\]
+Consequently each fixed equal-frequency sum in (4.2), before
+the outer prime-pair summation, satisfies
+\[
+\left|
+\sum_{h<\min(p,q)}
+\widehat f_{n,q}(h)\widehat f_{n,p}(h)
+\e\left(\frac{nh}{pq}\right)
+\right|
+\leq
+\|\widehat f_{n,q}\|_2\|\widehat f_{n,p}\|_2
+\ll_\varepsilon n^{-1/6+2\varepsilon}.
+\tag{5.3}
+\]
+For each fixed nonzero shift $\Delta$, the corresponding
+off-diagonal correlation satisfies the same bound:
+\[
+\left|
+\sum_{\substack{0\leq h<q\\0\leq h+\Delta<p}}
+\widehat f_{n,q}(h)\widehat f_{n,p}(h+\Delta)
+\e\left(\frac{nh}{pq}\right)
+\right|
+\ll_\varepsilon n^{-1/6+2\varepsilon}.
+\tag{5.4}
+\]
+These estimates use Cauchy--Schwarz and do not exploit cancellation
+in the prime variables.
+
+\section*{6. The next estimate exposed by the split}
+Equations (4.2)--(4.4) suggest two distinct tasks:
+\[
+V_n^{\rm diag}-W_n=o(n),
+\qquad
+V_n^{\rm off}=o(n),
+\tag{6.1}
+\]
+which together imply $V_n-W_n=o(n)$. This is a sufficient
+two-part route, not a consequence of the identities above.
+
+The off-diagonal has a concrete reciprocal phase. For each fixed
+$p$ and nonzero frequency difference $\Delta$, the oscillatory
+factor as $q$ varies is
+\[
+\e\left(\frac{n\Delta\bar q_p}{p}\right).
+\]
+Over a complete reduced residue system modulo $p$, its unweighted
+sum is a Ramanujan sum:
+\[
+\sum_{x\bmod p}^{*}
+\e\left(\frac{n\Delta\bar x}{p}\right)
+=
+\sum_{y\bmod p}^{*}\e\left(\frac{n\Delta y}{p}\right)
+=
+\begin{cases}
+p-1,&p\mid n\Delta,\\
+-1,&p\nmid n\Delta.
+\end{cases}
+\tag{6.2}
+\]
+The substitution $y=\bar x$ is a permutation of the nonzero
+residues modulo the prime $p$. Formula (6.2) is exact, but the
+actual $q$-sum is over primes in an incomplete interval and has
+the additional $q$-dependent Fourier coefficient
+$\widehat f_{n,q}(h)$. Hence (6.2) cannot be applied directly
+as a bound for (4.3).
+
+A possible route is to combine a reciprocal large sieve for
+\[
+\sum_{q\ {\rm prime}}\beta_q
+\e\left(\frac{n\Delta\bar q_p}{p}\right)
+\]
+with a mean-square estimate for the coefficient sequence
+$\beta_q$ generated by the shifted Fourier correlations. The
+diagonal requires a separate comparison with the major-arc
+integral, rather than a bound on its absolute size. The pointwise
+range of moduli $p>\sqrt n$ and the incomplete prime interval are
+the main obstacles to a direct application of GRH prime-counting
+in arithmetic progressions.
+
+In particular, (5.2)--(5.4) alone do not prove either estimate
+in (6.1): summing their absolute values over all prime pairs and
+frequency differences loses far more than $o(n)$. The missing
+ingredient is an averaged reciprocal large-sieve/dispersion
+estimate that preserves the frequency-difference oscillation,
+together with a diagonal major-arc matching formula.
+
+\section*{References}
+\begin{enumerate}
+\item Research note 0066, \emph{Type-II reciprocal projection and the
+remaining fixed-target discrepancy}.
+\item H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, for large-sieve and reciprocal
+exponential-sum methods.
+\end{enumerate}
+\end{document}
