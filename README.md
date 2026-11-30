@@ -148,7 +148,7 @@ $$
 - [0069 — Reciprocity transfer and prime-modulus dispersion (PDF)](docs/0069-reciprocity-transfer-prime-modulus-dispersion.pdf)
 
   ```text
-  𝓔_q(B; A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(B·a⁻¹/q),   a⁻¹ ≡ a⁻¹ (mod q)
+  𝓔_q(B; A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(B·a⁻¹/q),   a·a⁻¹ ≡ 1 (mod q)
   Σ_{B mod q} |𝓔_q(B; A)|² = q · Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|²
   Target: Σ_{q ≍ Q} 𝓥(q; A) = o(𝓝_Q)
   ```
