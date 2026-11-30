@@ -345,7 +345,7 @@ Thus
 \leq\frac{\tau(r)}r
 \ll_\varepsilon n^\varepsilon r^{-1}.
 \]
-By (3.2), the product of the two reciprocal totients in (6.1)
+By (3.2), the product of the two reciprocal totients in (6.3)
 is $O_\varepsilon(n^{2\varepsilon}/q)$. Finally, the standard
 Ramanujan identity, with $d=(Q,n)$,
 \[
@@ -354,11 +354,14 @@ c_Q(n)=\mu(Q/d)\frac{\phiF(Q)}{\phiF(Q/d)},
 and $\phiF(Q)/\phiF(Q/d)\leq d$ give
 $|c_Q(n)|\leq(Q,n)$.
 
-Since $hq>B$ forces $h>B/Q_0$ and $g\geq h$, the harmonic sums
-over $u_0=u/g$ and $v_0=v/g$ are each at most
-$1+\log(B/g)$. Hence
+Split $\mathcal M_n=\mathcal M_n^{>B}+\mathcal M_n^{\leq B}$
+according to $Q=hq>B$ or $Q\leq B$.
+
+For $Q>B$, we have $h>B/Q_0$. The harmonic sums over
+$u_0=u/g$ and $v_0=v/g$ are each at most
+$1+\log(B/g)$. Therefore
 \[
-|\mathcal M_n|
+|\mathcal M_n^{>B}|
 \ll_\varepsilon
 n^{1+4\varepsilon}
 \sum_{g\leq B}
@@ -368,67 +371,90 @@ n^{1+4\varepsilon}
 \frac{(hq,n)}q.
 \tag{7.1}
 \]
-We have dropped the coprimality condition $(q,g/h)=1$ in this
-upper bound.
-
-We use the elementary divisor estimate
+The elementary divisor estimate
 \[
-\boxed{
 \sum_{g\leq B}
 \frac{(1+\log(B/g))^2}{g^2}
 \sum_{\substack{h\mid g\\h>B/Q_0}}
 \sum_{\substack{B/h<q\leq Q_0}}
 \frac{(hq,n)}q
 \ll
-\frac{Q_0}{B}(1+\log Q_0)^3\tau(n)^2.
-}
+\frac{Q_0}{B}(1+\log Q_0)^3\tau(n)^2
 \tag{7.2}
 \]
-To prove it, first fix $h$ and expand the gcd as a divisor sum:
+follows by expanding $(hq,n)\leq\sum_{d\mid n,\ d\mid hq}d$.
+With $s=d/(d,h)$, the condition $d\mid hq$ is equivalent to
+$s\mid q$, so the $q$-sum of $1/q$ is at most
+$(1+\log Q_0)/s$. For fixed $h>B/Q_0$, the $g$-sum is
+$O((1+\log Q_0)^2/h^2)$. Finally,
 \[
-(hq,n)\leq\sum_{\substack{d\mid n\\d\mid hq}}d.
-\]
-Put $s=d/(d,h)$. The condition $d\mid hq$ is equivalent to
-$s\mid q$, so
-\[
-\sum_{\substack{B/h<q\leq Q_0\\s\mid q}}\frac1q
-\leq\frac{1+\log Q_0}{s}.
-\]
-Thus the $q$-sum is at most
-$(1+\log Q_0)\sum_{d\mid n}(d,h)$.
-
-Next, for each fixed $h>B/Q_0$,
-\[
-\sum_{\substack{g\leq B\\h\mid g}}
-\frac{(1+\log(B/g))^2}{g^2}
-\ll\frac{(1+\log Q_0)^2}{h^2},
-\]
-because $g=ht$ and $\sum_{t\geq1}t^{-2}<\infty$.
-Finally,
-\[
-\begin{aligned}
 \sum_{h>B/Q_0}\frac{(d,h)}{h^2}
-&\leq
-\sum_{k\mid d}\frac1k
-\sum_{m>B/(kQ_0)}\frac1{m^2}\\
-&\ll \frac{Q_0}{B}\tau(d),
-\end{aligned}
+\leq\sum_{k\mid d}\frac1k
+\sum_{m>B/(kQ_0)}\frac1{m^2}
+\ll\frac{Q_0}{B}\tau(d).
 \]
-using $(d,h)\leq\sum_{k\mid d,\ k\mid h}k$ and writing $h=km$.
-Summing over $d\mid n$ and using
-$\sum_{d\mid n}\tau(d)\leq\tau(n)^2$ proves (7.2).
-
-Combining (7.1)--(7.2) and the standard divisor bound
-$\tau(n)\ll_\varepsilon n^\varepsilon$ yields
+Summing over $d\mid n$ proves (7.2). Hence
 \[
-\boxed{
-|\mathcal M_n|
+|\mathcal M_n^{>B}|
 \ll_\varepsilon
 n^{43/60+7\varepsilon}(\log(2n))^{O(1)}.
-}
 \tag{7.3}
 \]
-Thus the aggregate main term is $o(n)$.
+
+For $Q\leq B$, use the second line of (6.2). The bound
+$|c_{hq}(n)|\leq(hq,n)$ and the reciprocal-totient estimate
+give
+\[
+|\mathcal M_n^{\leq B}|
+\ll_\varepsilon
+\frac{n^{1+4\varepsilon}}H
+\sum_{g\leq B}
+\frac{(1+\log(B/g))^2}{g^2}
+\sum_{h\mid g}h
+\sum_{q\leq Q_0}(hq,n).
+\tag{7.4}
+\]
+For fixed $h$, divisor expansion gives
+\[
+\sum_{q\leq Q_0}(hq,n)
+\leq Q_0\sum_{d\mid n}(d,h).
+\tag{7.5}
+\]
+Also, for each divisor $d$ of $n$,
+\[
+\begin{aligned}
+&\sum_{g\leq B}
+\frac{(1+\log(B/g))^2}{g^2}
+\sum_{h\mid g}h(d,h)\\
+&\quad=
+\sum_{h\leq B}\frac{(d,h)}h
+\sum_{m\leq B/h}
+\frac{(1+\log(B/(hm)))^2}{m^2}\\
+&\quad\ll
+\sum_{h\leq B}\frac{(d,h)}h(1+\log(B/h))^2\\
+&\quad\leq
+\sum_{k\mid d}\sum_{t\leq B/k}
+\frac{(1+\log(B/(kt)))^2}{t}\\
+&\quad\ll \tau(d)(1+\log B)^3,
+\end{aligned}
+\tag{7.6}
+\]
+where the last inequality uses
+$(d,h)\leq\sum_{k\mid d,\ k\mid h}k$ and writes $h=kt$.
+Summing (7.6) over $d\mid n$ and using
+$\sum_{d\mid n}\tau(d)\leq\tau(n)^2$ gives
+\[
+|\mathcal M_n^{\leq B}|
+\ll_\varepsilon
+n^{1+4\varepsilon}\frac{Q_0}{H}
+\tau(n)^2(1+\log B)^3
+\ll_\varepsilon
+n^{43/60+7\varepsilon}(\log(2n))^{O(1)}.
+\tag{7.7}
+\]
+Combining (7.3) and (7.7), the whole aggregate main term is
+$o(n)$.
+
 
 \section*{8. Total error from the local GRH approximations}
 Let $Y=n/L$. From (4.3), $E_n\ll_\varepsilon
