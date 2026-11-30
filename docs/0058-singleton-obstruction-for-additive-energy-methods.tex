@@ -1,0 +1,76 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries The singleton obstruction for additive-energy exceptional-set bounds}\\
+Research note 0058 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Purpose}
+Notes 0056--0057 examine a square-root exceptional-set estimate and a local additive-energy inequality proposed as a route to improving it. This note isolates a basic limitation of that entire type of estimate: additive energy does not detect a single exceptional integer. The point is elementary, but it is a hard logical boundary on what the global argument can establish.
+
+\section*{2. Universal energy bounds}
+For a finite nonempty set $D$ in an abelian group, write
+\[
+E(D)=\#\{(u,v,w,t)\in D^4:u+v=w+t\},\qquad d=|D|.
+\]
+There are always at least $d^2$ solutions, namely $u=w$ and $v=t$. Conversely, after choosing $u,v,w$, there is at most one possible $t$, so
+\[
+d^2\le E(D)\le d^3. \tag{2.1}
+\]
+Both inequalities are sharp in natural examples: a Sidon set has energy of order $d^2$, while a finite subgroup or a sufficiently structured progression has energy of order $d^3$ up to constants.
+
+In particular, for a singleton $D=\{a\}$,
+\[
+|D|=1,\qquad E(D)=1. \tag{2.2}
+\]
+No additive-combinatorial amplification is available from this set: its entire additive structure is already exhausted by the one diagonal quadruple.
+
+\section*{3. What the local proposition actually forces}
+The local inequality audited in Note 0057 has the form
+\[
+d^4\le C(\log X)^A\sqrt H\,E(D), \tag{3.1}
+\]
+for a set of exceptional indices $D\subset[-H,H]$ satisfying the progression hypotheses. Combining (3.1) with the universal lower bound in (2.1) shows that the inequality is automatically true whenever
+\[
+d^2\le C(\log X)^A\sqrt H,
+\quad\text{equivalently}\quad
+d\le \sqrt C\,(\log X)^{A/2}H^{1/4}. \tag{3.2}
+\]
+Thus, in the full range where the right side of (3.2) is at least one, the proposition is compatible with a singleton exceptional set. For $D=\{a\}$, (3.1) reduces simply to
+\[
+1\le C(\log X)^A\sqrt H,
+\]
+which holds for all sufficiently large parameters in the intended regime.
+
+This is not a defect in Proposition 3. Its purpose is to force structure when the exceptional set is sufficiently large. It is not a pointwise theorem and does not claim to rule out a lone exception.
+
+\section*{4. Why a sub-square-root global bound still does not finish}
+Suppose a global argument proves, for some fixed $0<\beta<1/4$,
+\[
+E(X)\ll_\beta \sqrt X\exp\!\bigl(-(\log X)^\beta\bigr).
+\]
+The logarithm of the displayed upper-bound scale is
+\[
+\tfrac12\log X-(\log X)^\beta+O(1)\longrightarrow+\infty,
+\]
+because $(\log X)^\beta=o(\log X)$. Hence the bound itself tends to infinity. It is a genuine improvement over a bare square-root estimate, but it does not imply $E(X)<1$ and therefore cannot imply $E(X)=0$.
+
+More generally, since $E(X)$ is a nonnegative integer, an exceptional-set upper bound proves eventual absence of exceptions only if it is eventually strictly less than one. Any bound that still diverges, however slowly, leaves room for isolated exceptions.
+
+\section*{5. The missing logical interface}
+A successful continuation must add information that is not contained in the cardinality-versus-energy inequality. There are two broad possibilities.
+
+\begin{enumerate}
+\item A genuinely pointwise analytic estimate, uniform over every sufficiently large even $N$, which gives a positive weighted prime-pair contribution after the major-arc main term and all error terms are compared.
+\item A new rigidity principle showing that one exceptional even integer necessarily generates many related exceptions in a progression or another structured family, at a scale large enough for the energy argument to detect.
+\end{enumerate}
+
+The second possibility is not supplied by the energy inequality itself: a singleton has no nontrivial additive relations from which to start such an amplification. It would require an independent propagation theorem, and no such theorem is established here.
+
+For the current circle-method programme, the concrete pointwise target remains the uniform residual estimate isolated in Note 0043. A global count, even an exceptionally strong $o(X)$ count, is logically different from that target.
+
+\section*{6. Conclusion}
+The local additive-energy proposition may be useful for reducing the number of exceptions and for showing that a large exceptional set has additive structure. It cannot, on its own or through the advertised global exceptional-set bound, exclude one exceptional even integer. The next proof step must supply either pointwise positivity or a separately proved mechanism that amplifies a single exception. Until one of those is obtained, binary Goldbach remains open in this project.
+
+\end{document}
