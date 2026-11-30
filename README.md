@@ -150,21 +150,26 @@ $$
 $$
 \mathcal E_q(B;A)
 =
-\sum_{\substack{a\bmod q\\ \gcd(a,q)=1}}
+\sum_{a\bmod q,\ \gcd(a,q)=1}
 E(q,a;A)\exp\left(\frac{2\pi i B\bar a}{q}\right).
 $$
 
 $$
 \sum_{B\bmod q}\left|\mathcal E_q(B;A)\right|^2
 =
-q\sum_{\substack{a\bmod q\\ \gcd(a,q)=1}}
+q\sum_{a\bmod q,\ \gcd(a,q)=1}
 \left|E(q,a;A)\right|^2.
 $$
 
 $$
-\sum_{q\asymp Q}\mathcal V(q;A)
-=
-o\left(\mathcal N(Q)\right).
+\sum_{\substack{q\asymp Q\\q\ {\rm prime}}}
+\left|
+\sum_{a\bmod q}^{*}
+E(q,a;A)\exp\left(\frac{2\pi iB\bar a}{q}\right)
+\right|^2
+\ll_\varepsilon
+Q^{1-\delta}\mathcal N(Q,A,B),
+\qquad \delta>0.
 $$
 
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf)
@@ -172,7 +177,7 @@ $$
 $$
 \mathcal V(q;A)
 =
-\sum_{\substack{p_1,p_2\in\mathcal I_P,\ p_1\equiv p_2\pmod q}}
+\sum_{p_1,p_2\in\mathcal I_P,\ p_1\equiv p_2\pmod q}
 w_{p_1}(A)\overline{w_{p_2}(A)}
 -
 \frac{|M(q;A)|^2}{q-1}.
@@ -229,7 +234,7 @@ $$
 
 $$
 \left|
-\sum_{\substack{m,r\le R,\ (m,r)=1}}
+\sum_{m,r\le R,\ \gcd(m,r)=1}
 \alpha_m\beta_r
 \exp\left(\frac{2\pi i\vartheta\bar m}{r}\right)
 \right|
@@ -258,7 +263,7 @@ $$
 $$
 
 $$
-\sum_{\substack{P,Q\text{ dyadic},\ P,Q>\sqrt n}}
+\sum_{P,Q\text{ dyadic},\ P,Q>\sqrt n}
 \left|\mathfrak K_n(P,Q)\right|
 =o(n)
 \qquad\text{(target)}.
