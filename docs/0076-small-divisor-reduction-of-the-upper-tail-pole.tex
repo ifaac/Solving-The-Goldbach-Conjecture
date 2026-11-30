@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\begin{center}
+{\Large\bfseries A small-divisor reduction of the upper-tail pole}\\[3pt]
+Research note 0076 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The exact pole and the complementary divisor identity}
+
+Use the notation of Notes 0075:
+\[
+U=\lfloor n^{1/16}\rfloor,\quad
+B_1=\lfloor n^{1/4}\rfloor,\quad
+B_2=\lfloor n^{1/3}\rfloor,\quad
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\]
+Let $p<q$ be distinct primes larger than $\sqrt n$, with
+$q\ge n/(B_1+1)$. For $B_1<a,b\le B_2$, put
+\[
+A_a=aq-n,\qquad
+\Delta_{a,b}=A_a+bp=aq-n+bp.
+\]
+Since $a\ge B_1+1$ and $q\ge n/(B_1+1)$, we have
+$A_a\ge0$, and hence $\Delta_{a,b}>0$.
+
+The exact pole term from Note 0075 can be written
+\[
+D_{p,q}^{\rm pole}
+=\frac{1}{2\pi i}
+\sum_{B_1<a,b\le B_2}
+\frac{c_U(a)c_U(b)
+\bigl(\e(n/q)\e(-bp/q)-1\bigr)}
+{aq-n+bp}.
+\tag{1.1}
+\]
+For every integer $m>1$, the identity
+$\sum_{d\mid m}\mu(d)=0$ gives the complementary representation
+\[
+\boxed{
+c_U(m)=-\sum_{\substack{d\mid m\\d\le U}}\mu(d).
+}
+\tag{1.2}
+\]
+This is exact on the entire cofactor interval, since $B_1>1$.
+
+For fixed $a,p,q$, define
+\[
+N_{a,p,q}=
+\sum_{B_1<b\le B_2}\frac{c_U(b)}{A_a+bp},
+\qquad
+E_{a,p,q}=
+\sum_{B_1<b\le B_2}
+\frac{c_U(b)\e(-bp/q)}{A_a+bp}.
+\]
+Then the inner $b$-sum in (1.1) is
+\[
+\e(n/q)E_{a,p,q}-N_{a,p,q}.
+\tag{1.3}
+\]
+The two terms have different arithmetic structure. The zero-frequency
+term $N_{a,p,q}$ can be treated by the ordinary RH Mertens estimate;
+the oscillatory term leads to a finite modular-resonance sum.
+
+\section*{2. The zero-frequency term: a rigorous RH estimate}
+
+Assume RH for the Riemann zeta function, in the form
+\[
+M(t)=\sum_{d\le t}\mu(d)\ll_\epsilon t^{1/2+\epsilon}.
+\tag{2.1}
+\]
+Partial summation, together with the identity
+$\sum_{d\ge1}\mu(d)/d=1/\zeta(1)=0$ interpreted as the
+convergent limit under (2.1), gives
+\[
+H_U:=\sum_{d\le U}\frac{\mu(d)}d
+\ll_\epsilon U^{-1/2+\epsilon}.
+\tag{2.2}
+\]
+More explicitly, the tail representation
+$H_U=-\sum_{d>U}\mu(d)/d$ and partial summation bound the tail
+by $O_\epsilon(U^{-1/2+\epsilon})$.
+
+We use the following elementary monotone Riemann-sum estimate.
+If $f$ is nonnegative and decreasing on $[B_1,B_2]$, then
+\[
+\sum_{B_1/d<\ell\le B_2/d}f(d\ell)
+=\frac1d\int_{B_1}^{B_2}f(t)\,dt+O(f(B_1)),
+\tag{2.3}
+\]
+uniformly for integers $d\ge1$. The endpoint discrepancy is at
+most a constant times the first mesh value.
+
+Open (1.2) and apply (2.3) to
+$f(t)=(A_a+pt)^{-1}$. This gives
+\[
+\begin{aligned}
+N_{a,p,q}
+&=-\sum_{d\le U}\mu(d)
+\sum_{B_1/d<\ell\le B_2/d}\frac1{A_a+dp\ell}\\
+&=-H_U\int_{B_1}^{B_2}\frac{dt}{A_a+pt}
++O\left(\frac{U}{A_a+B_1p}\right).
+\end{aligned}
+\]
+Since
+\[
+0\le\int_{B_1}^{B_2}\frac{dt}{A_a+pt}
+\le\frac{B_2}{A_a+B_1p},
+\]
+we obtain the rigorous bound
+\[
+\boxed{
+N_{a,p,q}\ll_\epsilon
+\frac{B_2U^{-1/2+\epsilon}+U}{A_a+B_1p}.
+}
+\tag{2.4}
+\]
+For the present choices of $B_2$ and $U$, the first term dominates
+the second for all sufficiently large $n$. Thus
+\[
+N_{a,p,q}\ll_\epsilon
+\frac{B_2U^{-1/2+\epsilon}}{aq-n+B_1p}.
+\tag{2.5}
+\]
+This is a smoothed small-divisor form of the untwisted RH
+cancellation. It is not a bound for the oscillatory term.
+
+\section*{3. The oscillatory term and its resonance factor}
+
+Opening (1.2) in $E_{a,p,q}$ gives the exact identity
+\[
+E_{a,p,q}
+=-\sum_{d\le U}\mu(d)
+\sum_{B_1/d<\ell\le B_2/d}
+\frac{\e(-d\ell p/q)}{A_a+dp\ell}.
+\tag{3.1}
+\]
+For $\theta\notin\mathbb Z$, the geometric-sum estimate
+\[
+\left|\sum_{\ell=L+1}^{L+K}\e(\ell\theta)\right|
+\le \min\left(K,\frac1{2\norm{\theta}}\right)
+\]
+and discrete partial summation against the positive decreasing
+weight $(A_a+dp\ell)^{-1}$ imply
+\[
+\left|
+\sum_{B_1/d<\ell\le B_2/d}
+\frac{\e(-d\ell p/q)}{A_a+dp\ell}
+\right|
+\ll
+\frac1{A_a+B_1p}
+\min\left(\frac{B_2}{d},
+\frac1{\norm{dp/q}}\right).
+\tag{3.2}
+\]
+Here $\norm{x}$ denotes distance to the nearest integer.
+Because $q$ is prime and $1\le d\le U<q$, the frequency $dp/q$
+is never an integer. Define the finite resonance factor
+\[
+\boxed{
+\mathcal R_U(p,q)=
+\sum_{d\le U}
+\min\left(\frac{B_2}{d},
+\frac1{\norm{dp/q}}\right).
+}
+\tag{3.3}
+\]
+It follows that
+\[
+\boxed{
+E_{a,p,q}\ll
+\frac{\mathcal R_U(p,q)}{aq-n+B_1p}.
+}
+\tag{3.4}
+\]
+Thus the upper-tail pole has been reduced to a zero-frequency
+term controlled by RH and a modular-resonance factor
+$\mathcal R_U(p,q)$.
+
+\section*{4. An exact integer-average bound for the resonance factor}
+
+For fixed prime $q$ and each $d<q$, multiplication by $d$
+permutes the nonzero residue classes modulo $q$. Consequently
+\[
+\begin{aligned}
+\sum_{p=1}^{q-1}
+\min\left(\frac{B_2}{d},\frac1{\norm{dp/q}}\right)
+&=
+\sum_{r=1}^{q-1}
+\min\left(\frac{B_2}{d},
+\frac{q}{\min(r,q-r)}\right)\\
+&\ll q\log(2B_2).
+\end{aligned}
+\tag{4.1}
+\]
+To see the last estimate, split at
+$r_0=qd/B_2$: below $r_0$ use $B_2/d$, and above it use
+$q/\min(r,q-r)$ and the harmonic-series bound.
+Summing (4.1) over $d\le U$ yields
+\[
+\boxed{
+\sum_{p=1}^{q-1}\mathcal R_U(p,q)
+\ll qU\log(2B_2).
+}
+\tag{4.2}
+\]
+This is an exact average over all integer residues $p$; it does
+not assert the same saving over primes after insertion of the
+remaining pair-dependent denominator and cofactor weights.
+
+\section*{5. What this reduction does and does not achieve}
+
+Combining (1.3), (2.5), and (3.4), the inner pole sum is
+\[
+\e(n/q)E_{a,p,q}-N_{a,p,q},
+\]
+where the nonoscillatory term has a rigorous RH bound and the
+oscillatory term is controlled by $\mathcal R_U(p,q)$.
+The permutation argument (4.2) shows that the modular resonances
+are sparse on average over all residues, but the estimate is not
+yet strong enough after restricting $p$ to primes and summing
+the outer $a$-cofactor with its signed weight.
+
+In particular, (4.2) cannot simply be inserted into the
+prime-pair sum: it is an unweighted integer average, whereas
+the required expression has the correlated factors
+\[
+\frac{c_U(a)\log p\log q}{aq-n+B_1p}
+\]
+and the prime restriction on $p$. A successful completion needs
+a weighted prime-residue estimate, or a further dispersion step
+that preserves the cancellation in $c_U(a)$ and the modular
+resonances simultaneously.
+
+The result of this note is therefore an exact small-divisor
+reparametrization, a rigorous RH estimate for the zero-frequency
+piece, and an exact all-residue average for the oscillatory
+resonance factor. It does not prove that the upper-tail pole is
+$o(n)$, does not close the full reciprocal discrepancy, and
+does not prove Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0075, \emph{The upper-tail resolvent: an
+RH bound and the remaining twist}.
+\item The standard RH consequence
+$\sum_{d\le x}\mu(d)\ll_\epsilon x^{1/2+\epsilon}$,
+used with partial summation.
+\end{enumerate}
+\end{document}
