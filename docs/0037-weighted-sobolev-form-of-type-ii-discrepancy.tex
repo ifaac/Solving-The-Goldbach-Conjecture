@@ -161,14 +161,35 @@ discrepancy operator is exactly
 }
 \tag{10}
 \]
-Thus the remaining operator-norm problem is a uniform quadratic-form
-comparison between a discrete prime-power correlation and its
-continuous singular-series model over the weighted Sobolev unit ball
+Write $\mathscr H_\alpha$ for the space of locally absolutely
+continuous functions on $[1,\infty)$ satisfying $F(\infty)=0$ and
 \[
-\int_1^\infty t^{3+2\alpha}|F'(t)|^2dt\le1,
-\qquad F(\infty)=0.
+\|F\|_{\mathscr H_\alpha}^2
+:=\int_1^\infty t^{3+2\alpha}|F'(t)|^2dt<\infty,
+\]
+extended constantly to $(0,1]$. Equations (2)--(3) give an
+isometric bijection from $L^2((1,\infty),dX/X)$ onto
+$\mathscr H_\alpha$. Since the restricted cumulative-kernel
+operator is self-adjoint,
+\[
+\boxed{
+\|\mathbf1_{X,Y\ge1}\cB_\alpha\|
+=
+\sup_{\substack{F\in\mathscr H_\alpha\\
+\|F\|_{\mathscr H_\alpha}=1}}
+\left|
+\mathcal Q_C(F)
+-2\pi\sum_{j\ge1}\cS(jN)\mathcal J_{jN}(F)
+\right|.
+}
 \tag{11}
 \]
+The equality follows first on the compactly supported form core
+and then by density and the Hilbert--Schmidt continuity of the
+operator. Combining this variational identity with Meng's
+small-/large-product truncation in Note 0036 makes the intermediate
+product-window estimate an equivalent way to prove the corresponding
+uniform Sobolev quadratic-form discrepancy is $o(\cS(N))$.
 
 \section*{4. A useful pointwise envelope, and why it is insufficient}
 
