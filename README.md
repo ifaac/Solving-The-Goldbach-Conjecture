@@ -11,28 +11,33 @@ Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-momen
 
 ## Latest partial theorem — Note 0072
 
-For every fixed \(\eta>0\), with
-\[
+For every fixed $\eta>0$, with
+
+$$
 X_n=\frac{n^{2/3}}{(\log n)^{1+\eta}},
 \qquad
 B_1=\lfloor n^{1/4}\rfloor,
 \qquad
 B_2=\lfloor n^{1/3}\rfloor,
-\]
+$$
+
 the low-prime-pair part of the reciprocal Type-II off-diagonal satisfies
-\[
+
+$$
 \boxed{
 \sum_{\substack{\sqrt n<p<q\le X_n\\(p,q)\in\mathcal D_n}}
 (\log p)(\log q)\,O_{p,q}=o(n).
 }
-\]
+$$
 
 The pairwise reduction and diagonal estimates are
-\[
+
+$$
 F_{p,q}=0,\qquad O_{p,q}=-D_{p,q}
 \quad(\sqrt n<p<q\le X_n),
-\]
-\[
+$$
+
+$$
 |D_{p,q}|\ll
 \begin{cases}
 n^{5/12}(\log n)^2/q,
@@ -40,20 +45,21 @@ n^{5/12}(\log n)^2/q,
 n^{-1/3}(\log n)^2,
 &\sqrt n\log n\le q\le X_n.
 \end{cases}
-\]
+$$
 
 The support of the complementary reciprocal term is confined to
-\[
+
+$$
 F_{p,q}\ne0
 \quad\Longrightarrow\quad
 \frac{n}{2B_2}<q<\frac{n}{B_1+1}.
-\]
+$$
 
-\[
+$$
 \text{Unresolved: }\quad
 q>X_n,\qquad
 V_n^{\mathrm{off}}=o(n)\ \text{for the full prime-pair range}.
-\]
+$$
 
 
 ## Mathematical notes
