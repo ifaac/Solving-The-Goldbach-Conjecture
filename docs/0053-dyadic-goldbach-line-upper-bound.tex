@@ -131,7 +131,12 @@ the Goldbach upper bound.
 \section*{3. Bounding the weighted line}
 
 By symmetry it suffices to sum over odd $n\leq H/2$, and then
-double the result. Write $\delta\geq0$.
+double the result. Since $nm\geq1$ and $\delta\geq0$,
+\[
+(nm)^{-1/2-\delta}\leq(nm)^{-1/2}.
+\]
+It is therefore enough to prove the bound at $\delta=0$; all
+estimates below are uniform for every $\delta\geq0$.
 
 First consider the contribution of pairs in which both $n$ and
 $H-n$ are prime. Split $n\leq H/2$ into dyadic intervals
@@ -161,14 +166,13 @@ interval is
 \[
 \begin{aligned}
 &\ll
-\frac{(\log H)^2}{(XH)^{1/2+\delta}}
+\frac{(\log H)^2}{(XH)^{1/2}}
 \frac{X}{(\log X)^2}\\
 &\ll \sqrt{\frac XH}.
 \end{aligned}
 \tag{9}
 \]
-The last inequality uses $(XH)^{-\delta}\leq1$ and
-$\log H/\log X\leq2$. The sum of $\sqrt{X/H}$ over these
+The last inequality uses $\log H/\log X\leq2$. The sum of $\sqrt{X/H}$ over these
 dyadic intervals is a convergent geometric series. Hence the
 prime-pair part of (1) is $O(1)$.
 
