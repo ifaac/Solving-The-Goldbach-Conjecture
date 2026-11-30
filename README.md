@@ -169,7 +169,7 @@ E(q,a;A)\exp\left(\frac{2\pi iB\bar a}{q}\right)
 \right|^2
 \ll_\varepsilon
 Q^{1-\delta}\mathcal N(Q,A,B),
-\qquad \delta>0.
+\qquad \delta>0\quad\text{(target in Note 0069; not proved here)}.
 $$
 
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf)
@@ -223,6 +223,8 @@ B_2^{1+2\varepsilon}(\log(2n))^{O(1)}
 $$
 
 - [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf)
+
+External estimate: Pascadi, Theorem 1.1 and Corollaries 4.8–4.9 (preprint input, not proved in this repository).
 
 $$
 \exp\left(-\frac{2\pi i n(k-h)\bar p_q}{q}\right)
