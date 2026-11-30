@@ -214,6 +214,46 @@ off-diagonal correlation satisfies the same bound:
 These estimates use Cauchy--Schwarz and do not exploit cancellation
 in the prime variables.
 
+\section*{5.1. Exact divisor expansion of the Fourier coefficients}
+Interchanging the two finite sums in the definition of the transform
+gives a more explicit formula:
+\[
+\boxed{
+\widehat f_{n,r}(h)
+=\frac1r\sum_{U<d\leq B_2}\mu(d)
+\sum_{m=\lfloor B_1/d\rfloor+1}^{\lfloor B_2/d\rfloor}
+\e\left(-\frac{hdm}{r}\right).
+}
+\tag{5.5}
+\]
+For $h=0$ the inner sum is simply
+$\lfloor B_2/d\rfloor-\lfloor B_1/d\rfloor$. For $h\ne0$,
+$r$ is prime and $d<r$, so $hd\not\equiv0\pmod r$; the
+geometric progression estimate gives
+\[
+\left|
+\sum_{m=\lfloor B_1/d\rfloor+1}^{\lfloor B_2/d\rfloor}
+\e\left(-\frac{hdm}{r}\right)
+\right|
+\leq
+\min\left(
+\left\lfloor\frac{B_2}{d}\right\rfloor
+-\left\lfloor\frac{B_1}{d}\right\rfloor,\,
+\frac1{2\|hd/r\|}
+\right),
+\tag{5.6}
+\]
+where $\|x\|$ denotes distance to the nearest integer.
+The first argument of the minimum can be zero, in which
+case the sum is empty.
+
+Formula (5.5) turns each Fourier coefficient into an explicit
+Möbius-weighted collection of short geometric sums. It exposes
+the remaining issue more precisely: one needs cancellation
+simultaneously in $d$, in the frequency $h$, and later in the
+prime modulus $r$. The pointwise geometric bound (5.6) alone
+does not suffice after summing $d$ absolutely.
+
 \section*{6. The next estimate exposed by the split}
 Equations (4.2)--(4.4) suggest two distinct tasks:
 \[
