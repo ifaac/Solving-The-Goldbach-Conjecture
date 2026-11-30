@@ -8,7 +8,7 @@
 \setlength{\parindent}{0pt}
 \begin{document}
 \begin{center}
-{\Large\bfseries An aggregate parity-ratios criterion for the Goldbach Riesz vector}\\[3pt]
+{\Large\bfseries A diagonal aggregate parity-ratios criterion for the Goldbach Riesz vector}\\[3pt]
 Research note 0061 \hfill 30 November 2026
 \end{center}
 
@@ -100,16 +100,17 @@ $f\in\mathscr R_A$, write
 \widetilde f(s)=\int_0^\infty f(u)u^{s-1}\,du.
 \]
 Fix a sufficiently small $\eta>0$ and put
-$\sigma=\tfrac12+\eta$. For even $N$, define
+$\sigma=\tfrac12+\eta$. For even $N$, define the diagonal
+aggregate error
 \[
 \boxed{
-\mathfrak E_N(f,g)
+\mathfrak E_N(f)
 =
 \frac1{\varphi(N)}
 \sum_{\substack{q\mid N\\q>1}}
 \frac1{(2\pi i)^2}
 \int_{(\sigma)}\int_{(\sigma)}
-N^{s+t}\widetilde f(s)\widetilde g(t)
+N^{s+t}\widetilde f(s)\widetilde f(t)
 \mathcal D_q(s,t)\,ds\,dt .
 }
 \tag{3.1}
@@ -122,8 +123,8 @@ exponential vertical decay; the GRH bounds used in that paper
 control the tails outside the logarithmic height window.
 
 The key feature of (3.1) is the order of operations: first take
-the parity-filtered derivative, then integrate against the
-chosen Mellin weights, and finally sum over all primitive
+the parity-filtered derivative, then test it against the same
+Mellin weight in both variables, and finally sum over all primitive
 conductors $q\mid N$. No bound is imposed separately on every
 $q$ or every pair of numerator shifts.
 
@@ -131,9 +132,9 @@ $q$ or every pair of numerator shifts.
 \textbf{Aggregate Goldbach Ratios Hypothesis (AGR).}
 Assume Dirichlet GRH. For one fixed sufficiently small
 $\eta>0$ and one fixed $A>3$, suppose that for every fixed
-$f,g\in\mathscr R_A$,
+$f\in\mathscr R_A$,
 \[
-\boxed{\mathfrak E_N(f,g)=o_{f,g,\eta,A}(N)}
+\boxed{\mathfrak E_N(f)=o_{f,\eta,A}(N)}
 \qquad(N\to\infty,\ N\ {\rm even}).
 \tag{4.1}
 \]
@@ -160,19 +161,19 @@ genuine-prime contribution is positive for every sufficiently
 large even $N$.
 
 \section*{5. Proof of the conditional reduction}
-Fix $f,g\in\mathscr R_A$. Repeating the character orthogonality,
+Fix $f\in\mathscr R_A$. Repeating the character orthogonality,
 primitive-conductor decomposition, functional-equation inversion,
 and double Mellin inversion in the proof of Gou--Wang--Xu
 Proposition 3.1, but retaining the aggregate remainder (3.1)
 instead of estimating it conductor by conductor, gives
 \[
 \begin{aligned}
-\mathcal B_N(f,g)
+\mathcal B_N(f)
 &:=\sum_{\substack{m,n\geq1\\N\mid m+n}}
- \Lambda(m)\Lambda(n)f(m/N)g(n/N)\\
+ \Lambda(m)\Lambda(n)f(m/N)f(n/N)\\
 &=N\sum_{k\geq1}
  \mathfrak S(kN)(f*g)(k)
- +\mathfrak E_N(f,g)+o(N).
+ +\mathfrak E_N(f)+o(N).
 \end{aligned}
 \tag{5.1}
 \]
@@ -187,7 +188,7 @@ the per-conductor power saving is to bound the sum of the
 integrated ratio remainders. Equation (4.1) supplies precisely
 the required aggregate replacement. Hence
 \[
-\mathcal B_N(f,g)
+\mathcal B_N(f)
 =N\sum_{k\geq1}\mathfrak S(kN)(f*g)(k)+o(N).
 \tag{5.2}
 \]
@@ -202,7 +203,7 @@ Since
 the series in (5.2) is $O_A(\mathfrak S(N))$. Because
 $\mathfrak S(N)\gg1$ for even $N$, (5.2) gives the endpoint bound
 \[
-\mathcal B_N(w_A,w_A)\ll_A N\mathfrak S(N).
+\mathcal B_N(w_A)\ll_A N\mathfrak S(N).
 \tag{5.3}
 \]
 
@@ -253,10 +254,11 @@ $o(N)$ in (3.1).
 
 The converse is not known and is not asserted. AGR allows
 cancellation among different primitive conductors and tests
-only the parity-filtered mixed derivative against the rational
-Mellin weights needed for Goldbach. It does not demand the full
-two-variable ratios formula at each conductor, nor estimates
-for unrelated numerator shifts. This makes AGR a narrower
+only the parity-filtered mixed derivative against diagonal
+products $f(u)f(v)$ from the rational Mellin class. It does not
+demand the full two-variable ratios formula at each conductor,
+nor estimates for unrelated numerator shifts or off-diagonal
+weight pairs. This makes AGR a narrower, genuinely one-vector
 research target, though it may still be difficult.
 
 The distinction from the qualitative ratios results in
@@ -276,8 +278,9 @@ logarithmic-derivative moment, whereas (3.1) ranges over every
 divisor of every even $N$ and retains a two-height parity
 correlation.
 
-A concrete next step is to estimate (3.1) directly, allowing
-cancellation across conductors before taking absolute values.
+A concrete next step is to estimate the diagonal expression
+(3.1) directly, allowing cancellation across conductors before
+taking absolute values.
 Any successful proof of AGR would imply the pointwise
 Goldbach-vector estimate without proving the full
 per-conductor Ratios Conjecture.
