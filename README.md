@@ -147,9 +147,9 @@ $$
 
 - [0069 — Reciprocity transfer and prime-modulus dispersion (PDF)](docs/0069-reciprocity-transfer-prime-modulus-dispersion.pdf) —
 
-  𝓔(q; B, A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(Ba⁻¹/q), where a·a⁻¹ ≡ 1 (mod q).
+  𝓔_q(B; A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(Ba⁻¹/q), where a·a⁻¹ ≡ 1 (mod q).
 
-  Σ_{B mod q} |𝓔(q; B, A)|² = q Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|².
+  Σ_{B mod q} |𝓔_q(B; A)|² = q Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|².
 
   Target: Σ_{q ≍ Q} 𝓥(q; A) = o(𝓝(Q)).
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf) —
@@ -178,12 +178,12 @@ $$
 
   Y = √n log n;
 
-  Fₚ,ᵩ = 0  (p < q ≤ Xₙ);
+  F(p,q) = 0  (p < q ≤ Xₙ);
 
-  |Dₚ,ᵩ| ≪ B₂² (log n)² / (B₁ q)  (q ≤ Y);
+  |D(p,q)| ≪ B₂² (log n)² / (B₁ q)  (q ≤ Y);
 
-  |Dₚ,ᵩ| ≪ B₂² (log n)² / n  (q ≥ Y);
+  |D(p,q)| ≪ B₂² (log n)² / n  (q ≥ Y);
 
-  Fₚ,ᵩ ≠ 0  ⇒  n/(2B₂) < q < n/(B₁+1);
+  F(p,q) ≠ 0  ⇒  n/(2B₂) < q < n/(B₁+1);
 
-  Σ_{p<q≤Xₙ} (log p)(log q) Oₚ,ᵩ = o(n).
+  Σ_{p<q≤Xₙ} (log p)(log q) O(p,q) = o(n).
