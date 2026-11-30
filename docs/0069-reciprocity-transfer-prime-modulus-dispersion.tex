@@ -201,4 +201,62 @@ frequencies is proved here. In particular, (4.1) remains open;
 without it, this note does not establish
 $V_n^{\rm off}=o(n)$ or Goldbach.
 
+
+\section*{7. Exact frequency-averaging identity}
+
+For fixed prime $q$ and fixed weight parameter $A$, put
+\[
+\mathcal E_q(B;A)
+=\sum_{a\bmod q}^{*}E(q,a;A)\e(B\bar a/q).
+\]
+Since $a\mapsto\bar a$ permutes $(\mathbb Z/q\mathbb Z)^*$,
+finite Fourier orthogonality gives the exact identity
+\[
+\boxed{
+\sum_{B\bmod q}|\mathcal E_q(B;A)|^2
+=q\sum_{a\bmod q}^{*}|E(q,a;A)|^2.
+}
+\tag{7.1}
+\]
+If $q\nmid n$, then $B=-n(k-h)$ runs through every residue
+modulo $q$ exactly once as $h$ runs through $0,\ldots,q-1$,
+for each fixed $k$. Crucially, after the divisor expansion
+(2.1), the parameter
+\[
+A=-kdm+\frac{nk}{q}
+\]
+is independent of $h$. Thus the $h$-sum can be treated by
+Cauchy--Schwarz and (7.1), without taking a maximum over $B$:
+\[
+\boxed{
+\left|\sum_{h\bmod q}
+\widehat f_{n,q}(h)\,
+\mathcal E_q(-n(k-h);A)\right|
+\le
+\|\widehat f_{n,q}\|_2
+\left(q\sum_{a\bmod q}^{*}|E(q,a;A)|^2\right)^{1/2}.
+}
+\tag{7.2}
+\]
+The term $h\equiv k\pmod q$ is the zero Fourier frequency and
+must be removed or bounded separately when isolating the
+off-diagonal.
+
+Equation (7.2) is an exact reduction, not yet a saving: it
+replaces a maximum twisted discrepancy by the residue-class
+variance
+\[
+\mathcal V(q;A)=\sum_{a\bmod q}^{*}|E(q,a;A)|^2.
+\]
+A sufficient next input is a bound for $\mathcal V(q;A)$
+averaged over the dyadic prime moduli and the divisor parameters
+$(d,m)$, strong enough that the remaining $p,k,d,m$ sums are
+$o(n)$. Pointwise GRH estimates do not by themselves establish
+that averaged variance bound.
+
+The key structural point is that the frequency $h$ is a complete
+set modulo $q$, while $A$ is fixed as $h$ varies. This is the
+specific feature that makes (7.2) available in the Type-II
+expansion; it would be lost if one bounded the $h$-dependent
+twisted error before opening the $p$-side Fourier coefficient.
 \end{document}
