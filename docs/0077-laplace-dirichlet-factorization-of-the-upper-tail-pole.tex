@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries A Laplace--Dirichlet factorization of the upper-tail pole}\\[3pt]
+Research note 0077 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The positive denominator and the finite cofactor polynomial}
+
+Retain the notation and hypotheses of Notes 0075--0076. In particular,
+\[
+U=\lfloor n^{1/16}\rfloor,\qquad
+B_1=\lfloor n^{1/4}\rfloor,\qquad
+B_2=\lfloor n^{1/3}\rfloor,
+\qquad
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\]
+For distinct primes $p<q$ in the upper-tail range and
+$B_1<a,b\leq B_2$, put
+\[
+\Delta_{a,b}(p,q)=aq-n+bp.
+\]
+The range condition $q\geq n/(B_1+1)$ implies
+$aq-n\geq0$, so $\Delta_{a,b}(p,q)>0$.
+
+Introduce the finite polynomial
+\[
+\boxed{
+P_U(z)=\sum_{B_1<m\leq B_2}c_U(m)z^m.
+}
+\tag{1.1}
+\]
+No convergence issue is involved: this is a finite Dirichlet polynomial
+written in the variable $z$.
+
+The pole from Note 0075 is
+\[
+D_{p,q}^{\rm pole}
+=\frac{1}{2\pi i}
+\sum_{B_1<a,b\leq B_2}
+\frac{c_U(a)c_U(b)
+\bigl(\e(n/q)\e(-bp/q)-1\bigr)}
+{aq-n+bp}.
+\tag{1.2}
+\]
+
+\section*{2. Exact Laplace factorization}
+
+For every $\Delta>0$,
+\[
+\frac1\Delta=\int_0^\infty e^{-t\Delta}\,dt.
+\tag{2.1}
+\]
+Apply (2.1) term by term in the finite sum (1.2). Since
+\[
+e^{-t\Delta_{a,b}(p,q)}
+=e^{nt}e^{-aqt}e^{-bpt},
+\]
+the sums over $a$ and $b$ separate. The result is the exact identity
+\[
+\boxed{
+D_{p,q}^{\rm pole}
+=\frac{1}{2\pi i}
+\int_0^\infty e^{nt}
+P_U(e^{-qt})
+\left[
+\e(n/q)P_U\!\left(e^{-pt}\e(-p/q)\right)
+-P_U(e^{-pt})
+\right]dt.
+}
+\tag{2.2}
+\]
+The integral is absolutely convergent. Indeed, after expanding the finite
+polynomials, every summand is a constant multiple of
+$e^{-t\Delta_{a,b}(p,q)}$, and every such $\Delta_{a,b}(p,q)$ is
+strictly positive.
+
+This identity preserves both signed cofactor sequences. In particular,
+the $a$-cofactor is not replaced by an absolute-value majorant before
+the $p$- and $q$-averages are taken.
+
+It is useful to split the bracket exactly as
+\[
+\begin{aligned}
+&\e(n/q)P_U\!\left(e^{-pt}\e(-p/q)\right)-P_U(e^{-pt})\\
+&\quad=
+\bigl(\e(n/q)-1\bigr)P_U(e^{-pt})
++\e(n/q)\left[
+P_U\!\left(e^{-pt}\e(-p/q)\right)-P_U(e^{-pt})
+\right].
+\end{aligned}
+\tag{2.3}
+\]
+Thus the pole contains a radial, untwisted component and a genuine
+modular phase-difference component. The split is algebraic and does
+not assert that either component is small separately.
+
+\section*{3. The prime-sampling transform exposed by the factorization}
+
+For fixed $q$ and $t$, expand the twisted polynomial:
+\[
+P_U\!\left(e^{-pt}\e(-p/q)\right)
+=\sum_{B_1<b\leq B_2}
+c_U(b)e^{-bpt}\e(-bp/q).
+\tag{3.1}
+\]
+Consequently, for any finite set $\mathcal P(q)$ of primes $p<q$,
+\[
+\begin{aligned}
+&\sum_{p\in\mathcal P(q)}(\log p)
+P_U\!\left(e^{-pt}\e(-p/q)\right)\\
+&\qquad=
+\sum_{B_1<b\leq B_2}c_U(b)
+\sum_{p\in\mathcal P(q)}
+(\log p)e^{-bpt}\e(-bp/q).
+\end{aligned}
+\tag{3.2}
+\]
+The inner expression is a prime exponential sum at the rational
+frequency $b/q$, with a Laplace damping factor $e^{-bpt}$.
+The outer factor in (2.2), $P_U(e^{-qt})$, retains the signed
+$q$-dependent cofactor polynomial.
+
+For a finite upper-tail prime-pair set $\mathcal Q_n$, define
+\[
+\begin{aligned}
+\mathfrak L_n(t)
+=\sum_{(p,q)\in\mathcal Q_n}
+(\log p)(\log q)\,
+P_U(e^{-qt})\,
+\bigl[
+&\e(n/q)P_U(e^{-pt}\e(-p/q))\\
+&-P_U(e^{-pt})
+\bigr].
+\end{aligned}
+\tag{3.3}
+\]
+Summing (2.2) over the pair set gives the exact aggregate formula
+\[
+\boxed{
+\sum_{(p,q)\in\mathcal Q_n}
+(\log p)(\log q)D_{p,q}^{\rm pole}
+=\frac{1}{2\pi i}\int_0^\infty e^{nt}\mathfrak L_n(t)\,dt.
+}
+\tag{3.4}
+\]
+Again, this is an identity of finite sums and absolutely convergent
+integrals, not an estimate.
+
+\section*{4. The new analytic target and the limitation}
+
+Formula (3.4) changes the order in which the problem is viewed.
+Instead of first bounding the modular resonance factor for each pair,
+one may seek cancellation in the prime-sampled polynomial
+\[
+\sum_{p<q}(\log p)
+P_U\!\left(e^{-pt}\e(-p/q)\right)
+\]
+while retaining the signed outer multiplier $P_U(e^{-qt})$.
+After expanding (3.1), this is a family of damped additive prime sums
+at frequencies $b/q$, coupled to the $q$-cofactor polynomial.
+
+The exact factorization alone gives no power saving. In particular,
+it does not justify replacing the prime sum by a complete residue
+average, nor does it permit the outer polynomial to be bounded
+termwise without potentially losing the cancellation sought in the
+original pole. A successful estimate must be uniform in the Laplace
+parameter over the effective range of integration and must preserve
+the coupling between $b$, $p$, and $q$.
+
+The contribution of this note is therefore an exact Laplace--Dirichlet
+separation of the two signed cofactor variables and an explicit
+identification of the resulting damped additive prime-sum target.
+It does not prove that the upper-tail pole is $o(n)$, does not close
+the reciprocal discrepancy, and does not prove Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0075, \emph{The upper-tail resolvent: an
+RH bound and the remaining twist}.
+\item Repository Note 0076, \emph{A small-divisor reduction of the
+upper-tail pole}.
+\end{enumerate}
+\end{document}
