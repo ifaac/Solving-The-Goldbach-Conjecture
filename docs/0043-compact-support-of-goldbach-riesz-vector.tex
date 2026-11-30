@@ -220,10 +220,11 @@ Consequently $J_{jN}(X,Y)=0$ for $j\geq2$, and the two
 difference segments in $J_N$ vanish. Only its sum segment remains:
 \[
 J_N(X,Y)=
--\int_{\max(0,N-Y)}^{\min(X,N)}
-\sqrt{u(N-u)}\,du.
+-\mathbf 1_{X+Y\geq N}
+\int_{N-Y}^{X}\sqrt{u(N-u)}\,du,
 \tag{14}
 \]
+where the integral is zero when $X+Y=N$.
 Fubini's theorem in (9) yields
 \[
 \begin{aligned}
