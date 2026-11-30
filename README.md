@@ -25,11 +25,9 @@ $$
 
 Define the restricted pair set
 
-$
-\mathcal D_n(X_n)
-\;:=\;
-\lbrace (p,q)\in\mathcal D_n \;:\; \sqrt n < p < q \le X_n \rbrace.
-$
+$$
+\mathcal D_n(X_n)=\left\{(p,q)\in\mathcal D_n:\sqrt n<p<q\le X_n\right\}.
+$$
 
 Then
 
