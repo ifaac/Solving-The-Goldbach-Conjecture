@@ -174,12 +174,12 @@ in (4.1) is included here to make the analytic dependency explicit;
 the full estimate has not been separately formalized in this repository.
 
 For the center $\alpha=a/(gq)$ in (3.3), equations (3.1) and (4.1)
-give, uniformly for $|\beta|\leq C_*$,
+give, uniformly for $|\beta|\leq C_n$,
 \[
 P_u\left(\frac{a}{gq}+\frac{\beta}{n}\right)
 =
 \frac{\mu(r_u(q))}{\phiF(r_u(q))}
-\frac nu F(\beta)+O_{C_*}(E_n),
+\frac nu F(\beta)+O(E_n),
 \tag{4.2}
 \]
 and the analogous formula for $P_v$, where one may take
@@ -263,15 +263,29 @@ taking absolute values.
 \section*{7. Arithmetic bound for the aggregate main term}
 For every $\varepsilon>0$,
 \[
-|c_U(u)|\leq\tau(u)\ll_\varepsilon n^\varepsilon,
-\qquad
+|c_U(u)|\leq\tau(u)\ll_\varepsilon n^\varepsilon.
+\]
+The elementary inequality $\phiF(r)\geq r/\tau(r)$ follows from
+\[
+\frac{\phiF(r)}r
+=\prod_{p^a\parallel r}\left(1-\frac1p\right)
+\geq\prod_{p^a\parallel r}\frac1{a+1}
+=\frac1{\tau(r)}.
+\]
+Thus
+\[
 \frac{|\mu(r)|}{\phiF(r)}
 \leq\frac{\tau(r)}r
 \ll_\varepsilon n^\varepsilon r^{-1}.
 \]
 By (3.2), the product of the two reciprocal totients in (6.1)
-is $O_\varepsilon(n^{2\varepsilon}/q)$. Also
-$|c_{gq}(n)|\leq(gq,n)$. Writing $u=gu_0$, $v=gv_0$ and
+is $O_\varepsilon(n^{2\varepsilon}/q)$. Finally, the standard
+Ramanujan identity, with $d=(Q,n)$,
+\[
+c_Q(n)=\mu(Q/d)\frac{\phiF(Q)}{\phiF(Q/d)},
+\]
+and $\phiF(Q)/\phiF(Q/d)\leq d$ give
+$|c_Q(n)|\leq(Q,n)$. Writing $u=gu_0$, $v=gv_0$ and
 dropping the coprimality condition on $u_0,v_0$ gives
 \[
 |\mathcal M_n|
