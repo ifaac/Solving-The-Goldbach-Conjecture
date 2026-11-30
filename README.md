@@ -155,7 +155,7 @@ $$
   \]
   Pascadi's external fixed-numerator estimate:
   | ∑ (1 ≤ m,r ≤ R; (m,r)=1) αₘ βᵣ exp(2πiϑ m̄/r) |
-  ≪ ‖α‖₂ ‖β‖₂ R¹⁺ᵒ⁽¹⁾ (R⁻¹⁄¹² + |ϑ|¹⁄³²/R¹⁄⁸ + √|ϑ|/R)
+  ≪ ‖α‖₂ ‖β‖₂ R¹⁺ᵒ⁽¹⁾ (R⁻¹⁄¹² + |ϑ|¹⁄³²/R¹⁄⁸ + √|ϑ|/R),
   yielding an \(R^{-1/12+o(1)}\) saving for \(|\vartheta|\ll R^{4/3}\). In the actual Type-II sum, the factor
   \[
   \exp\!\left(2\pi i\,\frac{nk}{pq}\right)
