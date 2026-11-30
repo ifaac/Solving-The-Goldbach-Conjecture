@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries An aggregate parity-ratios criterion for the Goldbach Riesz vector}\\[3pt]
+Research note 0061 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Motivation}
+Note 0060 records a sufficient but broad hypothesis:
+a power-saving two-over-two ratios asymptotic for every primitive
+Dirichlet conductor, with uniformity in logarithmic heights.
+The proof of Gou--Wang--Xu uses this input separately at each
+conductor before summing over divisors of the target integer.
+
+The actual Goldbach argument uses only one specific linear
+combination of the two ratios averages, namely the parity-weighted
+combination forced by character orthogonality. It then integrates
+that combination against Mellin transforms of a restricted family
+of test functions and sums it over conductors dividing the target.
+This note isolates that aggregate error as a more targeted
+sufficient hypothesis. It is not proved here, and it is not
+claimed to follow from GRH or from the dyadic calculations in
+Notes 0048--0054.
+
+\section*{2. The parity-filtered ratios remainder}
+For a primitive modulus $q>1$, write
+\[
+R_q(a,b;s,t)
+=\sum_{\chi\;(\mathrm{mod}\;q)}^*
+ \frac{L(a,\chi)L(b,\overline\chi)}
+ {L(s,\chi)L(t,\overline\chi)}.
+\]
+Let $\mathcal M_q(a,b;s,t)$ denote the two-term ratios main
+expression in Gou--Wang--Xu, Lemma 3.1, and put
+\[
+\mathcal Q_q(a,b;s,t)=R_q(a,b;s,t)-\mathcal M_q(a,b;s,t).
+\]
+For $a=s+u$ and $b=t+v$, define
+\[
+X_{q,e}(z)=
+\left(\frac q\pi\right)^{1/2-z}
+\frac{\Gamma((1-z+e)/2)}{\Gamma((z+e)/2)},
+\qquad e=0,1,
+\]
+\[
+h_e(u,v;s,t)
+=X_{q,e}(1-t-v)X_{q,e}(1-s-u).
+\]
+The reflected remainder is
+\[
+\mathcal Q_q^\vee(u,v;s,t)
+=\mathcal Q_q(1-t-v,1-s-u;s,t).
+\]
+The functional-equation inversion of the parity character factor
+$\chi(-1)$ is
+\[
+\frac{2R_q^\vee-(h_0+h_1)R_q}{h_0-h_1}.
+\]
+Consequently the error after the same parity inversion is
+\[
+\mathcal P_q(u,v;s,t)
+=
+\frac{
+2\mathcal Q_q^\vee(u,v;s,t)
+-(h_0+h_1)\mathcal Q_q(s+u,t+v;s,t)}
+{h_0-h_1}.
+\tag{2.1}
+\]
+Here the denominator is nonzero on the shift disks used in
+Lemma 3.1. Define its mixed numerator derivative by
+\[
+\mathcal D_q(s,t)
+=
+\left.
+\frac{\partial^2}{\partial u\,\partial v}
+\mathcal P_q(u,v;s,t)\right|_{u=v=0}.
+\tag{2.2}
+\]
+This is the error in the parity-weighted product of logarithmic
+derivatives after the two functional equations have been used.
+It is not the error in either untwisted ratio average separately.
+
+\section*{3. The aggregate error}
+Fix $A>3$ and let
+\[
+\mathscr R_A
+=\operatorname{span}_{\mathbb C}
+\left\{f_j(u)=\frac{u^j}{(1+u)^{A+j}}:j\geq0\right\},
+\]
+where each element is a finite linear combination. For
+$f\in\mathscr R_A$, write
+\[
+\widetilde f(s)=\int_0^\infty f(u)u^{s-1}\,du.
+\]
+Fix a sufficiently small $\eta>0$ and put
+$\sigma=\tfrac12+\eta$. For even $N$, define
+\[
+\boxed{
+\mathfrak E_N(f,g)
+=
+\frac1{\varphi(N)}
+\sum_{\substack{q\mid N\\q>1}}
+\frac1{(2\pi i)^2}
+\int_{(\sigma)}\int_{(\sigma)}
+N^{s+t}\widetilde f(s)\widetilde g(t)
+\mathcal D_q(s,t)\,ds\,dt .
+}
+\tag{3.1}
+\]
+The integrals are interpreted with the same analytic continuation
+and limiting procedure as the differentiated Mellin integrals
+in Section 3 of Gou--Wang--Xu. For the rational weights above,
+their Mellin transforms are explicit gamma products and have
+exponential vertical decay; the GRH bounds used in that paper
+control the tails outside the logarithmic height window.
+
+The key feature of (3.1) is the order of operations: first take
+the parity-filtered derivative, then integrate against the
+chosen Mellin weights, and finally sum over all primitive
+conductors $q\mid N$. No bound is imposed separately on every
+$q$ or every pair of numerator shifts.
+
+\section*{4. A targeted sufficient hypothesis}
+\textbf{Aggregate Goldbach Ratios Hypothesis (AGR).}
+Assume Dirichlet GRH. For one fixed sufficiently small
+$\eta>0$ and one fixed $A>3$, suppose that for every fixed
+$f,g\in\mathscr R_A$,
+\[
+\boxed{\mathfrak E_N(f,g)=o_{f,g,\eta,A}(N)}
+\qquad(N\to\infty,\ N\ {\rm even}).
+\tag{4.1}
+\]
+The little-oh is required along all even integers, not merely
+along powers of two. It is required for every fixed pair in
+$\mathscr R_A$, but no pointwise estimate for an individual
+conductor contribution is assumed.
+
+\textbf{Proposition.} Under AGR, the weighted Goldbach
+asymptotic of Note 0043 holds:
+\[
+\frac1N
+\sum_{m+n=N}\Lambda(m)\Lambda(n)
+\phi(m/N)\phi(n/N)
+=
+c_\phi\mathfrak S(N)+o(\mathfrak S(N)),
+\tag{4.2}
+\]
+for every fixed nonnegative symmetric
+$\phi\in C_c((0,1))$, where
+$c_\phi=\int_0^1\phi(u)^2\,du$.
+In particular, after proper prime powers are removed, the
+genuine-prime contribution is positive for every sufficiently
+large even $N$.
+
+\section*{5. Proof of the conditional reduction}
+Fix $f,g\in\mathscr R_A$. Repeating the character orthogonality,
+primitive-conductor decomposition, functional-equation inversion,
+and double Mellin inversion in the proof of Gou--Wang--Xu
+Proposition 3.1, but retaining the aggregate remainder (3.1)
+instead of estimating it conductor by conductor, gives
+\[
+\begin{aligned}
+\mathcal B_N(f,g)
+&:=\sum_{\substack{m,n\geq1\\N\mid m+n}}
+ \Lambda(m)\Lambda(n)f(m/N)g(n/N)\\
+&=N\sum_{k\geq1}
+ \mathfrak S(kN)(f*g)(k)
+ +\mathfrak E_N(f,g)+o(N).
+\end{aligned}
+\tag{5.1}
+\]
+The $o(N)$ term here contains the other terms in that proof:
+the principal character and its residue, the omitted Euler
+factors when an imprimitive character is replaced by its
+primitive character, the bounded $\Delta(q)$ terms, and the
+non-ratio Mellin tails. For fixed $\eta<1/4$, these are
+$o(N)$ by the same GRH estimates and contour shifts used in
+Proposition 3.1; the only place where that proposition uses
+the per-conductor power saving is to bound the sum of the
+integrated ratio remainders. Equation (4.1) supplies precisely
+the required aggregate replacement. Hence
+\[
+\mathcal B_N(f,g)
+=N\sum_{k\geq1}\mathfrak S(kN)(f*g)(k)+o(N).
+\tag{5.2}
+\]
+
+Take $w_A(u)=(1+u)^{-A}$, which belongs to $\mathscr R_A$.
+Since
+\[
+\mathfrak S(kN)\leq\mathfrak S(N)\tau(k),
+\qquad
+(w_A*w_A)(k)\ll_A(1+k)^{-A},
+\]
+the series in (5.2) is $O_A(\mathfrak S(N))$. Because
+$\mathfrak S(N)\gg1$ for even $N$, (5.2) gives the endpoint bound
+\[
+\mathcal B_N(w_A,w_A)\ll_A N\mathfrak S(N).
+\tag{5.3}
+\]
+
+For each continuous compactly supported $f_0$ on $[0,\infty)$
+and each $\epsilon>0$, the Weierstrass construction in
+Gou--Wang--Xu (equation (3.17)) supplies an $f\in\mathscr R_A$
+such that
+\[
+|f(u)-f_0(u)|\leq\epsilon w_A(u)\qquad(u\geq0).
+\]
+Do the same for $g_0$. Positivity of the von Mangoldt weights
+and (5.3) bound the change in the count by
+$O_{f_0,g_0,A}(\epsilon N\mathfrak S(N))$. The change in the
+singular-series main term has the same bound. First let
+$N\to\infty$ in (5.2) for the fixed rational approximants, and
+then let $\epsilon\to0$. This gives
+\[
+\mathcal B_N(f_0,g_0)
+=
+N\sum_{k\geq1}\mathfrak S(kN)(f_0*g_0)(k)
++o_{f_0,g_0}(N\mathfrak S(N)).
+\tag{5.4}
+\]
+If $f_0,g_0$ are supported in $(0,1)$, their convolution
+vanishes at every integer $k\geq2$, and the $k=1$ term is
+\[
+N\mathfrak S(N)\int_0^1f_0(u)g_0(1-u)\,du.
+\]
+Taking $f_0=g_0=\phi$ and using symmetry proves (4.2).
+
+Finally, the total contribution to the ordered von Mangoldt
+Goldbach sum from pairs in which at least one entry is a proper
+prime power is
+\[
+O(\sqrt N\log N)=o(N).
+\]
+Since $\mathfrak S(N)\geq2C_2>0$, (4.2) leaves a positive
+genuine-prime contribution for all sufficiently large even $N$.
+This proves the proposition. \(\square\)
+
+\section*{6. Why AGR is a different target}
+The full hypothesis $\mathrm{RC}_D(\omega_D)$ from Note 0060
+implies AGR: its per-conductor error, after parity inversion,
+mixed differentiation, and Mellin integration, is
+$O(q^{1-\omega+ \epsilon})$ for some $\omega>2\eta$; summing
+over $q\mid N$ and dividing by $\varphi(N)$ gives
+$o(N)$ in (3.1).
+
+The converse is not known and is not asserted. AGR allows
+cancellation among different primitive conductors and tests
+only the parity-filtered mixed derivative against the rational
+Mellin weights needed for Goldbach. It does not demand the full
+two-variable ratios formula at each conductor, nor estimates
+for unrelated numerator shifts. This makes AGR a narrower
+research target, though it may still be difficult.
+
+The distinction from the qualitative ratios results in
+Appendix A of Gou--Wang--Xu is important. Their qualitative
+$o(Q)$ hypotheses suffice for the prime-difference and angular
+applications discussed there, but the authors explicitly retain
+a positive power saving for the Goldbach character argument.
+AGR does not claim that a mere individual $o(q)$ error suffices:
+it asks directly for the final divisor-aggregated,
+parity-filtered Mellin error to be $o(N)$.
+
+\section*{7. What remains open}
+AGR is a reformulation of the missing analytic input, not a proof
+of it. The current dyadic calculations do not establish (4.1):
+they concern one special conductor tower and a scalar
+logarithmic-derivative moment, whereas (3.1) ranges over every
+divisor of every even $N$ and retains a two-height parity
+correlation.
+
+A concrete next step is to estimate (3.1) directly, allowing
+cancellation across conductors before taking absolute values.
+Any successful proof of AGR would imply the pointwise
+Goldbach-vector estimate without proving the full
+per-conductor Ratios Conjecture.
+
+\section*{References}
+\begin{enumerate}
+\item H. Gou, V. Y. Wang, and M. W. Xu, \emph{Landau's problems
+through ratios of $L$-functions}, arXiv:2611.18825v1,
+Sections 3.1--3.5 and Appendix A:
+\url{https://arxiv.org/abs/2611.18825}.
+\item Repository Notes 0043, 0048--0054, and 0060.
+\end{enumerate}
+\end{document}
