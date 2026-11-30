@@ -300,12 +300,14 @@ where $\vartheta(x)=\sum_{p\leq x}\log p$ and the estimate follows
 from the Chebyshev bound $\vartheta(x)\ll x$. Thus
 $C_{\rm pp}(N)/N=o(1)$, while
 $c_\phi\cS(N)\geq2C_2c_\phi>0$. It is consequently sufficient to
-prove the pointwise weighted asymptotic
+prove the pointwise weighted Hardy--Littlewood asymptotic
 \[
-\mathcal G(N)=c_\phi\cS(N)+o(1)
+\mathcal G(N)=c_\phi\cS(N)+o(\cS(N))
 \quad\text{uniformly over even }N\to\infty.
 \tag{20}
 \]
+Indeed, this gives $\mathcal G(N)\geq(c_\phi/2)\cS(N)$ eventually,
+whereas $C_{\rm pp}(N)/N=o(1)$; hence (18) follows.
 The support reduction does not prove (20): it isolates the
 Goldbach diagonal rather than the stronger family of shifted
 prime-pair diagonals. The parity barrier remains in the required
