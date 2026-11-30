@@ -1,5 +1,7 @@
 # Solving the Goldbach Conjecture
 
+**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local; the pointwise additive estimate and the Type-II intermediate-window estimate in Note 0036 remain open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
+
 ## Mathematical notes
 
 - [0001 — Fourth-order smoothing kernel (PDF)](docs/0001-fourth-order-smoothing-kernel.pdf)
