@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Discharging the Dirichlet-GRH premise in the Li--Liu route}\\[4pt]
+Research note 0045 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The exact hypothesis used by Li and Liu}
+
+For each even integer $N>e^{10}$, Li and Liu define
+\[
+\mathrm{GRH}(N):
+\quad
+\text{every nontrivial zero of every primitive Dirichlet }
+L\text{-function of conductor dividing }N
+\text{ has real part }1/2.
+\tag{1}
+\]
+This is the only use of the Dirichlet generalized Riemann
+hypothesis in the construction of their residual operator $T_N$.
+Their separate Hypotheses S and R concern the zeros of the
+quaternionic spectral function built from $T_N$; they are not
+Dirichlet-$L$-function hypotheses.
+
+\section*{2. The formally verified Dirichlet statement}
+
+The Lean development maintained by the Lean community states, for
+every modulus and every Dirichlet character, that every zero of its
+Dirichlet $L$-function in the open critical strip satisfies
+\[
+0<\operatorname{Re}(s)<1,\quad L(\chi,s)=0
+\quad\Longrightarrow\quad
+\operatorname{Re}(s)=\frac12.
+\tag{2}
+\]
+The project README identifies this theorem as
+\texttt{LFunction\_eq\_zero\_re}. It also records that the checked
+development compares the proved declarations with the isolated
+challenge statements, uses only Lean's three standard axioms
+\texttt{propext}, \texttt{Quot.sound}, and
+\texttt{Classical.choice}, and is accepted by Lean's kernel and
+\texttt{nanoda}.
+
+The shortened development released on 25 November 2026 was
+independently checked by Michael Rubinstein's Waterloo verification
+project. Its 26 November report records that all 794 modules
+compiled, all modules were replayed through Lean's kernel, and
+\texttt{lake comparator --paranoid} accepted the five theorem
+statements using six kernels. The theorem statements are identical
+to those in the original Alp\"oge development. The Lean FRO and
+Mathlib Initiative had already issued their joint certification of
+the Riemann Hypothesis theorem on 21 November.
+
+For the present application, the formal statement (2) is stronger
+than needed: every primitive character of conductor $q\mid N$ is
+among the Dirichlet characters covered by (2). Therefore (2)
+implies (1) for every integer $N$ in the range of Li--Liu's
+construction.
+
+\section*{3. Consequence for the Goldbach project}
+
+We may henceforth instantiate the Li--Liu framework for every even
+integer $N>e^{10}$, without retaining $\mathrm{GRH}(N)$ as an
+additional hypothesis. In particular, the quantifiers in the
+GRH-restricted formulations of Notes 0032--0035 and 0043 can be
+read as ranging over all sufficiently large even integers.
+
+This removes a genuine conditional premise from the project. It
+does \emph{not} establish either Li--Liu spectral hypothesis. Their
+Theorem 1.1 still assumes Hypothesis S, and their Theorem 1.2 still
+assumes the stronger Hypothesis R. The authors explicitly state that
+GRH alone does not give the required weighted Goldbach asymptotic.
+
+The remaining research targets in this repository are therefore
+unconditional targets:
+\[
+\frac{\|T_N\|}{\cS(N)}\longrightarrow0
+\quad\text{as even }N\to\infty,
+\tag{3}
+\]
+as a sufficient full-operator route, or the weaker
+Goldbach-directional estimate
+\[
+\left|\langle T_Nv_N,v_N\rangle\right|
+=o(1)
+\quad\text{as even }N\to\infty,
+\tag{4}
+\]
+or, in the direct arithmetic formulation of Note 0043,
+\[
+\cG(N)=c_\phi\cS(N)+o(\cS(N))
+\quad\text{uniformly over even }N\to\infty.
+\tag{5}
+\]
+No estimate proving (3), (4), or (5) is established in this
+repository. In particular, the Fej\'er correlation bounds in Notes
+0034--0035 and the pointwise prime-pair estimate in Note 0043
+remain open.
+
+\section*{4. Scope and formalization boundary}
+
+This note does not reproduce the RH/GRH proof. It records the
+exact theorem statement needed by this project and the published
+formal-verification record for the development that proves it.
+A conventional human-readable exposition is still being developed;
+that is distinct from the formal proof-checking status. The
+instantiation of (1) from (2) is a direct logical implication and
+can be formalized locally without importing the internal proof
+development.
+
+No new Goldbach representation is proved here. The substantive
+Goldbach-specific spectral or prime-pair estimate remains the
+unresolved step.
+
+\section*{References}
+
+\begin{enumerate}
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University, 13 November 2026,
+      especially the definition of $\mathrm{GRH}(N)$ and
+      Theorems 1.1--1.2:
+      \url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}.
+\item Lean FRO and Mathlib Initiative, \emph{Lean verification of
+      the Riemann Hypothesis}, joint statement, 21 November 2026:
+      \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\item Lean community, \emph{riemann-hypothesis}, theorem statements
+      and current formalization:
+      \url{https://github.com/leanprover-community/riemann-hypothesis}.
+\item M. Rubinstein, \emph{Alpoge/Claude proof of the Generalized
+      Riemann Hypothesis}, including the independent verification
+      report for the shortened development, updated 26 November 2026:
+      \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+\end{enumerate}
+
+\end{document}
