@@ -165,7 +165,83 @@ Summing (2.3) over the pair set gives the exact aggregate formula
 Again, this is an identity of finite sums and absolutely convergent
 integrals, not an estimate.
 
-\section*{4. Effective support of the Laplace integral}
+\section*{4. A uniform RH bound for the shifted outer polynomial}
+
+The factor $Q_{n,q}(t)$ retains the signed $a$-cofactor, and that
+cancellation gives a uniform bound for every $t\geq0$. Define
+\[
+C_U(y)=\sum_{B_1<a\leq y}c_U(a).
+\]
+Using the complementary divisor identity (1.2),
+\[
+\begin{aligned}
+C_U(y)
+&=-\sum_{d\leq U}\mu(d)
+\left(\left\lfloor\frac yd\right\rfloor
+-\left\lfloor\frac{B_1}d\right\rfloor\right)\\
+&=-(y-B_1)\sum_{d\leq U}\frac{\mu(d)}d+O(U).
+\end{aligned}
+\tag{4.1}
+\]
+The floor-function error is uniform in $y$ and contributes $O(U)$.
+Under RH, (2.2) of Note 0076 gives
+\[
+\max_{B_1\leq y\leq B_2}|C_U(y)|
+\ll_\varepsilon B_2U^{-1/2+\varepsilon}+U.
+\tag{4.2}
+\]
+For fixed $q$ in the upper-tail range and $t\geq0$, the weight
+\[
+w(a)=e^{-t(aq-n)}
+\]
+is nonnegative and nonincreasing in $a$, because $aq-n\geq0$.
+Discrete partial summation therefore yields
+\[
+\begin{aligned}
+|Q_{n,q}(t)|
+&=\left|\sum_{B_1<a\leq B_2}c_U(a)w(a)\right|\\
+&\leq
+\max_{B_1\leq y\leq B_2}|C_U(y)|
+\left(w(B_2)+\sum_{B_1<a<B_2}(w(a)-w(a+1))\right)\\
+&\leq \max_{B_1\leq y\leq B_2}|C_U(y)|.
+\end{aligned}
+\]
+Since $U=o(B_2U^{-1/2})$ for the chosen exponents, we obtain
+\[
+\boxed{
+Q_{n,q}(t)\ll_\varepsilon B_2U^{-1/2+\varepsilon}
+\qquad(t\geq0),
+}
+\tag{4.3}
+\]
+uniformly in the upper-tail prime $q$.
+
+Combining (2.3), (4.3), and $|c_U(b)|\leq\tau(b)$ gives the
+following pointwise consequence:
+\[
+\begin{aligned}
+|D_{p,q}^{\rm pole}|
+&\ll_\varepsilon
+B_2U^{-1/2+\varepsilon}
+\sum_{B_1<b\leq B_2}|c_U(b)|
+\int_0^\infty e^{-bpt}\,dt\\
+&\ll_\varepsilon
+\frac{B_2U^{-1/2+\varepsilon}}p
+\sum_{b\leq B_2}\frac{\tau(b)}b\\
+&\ll_\varepsilon
+\boxed{\frac{B_2U^{-1/2+\varepsilon}}p
+(\log(2B_2))^2}.
+\end{aligned}
+\tag{4.4}
+\]
+Here the last estimate follows from
+$\sum_{b\leq x}\tau(b)/b\ll(\log(2x))^2$.
+This is a genuine pointwise RH bound for the pole term. It still
+does not give the required $o(n)$ estimate after summing over all
+upper-tail prime pairs; the aggregate prime-pair saving remains
+essential.
+
+\section*{5. Effective support of the Laplace integral}
 
 The Laplace variable can be truncated uniformly at a short scale.
 For every pair in the stated range,
@@ -227,7 +303,7 @@ truncation, not a power-saving estimate for the main part. In
 particular, it does not by itself control the damped prime sums on
 the remaining short interval.
 
-\section*{5. The new analytic target and the limitation}
+\section*{6. The new analytic target and the limitation}
 
 Formula (3.4) changes the order in which the problem is viewed.
 Instead of first bounding the modular resonance factor for each pair,
