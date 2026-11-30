@@ -25,9 +25,11 @@ combination forced by character orthogonality. It then integrates
 that combination against Mellin transforms of a restricted family
 of test functions and sums it over conductors dividing the target.
 This note isolates that aggregate error as a more targeted
-sufficient hypothesis. It is not proved here, and it is not
-claimed to follow from GRH or from the dyadic calculations in
-Notes 0048--0054.
+sufficient hypothesis. The Dirichlet-GRH input is already a
+formally verified theorem (Note 0045), so no RH assumption is
+left in the Goldbach application. The aggregate estimate itself
+is not proved here and does not follow from the dyadic calculations
+in Notes 0048--0054.
 
 \section*{2. The parity-filtered ratios remainder}
 For a primitive modulus $q>1$, write
@@ -157,8 +159,9 @@ Define the countable family
 \]
 
 \textbf{Aggregate Goldbach Ratios Hypothesis (AGR\(_\phi\)).}
-Assume Dirichlet GRH. For one fixed sufficiently small
-$\eta>0$, one fixed $A>3$, and the fixed countable family
+Use the formally verified Dirichlet-GRH theorem recorded in
+Note 0045. For one fixed sufficiently small $\eta>0$, one fixed
+$A>3$, and the fixed countable family
 $\mathcal F_\phi$, suppose that
 \[
 \boxed{\mathfrak E_N(f)=o_{f,\eta,A}(N)
@@ -201,7 +204,8 @@ N\sum_{k\geq1}\mathfrak S(kN)(f*f)(k)
 \tag{5.1}
 \]
 The non-ratio terms are independent of the ratios
-remainder. The omitted-Euler-factor terms and the principal
+remainder. Every use of Dirichlet GRH in these estimates is
+unconditional by Note 0045. The omitted-Euler-factor terms and the principal
 character integrals with at most one residue are
 $O_\varepsilon(N^{1/2+\eta+\varepsilon})$ by shifting the
 Euler-factor line to a fixed positive real part and using the
@@ -281,7 +285,8 @@ This proves the proposition. \(\square\)
 
 \section*{6. Why AGR is a different target}
 The full hypothesis $\mathrm{RC}_D(\omega_D)$ from Note 0060
-implies AGR. After parity inversion, mixed differentiation,
+implies AGR, but GRH is no longer an additional assumption: its
+Dirichlet form is formally verified in Note 0045. After parity inversion, mixed differentiation,
 and Mellin integration, its error at conductor $q$ is
 $O(q^{1-\omega+\epsilon})$ for some $\omega>2\eta$, provided
 $\eta$ is chosen sufficiently small relative to $\omega_D$.
@@ -322,7 +327,9 @@ parity-filtered Mellin error to be $o(N)$.
 
 \section*{7. What remains open}
 AGR is a reformulation of the missing analytic input, not a proof
-of it. The current dyadic calculations do not establish (4.1):
+of it. Since GRH is already established, the entire remaining
+burden here is the aggregate parity-correlated ratios error.
+The current dyadic calculations do not establish (4.1):
 they concern one special conductor tower and a scalar
 logarithmic-derivative moment, whereas (3.1) ranges over every
 divisor of every even $N$ and retains a two-height parity
