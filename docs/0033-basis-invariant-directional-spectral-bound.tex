@@ -11,8 +11,6 @@
 \newcommand{\cS}{\mathfrak S}
 \newcommand{\cG}{\mathcal G}
 \newcommand{\cH}{\mathcal H}
-\newcommand{\cE}{\mathcal E}
-\newcommand{\cP}{\mathcal P}
 \begin{document}
 
 \begin{center}
@@ -27,41 +25,46 @@ $\mathrm{GRH}(N)$. Let $T_N$ be the compact self-adjoint
 Hilbert--Schmidt operator on $\cH_N$, let $v_N\in\cH_N$ be its
 Goldbach Riesz vector, and write
 \[
-r(N)=\cS_\phi(N)-\cG(N)
+r(N)=c_\phi\cS(N)-\cG(N)
 =\langle T_Nv_N,v_N\rangle,
 \qquad Q_N=\|v_N\|^2.
 \tag{1}
 \]
-Here $\cS_\phi(N)=c_\phi\cS(N)$ in the notation of Li--Liu.
+Here $\cG(N)$ is the normalized weighted von-Mangoldt correlation
+and $c_\phi>0$ is fixed.
 
-The point of this note is a sufficient estimate for the single
-quadratic form in (1). It does not assert that the estimate's
-hypothesis is true.
+The goal is to bound this one quadratic form. A bound for the full
+operator norm is sufficient, but not necessary: the vector $v_N$
+may have little mass in eigenspaces carrying the largest eigenvalues.
+The next lemma makes this observation precise without choosing a
+basis inside a repeated eigenspace.
 
-\section*{2. The basis-invariant spectral concentration}
+\section*{2. A basis-invariant block concentration}
 
-For each eigenvalue $\lambda$ of $T_N$, including $\lambda=0$ when
-$\ker T_N\ne\{0\}$, let $P_\lambda$ be the orthogonal projection onto
-the full eigenspace
+For each nonzero eigenvalue $\lambda$ of $T_N$, let
 \[
-E_\lambda=\ker(T_N-\lambda I).
+E_\lambda=\ker(T_N-\lambda I),\qquad
+P_\lambda:\cH_N\to E_\lambda
 \]
-Set
+be the orthogonal spectral projection, and put
 \[
-W_\lambda=\|P_\lambda v_N\|^2,\qquad
-Q_N=\sum_{\lambda}W_\lambda.
+W_\lambda=\|P_\lambda v_N\|^2.
 \]
-The sum is over the mutually orthogonal eigenspaces and includes the
-kernel component. Define
+Let $P_0$ denote the projection onto $\ker T_N$. The spectral
+decomposition gives
+\[
+Q_N=\|P_0v_N\|^2+\sum_{\lambda\ne0}W_\lambda.
+\]
+For $Q_N>0$ and $T_N\ne0$, define
 \[
 \rho_N^{\mathrm{block}}
-=\frac{\sup_{\lambda}W_\lambda}{Q_N}
-\quad (Q_N>0).
+=\frac{\sup_{\lambda\ne0}W_\lambda}{Q_N}.
 \tag{2}
 \]
-This quantity is independent of every choice of orthonormal basis
-inside an eigenspace. If $Q_N=0$, then $r(N)=0$ and no concentration
-parameter is needed.
+Set $\rho_N^{\mathrm{block}}=0$ if $Q_N=0$ or $T_N=0$.
+This parameter is invariant under every orthonormal change of basis
+inside an eigenspace. The kernel is deliberately excluded: it
+contributes to $Q_N$ but not to the quadratic form.
 
 \textbf{Theorem 1 (basis-invariant directional bound).}
 For every compact self-adjoint Hilbert--Schmidt operator $T_N$,
@@ -79,74 +82,101 @@ The spectral theorem gives
 \[
 r(N)=\sum_{\lambda\ne0}\lambda W_\lambda.
 \]
-Cauchy--Schwarz yields
+By Cauchy--Schwarz,
 \[
-|r(N)|\leq
+|r(N)|
+\leq
 \left(\sum_{\lambda\ne0}W_\lambda\right)^{1/2}
 \left(\sum_{\lambda\ne0}\lambda^2W_\lambda\right)^{1/2}.
 \]
 The first factor is at most $\sqrt{Q_N}$. For the second,
 \[
+\begin{aligned}
 \sum_{\lambda\ne0}\lambda^2W_\lambda
-\leq
-\left(\sup_\lambda W_\lambda\right)
+&\leq
+\left(\sup_{\lambda\ne0}W_\lambda\right)
+\sum_{\lambda\ne0}\lambda^2\\
+&\leq
+\rho_N^{\mathrm{block}}Q_N
 \sum_{\lambda\ne0}m_\lambda\lambda^2
 =
 \rho_N^{\mathrm{block}}Q_N\|T_N\|_{\mathrm{HS}}^2,
+\end{aligned}
 \]
-where $m_\lambda=\dim E_\lambda$ is the multiplicity of the
-nonzero eigenvalue $\lambda$. Combining the inequalities proves
-(3). \hfill$\square$
+where $m_\lambda=\dim E_\lambda$ is the finite multiplicity of
+$\lambda$. Combining the two estimates proves (3). \hfill$\square$
 
-The kernel eigenspace is included in the supremum in (2), although
-it contributes zero to $r(N)$. This makes (3) valid whether or not
-$v_N$ is orthogonal to $\ker T_N$.
+The proof does not assume $v_N\perp\ker T_N$: the kernel mass is
+retained in the first Cauchy--Schwarz factor and is otherwise
+irrelevant.
 
-\section*{3. Relation to an eigenbasis formulation}
+\section*{3. Relation to an eigenbasis condition}
 
 If $(e_j)$ is any orthonormal eigenbasis and
-$w_j=|\langle v_N,e_j\rangle|^2$, then
+$w_j=|\langle v_N,e_j\rangle|^2$, then for each nonzero eigenvalue
+$\mu_j$,
 \[
-w_j\leq W_{\mu_j},
-\qquad
-\frac{\sup_jw_j}{Q_N}
-\leq\rho_N^{\mathrm{block}}.
+w_j\leq W_{\mu_j}
+\leq Q_N\rho_N^{\mathrm{block}}.
 \tag{4}
 \]
-Thus the block condition is a basis-invariant sufficient
-strengthening of the coordinate condition
-$\sup_jw_j/Q_N\leq\rho$ used in the preprint by Zeng.
+Thus (2) controls every coordinate in every nonzero eigenspace,
+uniformly over all choices of bases. It is a basis-invariant
+block-aggregated version of the coordinate non-concentration
+condition proposed by Zeng.
 
 The converse implication need not hold. If an eigenspace has
 multiplicity at least two, a unitary rotation inside that eigenspace
 changes the individual coordinates of $P_\lambda v_N$ while
 leaving $W_\lambda$ unchanged. One can distribute a fixed block
-mass over several basis vectors. In an infinite-dimensional kernel,
-the coordinate ambiguity is more pronounced. Therefore a condition
-on $\sup_j|\langle v_N,e_j\rangle|^2$ is not intrinsic unless the
+mass over several basis vectors. Therefore a condition on
+$\sup_j|\langle v_N,e_j\rangle|^2$ is not intrinsic unless the
 eigenbasis is specified or the relevant eigenvalues are known to be
-simple. The block quantity (2) avoids this ambiguity.
+simple. The block quantity (2) avoids this ambiguity. Coordinates
+in the kernel are irrelevant to the quadratic form and are not
+constrained by (2).
 
-There is a related rank caveat. A lower bound on
-$\operatorname{rank}(T_N)$ from a coordinate maximum requires that
-the weights being summed exhaust $Q_N$ over the nonzero spectral
-subspace, equivalently $v_N\perp\ker T_N$. Without this, the kernel
-component must be tracked separately. Formula (3) does not require
-that additional assumption.
+\section*{4. Prime-power subtraction and a conditional criterion}
 
-\section*{4. A sufficient conditional Goldbach criterion}
-
-Suppose an independently verified arithmetic subtraction gives a
-positive margin $\theta_N$ such that
+For the fixed Li--Liu weight $0\leq\phi\leq1$, let
+$C_{\mathrm{pp}}(N)$ be the unnormalized weighted contribution to
+$N\cG(N)$ from ordered pairs for which at least one summand is a
+proper prime power (a prime power with exponent at least two).
+The exact arithmetic decomposition is
 \[
-|r(N)|<\theta_N
-\quad\Longrightarrow\quad
-\text{the weighted contribution from genuine prime pairs is positive}.
+N\cG(N)=R_{\mathrm{prime}}^{(w)}(N)+C_{\mathrm{pp}}(N),
+\]
+where $R_{\mathrm{prime}}^{(w)}(N)$ is the weighted contribution
+from genuine prime pairs. Hence define the prime-pair margin
+\[
+\theta_N=c_\phi\cS(N)-\frac{C_{\mathrm{pp}}(N)}{N}.
 \tag{5}
 \]
-The precise $\theta_N$ must include the contribution of proper prime
-powers; positivity of a von Mangoldt-weighted count alone is not
-enough.
+Since $r(N)=c_\phi\cS(N)-\cG(N)$, the inequality
+$r(N)<\theta_N$ implies
+$\cG(N)>C_{\mathrm{pp}}(N)/N$ and therefore
+$R_{\mathrm{prime}}^{(w)}(N)>0$. In particular,
+$|r(N)|<\theta_N$ is sufficient.
+
+The margin is eventually bounded away from zero. The number of
+proper prime powers not exceeding $N$ is
+\[
+\ll \sum_{2\leq k\leq\log_2N}N^{1/k}
+\ll\sqrt N.
+\]
+For each such summand the other summand is fixed, and each
+von-Mangoldt weight is at most $\log N$. Since $0\leq\phi\leq1$,
+\[
+C_{\mathrm{pp}}(N)\ll\sqrt N(\log N)^2,
+\qquad
+\frac{C_{\mathrm{pp}}(N)}N=o(1).
+\]
+Also $\cS(N)\geq2C_2$. It follows that, for example,
+\[
+\theta_N\geq c_\phi C_2>0
+\tag{6}
+\]
+for all sufficiently large even $N$.
 
 Combining (3) and (5), the following basis-invariant condition is
 sufficient:
@@ -159,7 +189,7 @@ sufficient:
 {Q_N\|T_N\|_{\mathrm{HS}}}
 \right)^2.
 }
-\tag{6}
+\tag{7}
 \]
 If, in addition, one has the Li--Liu-type bounds
 \[
@@ -168,59 +198,60 @@ Q_N\leq Q_\infty,\qquad
 \qquad
 \theta_N\geq\theta_\infty>0,
 \]
-then the stronger decay
+then for any fixed $K>0$ and $\varepsilon>0$, the decay
 \[
 \rho_N^{\mathrm{block}}
-\leq K(\log N)^{-4-\varepsilon},
-\qquad
-K<\left(\frac{\theta_\infty}
-{Q_\infty C_{\mathrm{HS}}}\right)^2,
-\tag{7}
+\leq K(\log N)^{-4-\varepsilon}
+\tag{8}
 \]
-implies $r(N)=o(1)$ and hence (5) for sufficiently large eligible
-$N$. These are conditional implications only. No estimate proving
-(6) or (7) is known here.
+implies
+\[
+|r(N)|\leq
+Q_\infty C_{\mathrm{HS}}\sqrt K\,
+(\log N)^{-\varepsilon/2}=o(1).
+\]
+Thus (8) yields a positive genuine prime-pair contribution for
+every sufficiently large even $N$ satisfying the imported GRH
+hypothesis. This is a conditional implication only; no estimate
+proving (7) or (8) is known here.
 
-\section*{5. What this route would still require}
+\section*{5. What the directional route still requires}
 
-The directional route can be weaker than a small operator-norm
-hypothesis: it permits large eigenvalues if the Goldbach vector has
-little mass in the corresponding eigenspaces. But it transfers the
-unresolved problem to an eigenfunction non-concentration estimate
-for the specific arithmetic vector $v_N$.
+This route can be weaker than a small operator-norm hypothesis:
+it permits large eigenvalues if the Goldbach vector has little
+mass in the corresponding eigenspaces. It transfers the unresolved
+problem to a uniform non-concentration estimate for the spectral
+projections of the specific arithmetic vector $v_N$.
 
 The usual participation ratio
 \[
 d_{\mathrm{eff}}=
-\frac{Q_N^2}{\sum_\lambda W_\lambda^2}
+\frac{Q_N^2}{\sum_{\lambda\ne0}W_\lambda^2}
 \]
-does not by itself prove (7). It only gives
-\[
-\rho_N^{\mathrm{block}}\geq d_{\mathrm{eff}}^{-1}.
-\]
-A lower bound on $d_{\mathrm{eff}}$ is therefore not enough unless it
-is accompanied by an upper bound on the largest block mass. Such an
-upper bound is a genuinely new arithmetic input; it is not supplied
-by the Hilbert--Schmidt estimate alone.
+does not by itself prove (8). It controls an average of block
+masses, not their maximum. A lower bound on $d_{\mathrm{eff}}$
+therefore needs an accompanying upper bound on the largest block
+mass. Such an upper bound is a genuinely new arithmetic input; it
+is not supplied by the Hilbert--Schmidt estimate alone.
 
-This approach must also pass two independent audits before it can
-be used in a proof: (i) the exact prime-power subtraction and the
-positive margin $\theta_N$ in (5), and (ii) a uniform proof of the
-block non-concentration bound. The numerical examples in the
-preprint are diagnostics, not substitutes for either theorem.
+A complete proof along this route must establish two independent
+facts: the uniform block non-concentration estimate (7), and the
+prime-power subtraction with a positive margin. The displayed
+inequalities only show that these two inputs would suffice.
 
 \section*{6. Provenance and status}
 
-The coordinate-weight idea and the displayed Cauchy--Schwarz estimate
-are developed in C. Zeng, \emph{Conditional Approaches to the Binary
+The coordinate-weight idea and its Cauchy--Schwarz estimate are
+developed in C. Zeng, \emph{Conditional Approaches to the Binary
 Goldbach Conjecture: Spectral Hypotheses and a Directional Spectral
-Non-Concentration Assumption}, version 1 (29 November 2026),
+Non-Concentration Assumption}, version 1 (November 2026),
 \href{https://hexagonmath.org/2611.00803v1}{preprint page}.
-That work is not peer-reviewed. The block formulation (2)--(4) is
-recorded here to remove dependence on an arbitrary basis inside
-eigenspaces. The arithmetic threshold in (5) is deliberately kept as
-an explicit input pending independent verification of the source's
-prime-power bookkeeping.
+That work is not peer-reviewed. The block formulation (2)--(4)
+is recorded here to remove dependence on an arbitrary basis inside
+eigenspaces and to leave the kernel unconstrained. The prime-power
+bound in Section 4 is an elementary estimate for the fixed
+nonnegative weight; it does not supply the missing spectral
+non-concentration estimate.
 
 This note is a conditional sufficient criterion, not a proof of
 strong Goldbach.
