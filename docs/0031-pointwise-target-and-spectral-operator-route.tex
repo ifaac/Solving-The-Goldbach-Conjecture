@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathfrak X}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The pointwise Goldbach target and a spectral-operator alternative}\\[4pt]
+Research note 0031 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The pointwise target in the circle-method route}
+
+Retain the notation and hypotheses of Note 0029. For a fixed smooth
+nonnegative weight $w$ supported in $(0,1)$, write
+\[
+S_w(\alpha)=\sum_p(\log p)w(p/X)e(\alpha p)
+\]
+and decompose
+\[
+R_+(n;X)=R_{+,\M}(n;X)+R_{+,\m}(n;X).
+\]
+The major-arc task is a uniform lower bound
+\[
+\inf_{\substack{X/2<n\leq X\\2\mid n}}
+\Re R_{+,\M}(n;X)\geq c_wX
+\]
+for some $c_w>0$. A sufficient minor-arc task is
+\[
+\sup_{\substack{X/2<n\leq X\\2\mid n}}
+|R_{+,\m}(n;X)|<\frac{c_w}{2}X.
+\tag{1}
+\]
+Together these imply $R_+(n;X)>0$ for every even $n$ in the dyadic
+interval. The unresolved point is the supremum in (1), not the
+exceptional-set cardinality.
+
+Parseval gives
+\[
+\sum_{n\in\mathbb Z}|R_{+,\m}(n;X)|^2
+=\int_{\m(P)}|S_w(\alpha)|^4\,d\alpha.
+\tag{2}
+\]
+An upper bound of order $X^{5/2}$ (up to logarithms) permits a single
+coefficient of order $X$. Thus the fourth-moment estimate in Li--Liu
+does not by itself establish (1). Under its stated quasi-Riemann
+hypothesis, that estimate gives an exceptional-set bound of square-root
+power; it does not show that the exceptional set is empty.
+
+\section*{2. A different conditional pointwise route}
+
+Li and Liu, \emph{A Conditional Proof of the Goldbach Conjecture}
+(Shandong University Mathematical Research Center manuscript, posted
+13 November 2026), propose a route that treats each even target $N$
+separately rather than estimating a global minor-arc norm. The manuscript
+is available at
+\href{https://mrc.edu.cn/}{}
+\href{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}
+and its linked 63-page PDF.
+
+Fix a nonzero, nonnegative, symmetric smooth weight $\phi$ supported in
+$[1/3,2/3]$, and put
+\[
+\cG(N)=\frac1N
+\sum_{\substack{n+m=N\\(nm,N)=1}}
+\Lambda(n)\Lambda(m)\phi(n/N)\phi(m/N),
+\qquad
+c_\phi=\int_0^1\phi(u)^2\,du.
+\]
+Their exact odd-character projection, followed by subtraction of a
+diagonal term and a beta-function model, yields under $\mathrm{GRH}(N)$
+a compact self-adjoint Hilbert--Schmidt operator $T_N$ on a Hardy
+space and an exact quadratic-form identity
+\[
+c_\phi\cS(N)-\cG(N)
+=\langle T_Nv_N,v_N\rangle,
+\qquad
+\|v_N\|_\phi^2\ll_\phi1.
+\tag{3}
+\]
+Here $\mathrm{GRH}(N)$ is the Riemann hypothesis for the primitive
+Dirichlet $L$-functions whose conductors divide $N$.
+
+The operator's nonzero real eigenvalues $\mu_j(N)$ define the symmetric
+spectral product
+\[
+\cX_N(q)=
+\prod_j\left(
+1-\frac{4\mu_j(N)^2}{\delta_N^2}q(1-q)
+\right),
+\qquad
+\delta_N=\frac{\sqrt{\cS(N)/N}}{(\log N)^{3/2}}.
+\tag{4}
+\]
+The paper gives an exact zero--norm dictionary: for $0<\eta<1/2$,
+\[
+\cX_N(q)\ne0\quad(\Re q>1-\eta)
+\quad\Longleftrightarrow\quad
+\|T_N\|\leq
+\frac{\delta_N}{2\sqrt{\eta(1-\eta)}}.
+\tag{5}
+\]
+This follows by solving each factor equation in (4); nonreal zeros lie
+on $\Re q=1/2$, while zeros off that line are real and encode
+eigenvalues larger than $\delta_N$.
+
+Their Hypothesis S prescribes a function $h(N)\to\infty$ and sets
+\[
+\eta_N=\frac{h(N)^2(\log N)^3}{N\cS(N)}\leq\frac14
+\]
+for all sufficiently large even $N$. It then assumes that $\cX_N$ has
+no zeros in $\Re q>1-\eta_N$. By (5), this is precisely a uniform
+operator-norm bound at a scale which makes the error in (3) $o(\cS(N))$.
+Their Theorem 1.1 consequently gives
+\[
+\cG(N)=c_\phi\cS(N)+O_\phi\!\left(\frac{\cS(N)}{h(N)}\right),
+\qquad
+\cG(N)\sim c_\phi\cS(N)>0.
+\tag{6}
+\]
+After removing the contribution of proper prime powers, the manuscript
+claims a positive number of prime-pair representations for every
+sufficiently large even $N$, with both primes in $[N/3,2N/3]$.
+
+The stronger Hypothesis R places every zero of $\cX_N$ on
+$\Re q=1/2$. The authors state that GRH alone gives a zero-free region
+of the form in Hypothesis S, but one too narrow to force the required
+$o(\cS(N))$ error. Thus the additional spectral hypothesis, not GRH
+alone, supplies the pointwise strength.
+
+\section*{3. What this does and does not resolve}
+
+This is an important alternative architecture: it converts the
+individual Goldbach error into an operator norm for an operator built
+from arithmetic data at the modulus $N$. It demonstrates a conditional
+pointwise path, but it does not close the unconditional problem.
+
+In particular, Hypothesis S is an additional assertion about the
+spectrum of $T_N$ (equivalently, by (5), a uniform smallness assertion
+for $\|T_N\|$). The manuscript does not derive this assertion from GRH.
+Proving it, or finding a different sufficient arithmetic estimate for
+the quadratic form in (3), remains a separate problem. The existence of
+the operator and the exact identity do not themselves bound its norm.
+
+This route is not presently a consequence of the Zhao zero-packet
+certificates in Notes 0022--0030. Those certificates concern zero
+locations and packet energies in an exceptional-set argument; no
+proved implication from them to (5) has been established. The two
+programs must therefore remain logically separate until such a bridge
+is proved.
+
+\section*{4. Concrete research targets}
+
+There are two legitimate next targets.
+
+\begin{enumerate}
+\item \textbf{Circle-method target.} Prove (1) by an arithmetic estimate
+      that retains cancellation in the individual Fourier coefficient.
+      A global $L^4$ bound or a smaller exceptional-set estimate is not
+      enough.
+
+\item \textbf{Spectral target.} Starting from the exact construction of
+      $T_N$, seek an arithmetic bound for $\|T_N\|$ strong enough to
+      imply Hypothesis S, or identify an obstruction to such a bound.
+      This must be proved uniformly over all sufficiently large even
+      $N$, not inferred from finitely many numerical tests.
+\end{enumerate}
+
+Any future argument must make its dependence on GRH, Hypothesis S, and
+the analytic inputs explicit. A conditional implication is useful
+progress, but it is not an unconditional proof of strong Goldbach.
+
+\end{document}
