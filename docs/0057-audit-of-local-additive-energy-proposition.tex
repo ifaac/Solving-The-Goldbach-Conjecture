@@ -36,8 +36,53 @@ Define $G_x(\alpha)=T^{-1}\sum_{j=1}^Tg(a-x-qj)e(j\alpha)$ and $V(\alpha)=(T/X)\
 \[\widehat V(k)=\left(1-\frac{|k|}{T}\right)_+\frac{(f*g)(a+qk)}X.\]
 For $k\in D$, $|k|\le H=T/4$, so the taper is at least $3/4$ and the coefficients are real and bounded above by a negative absolute constant. Orthogonality gives $\|V\|_1\ll\log X$ and $\|V\|_2^2\ll T\log X\sup_\alpha K_f(\alpha)$; interpolation gives $\|V\|_{4/3}^4\ll T(\log X)^3\sup_\alpha K_f(\alpha)$.
 For $S_D(\alpha)=\sum_{k\in D}e(k\alpha)$, Holder and orthogonality give $c|D|\le\|V\|_{4/3}\|S_D\|_4$ and $\|S_D\|_4^4=E(D)$. Combining the estimates yields the claimed $(\log X)^{12}\sqrt H$ energy inequality and the $(\log X)^5$ improvement in the shorter-stride range.
-\section*{5. Audit boundary}
-The printed divisor-tail bound in Section 3 is an error, corrected above by restoring the factor $m$. The later use of $\Delta_m$ and the scale calculation in Section 4 already use the correct $m\log X/R^2$ size. This note audits the local Proposition 3 argument, not every line of the global additive-combinatorial argument. The GRH prime-number estimate and Goldston--Yildirim/Prachar mean-square input remain external theorems whose precise hypotheses must be checked against their original sources. The Balog--Szemeredi--Gowers, Konyagin containment, Freiman modelling, and Chang-lemma steps in the global Theorem 1 require a separate audit.
+\section*{5. Global progression extraction: structural audit}
+This section checks the quantitative chain in the proof of Theorem 1 after Proposition 3. It is an audit of the reductions and parameter arithmetic, not a new proof of the cited additive-combinatorial theorems.
+
+Let $z$ be the number of exceptions in $[X/2,X]$, and suppose $z\ge\sqrt X e^{-u}$ with $u=o(L)$ and $L=\log X$. Partitioning into a bounded number of blocks of length at most $H_0=\lfloor X/2000\rfloor$ gives a block subset $A_0$ of size $z_0\gg z$. Proposition 3 at stride one gives
+\[
+E(A_0)\ge z_0^3/K,\qquad K=\max\{2,C L^{12}\sqrt X/z_0\}.
+\]
+Thus $\log K\ll u+\log(2L)$. The quoted quantitative Balog--Szemeredi--Gowers theorem supplies $B\subset A_0$, $b=|B|\gg z_0K^{-1/2}$ and $|B-B|\le K'b$, with $K'=C_1K^4$. Consequently, for $k=\log(2K')+\log(2L)$,
+\[
+k\ll u+\log(2L),\qquad \log b\ge L/2-O(u+\log(2L)).
+\]
+The Plunnecke--Ruzsa estimate $|jB-\ell B|\le(K')^{j+\ell}b$ is applied with the stated difference-set doubling parameter.
+
+The translate-counting step is valid with the local proposition's hypotheses. For any nonempty $V\subset B$ and an integer progression $P$ of $T_0$ terms, each translate $t+P$ meets the block containing $B$ in either at most one point (if its stride exceeds $H_0$), or in a segment of at most $T_0$ consecutive progression terms with $qH\le H_0+q\le X/1000$. Taking the first term as origin, the indices occupied by $V$ are a set $D$ of even Goldbach exceptions. Since $E(D)\le |D|^3$, Proposition 3 gives $|D|\ll L^{12}\sqrt{T_0}$. Counting pairs $(v,p)\in V\times P$ by their difference therefore yields
+\[
+\sqrt{T_0}\ll L^{12}\frac{|V-P|}{|V|}.
+\]
+The stride-one case $T_0=1$ is immediate.
+
+For the modelling step, set $s=\lceil k\rceil$. The cited Ruzsa modelling lemma gives $B_0\subset B$, $|B_0|\ge b/(2s)$, and a Freiman $s$-isomorphism from $B_0$ to $A\subset\mathbb Z/p\mathbb Z$, with $p$ prime between $2|sB-sB|$ and $4|sB-sB|$. The displayed Plunnecke bounds imply $\log p\gg L$, $\log(p/|A|)\ll sk$, and $|A+A|/|A|\le 2s(K')^2$. The quoted Konyagin--Sanders containment then gives symmetric $S,T$ and an integer $r$ with
+\[
+A-A\subset S\subset r(A-A),\quad |S+T|\le C|S|,\quad
+r\ll(\log(2k))^a,\quad
+\log(|S|/|T|)\ll k^3(\log(2k))^a.
+\]
+The popular-sum fibre construction of $U\subset S$ has $|U|\gg|T|$ and $|S+U|\ll|S|$. For $g=1_{S+U}*\mu_{-S}$, Cauchy--Schwarz and Parseval give
+\[
+\sum_\xi|\widehat g(\xi)|
+\le \left(\frac{|S+U|}{|S|}\right)^{1/2}\ll1.
+\]
+Chang's lemma bounds the dimension of the large spectrum of $\mu_U$ by
+$d\ll\log(2p/|U|)\ll k^3(\log(2k))^a$. Simultaneous approximation in $\mathbb Z/p\mathbb Z$ then produces an ordinary progression of length $T_0$ inside $4S$, with
+\[
+\log T_0\ge \frac{\log p}{d}-O(\log(2d)).
+\]
+The lift through the Freiman isomorphism has the required order: writing $h=4r$, membership $4S\subset hA-hA$ uses differences of $h$-term sums; equality of two such differences is an equality of $2h$-term sums, and a three-term progression relation among points of $4S$ is an equality of $4h$-term sums. Since $4h=16r\le s$ for sufficiently large $X$, both the well-defined lift and the progression relation are preserved. Thus an ordinary progression $P\subset hB_0-hB_0$ of length $T_0$ is obtained. Moreover
+\[
+|B-P|\le |(h+1)B-hB|\le (K')^{8r+1}b.
+\]
+Using the translate estimate with $V=B$ gives $\log T_0\ll rk+\log L$. Combining this with the lower bound and the estimates for $d,r$ yields
+\[
+L\ll k^4(\log(2k))^{a_1}.
+\]
+Taking $u=L^\gamma$ with any fixed $0<\gamma<1/4$ gives $k\ll L^\gamma$ and hence a contradiction. The parameter comparisons are internally consistent; no fatal defect in this progression-lift chain was found in this pass. The BSG, Konyagin--Sanders, Freiman modelling, and Chang inputs remain imported results, not independently reproved here.
+
+\section*{6. Audit boundary and consequence}
+The printed divisor-tail bound in Section 3 is an error, corrected above by restoring the factor $m$. The later use of $\Delta_m$ and the scale calculation in Section 4 already use the correct $m\log X/R^2$ size. In Section 2 the direct triangle-inequality error is larger than the manuscript's printed saving, but remains $O(X/\log X)$ and suffices for the sign conclusion. The local proposition still depends on the cited GRH prime-number estimate and Goldston--Yildirim/Prachar mean-square input; their exact original hypotheses and uniformity are not independently reproved here. Likewise, the structural theorems in Section 5 are checked for parameter compatibility, not reproved.
 Even if the advertised bound $E(X)\ll_\beta\sqrt X\exp\{-(\log X)^\beta\}$ for fixed $\beta<1/4$ is correct, its right-hand side tends to infinity. It does not force the exceptional set to be empty and does not prove binary Goldbach.
 \section*{References}
 \begin{enumerate}
