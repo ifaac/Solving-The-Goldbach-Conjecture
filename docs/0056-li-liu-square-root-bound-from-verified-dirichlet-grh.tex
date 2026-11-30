@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cE}{\mathcal E}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The Li--Liu square-root exceptional-set bound after Dirichlet GRH verification}\\[4pt]
+Research note 0056 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The conditional theorem}
+
+Li and Liu define $(Q_\Theta)$, for $1/2\leq\Theta<11/12$, to mean
+\[
+\operatorname{Re}\rho\leq\Theta
+\quad\text{for every nontrivial zero $\rho$ of every
+primitive Dirichlet $L$-function.}
+\tag{1}
+\]
+Their Theorem 2 states that, assuming $(Q_\Theta)$ for a fixed
+$1/2\leq\Theta<11/12$,
+\[
+\boxed{
+E_+(X)\ll_\Theta X^{1/2}(\log X)^{100},
+\qquad
+E_-(X)\ll_\Theta X^{1/2}(\log X)^{100}.
+}
+\tag{2}
+\]
+Here $E_+(X)$ counts even integers $n$ with $2<n\leq X$ which
+are not sums of two primes. This is a theorem about the number
+of exceptions up to $X$, not a pointwise representation theorem.
+
+\section*{2. The premise at the endpoint}
+
+At $\Theta=1/2$, condition (1) is the upper-half of the
+Generalized Riemann Hypothesis for primitive Dirichlet
+$L$-functions. The formally verified Dirichlet theorem recorded
+in Note 0045 states, for every Dirichlet character $\chi$,
+\[
+0<\operatorname{Re}(s)<1,\quad L(\chi,s)=0
+\quad\Longrightarrow\quad
+\operatorname{Re}(s)=\frac12.
+\tag{3}
+\]
+In particular, it applies to every primitive character and
+implies (1) with $\Theta=1/2$.
+
+The Lean community's joint statement certifies the RH
+formalization, and the independent verification record reports
+that the Dirichlet theorem statements were checked against the
+intended statements and that the proof passed kernel and
+independent-checker verification. Note 0045 records the
+application-specific implication from that theorem to the
+finite-conductor condition used by Li and Liu.
+
+\section*{3. Corollary: the square-root exceptional-set bound}
+
+Combining (2) at $\Theta=1/2$ with (3) gives
+\[
+\boxed{
+E_+(X)\ll X^{1/2}(\log X)^{100}.
+}
+\tag{4}
+\]
+The implied constant is the one supplied by Li and Liu's
+Theorem 2 at the fixed endpoint $\Theta=1/2$. Thus the
+zero-location premise in their theorem is discharged by the
+formally verified Dirichlet GRH statement cited in Note 0045.
+
+This is a deduction from two external inputs: the Li--Liu
+analytic theorem and the formally verified Dirichlet theorem.
+It is not a new proof of either input, and it is not an
+independent verification of every analytic estimate in
+Li--Liu's paper. The formal proof-checking status and the
+human mathematical exposition/refereeing status are distinct.
+
+\section*{4. What this does and does not settle}
+
+The estimate (4) is a square-root exceptional-set bound.
+It does not imply $E_+(X)=0$. In particular, it is compatible
+with infinitely many exceptional even integers, provided
+their counting function obeys (4).
+
+The Parseval calculation in Note 0055 explains the same
+exponent through the minor-arc fourth moment:
+\[
+\sum_{n\in\mathbb Z}|R_{+,\mathfrak m}(n;X)|^2
+=\int_{\mathfrak m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha.
+\]
+A missing representation forces a minor-arc coefficient of
+size $\gg X$, so the fourth-moment estimate of size
+$X^{5/2}(\log X)^{100}$ yields $O(X^{1/2}(\log X)^{100})$
+exceptions on a dyadic block. Neither this transfer nor
+Li--Liu's theorem removes all exceptions.
+
+The remaining binary Goldbach task is pointwise: prove that
+every sufficiently large even target has a prime-pair
+representation, or obtain a stronger estimate that forces
+the exceptional set to be empty. In the spectral program,
+the unresolved Goldbach-directional estimate in Notes
+0042--0044 remains open. The scalar dyadic moment calculations
+in Notes 0048--0054 do not supply that directional estimate.
+
+\section*{References}
+
+\begin{enumerate}
+\item H. Li and Z. Liu, \emph{Fourth moments of prime
+      exponential sums and exceptional sets for sums and
+      differences of primes}, arXiv:2610.26756v1 (19 October
+      2026), Theorems 1--2 and the definition of $(Q_\Theta)$:
+      \url{https://arxiv.org/abs/2610.26756}.
+\item Lean FRO and Mathlib Initiative, \emph{Lean verification
+      of the Riemann Hypothesis}, joint statement (21 November
+      2026):
+      \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\item M. Rubinstein, \emph{Alpöge/Claude proof of the Generalized
+      Riemann Hypothesis}, independent verification record:
+      \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+\item Research Note 0045, \emph{Discharging the Dirichlet-GRH
+      premise in the Li--Liu route}.
+\item Research Note 0055, \emph{The square-root exceptional-set
+      exponent and its moment threshold}.
+\end{enumerate}
+
+\end{document}
