@@ -154,30 +154,14 @@ $$
   \qquad \vartheta=-n(k-h).
   \]
   Pascadi's external fixed-numerator estimate:
-  $$
-  \left|
-  \sum_{\substack{1\le m,r\le R\\(m,r)=1}}
-  \alpha_m\beta_r
-  \exp\!\left(2\pi i\vartheta\frac{\overline m}{r}\right)
-  \right|
-  \ll
-  \lVert\alpha\rVert_2\lVert\beta\rVert_2
-  R^{1+o(1)}
-  \left(
-  R^{-1/12}
-  +\frac{|\vartheta|^{1/32}}{R^{1/8}}
-  +\frac{\sqrt{|\vartheta|}}{R}
-  \right),
-  $$
+  | ∑ (1 ≤ m,r ≤ R; (m,r)=1) αₘ βᵣ exp(2πiϑ m̄/r) |
+  ≪ ‖α‖₂ ‖β‖₂ R¹⁺ᵒ⁽¹⁾ (R⁻¹⁄¹² + |ϑ|¹⁄³²/R¹⁄⁸ + √|ϑ|/R)
   yielding an \(R^{-1/12+o(1)}\) saving for \(|\vartheta|\ll R^{4/3}\). In the actual Type-II sum, the factor
   \[
   \exp\!\left(2\pi i\,\frac{nk}{pq}\right)
   \]
   couples \(p\) and \(q\), and \(\widehat f_{n,p}(k)\) and \(\widehat f_{n,q}(h)\) remain frequency-dependent. The required estimate
-  $$
-  \sum_{\substack{P,Q\ \mathrm{dyadic}\\P,Q>\sqrt n}}
-  |\mathfrak K_n(P,Q)|=o(n)
-  $$
+  ∑ (P,Q dyadic; P,Q > √n) |𝔎ₙ(P,Q)| = o(n).
   remains open.
 - [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf) —     $X=n^{2/3}(\log n)^{-1-\eta}$; $Y=\sqrt n\log n$; $F_{p,q}=0\ (p<q\le X)$; $|D_{p,q}|\ll B_2^2(\log n)^2/(B_1q)\ (q\le Y)$; $|D_{p,q}|\ll B_2^2(\log n)^2/n\ (q\ge Y)$; $F_{p,q}\ne0\Rightarrow n/(2B_2)<q<n/(B_1+1)$; $\sum_{p<q\le X}(\log p)(\log q)O_{p,q}=o(n)$.
 
