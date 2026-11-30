@@ -149,29 +149,25 @@ $$
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf) — $\mathcal V(q;A)=\sum_{p_1\equiv p_2\;(\bmod q)}w_{p_1}\overline{w_{p_2}}-\frac{|M|^2}{q-1}=\sum_p|w_p|^2-\frac{|M|^2}{q-1}\ (p<q)$; $\sum_{B\bmod q}|\mathcal E_q(B;A)|^2=q\mathcal V(q;A)$; $\mathcal R_{\rm centered}\ll_\varepsilon B_2^{1+2\varepsilon}n^{3/2}(\log n)^{O(1)}=n^{11/6+2\varepsilon}(\log n)^{O(1)}\not=o(n)$; $\mathcal R_{\rm mean}+\mathcal R_{q\mid n}\ll_\varepsilon B_2^{1+2\varepsilon}(\log n)^{O(1)}=o(n)$.
 - [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf) — Reciprocal phase:
   ```math
-
-\exp\!\left(-2\pi i\,\frac{n(k-h)\overline{p}_q}{q}\right),
-\qquad \overline{p}_q\equiv p^{-1}\pmod q,
-\qquad \vartheta=-n(k-h).
-
+  \exp\!\left(-2\pi i\,\frac{n(k-h)\overline{p}_q}{q}\right),
+  \qquad \overline{p}_q\equiv p^{-1}\pmod q,
+  \qquad \vartheta=-n(k-h).
   ```
   Pascadi's external fixed-numerator estimate:
   ```math
-
-\left|
-\sum_{\substack{1\le m,r\le R\\(m,r)=1}}
-\alpha_m\beta_r
-\exp\!\left(2\pi i\vartheta\frac{\overline m}{r}\right)
-\right|
-\ll
-\lVert\alpha\rVert_2\lVert\beta\rVert_2
-R^{1+o(1)}
-\left(
-R^{-1/12}
-+\frac{|\vartheta|^{1/32}}{R^{1/8}}
-+\frac{\sqrt{|\vartheta|}}{R}
-\right).
-
+  \left|
+  \sum_{\substack{1\le m,r\le R\\(m,r)=1}}
+  \alpha_m\beta_r
+  \exp\!\left(2\pi i\vartheta\frac{\overline m}{r}\right)
+  \right|
+  \ll
+  \lVert\alpha\rVert_2\lVert\beta\rVert_2
+  R^{1+o(1)}
+  \left(
+  R^{-1/12}
+  +\frac{|\vartheta|^{1/32}}{R^{1/8}}
+  +\frac{\sqrt{|\vartheta|}}{R}
+  \right).
   ```
   yielding a saving of
   ```math
@@ -183,9 +179,7 @@ R^{-1/12}
   ```
   In the actual Type-II sum, the factor
   ```math
-
-\exp\!\left(2\pi i\,\frac{nk}{pq}\right)
-
+  \exp\!\left(2\pi i\,\frac{nk}{pq}\right)
   ```
   couples
   ```math
@@ -199,11 +193,9 @@ R^{-1/12}
   ```
   They remain frequency-dependent. The required estimate
   ```math
-
-\sum_{\substack{P,Q\ \mathrm{dyadic}\\P,Q>\sqrt n}}
-\left|\mathfrak K_n(P,Q)\right|
-=o(n).
-
+  \sum_{\substack{P,Q\ \mathrm{dyadic}\\P,Q>\sqrt n}}
+  \left|\mathfrak K_n(P,Q)\right|
+  =o(n).
   ```
   remains open.
 - [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf) —     $X=n^{2/3}(\log n)^{-1-\eta}$; $Y=\sqrt n\log n$; $F_{p,q}=0\ (p<q\le X)$; $|D_{p,q}|\ll B_2^2(\log n)^2/(B_1q)\ (q\le Y)$; $|D_{p,q}|\ll B_2^2(\log n)^2/n\ (q\ge Y)$; $F_{p,q}\ne0\Rightarrow n/(2B_2)<q<n/(B_1+1)$; $\sum_{p<q\le X}(\log p)(\log q)O_{p,q}=o(n)$.
