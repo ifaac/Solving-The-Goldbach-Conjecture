@@ -205,22 +205,29 @@ N\sum_{k\geq1}\mathfrak S(kN)(f*f)(k)
 \]
 The non-ratio terms are independent of the ratios
 remainder. Every use of Dirichlet GRH in these estimates is
-unconditional by Note 0045. Every use of Dirichlet GRH in these estimates is
-unconditional by Note 0045. The omitted-Euler-factor terms and the principal
-character integrals with at most one residue are
-$O_\varepsilon(N^{1/2+\eta+\varepsilon})$ by shifting the
+unconditional by Note 0045. First, the pairs with $(mn,N)>1$
+contribute only when $m,n$ are powers of the same prime dividing
+$N$; their total is $O_f(\log^3(2N))$, as in the proof of
+Gou--Wang--Xu equation (3.12). The omitted-Euler-factor terms
+and the principal-character integrals with at most one residue
+are $O_\varepsilon(N^{1/2+\eta+\varepsilon})$ by shifting the
 Euler-factor line to a fixed positive real part and using the
 GRH logarithmic-derivative bound on the other line. The
 $\Delta(q)$ terms are $O_\varepsilon(N^{2\eta+\varepsilon})$.
 The double principal residue cancels the pole of the $q=1$
 Mellin term; the remaining contour integral is
 $O_\varepsilon(N^{1/4+\varepsilon})$. The tails outside the
-logarithmic height window are negligible by the rational
-Mellin decay and the GRH polynomial bounds. Thus, for fixed
-$\eta<1/4$ and sufficiently small $\varepsilon$, all these
-terms are $o(N)$. The positive power saving in the paper is
-used to bound the sum of the integrated ratio remainders;
-Hypothesis (4.1) replaces only that part.
+logarithmic height window are
+$O_{f,\varepsilon}(N^{2\eta+\varepsilon})$ by the GRH polynomial
+bounds and the exponential Mellin decay. All these terms are
+$o(N)$ for fixed $\eta<1/4$ and sufficiently small
+$\varepsilon$. The full-line definition (3.1) retains the
+parity-filtered ratios remainder on both the logarithmic box
+and its tail; that tail itself has the displayed $o(N)$ bound,
+so one may equivalently use the truncated integral without
+changing the target (4.1). The positive power saving in the
+paper is used to bound the local sum of integrated ratios
+remainders; Hypothesis (4.1) replaces only that part.
 Thus
 \[
 \mathcal B_N(f)
