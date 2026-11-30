@@ -63,11 +63,27 @@ Thus the following is an exact finite identity:
 This rewrites the imprimitive-character mean at modulus $2^k$
 as a weighted sum over primitive dyadic conductors.
 
-For $j\geq3$, there are $2^{j-2}$ primitive characters modulo
-$2^j$, exactly half odd: multiplication by the odd character
-induced from modulus $4$ switches parity and preserves primitivity.
-Thus there are $2^{j-3}$ primitive odd characters for $j\geq3$;
-modulo $4$ there is exactly one primitive odd character. If
+For $j\geq3$, use the standard decomposition
+\[
+(\mathbb Z/2^j\mathbb Z)^\times
+=\langle-1\rangle\times\langle5\rangle
+\cong C_2\times C_{2^{j-2}}.
+\]
+A character is determined by $a\in\{0,1\}$ and
+$b\in\mathbb Z/2^{j-2}\mathbb Z$ through
+\[
+\chi_{a,b}(-1)=(-1)^a,\qquad
+\chi_{a,b}(5)=e^{2\pi i b/2^{j-2}}.
+\]
+It is primitive modulo $2^j$ exactly when $b$ is odd: if $b$
+is even, its value on the cyclic factor factors through the
+reduction modulo $2^{j-1}$, whereas odd $b$ has full conductor
+$2^j$. Parity is determined independently by $a$. Hence there
+are $2^{j-3}$ primitive odd characters, namely the choices
+$a=1$ and odd $b$, and the same number of primitive even
+characters. Modulo $4$, there is exactly one primitive odd
+character, $\chi_4$. This proves the count without relying on a
+pairing argument. If
 \[
 \overline M_j(s):=
 2^{3-j}
