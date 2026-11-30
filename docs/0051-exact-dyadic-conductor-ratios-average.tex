@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Exact averaging of the dyadic primitive-conductor ratios terms}\\[4pt]
+Research note 0051 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The exact conductor weights}
+
+Let $N=2^k$, $L=\log N$, $w=2c/L$, and $m=k-2$.
+The primitive odd characters have conductors
+$q_r=2^{k-r}$ for $0\leq r<m$, with normalized weights
+$2^{-r-1}$, and the unique character of conductor $4=q_m$
+has weight $2^{-m}$. These weights sum to one.
+
+For $v=2^w$, define the weighted conductor-scale average
+\[
+W_m(v)
+:=
+\sum_{r=0}^{m-1}2^{-r-1}\left(\frac N{q_r}\right)^w
++
+2^{-m}\left(\frac N4\right)^w.
+\]
+Since $N/q_r=2^r$ and $N/4=2^m$, this is
+\[
+W_m(v)=
+\frac12\sum_{r=0}^{m-1}\left(\frac v2\right)^r
++\left(\frac v2\right)^m.
+\]
+A finite geometric-series calculation gives the exact identity
+\[
+\boxed{
+(2-v)W_m(v)
+=1+(1-v)\left(\frac v2\right)^m.
+}
+\tag{1}
+\]
+No asymptotic or ratios conjecture is used in (1).
+
+For fixed $c>1$ and $w=2c/L$,
+\[
+v-1=O_c(L^{-1}),\qquad
+\left(\frac v2\right)^m
+=2^{-m}e^{wm\log2}
+=O_c(N^{-1}).
+\]
+Therefore
+\[
+\boxed{
+(2-v)W_m(v)=1+O_c((LN)^{-1}).
+}
+\tag{2}
+\]
+
+\section*{2. What the ratios recipe predicts}
+
+The primitive-conductor Conrey--Farmer--Zirnbauer calculation
+recorded in Meng's Proposition 1.3 and Section 4 assigns to
+conductor $q_r$ the model
+\[
+\mathcal R_{q_r}(s)
+=
+D_N(w)+
+\left(\frac N{q_r}\right)^w(2-2^w)K_N(s,s).
+\tag{3}
+\]
+The zero-swap term is the same diagonal $D_N(w)$ for every
+dyadic conductor because all these moduli have the same prime
+divisors. The double-swap term supplies the factor
+$(N/q_r)^w(2-2^w)$.
+
+Averaging (3) with the exact weights of Section 1 yields
+\[
+\begin{aligned}
+\sum_{r=0}^{m}\omega_r\mathcal R_{q_r}(s)
+&=D_N(w)+(2-v)W_m(v)K_N(s,s)\\
+&=D_N(w)+K_N(s,s)
++K_N(s,s)(1-v)(v/2)^m,
+\end{aligned}
+\tag{4}
+\]
+where $\omega_r=2^{-r-1}$ for $r<m$ and $\omega_m=2^{-m}$.
+By Note 0049, $K_N(s,s)=O_c(L^2)$, so (2) gives
+\[
+\boxed{
+\sum_{r=0}^{m}\omega_r\mathcal R_{q_r}(s)
+=
+D_N(w)+K_N(s,s)+O_c(L/N).
+}
+\tag{5}
+\]
+Thus the full-family ratios prediction differs from the Li--Liu
+diagonal model by only $O_c(L/N)$. Equation (5) is an exact
+algebraic consequence of the primitive-family ratios model; it
+does not prove that the ratios model equals the true character
+moment.
+
+\section*{3. Tracking the linear coefficient}
+
+There is a useful way to see where the $\log 2$ in the full
+linear coefficient comes from. Let $\ell=\log2$,
+\[
+L_r=\log q_r=L-r\ell,\qquad
+c_r=sL_r=c\left(1-\frac{r\ell}{L}\right),
+\]
+and put
+\[
+A=\log(2\pi)-\psi_0(3/4).
+\]
+Note 0049, applied at conductor $q_r$, gives
+\[
+K_{q_r}(s,s)
+=
+-\frac{e^{-2c_r}L_r^2}{4c_r^2}
+-\frac{e^{-2c_r}A L_r}{2c_r}
++O_c(1).
+\tag{6}
+\]
+For the top window $0\leq r<R_k$ of Note 0050, where
+$R_k=O(\log L)$, Taylor expansion is uniform:
+\[
+e^{-2c_r}
+=e^{-2c}\left(1+\frac{2cr\ell}{L}
++O_c\left(\frac{r^2}{L^2}\right)\right).
+\]
+Because $L_r/c_r=L/c$ exactly, (6) becomes
+\[
+K_{q_r}(s,s)
+=
+-\frac{e^{-2c}L^2}{4c^2}
+-\frac{e^{-2c}(A+r\ell)}{2c}L
++O_c(1+r^2).
+\tag{7}
+\]
+Also
+\[
+2-2^w=1-w\ell+O_c(L^{-2})
+=1-\frac{2c\ell}{L}+O_c(L^{-2}).
+\]
+Multiplying (7) by this local factor gives
+\[
+\boxed{
+(2-2^w)K_{q_r}(s,s)
+=
+-\frac{e^{-2c}L^2}{4c^2}
+-\frac{e^{-2c}(A+(r-1)\ell)}{2c}L
++O_c(1+r^2).
+}
+\tag{8}
+\]
+
+The exact weighted mean of the conductor drop is
+\[
+\sum_{r=0}^{m-1}r\,2^{-r-1}+m\,2^{-m}
+=1-2^{-m}.
+\tag{9}
+\]
+Thus the weighted mean of $r-1$ is $-2^{-m}$, exponentially
+small in $k$. The tail $r\geq R_k$ contributes $O_c(L^{-4})$
+to the ratios model, since $K_{q_r}(s,s)=O_c(L^2)$ uniformly
+and $\sum_{r\geq R_k}2^{-r-1}=O(L^{-6})$. Averaging (8) therefore
+recovers the full linear coefficient
+\[
+-\frac{e^{-2c}(\log(2\pi)-\psi_0(3/4))}{2c}L+O_c(1),
+\]
+as in Note 0049.
+
+The bookkeeping has a clear interpretation. The local factor
+$2-2^w$ removes $\log2$ from the primitive-conductor linear
+coefficient; the geometric average over conductors restores it
+through the mean conductor drop $r\approx1$. The residue of the
+conductor-$4$ endpoint is only $O_c(L/N)$.
+
+\section*{4. Status}
+
+The geometric weights, identity (1), conductor mean (9), and
+their asymptotic consequences are exact. Equations (3)--(8)
+analyze the primitive-family ratios prediction imported from
+Meng's unrefereed preprint. They do not prove that prediction for
+the true $L'/L$ moments. In particular, they do not prove the
+two-term moment estimate in Note 0048, Hypothesis S, or binary
+Goldbach.
+
+The remaining analytic task is to establish a uniform primitive
+odd-character second-moment asymptotic throughout the top
+$O(\log\log N)$ conductor window isolated in Note 0050.
+
+\section*{References}
+
+\begin{enumerate}
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the
+      Binary Goldbach Problem}, version 1, 29 November 2026,
+      Proposition 1.3 and Section 4:
+      \url{https://hexagonmath.org/2611.00966v1}.
+      Unrefereed preprint; ratios-recipe statements are predictions,
+      not established moment asymptotics.
+\item Note 0048, \emph{A dyadic logarithmic-derivative moment
+      forced by spectral hypothesis S}.
+\item Note 0049, \emph{Independent expansion of the dyadic
+      diagonal counterterms}.
+\item Note 0050, \emph{Negligibility of the low-conductor tail
+      in the dyadic moment}.
+\end{enumerate}
+
+\end{document}
