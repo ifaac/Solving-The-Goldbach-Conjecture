@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries The finite character projection and why the long tail carries Goldbach}\\[3pt]
+Research note 0064 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Question}
+Note 0063 isolates a single signed aggregate over primitive
+conductors. The proposed source of cancellation was the sum over
+$q\mid N$. This note tests that idea before any analytic estimates
+are applied.
+
+The result is exact: after induced Euler factors are restored,
+the sum over primitive conductors is simply the full character
+orthogonality projector. It does not create an independent
+averaging parameter. It converts the character moment into the
+original additive congruence. The exact sum detector then
+selects the Goldbach line itself.
+
+\section*{2. Finite orthogonality identity}
+Let $N\geq2$. For integers $m,n$ coprime to $N$, the complete
+Dirichlet character orthogonality relation gives
+\[
+\boxed{
+\frac{1}{\varphi(N)}
+\sum_{\chi\;(\mathrm{mod}\;N)}
+\chi(-1)\chi(m)\overline{\chi(n)}
+=
+\mathbf 1_{m\equiv -n\;(\mathrm{mod}\;N)}.
+}
+\tag{2.1}
+\]
+Indeed, because $\chi(-1)\chi(m)\overline{\chi(n)}
+=\chi(-mn^{-1})$ on the unit group, the sum is one precisely
+when $-mn^{-1}\equiv1\pmod N$.
+
+Let $X\geq1$ and let $a_m,b_n$ be arbitrary complex
+coefficients supported on $1\leq m,n\leq X$ with
+$(mn,N)=1$. Define finite Dirichlet polynomials
+\[
+P_\chi(s;X)=\sum_{m\leq X}a_m\chi(m)m^{-s},
+\qquad
+Q_{\bar\chi}(t;X)=\sum_{n\leq X}b_n\overline{\chi(n)}n^{-t}.
+\]
+Multiplying out and applying (2.1) gives the exact identity
+\[
+\boxed{
+\frac1{\varphi(N)}
+\sum_{\chi\;(\mathrm{mod}\;N)}
+\chi(-1)P_\chi(s;X)Q_{\bar\chi}(t;X)
+=
+\sum_{\substack{m,n\leq X\\m+n\equiv0\;(\mathrm{mod}\;N)}}
+\frac{a_mb_n}{m^sn^t}.
+}
+\tag{2.2}
+\]
+No GRH, asymptotics, or cancellation estimate is used.
+
+Three support regimes follow immediately.
+
+\begin{enumerate}
+\item If $2X<N$, the right side is zero.
+\item If $N\leq2X<2N$, only the line $m+n=N$ occurs.
+\item For larger $X$, further lines $m+n=kN$ can occur.
+\end{enumerate}
+
+Thus the parity twist does not produce a generic mean-square
+saving: it selects additive complementary pairs. A short
+polynomial with $X<N/2$ contains none of the target pairs.
+
+\section*{3. Exact detector form}
+Take the detector of Note 0063,
+\[
+w(x)=e^{20(1-x)}
+\left(\frac{\sin\pi(x-1)}{\pi(x-1)}\right)^2,
+\qquad W(u,v)=w(u+v).
+\]
+For arbitrary finite coefficients supported on units, (2.1)
+gives
+\[
+\begin{aligned}
+&\frac1{\varphi(N)}
+\sum_{\chi\;(\mathrm{mod}\;N)}\chi(-1)
+\sum_{m,n\geq1}
+a_mb_n\chi(m)\overline{\chi(n)}
+W(m/N,n/N)\\
+&\qquad=
+\sum_{\substack{m,n\geq1\\N\mid m+n}}
+a_mb_nw((m+n)/N)
+=\sum_{m+n=N}a_mb_n.
+\end{aligned}
+\tag{3.1}
+\]
+The sums are finite whenever $a_m,b_n$ have finite support.
+The final equality uses $w(1)=1$ and $w(k)=0$ for every
+integer $k\geq2$.
+
+For $a_m=b_m=\Lambda(m)$, (3.1) is exactly
+\[
+\sum_{m+n=N}\Lambda(m)\Lambda(n).
+\]
+This is the arithmetic content of the conductor aggregation
+in Note 0063. The primitive-conductor decomposition is an exact
+partition of the characters modulo $N$; it does not supply
+cancellation beyond the additive orthogonality already present
+in (2.1).
+
+\section*{4. Why the short Dirichlet-series truncation cannot extract it}
+For $\Re s>1$,
+\[
+-\frac{L'}{L}(s,\chi)
+=\sum_{m\geq1}\frac{\Lambda(m)\chi(m)}{m^s}
+\]
+is absolutely convergent. If both factors in the parity-weighted
+product are truncated at $X<N/2$, equation (2.2) says their
+complete character average is exactly zero. In contrast, the
+detector-weighted full series gives the nontrivial Goldbach sum
+by (3.1).
+
+Consequently, a proof that replaces both logarithmic derivatives
+by Dirichlet polynomials supported below $N/2$ cannot recover the
+Goldbach main term. The omitted long part is not a harmless
+remainder: it contains the complementary pairs whose sum is $N$.
+Increasing the cutoff enough to include those pairs restores
+the exact Goldbach correlation in the character average.
+
+At the line $\Re s=1/2+\eta$, the Dirichlet series is not
+absolutely convergent. A smoothed explicit formula can replace
+it by a finite prime polynomial plus a zero contribution and
+contour terms, but (3.1) shows what must happen: the combined
+long-polynomial and zero remainder must retain the full
+complementary-pair correlation. Discarding that remainder or
+bounding it only by absolute values loses the target main term.
+
+\section*{5. What GRH supplies, and what it does not}
+The formally verified Dirichlet-GRH theorem fixes every
+nontrivial zero at real part $1/2$. On a line
+$\Re s=1/2+\eta$, it yields the individual estimate
+\[
+\frac{L'}{L}(s,\chi)
+\ll_\eta \log(2q(2+|\Im s|)).
+\]
+Summing this estimate in absolute value over primitive
+characters gives the baseline in Note 0062, of size
+$N^{1+2\eta+o(1)}$ for the detector aggregate.
+
+GRH controls zero locations and individual logarithmic
+derivatives. It does not, by itself, evaluate the signed
+two-height correlation
+\[
+\sum_{\chi\;(\mathrm{mod}\;N)}
+\chi(-1)
+\frac{L'}{L}(s,\chi)
+\frac{L'}{L}(t,\overline\chi)
+\]
+to an error $o(N)$ after the detector integration. By (2.2),
+that correlation is the additive prime-pair sum when the
+Dirichlet series can be expanded absolutely; by continuation,
+the same arithmetic correlation is what the detector is
+designed to retain on the lines used in Note 0063.
+
+The missing estimate is therefore a two-point correlation
+statement, not an additional zero-location statement.
+In an explicit-formula approach it appears as a signed
+correlation among zero sums across characters and heights.
+GRH places the zeros on a line but gives no pair-correlation
+formula for those zero sums.
+
+\section*{6. Conclusion and next target}
+The hoped-for saving cannot be obtained merely by summing
+over primitive conductors: that sum reconstructs the complete
+character projector and hence the additive Goldbach condition.
+The finite identity (2.2) rules out a short-polynomial shortcut:
+below length $N/2$ the parity average is identically zero, and
+once the target line enters the support the desired correlation
+is already present.
+
+The next legitimate analytic target is to control the long
+prime-polynomial/zero remainder after the exact projection,
+with its sign and two-height dependence preserved. Any estimate
+strong enough to make the detector error $o(N)$ would, by
+Note 0063, prove the Hardy--Littlewood asymptotic for the
+Goldbach sum. It is therefore a direct attack on the conjecture,
+not a routine consequence of GRH.
+
+\section*{References}
+\begin{enumerate}
+\item H. Gou, V. Y. Wang, and M. W. Xu, \emph{Landau's problems
+through ratios of $L$-functions}, arXiv:2611.18825v1,
+Sections 3.1--3.5:
+\url{https://arxiv.org/abs/2611.18825}.
+\item Repository Notes 0045, 0062, and 0063.
+\end{enumerate}
+\end{document}
