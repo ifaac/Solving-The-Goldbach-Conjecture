@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Why spectral dimension and Hilbert--Schmidt control do not force directional spread}\\[4pt]
+Research note 0044 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The question}
+
+Notes 0033--0035 reduce one sufficient route to Goldbach to a
+uniform bound for the spectral mass of the Goldbach vector in each
+nonzero eigenspace. A natural shortcut would be to try to deduce
+that bound from generic information about the operator: large rank,
+a bounded Hilbert--Schmidt norm, or even a small operator norm.
+
+The following exact family shows that none of those facts, by
+itself, forces spectral non-concentration. The example has simple
+spectrum, so the obstruction is not an artefact of repeated
+eigenvalues or of a bad choice of basis.
+
+\section*{2. An exact finite-dimensional countermodel}
+
+Fix an integer $d\geq1$ and positive real numbers $H,Q$. Put
+\[
+a_j=10d+j,\qquad
+A_d=\left(\sum_{j=1}^d a_j^2\right)^{1/2},
+\]
+and define an operator and a vector on $\mathbb C^d$ by
+\[
+T_d=\frac{H}{A_d}\operatorname{diag}(a_1,\ldots,a_d),
+\qquad
+v_d=\sqrt Q\,e_1.
+\tag{1}
+\]
+The eigenvalues are positive and pairwise distinct. Therefore
+$T_d$ is self-adjoint of rank $d$, and
+\[
+\|T_d\|_{\mathrm{HS}}=H,\qquad
+\|T_d\|=\frac{H a_d}{A_d}.
+\tag{2}
+\]
+Since $a_d=11d$ and $A_d^2\geq100d^3$, we get
+\[
+\boxed{\quad
+\frac{\|T_d\|}{\|T_d\|_{\mathrm{HS}}}
+\leq \frac{11}{10\sqrt d}.
+\quad}
+\tag{3}
+\]
+Thus the rank tends to infinity while the Hilbert--Schmidt norm
+stays fixed and the operator norm tends to zero.
+
+Let $\lambda_j=Ha_j/A_d$ and let $P_{\lambda_j}$ be the
+one-dimensional spectral projection. Since $v_d=\sqrt Q\,e_1$,
+\[
+\|v_d\|^2=Q,\qquad
+\|P_{\lambda_1}v_d\|^2=Q,\qquad
+\|P_{\lambda_j}v_d\|^2=0\quad(j\geq2).
+\]
+Consequently the basis-invariant block concentration and effective
+block dimension are exactly
+\[
+\boxed{\qquad
+\rho_d^{\mathrm{block}}=1,\qquad
+d_{\mathrm{eff}}^{\mathrm{block}}=1.
+\qquad}
+\tag{4}
+\]
+This holds for every $d$, despite (3).
+
+\section*{3. The Fej\'er correlations are also explicit}
+
+The normalized spectral time-correlation of $v_d$ is
+\[
+\Phi_d(t)
+=\frac{\langle e^{itT_d}v_d,v_d\rangle}{Q}
+=e^{it\lambda_1}
+\]
+(up to complex conjugation under the opposite inner-product
+convention). Hence
+\[
+|\Phi_d(t)|=1
+\]
+for every real $t$, and for every $L>0$,
+\[
+\boxed{
+\int_{-L}^{L}|\Phi_d(t)|\,dt
+=
+\int_{-L}^{L}|\Phi_d(t)|^2\,dt
+=2L.
+}
+\tag{5}
+\]
+The triangularly weighted second-moment identity is equally exact:
+\[
+\frac1L\int_{-L}^{L}
+\left(1-\frac{|t|}{L}\right)|\Phi_d(t)|^2\,dt=1.
+\tag{6}
+\]
+Thus neither Fej\'er criterion in Notes 0034--0035 becomes
+nontrivial from rank and Hilbert--Schmidt control alone.
+
+\section*{4. What this does and does not show}
+
+The model proves the following precise limitation:
+
+\begin{itemize}
+\item Arbitrarily large rank does not force the Goldbach-vector
+      mass to spread over eigenspaces.
+\item A fixed Hilbert--Schmidt norm, even together with
+      $\|T_d\|\to0$, does not force
+      $\rho_d^{\mathrm{block}}\to0$.
+\item The long-window correlation estimates in Notes 0034--0035
+      are genuinely additional information; they do not follow
+      from the generic norm and rank bounds used in Note 0033.
+\end{itemize}
+
+This is not a counterexample to Goldbach and does not show that the
+directional condition is necessary. In this model,
+\[
+|\langle T_dv_d,v_d\rangle|
+=Q\lambda_1
+\leq \frac{11QH}{10\sqrt d}\longrightarrow0.
+\]
+So the quadratic-form error can tend to zero even while the
+directional concentration remains one. This confirms that the
+directional criterion is a sufficient route, not a necessary
+description of every way the error might be small.
+
+For the actual Goldbach operator, progress by this route must use
+arithmetic information about the specific vector $v_N$ and its
+spectral projections, or prove the one-vector quadratic-form
+estimate directly. Generic compactness, rank, and
+Hilbert--Schmidt estimates cannot supply the missing estimate.
+
+\section*{5. Exact verifier and status}
+
+The accompanying script checks the integer inequalities behind
+(3), the distinctness of the spectrum, and the exact spectral
+weights in (4) for a range of dimensions using integer arithmetic.
+The formulas (1)--(6) are elementary and exact. The verifier
+certifies only this finite-dimensional obstruction; it proves no
+estimate for the Goldbach operator and no case of Goldbach.
+
+The unresolved arithmetic input remains the actual uniform
+Goldbach-vector estimate. This note rules out a generic
+operator-theoretic shortcut, not the conjecture.
+
+\end{document}
