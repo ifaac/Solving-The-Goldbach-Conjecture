@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Kloosterman-fraction structure in the reciprocal Type-II sum}\\[3pt]
+Research note 0071 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The exact bilinear kernel}
+
+In the symmetric half-range \(p<q\), Note 0069 writes the off-diagonal
+as
+\[
+V_n^{\rm off}
+=
+2\sum_{\substack{(p,q)\in\mathcal D_n\\p<q}}
+(\log p)(\log q)
+\sum_{\substack{0\le h<q,\ 0\le k<p\\k\ne h}}
+\widehat f_{n,q}(h)\widehat f_{n,p}(k)
+\e\!\left(\frac{nk}{pq}\right)
+\e\!\left(-\frac{n(k-h)\bar p_q}{q}\right).
+\tag{1.1}
+\]
+For fixed \(h,k\), the modular-inverse factor is a Kloosterman
+fraction:
+\[
+\e\!\left(-n(k-h)\frac{\bar p_q}{q}\right)
+=
+\e\!\left(\vartheta\,\frac{\bar p_q}{q}\right),
+\qquad \vartheta=-n(k-h).
+\tag{1.2}
+\]
+The coprimality condition is automatic for distinct primes. The
+frequency difference is nonzero, and since \(|k-h|<q\), the only
+possible resonance \(q\mid n(k-h)\) occurs when \(q\mid n\).
+There is at most one such prime \(q>\sqrt n\), and Note 0070
+bounds its contribution separately.
+
+Thus, away from that exceptional modulus, the remaining problem
+contains genuine bilinear Kloosterman-fraction oscillation.
+
+\section*{2. A current bilinear estimate}
+
+Pascadi's preprint, submitted 25 November 2026, proves the following
+balanced estimate (Theorem 1.1): for arbitrary complex sequences
+\((\alpha_m)_{m\le R}\), \((\beta_r)_{r\le R}\), and
+\(|a|\ll R^{4/3}\),
+\[
+\boxed{
+\sum_{\substack{m,r\le R\\(m,r)=1}}
+\alpha_m\beta_r
+\e\!\left(a\frac{\bar m}{r}\right)
+\ll
+\|\alpha\|_2\|\beta\|_2 R^{11/12+o(1)}.
+}
+\tag{2.1}
+\]
+The corresponding fixed-numerator corollary gives, for any
+\(\vartheta\ne0\),
+\[
+\begin{aligned}
+&\left|
+\sum_{\substack{m,r\le R\\(m,r)=1}}
+\alpha_m\beta_r
+\e\!\left(\vartheta\frac{\bar m}{r}\right)
+\right|\\
+&\qquad\ll
+\|\alpha\|_2\|\beta\|_2 R^{1+o(1)}
+\left(
+R^{-1/12}
++\frac{|\vartheta|^{1/32}}{R^{1/8}}
++\frac{\sqrt{|\vartheta|}}R
+\right).
+\end{aligned}
+\tag{2.2}
+\]
+In particular, the full \(R^{-1/12+o(1)}\) saving follows in the
+range \(|\vartheta|\ll R^{4/3}\). These are external preprint
+inputs, not results proved in this repository.
+
+For a fixed frequency pair \((h,k)\) in a balanced block
+\(p\asymp q\asymp R\), our numerator is
+\[
+|\vartheta|=n|k-h|.
+\]
+Consequently the direct fixed-numerator range is
+\[
+\boxed{|k-h|\ll R^{4/3}/n.}
+\tag{2.3}
+\]
+Since \(R>\sqrt n\), this range contains no nonzero integer
+frequency difference unless \(R\gg n^{3/4}\). At the upper endpoint
+\(R\asymp n\), it includes \(|k-h|\ll n^{1/3}\).
+
+The preprint also proves a trilinear estimate averaging the numerator:
+for \(A\ll R^{1/14}\) and
+\[
+|\vartheta|A^{11/3}\ll R^{4/3},
+\tag{2.4}
+\]
+the average over \(1\le a\le A\) saves
+\(R^{-1/12+o(1)}A^{-1/3}\) over its trivial bound.
+With \(\vartheta=n\), this is potentially relevant to short
+frequency differences in the high-modulus range.
+
+\section*{3. Why direct substitution is not yet valid}
+
+For fixed \(h,k\), the coefficient sequences in (1.1) would be
+\[
+\alpha_p(k)=(\log p)\widehat f_{n,p}(k),
+\qquad
+\beta_q(h)=(\log q)\widehat f_{n,q}(h).
+\tag{3.1}
+\]
+They are separated in \(p\) and \(q\), as required by (2.1).
+However, the actual summand contains the additional factor
+\[
+\boxed{\e\!\left(\frac{nk}{pq}\right),}
+\tag{3.2}
+\]
+which is not a product of a function of \(p\) and a function of
+\(q\). Moreover, the numerator \(n(k-h)\) varies with the two
+frequency indices, and the coefficients in (3.1) vary with those
+same indices. Applying (2.1) separately to each \((h,k)\) and then
+summing absolutely loses the frequency savings.
+
+The trilinear theorem does not immediately remove this obstacle:
+\(\widehat f_{n,p}(h+a)\) depends on the averaged numerator \(a\),
+whereas the theorem requires the coefficient sequence in \(p\)
+to be independent of \(a\). Opening its divisor expansion produces
+an additional phase \(e(-a d m/p)\), so the dependence has not
+disappeared; it has become another coupled oscillation.
+
+The condition \(|p-q|>B_1\) is also a coupled support restriction
+on near-diagonal dyadic blocks. On separated blocks \(p\le q/4\)
+it is automatic for sufficiently large \(n\), but this does not
+resolve (3.2) or the frequency coupling.
+
+\section*{4. The precise next estimate}
+
+A useful extension would control the weighted, frequency-coupled
+form
+\[
+\begin{aligned}
+\mathfrak K_n(P,Q)
+={}&
+\sum_{\substack{p\asymp P,\ q\asymp Q\\p<q\\(p,q)=1}}
+\ \sum_{\substack{h\bmod q,\ k\bmod p\\h\ne k}}
+\alpha_{p,k}\beta_{q,h}\\
+&\qquad\times
+\e\!\left(\frac{nk}{pq}\right)
+\e\!\left(-n(k-h)\frac{\bar p_q}{q}\right),
+\end{aligned}
+\tag{4.1}
+\]
+with
+\[
+\alpha_{p,k}=(\log p)\widehat f_{n,p}(k),
+\qquad
+\beta_{q,h}=(\log q)\widehat f_{n,q}(h),
+\]
+uniformly over the dyadic ranges \(P,Q>\sqrt n\). The target is a
+summable estimate
+\[
+\boxed{
+\sum_{\substack{P,Q\ {\rm dyadic}\\P,Q>\sqrt n}}
+|\mathfrak K_n(P,Q)|=o(n),
+}
+\tag{4.2}
+\]
+or an equivalent estimate after cancellation between the dyadic
+blocks.
+
+Equations (1.1)--(1.2) identify the exact Kloosterman-fraction
+kernel. Equations (2.1)--(2.4) show where the recent bilinear and
+trilinear estimates could enter. The amplitude (3.2) and the
+frequency-dependent coefficients remain untreated, so (4.2) is
+not proved here. No binary Goldbach conclusion follows from this
+note.
+
+\section*{References}
+
+\begin{enumerate}
+\item A. Pascadi, \emph{Sums of Kloosterman fractions and applications},
+arXiv:2611.34917v1, submitted 25 November 2026,
+Theorem 1.1 and Corollaries 4.8--4.9:
+\url{https://arxiv.org/abs/2611.34917}.
+\item Notes 0067, 0069, and 0070 of this repository.
+\end{enumerate}
+\end{document}
