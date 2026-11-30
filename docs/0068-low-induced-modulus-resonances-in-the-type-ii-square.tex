@@ -205,7 +205,7 @@ E_n\ll
 \tag{4.3}
 \]
 
-\section*{5. The low-induced-modulus arcs lie in the deep set}
+\section*{5. The low-induced-modulus neighborhoods}
 Set
 \[
 C_n=n^{1/100}.
@@ -213,7 +213,8 @@ C_n=n^{1/100}.
 For the fixed pair $(u,v)$ define
 \[
 \mathcal R_{u,v}(n)=
-\bigcup_{\substack{h\mid g,\ hq>B\\1\leq q\leq Q_0\\(q,g/h)=1}}
+\mathfrak m_n\cap
+\bigcup_{\substack{h\mid g,\ 1\leq q\leq Q_0\\(q,g/h)=1}}
 \ \bigcup_{\substack{1\leq a<hq\\(a,hq)=1}}
 \left[
 \frac{a}{hq}-\frac{C_n}{n},
@@ -221,11 +222,17 @@ For the fixed pair $(u,v)$ define
 \right].
 \tag{5.1}
 \]
-For all sufficiently large $n$, these intervals are contained in
-$\mathfrak m_n$ and are pairwise disjoint for each fixed pair $(u,v)$.
+For all sufficiently large $n$, the full intervals in this union
+are pairwise disjoint for each fixed pair $(u,v)$.
 
-To see containment, write $Q=hq$. Then $B<Q\leq gQ_0\leq BQ_0$.
-Every reduced fraction $a/Q$ is distinct from every reduced
+Indeed, every denominator $Q=hq$ is at most $gQ_0\leq BQ_0$.
+Distinct reduced fractions with denominators at most $BQ_0$ are
+separated by at least $(BQ_0)^{-2}$. Since
+$B^2Q_0^2C_n=o(n)$ (the exponent is
+$2/3+1/10+1/100<1$), the full intervals are disjoint.
+
+We now locate their intersections with the deep set. If $Q=hq>B$,
+then every reduced fraction $a/Q$ is distinct from every reduced
 $a'/r$ with $r\leq B$, so their distance is at least $1/(Qr)$.
 The distance from $a/Q$ to the corresponding wide-arc boundary is
 therefore at least
@@ -237,13 +244,24 @@ It is enough that
 \frac{n}{BQ_0}>H+C_nB,
 \]
 which holds eventually because $B\asymp n^{1/3}$,
-$Q_0\asymp n^{1/20}$, and $C_n=n^{1/100}$. Distinct reduced fractions with denominators at
-most $BQ_0$ are separated by at least $(BQ_0)^{-2}$.
-Since $B^2Q_0^2C_n=o(n)$ (the exponent is
-$2/3+1/10+1/100<1$), the intervals in (5.1) are disjoint
-for large $n$. Also $C_n\geq H/B$ for sufficiently large $n$, so their width covers the
-natural scaled width $H/(Qn)$ associated with a denominator
-$Q>B$.
+$Q_0\asymp n^{1/20}$, and $C_n=n^{1/100}$.
+Thus the entire interval around $a/Q$ lies in $\mathfrak m_n$.
+
+If instead $Q\leq B$, the interval can meet the wide arc centered
+at $a/Q$, but for large $n$ it meets no wide arc centered at a
+different reduced fraction $a'/r$ with $r\leq B$. Indeed, the
+same separation bound and $n/(BQ_0)>H+C_nB$ exclude every
+different center. Therefore its intersection with $\mathfrak m_n$
+is exactly
+\[
+\left\{\alpha=\frac aQ+\frac{\beta}{n}:
+\frac HQ<|\beta|\leq C_n\right\},
+\tag{5.2}
+\]
+up to endpoints of measure zero. This distinction between
+$Q>B$ and $Q\leq B$ is important: for the latter, the deep part
+is the tail outside its own major arc.
+
 
 \section*{6. Exact main term after summing the numerators}
 For an integer $Q\geq1$ let
