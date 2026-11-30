@@ -17,7 +17,7 @@ Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-momen
 - [0005 — Signed-kernel major-arc lemma (PDF)](docs/0005-signed-kernel-major-arc-lemma.pdf) · [source](docs/0005-signed-kernel-major-arc-lemma.tex)
 - [0006 — Fixed-scale second-moment estimate (PDF)](docs/0006-fixed-scale-second-moment.pdf) · [source](docs/0006-fixed-scale-second-moment.tex)
 - [0007 — Singular-series truncation estimate (PDF)](docs/0007-singular-series-truncation.pdf) · [source](docs/0007-singular-series-truncation.tex)
-- [0008 — Truncated singular series and exceptional zero pairs (PDF)](docs/0008-truncated-singular-series-exceptional-zero-pairs.pdf) · [source](docs/0008-truncated-singular-series-exceptional-pairs.tex)
+- [0008 — Truncated singular series and exceptional zero pairs (PDF)](docs/0008-truncated-singular-series-exceptional-pairs.pdf) · [source](docs/0008-truncated-singular-series-exceptional-pairs.tex)
 - [0009 — Higher-order archimedean factor (PDF)](docs/0009-higher-order-archimedean-factor.pdf) · [source](docs/0009-higher-order-archimedean-factor.tex)
 - [0010 — Fourier-to-explicit-formula bridge (source)](docs/0010-fourier-explicit-formula-bridge.tex)
 - [0011 — Minor-arc fourth-moment target (source)](docs/0011-minor-arc-fourth-moment-target.tex)
