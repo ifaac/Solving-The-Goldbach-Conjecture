@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The Type-II intermediate window in the Li--Liu operator}\\[4pt]
+Research note 0036 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Why the pointwise problem changes character}
+
+Notes 0029--0035 give two ways to formulate the pointwise target:
+a uniform minor-arc Fourier-coefficient bound, or a sufficiently
+strong directional spectral non-concentration estimate for the
+Li--Liu operator. A new manuscript of Wentao Meng gives a third,
+arithmetic realization of the same operator. It identifies the
+remaining spectral norm with a signed cumulative prime-pair
+discrepancy on a specific intermediate product-scale window.
+
+The result is stated in Meng's Theorem 1.4 and proved in Section 5
+of the November 24, 2026 manuscript
+\href{https://hexagonmath.org/pdf/2611.00966v1}
+{On the Li--Liu Spectral Hypotheses for the Binary Goldbach Problem}.
+It is an unrefereed preprint and has not been independently audited
+in this repository. All reductions in Sections 2--3 below are
+therefore explicitly conditional on that theorem.
+
+\section*{2. The signed cumulative arithmetic kernel}
+
+For an even modulus $N$, define
+\[
+\begin{aligned}
+C_N(X,Y)=
+\sum_{\substack{1\leq n\leq X,\ 1\leq m\leq Y\\(nm,N)=1}}
+&\Lambda(n)\Lambda(m)\sqrt{nm}\\
+&\times\left(
+\mathbf 1_{n\equiv m\pmod N,\ n\ne m}
+-\mathbf 1_{n\equiv -m\pmod N}
+\right).
+\end{aligned}
+\tag{1}
+\]
+The two congruence families have opposite signs. The diagonal
+$n=m$ is removed from the difference family. Define a continuous
+comparison kernel
+\[
+M_N(X,Y)=\sum_{j\geq1}\cS(jN)J_{jN}(X,Y),
+\tag{2}
+\]
+where
+\[
+\begin{aligned}
+J_h(X,Y)={}&
+\int_0^{\min(Y,\max(0,X-h))}
+\sqrt{(v+h)v}\,dv\\
+&+\int_0^{\min(X,\max(0,Y-h))}
+\sqrt{u(u+h)}\,du\\
+&-\int_{\max(0,h-Y)}^{\min(X,h)}
+\sqrt{u(h-u)}\,du.
+\end{aligned}
+\tag{3}
+\]
+The continuous model combines the two difference segments and the
+sum segment with the corresponding signs.
+
+Put $L=\log N$ and $\alpha_N=1/L$. The weighted discrepancy kernel is
+\[
+\cB_{\alpha_N}(X,Y)=
+2\pi(XY)^{-1-\alpha_N}\big(C_N(X,Y)-M_N(X,Y)\big)
+\tag{4}
+\]
+on $L^2((0,\infty),dX/X)$.
+
+At $X=Y=N$, the arithmetic discrepancy is exactly the weighted
+Goldbach discrepancy:
+\[
+C_N(N,N)-M_N(N,N)
+=\frac{\pi}{8}\cS(N)N^2
+-\sum_{\substack{n+m=N\\(nm,N)=1}}
+\Lambda(n)\Lambda(m)\sqrt{nm}.
+\tag{5}
+\]
+Thus (4) retains the full prime-power correlation, not only primes.
+Removing proper prime powers remains a separate elementary step,
+as recorded in Note 0033.
+
+\section*{3. The imported operator reduction and the remaining window}
+
+Meng's Theorem 1.4(a) states that under $\mathrm{GRH}(N)$ the
+Li--Liu Hardy-space operator is unitarily equivalent to the integral
+operator with kernel
+\[
+\cK_N(X,Y)=
+\sqrt{1+X^{-2\Delta_N}}\sqrt{1+Y^{-2\Delta_N}}\,
+\cB_{\alpha_N}(X,Y),
+\qquad
+\Delta_N=\frac18-\frac1{\log N}.
+\tag{6}
+\]
+It follows that the norm of the original operator is comparable,
+up to the stated small boundary error, to the norm of
+$\mathbf 1_{X,Y\geq1}\cB_{\alpha_N}$.
+
+His Theorem 1.4(b) further truncates the product range to
+\[
+\frac{N^2}{L^7}\leq XY\leq N^6\log L
+\tag{7}
+\]
+with operator-norm error
+\[
+O\!\left(L^{-1}+\cS(N)N^{-1/2}\right).
+\tag{8}
+\]
+The small-product corner below $N^2/L^7$ and the large-product tail
+above $N^6\log L$ are therefore negligible at the normalized
+$\cS(N)$ scale.
+
+For every $0\leq b_1<b_2<\infty$, Theorem 1.4(c) supplies the
+short product-window estimate
+\[
+\left\|
+\mathbf 1_{b_1N^2<XY\leq b_2N^2}
+\cB_{\alpha_N}
+\right\|
+\ll
+\cS(N)(\sqrt{b_2}-\sqrt{b_1})+L^3N^{-1/4}.
+\tag{9}
+\]
+In particular, the product range $XY\leq bN^2$ contributes
+$O(\cS(N)\sqrt b+L^3N^{-1/4})$, which is negligible after
+choosing $b=b(N)\to0$ slowly enough, for example $b\geq L^{-7}$.
+
+Combining (6)--(9), Meng's theorem identifies Hypothesis S with
+the following remaining intermediate-window estimate:
+\[
+\boxed{
+\left\|
+\mathbf 1_{b(N)N^2<XY<N^6\log L}
+\cB_{\alpha_N}
+\right\|=o(\cS(N)),
+}
+\tag{10}
+\]
+for an admissible $b(N)\to0$ with $b(N)\geq L^{-7}$; the manuscript
+states the equivalent formulation for every such choice of $b$.
+Consequently, by Notes 0031--0032, (10) would give the pointwise
+Goldbach asymptotic under the same imported GRH and operator
+identities.
+
+\section*{4. Why absolute-value estimates stop}
+
+The kernel in (4) is a signed difference. Meng proves three
+obstructions to replacing it, or its individual congruence families,
+by absolute values on the retained intermediate scale.
+
+First, the continuous difference-family contribution alone has
+row integrals growing without bound at large $X$; bounding the two
+difference families separately loses their cancellation.
+
+Second, along $N=2^k$, a left-boundary row integral of the continuous
+model has a logarithmic main term:
+\[
+\int_{-H}^{H}
+\left|\frac{K_N(\alpha_N,\alpha_N-iv)}
+{(1+\alpha_N)(1+\alpha_N-iv)}\right|\,dv
+=
+\left(\frac{\pi e^{-2}}2+o(1)\right)\log N
+\tag{11}
+\]
+for each fixed $H>0$. Thus the model and arithmetic terms cannot be
+bounded separately by the same absolute-value Schur argument.
+
+Third, for almost every fixed boundary height, the full-line
+absolute integral of the residual kernel in the other height
+diverges. The proof uses the nonzero arithmetic jumps of the
+Fourier density and the Riemann--Lebesgue lemma.
+
+These statements are reported from Meng's Section 5.3, not proved
+again here. They rule out a broad family of tempting approaches:
+pointwise majorants for $|C_N|+|M_N|$, separate Schur bounds for
+$P_N-D_N$ and $K_N$, or absolute integration of the residual
+in a boundary variable. A successful proof of (10) must exploit
+the sign cancellation before taking an operator norm.
+
+\section*{5. The precise new research task}
+
+The relevant arithmetic cancellation is between
+\[
+\mathbf 1_{n\equiv m\pmod N,\ n\ne m}
+\quad\text{and}\quad
+\mathbf 1_{n\equiv -m\pmod N},
+\]
+after subtracting the continuous model (2), and after integrating
+over the two cumulative variables with the Mellin weights in (4).
+
+The next tractable subproblem is to obtain a genuinely signed
+bilinear-form estimate on dyadic rectangles
+\[
+X\asymp X_0,\qquad Y\asymp Y_0,\qquad
+bN^2<X_0Y_0<N^6\log L,
+\]
+uniformly for unit $L^2(dX/X)$ test functions supported in the
+corresponding logarithmic intervals. Such estimates must be
+summable or combined by almost-orthogonality across product scales.
+A pointwise bound for the kernel is insufficient, as Section 4
+explains.
+
+There are two natural pieces to separate in a future proof:
+\begin{enumerate}
+\item the arithmetic bilinear form arising from $C_N$, where the
+      opposite congruence families must cancel after the prime
+      weights are combined;
+\item the continuous singular-series model $M_N$, whose leading
+      terms must be matched to the same test functions before any
+      absolute-value estimate is applied.
+\end{enumerate}
+The Selberg upper-bound sieve controls the size of the arithmetic
+families, but it does not determine the sign of their difference.
+The missing estimate is Type-II information: cancellation in a
+bilinear form that simultaneously sees both prime variables.
+
+\section*{6. Relation to the current repository}
+
+The Zhao certificates in Notes 0022--0030 concern zero locations,
+exceptional sets, and packet energies. They do not imply (10).
+The spectral directional criteria in Notes 0033--0035 formulate
+possible ways to control the same quadratic form, but they do not
+prove the signed intermediate-window estimate either.
+
+The circle-method target in Note 0029 and the cumulative-kernel
+target (10) are independent analytic routes. Progress on the
+exceptional-set branch must not be presented as progress on (10)
+unless an explicit bridge is proved.
+
+\section*{References and status}
+
+\begin{enumerate}
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the Binary
+      Goldbach Problem}, manuscript dated 24 November 2026,
+      \href{https://hexagonmath.org/pdf/2611.00966v1}{preprint PDF}.
+      Theorem 1.4 and Section 5 contain the cumulative-kernel
+      reduction, product-window bound, and absolute-value
+      obstructions. Companion source and Lean archive:
+      \href{https://github.com/whenpoem/li-liu-spectral-hypotheses}
+      {GitHub repository}. This repository has not independently
+      rebuilt its Lean development or audited every analytic step.
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Mathematical Research Center, Shandong University,
+      13 November 2026,
+      \href{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}
+      {official manuscript page}.
+\end{enumerate}
+
+Equation (10) is the new, explicit Type-II target imported from
+Meng's reduction. It is not proved in this note. This note is a
+research map, not a proof of strong Goldbach.
+
+\end{document}
