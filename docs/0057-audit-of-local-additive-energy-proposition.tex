@@ -17,6 +17,7 @@ The manuscript takes $I=[X/10,X/6]$, $g=\vartheta 1_I$, where $\vartheta(n)=\log
 Since $v\in[X/2,X]$ and $p\in I$ imply $v-p\in[X/3,9X/10]$, the smoothing weight is one throughout the convolution. A missing representation of the specified type therefore gives $(f*g)(v)=-(F*g)(v)$.
 The GRH prime-number theorem in reduced residue classes gives
 \[(F*g)(v)=\frac X{15}\sum_{d\le R}\frac{\mu(d)^2c_d(v)}{\varphi(d)^2}+O(\sqrt X(\log X)^2R\log(2R)).\]
+The manuscript prints the sharper error $O(\sqrt{XL^2R\log(2R)})$. Its immediately preceding uniform residue-class error bound and its displayed $L^1$ coefficient estimate directly yield the larger bound above by the triangle inequality. The larger bound is still $O(X/L)$ for $R\asymp\sqrt X/L^4$, so it suffices for the positive $c_0X$ main term; the sharper printed saving needs an additional argument not supplied at that point.
 For squarefree $d$, $c_d(v)=\prod_{p\mid d}c_p(v)$, with $c_p(v)=p-1$ if $p\mid v$ and $-1$ otherwise. For even $v$, the completed Euler product is
 \[2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)\prod_{\substack{p\mid v\\p>2}}\frac{p-1}{p-2},\]
 which is bounded below by an absolute positive constant. The manuscript's tail $O_\delta(R^{-1+\delta}\tau(v))=o(1)$ is uniform for $v\le X$ with fixed sufficiently small $\delta$. Since $R\asymp\sqrt X/(\log X)^4$, the displayed prime-number error is $O(X/\log X)$. Thus the negative convolution $(f*g)(v)\le-c_0X$ follows, conditional on the cited GRH input.
