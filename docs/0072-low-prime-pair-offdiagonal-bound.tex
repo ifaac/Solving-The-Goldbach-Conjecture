@@ -28,7 +28,7 @@ f_n(a)=c_U(a)\mathbf 1_{B_1<a\le B_2},
 Fix any \(\eta>0\), and put
 \[
 X=\frac{n^{2/3}}{(\log n)^{1+\eta}},
-\qquad Y=n^{13/24}.
+\qquad Y=\sqrt n\log n.
 \]
 We prove that the part of the reciprocal off-diagonal with
 \[
@@ -151,7 +151,7 @@ Combining (3.1), (3.4), and (3.5), we treat two ranges.
 
 Since
 \[
-B_1q\le n^{1/4+13/24}=n^{19/24}<n/2,
+B_1q\le n^{3/4}\log n<n/2
 \]
 equations (3.2)--(3.3) imply
 \[
@@ -173,9 +173,9 @@ Therefore
 
 Here
 \[
-pq>q\sqrt n\ge n^{13/24+1/2}=n^{25/24}.
+pq>q\sqrt n\ge n\log n.
 \]
-For sufficiently large \(n\), this implies \(pq-n\ge pq/2>n\).
+For sufficiently large \(n\), this implies \(pq-n\ge pq/2>n.
 Thus \(pq-L_{a,b}\ge pq-n>n>L_{a,b}\), and (3.2) yields
 \[
 \min(L_{a,b},pq-L_{a,b})=L_{a,b}\ge n/2.
@@ -214,7 +214,7 @@ n^{5/12}(\log n)^2
 &\qquad\ll
 n^{5/12}Y(\log n)^2
 =
-n^{23/24}(\log n)^2.
+n^{11/12}(\log n)^3.
 \end{aligned}
 \tag{4.2}
 \]
