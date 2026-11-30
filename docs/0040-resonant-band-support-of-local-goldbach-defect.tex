@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Resonant-band support of the local Goldbach defect}\\[4pt]
+Research note 0040 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The mixed derivative of the continuous model}
+
+Fix an even $N\geq4$ and write $h=jN$. The geometric kernel
+$J_h(X,Y)$ in Note 0036 is the cumulative integral over the
+three line families $x-y=h$, $y-x=h$, and $x+y=h$. In the sense
+of distributions on $(0,\infty)^2$,
+\[
+\boxed{
+\partial_X\partial_Y J_h(X,Y)
+=\sqrt{XY}\big(
+\delta(X-Y-h)+\delta(Y-X-h)-\delta(X+Y-h)
+\big).
+}
+\tag{1}
+\]
+Indeed, integrating the first delta along $x=y+h$ gives
+$\int_0^{\min(Y,\max(0,X-h))}\sqrt{v(v+h)}\,dv$;
+the second gives the other difference segment; and the third
+gives the negative sum segment in the definition of $J_h$.
+
+Consequently
+\[
+\partial_X\partial_Y M_N(X,Y)
+=\sum_{j\geq1}\cS(jN)\sqrt{XY}\big(
+\delta(X-Y-jN)+\delta(Y-X-jN)-\delta(X+Y-jN)
+\big).
+\tag{2}
+\]
+This is an exact distributional identity for the explicit
+continuous model.
+
+\section*{2. Cell differences as compactly supported test functions}
+
+Use $I_n$ and the probability measures $\mu_n$ from Note 0039.
+For $n\geq2$, define the signed measure
+\[
+\sigma_n=\mu_n-\mu_{n-1}
+\]
+and its cumulative function
+\[
+\Theta_n(x)=\sigma_n((0,x]).
+\tag{3}
+\]
+The function $\Theta_n$ is supported on $[n-1,n+1]$, vanishes at
+both endpoints, and is nonpositive. More explicitly,
+\[
+\Theta_n(x)=
+\begin{cases}
+-\mu_{n-1}((n-1,x]),&n-1\leq x\leq n,\\
+-\mu_n([x,n+1)),&n\leq x\leq n+1,\\
+0,&\text{otherwise}.
+\end{cases}
+\tag{4}
+\]
+The mixed cell difference of the continuous model in Note 0039 is
+\[
+B_{n,m}:=
+K_{n,m}-K_{n-1,m}-K_{n,m-1}+K_{n-1,m-1}
+=\iint M_N(x,y)\,d\sigma_n(x)d\sigma_m(y)
+\tag{5}
+\]
+for $n,m\geq2$. Two integrations by parts, with no boundary
+terms because both $\Theta$ functions are compactly supported,
+give
+\[
+\begin{aligned}
+B_{n,m}=\sum_{j\geq1}\cS(h)\bigg\{&
+\int_0^\infty\sqrt{y(y+h)}
+\,\Theta_n(y+h)\Theta_m(y)\,dy\\
+&+\int_0^\infty\sqrt{x(x+h)}
+\,\Theta_n(x)\Theta_m(x+h)\,dx\\
+&-\int_0^h\sqrt{x(h-x)}
+\,\Theta_n(x)\Theta_m(h-x)\,dx
+\bigg\}.
+\end{aligned}
+\tag{6}
+\]
+Only finitely many $j$ contribute for fixed $n,m$, since the
+supports in (4) are bounded.
+
+\section*{3. The continuous local defect is supported in narrow bands}
+
+The first integral in (6) can be nonzero only if
+\[
+(n-1,n+1)\cap(m-1+jN,m+1+jN)\ne\varnothing,
+\]
+which is equivalent to $|n-m-jN|<2$. Since the quantities are
+integers, this means
+\[
+n-m-jN\in\{-1,0,1\}.
+\]
+The second integral similarly requires
+$m-n-jN\in\{-1,0,1\}$. The sum integral requires
+$n+m-jN\in\{-1,0,1\}$. Hence, for $n,m\geq2$,
+\[
+\boxed{
+B_{n,m}=0
+}
+\tag{7}
+\]
+unless at least one of
+\[
+n-m-jN\in\{-1,0,1\},\quad
+m-n-jN\in\{-1,0,1\},\quad
+n+m-jN\in\{-1,0,1\}
+\tag{8}
+\]
+holds for some $j\geq1$.
+
+The boundary index $1$ is slightly different because
+$\sigma_1=\mu_1$ has nonzero total mass. If $m\geq2$, integrate
+by parts only in $y$. For $X\in[1,2]$,
+\[
+\partial_YJ_h(X,Y)
+=\int_0^X\sqrt{uY}\big(
+\delta(u-Y-h)+\delta(Y-u-h)-\delta(u+Y-h)
+\big)\,du.
+\tag{9}
+\]
+Because $h\geq4$ and $0\leq u\leq X\leq2$, the first term has
+no support at $Y>0$, while the other two are supported in
+$Y\in[h-2,h+2]$. Since $\Theta_m$ is supported in
+$[m-1,m+1]$, the boundary mixed difference can be nonzero only
+if $|m-h|<3$, or equivalently
+\[
+|m-jN|\leq2.
+\tag{10}
+\]
+By symmetry the same holds with $n,m$ exchanged. Also $B_{1,1}=0$,
+because $J_h(X,Y)=0$ for $X,Y\in(1,2)$ and $h\geq4$.
+
+\section*{4. Localization of the full local defect}
+
+Recall from Note 0039 that
+\[
+\cE_{N,\alpha}(n,m)
+=a_na_mw_N(n,m)-B_{n,m}.
+\]
+The arithmetic term is supported only when
+$n-m=\pm jN$ or $n+m=jN$ for some $j\geq1$; also $a_1=0$.
+Combining this with (8)--(10), the full local defect satisfies:
+\[
+\boxed{
+\begin{array}{ll}
+n,m\geq2:&
+\cE_{N,\alpha}(n,m)=0
+\ \text{unless one of the three resonant-band conditions in (8) holds};\\[2pt]
+\min(n,m)=1:&
+\cE_{N,\alpha}(n,m)=0
+\ \text{unless }|\max(n,m)-jN|\leq2
+\ \text{for some }j\geq1.
+\end{array}
+}
+\tag{11}
+\]
+Thus the local defect is not a dense two-dimensional array:
+away from the boundary row and column, it is supported on
+three families of width-one lattice bands surrounding the
+difference and sum resonances.
+
+\section*{5. What the localization does and does not provide}
+
+In the discrete tail-Sobolev identity (12) of Note 0039, only
+the entries in (11) contribute. For finitely supported tails,
+the arithmetic part therefore consists of shifted prime-power
+correlations at differences $jN$ and sums $jN$, while the
+continuous correction consists of the same line families with
+offsets $-1,0,1$. This gives a sparse, explicit form of the
+remaining signed Type-II problem.
+
+Sparsity alone does not bound the operator norm. Each fixed row
+still meets infinitely many bands as $j$ grows, and the prime
+weights grow. An absolute-value estimate discards the cancellation
+between the arithmetic congruence terms and the continuous line
+model. The uniform discrete tail-Sobolev estimate in Note 0039
+therefore remains open.
+
+\section*{Status and provenance}
+
+The distributional identity (1), the cell integration by parts,
+and the support statements (7)--(11) are exact. They do not prove
+the signed bilinear estimate, the Li--Liu spectral hypothesis,
+or strong Goldbach. The connection to the Li--Liu operator remains
+conditional on the unrefereed Meng preprint identified in Note 0039.
+
+\end{document}
