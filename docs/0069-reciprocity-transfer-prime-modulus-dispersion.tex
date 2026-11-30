@@ -65,11 +65,12 @@ For fixed $q,h,k,d,m$, the $p$-dependent factor in (1.2) is
 \e\!\left(-\frac{n(k-h)\bar p_q}{q}\right).
 \tag{2.2}
 \]
-The first factor is a smooth function of the real variable $p$ on
-$p>\sqrt n$; the second depends only on the residue class
+The first factor is smooth in the real variable $p$ on
+$p>\sqrt n$, but its total variation on a dyadic interval can be
+as large as $O(1+|A|/P)$; the second depends only on the residue class
 $p\bmod q$. Thus the $p$-prime sum can be grouped into reduced
-residue classes modulo $q$, with a slowly varying weight, before
-any absolute values are taken.
+residue classes modulo $q$, retaining the oscillatory smooth weight
+before any absolute values are taken.
 
 The remaining coefficient $\widehat f_{n,q}(h)$ is also expanded
 by (2.1), with $p$ replaced by $q$. This produces a two-divisor
@@ -105,8 +106,9 @@ w_p(A)\e(A/p).
 \tag{3.1}
 \]
 The inner prime sum is an arithmetic-progression sum with a smooth
-weight. Under Dirichlet GRH, its main term is independent of the
-reduced class $a$; therefore its contribution to (3.1) is multiplied
+oscillatory weight. Under Dirichlet GRH, its main term is independent
+of the reduced class $a$; partial summation of its error incurs a
+variation factor as large as $O(1+|A|/P)$ on $p\asymp P$; therefore its contribution to (3.1) is multiplied
 by
 \[
 \sum_{a\bmod q}^{*}\e(B\bar a/q)
