@@ -139,8 +139,8 @@ $f\in\mathscr R_A$,
 \tag{4.1}
 \]
 The little-oh is required along all even integers, not merely
-along powers of two. It is required for every fixed pair in
-$\mathscr R_A$, but no pointwise estimate for an individual
+along powers of two. It is required for every fixed test function
+$f\in\mathscr R_A$, but no pointwise estimate for an individual
 conductor contribution is assumed.
 
 \textbf{Proposition.} Under AGR, the weighted Goldbach
@@ -172,7 +172,7 @@ instead of estimating it conductor by conductor, gives
 &:=\sum_{\substack{m,n\geq1\\N\mid m+n}}
  \Lambda(m)\Lambda(n)f(m/N)f(n/N)\\
 &=N\sum_{k\geq1}
- \mathfrak S(kN)(f*g)(k)
+ \mathfrak S(kN)(f*f)(k)
  +\mathfrak E_N(f)+o(N).
 \end{aligned}
 \tag{5.1}
@@ -189,7 +189,7 @@ integrated ratio remainders. Equation (4.1) supplies precisely
 the required aggregate replacement. Hence
 \[
 \mathcal B_N(f)
-=N\sum_{k\geq1}\mathfrak S(kN)(f*g)(k)+o(N).
+=N\sum_{k\geq1}\mathfrak S(kN)(f*f)(k)+o(N).
 \tag{5.2}
 \]
 
@@ -207,33 +207,36 @@ $\mathfrak S(N)\gg1$ for even $N$, (5.2) gives the endpoint bound
 \tag{5.3}
 \]
 
-For each continuous compactly supported $f_0$ on $[0,\infty)$
-and each $\epsilon>0$, the Weierstrass construction in
-Gou--Wang--Xu (equation (3.17)) supplies an $f\in\mathscr R_A$
-such that
+For the fixed target $\phi$, the Weierstrass construction in
+Gou--Wang--Xu (equation (3.17)) supplies, for each $\epsilon>0$,
+an $f\in\mathscr R_A$ such that
 \[
-|f(u)-f_0(u)|\leq\epsilon w_A(u)\qquad(u\geq0).
+|f(u)-\phi(u)|\leq\epsilon w_A(u)\qquad(u\geq0).
 \]
-Do the same for $g_0$. Positivity of the von Mangoldt weights
-and (5.3) bound the change in the count by
-$O_{f_0,g_0,A}(\epsilon N\mathfrak S(N))$. The change in the
-singular-series main term has the same bound. First let
-$N\to\infty$ in (5.2) for the fixed rational approximants, and
-then let $\epsilon\to0$. This gives
+Since $\phi$ is compactly supported and $w_A$ is positive,
+$|\phi(u)|\ll_{\phi,A}w_A(u)$, and hence
 \[
-\mathcal B_N(f_0,g_0)
+|f(u)f(v)-\phi(u)\phi(v)|
+\ll_{\phi,A}\epsilon w_A(u)w_A(v).
+\]
+Positivity of the von Mangoldt weights and (5.3) bound the
+change in the count by $O_{\phi,A}(\epsilon N\mathfrak S(N))$.
+The change in the singular-series main term has the same bound.
+First let $N\to\infty$ in (5.2) for this fixed rational
+approximant, and then let $\epsilon\to0$. We obtain
+\[
+\mathcal B_N(\phi)
 =
-N\sum_{k\geq1}\mathfrak S(kN)(f_0*g_0)(k)
-+o_{f_0,g_0}(N\mathfrak S(N)).
+N\sum_{k\geq1}\mathfrak S(kN)(\phi*\phi)(k)
++o_{\phi}(N\mathfrak S(N)).
 \tag{5.4}
 \]
-If $f_0,g_0$ are supported in $(0,1)$, their convolution
-vanishes at every integer $k\geq2$, and the $k=1$ term is
+Since $\phi$ is supported in $(0,1)$, its convolution vanishes
+at every integer $k\geq2$, and the $k=1$ term is
 \[
-N\mathfrak S(N)\int_0^1f_0(u)g_0(1-u)\,du.
+N\mathfrak S(N)\int_0^1\phi(u)\phi(1-u)\,du.
 \]
-Taking $f_0=g_0=\phi$ and using symmetry proves (4.2).
-
+Symmetry of $\phi$ gives (4.2).
 Finally, the total contribution to the ordered von Mangoldt
 Goldbach sum from pairs in which at least one entry is a proper
 prime power is
