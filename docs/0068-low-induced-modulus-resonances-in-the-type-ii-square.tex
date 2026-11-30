@@ -207,7 +207,7 @@ E_n\ll
 \section*{5. The low-induced-modulus arcs lie in the deep set}
 Set
 \[
-C_n=600\bigl(\log(2n)\bigr)^2.
+C_n=n^{1/100}.
 \]
 For the fixed pair $(u,v)$ define
 \[
@@ -235,11 +235,12 @@ It is enough that
 \[
 \frac{n}{BQ_0}>H+C_nB,
 \]
-which holds eventually because $B\asymp n^{1/3}$ and
-$Q_0\asymp n^{1/20}$. Distinct reduced fractions with denominators at
+which holds eventually because $B\asymp n^{1/3}$,
+$Q_0\asymp n^{1/20}$, and $C_n=n^{1/100}$. Distinct reduced fractions with denominators at
 most $BQ_0$ are separated by at least $(BQ_0)^{-2}$.
-Since $B^2Q_0^2C_n=o(n)$, the intervals in (5.1) are disjoint
-for large $n$. Also $C_n\geq H/B$, so their width covers the
+Since $B^2Q_0^2C_n=o(n)$ (the exponent is
+$2/3+1/10+1/100<1$), the intervals in (5.1) are disjoint
+for large $n$. Also $C_n\geq H/B$ for sufficiently large $n$, so their width covers the
 natural scaled width $H/(Qn)$ associated with a denominator
 $Q>B$.
 
@@ -381,7 +382,7 @@ Thus the aggregate main term is $o(n)$.
 
 \section*{8. Total error from the local GRH approximations}
 Let $Y=n/L$. From (4.3), $E_n\ll_\varepsilon
-n^{2/5+\varepsilon}(\log(2n))^{O(1)}$, while each main factor
+n^{41/100+\varepsilon}(\log(2n))^{O(1)}$, while each main factor
 in (4.2) is at most $Y$. On one interval of length $2C_n/n$,
 the error in replacing $P_uP_v$ by the product of its two main
 terms is therefore
@@ -389,7 +390,7 @@ terms is therefore
 \ll_\varepsilon
 \frac{C_n}{n}(Y E_n+E_n^2)
 \ll_\varepsilon
-n^{3/20+\varepsilon}(\log(2n))^{O(1)}.
+n^{17/100+\varepsilon}(\log(2n))^{O(1)}.
 \tag{8.1}
 \]
 The number of intervals, summed over all ordered pairs $(u,v)$,
@@ -411,7 +412,7 @@ Multiplying (8.1)--(8.2) and the coefficient bound
 $|c_U(u)c_U(v)|\ll_\varepsilon n^{2\varepsilon}$ gives
 \[
 O_\varepsilon\!\left(
-n^{11/12+4\varepsilon}(\log(2n))^{O(1)}
+n^{281/300+4\varepsilon}(\log(2n))^{O(1)}
 \right)=o(n)
 \tag{8.3}
 \]
