@@ -187,15 +187,27 @@ It follows that the norm of the original operator is comparable,
 up to the stated small boundary error, to the norm of
 $\mathbf 1_{X,Y\geq1}\cB_{\alpha_N}$.
 
-His Theorem 1.4(b) further truncates the product range to
+There is a cutoff mismatch in the displayed statement of Theorem 1.4(b).
+Its definition of the outer region $\mathcal R_N$ prints
 \[
-\frac{N^2}{L^7}\leq XY\leq N^{6\log L}
-\tag{7}
+\frac{N^2}{L^7}\leq XY\leq N^6\log L.
 \]
-with operator-norm error
+However, the proof on the following page estimates the large-product
+tail on $XY>N^{6\log L}$, using
+\[
+(XY)^{-\alpha_N/2}<e^{-3\log L}=L^{-3},
+\qquad \alpha_N=1/L.
+\]
+The equivalent norm criterion immediately following Theorem 1.4(c),
+and Section 5.3, also print $N^{6\log L}$. We therefore record an
+internal typographical or mathematical inconsistency in the source:
+the displayed outer region has $N^6\log L$, whereas the proof and
+the resulting criterion use $N^{6\log L}$. In this repository we
+adopt the latter, because it is the cutoff used in the actual
+Hilbert--Schmidt tail estimate and in the stated equivalent target.
+Under that reading, the outer truncation error is
 \[
 O\!\left(L^{-1}+\cS(N)N^{-1/2}\right).
-\tag{8}
 \]
 The small-product corner below $N^2/L^7$ and the large-product tail
 above $N^{6\log L}$ are therefore negligible at the normalized
@@ -239,22 +251,22 @@ The kernel in (4) is a signed difference. Meng's Section 5.3
 reports three phenomena that warn against taking absolute values:
 row growth of one difference family, logarithmic growth of a
 left-boundary model integral, and full-line absolute divergence of
-the residual kernel. The source's rendered Theorem 1.4(b), its
-proof in Section 5.1, and Section 5.3 all use the same upper
-product scale \(N^{6\log L}\). The exponent is visually superscripted
-in the PDF; plain-text extraction can flatten it and make it look
-like \(N^6\log L\).
+the residual kernel. The cutoff mismatch in Theorem 1.4(b) is
+separate: the displayed region uses $N^6\log L$, while the proof's
+tail estimate and the equivalent criterion use $N^{6\log L}$.
+This note adopts the proof-supported criterion (10) and records
+the discrepancy rather than silently identifying the two scales.
 
-There is nevertheless a scope distinction worth preserving. The
-first divergence example fixes \(N\), takes \(Y\in[X,2X]\), and
-lets \(X\to\infty\); this is an untruncated row statement. The
-third example is likewise a full-line absolute integral. Those
-calculations warn against global absolute-value estimates, but
-they do not, solely by their stated form, compute the norm or
-Schur integral after restriction to the exact finite product
-window in (10). The left-boundary logarithmic integral is a
-separate warning that the model term can be large on a fixed
-vertical-height interval as \(N\to\infty\).
+There is also a scope distinction worth preserving. The first
+divergence example fixes $N$, takes $Y\in[X,2X]$, and lets
+$X\to\infty$; this is an untruncated row statement. The third
+example is likewise a full-line absolute integral. Those calculations
+warn against global absolute-value estimates, but they do not,
+solely by their stated form, compute the norm or Schur integral after
+restriction to the exact finite product window in (10). The
+left-boundary logarithmic integral is a separate warning that the
+model term can be large on a fixed vertical-height interval as
+$N\to\infty$.
 
 We therefore use these results for what they establish: significant
 cancellation is present in the full signed kernel, and estimating
