@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries The upper-tail resolvent: an RH bound and the remaining twist}\\[3pt]
+Research note 0075 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The upper-tail geometry}
+
+Use the notation of Notes 0072--0074:
+\[
+U=\lfloor n^{1/16}\rfloor,\quad
+B_1=\lfloor n^{1/4}\rfloor,\quad
+B_2=\lfloor n^{1/3}\rfloor,\quad
+c_U(a)=\sum_{\substack{d\mid a\\d>U}}\mu(d).
+\]
+Let $p<q$ be distinct primes larger than $\sqrt n$, with
+$q\ge n/(B_1+1)$, and let $B_1<b\le B_2$. Set
+\[
+x_b=\frac{n-bp}{q}.
+\]
+The lower endpoint of the cofactor interval is separated from
+$x_b$ by at least one:
+\[
+\boxed{x_b\le B_1.}\tag{1.1}
+\]
+Indeed,
+\[
+B_1+1-x_b=B_1+1+\frac{bp-n}{q}.
+\]
+If $bp\ge n$, this is at least $B_1+1$. If $bp<n$, it is
+increasing as a function of $q$, and hence
+\[
+B_1+1-x_b
+\ge B_1+1+\frac{(B_1+1)p-n}{n/(B_1+1)}
+=\frac{(B_1+1)^2p}{n}
+>1,
+\]
+because $p>\sqrt n$ and $(B_1+1)^2>\sqrt n$.
+Thus every supported cofactor satisfies $a-x_b\ge1$.
+This is the nonresonance specific to the upper tail.
+
+\section*{2. A one-variable resolvent estimate under RH}
+
+Assume the RH consequence
+\[
+M(t):=\sum_{d\le t}\mu(d)\ll_\epsilon t^{1/2+\epsilon}.
+\tag{2.1}
+\]
+For real $x\le B_1$, define
+\[
+S_U(x)=\sum_{B_1<a\le B_2}\frac{c_U(a)}{a-x}.
+\]
+We claim that
+\[
+\boxed{
+S_U(x)\ll_\epsilon B_2U^{-1/2+\epsilon}
+\qquad(x\le B_1).
+}
+\tag{2.2}
+\]
+
+To prove this, open the divisor sum and write $a=dm$:
+\[
+S_U(x)=
+\sum_{m\le B_2/U}
+\sum_{L_m<d\le D_m}
+\frac{\mu(d)}{md-x},
+\]
+where
+\[
+L_m=\max\!\left(U,\left\lfloor\frac{B_1}{m}\right\rfloor\right),
+\qquad
+D_m=\left\lfloor\frac{B_2}{m}\right\rfloor.
+\]
+Empty inner intervals are omitted. On each nonempty interval,
+$g_m(t)=(mt-x)^{-1}$ is positive and decreasing, and
+\[
+m(L_m+1)-x\ge B_1+1-x\ge1.
+\]
+Partial summation using (2.1), including both endpoint terms,
+therefore gives
+\[
+\left|
+\sum_{L_m<d\le D_m}\frac{\mu(d)}{md-x}
+\right|
+\ll_\epsilon
+\frac{D_m^{1/2+\epsilon}}{m(L_m+1)-x}
+\ll_\epsilon
+\left(\frac{B_2}{m}\right)^{1/2+\epsilon}.
+\]
+Summing over $m$ and using $\epsilon<1/2$,
+\[
+\begin{aligned}
+|S_U(x)|
+&\ll_\epsilon
+B_2^{1/2+\epsilon}
+\sum_{m\le B_2/U}m^{-1/2-\epsilon}\\
+&\ll_\epsilon B_2^{1/2+\epsilon}
+(B_2/U)^{1/2-\epsilon}\\
+&\ll_\epsilon B_2U^{-1/2+\epsilon}.
+\end{aligned}
+\]
+This proves (2.2). Notice that the floor-function endpoints
+were handled separately for each $m$; no unproved continuous
+total-variation assertion is being used.
+
+\section*{3. Why the one-variable estimate does not close the pole}
+
+The exact pole term from the geometric kernel in Note 0073 is
+\[
+D_{p,q}^{\rm pole}
+=
+\frac{1}{2\pi i q}
+\sum_{B_1<b\le B_2}
+c_U(b)\bigl(\e(x_b)-1\bigr)S_U(x_b).
+\tag{3.1}
+\]
+Applying (2.2), $|\e(x_b)-1|\le2$, and the divisor bound
+\[
+\sum_{B_1<b\le B_2}|c_U(b)|
+\ll B_2\log(2B_2),
+\]
+we obtain the rigorous pairwise estimate
+\[
+\boxed{
+|D_{p,q}^{\rm pole}|
+\ll_\epsilon
+\frac{B_2^2U^{-1/2+\epsilon}\log n}{q}.
+}
+\tag{3.2}
+\]
+However, summing (3.2) with prime logarithmic weights gives only
+\[
+\begin{aligned}
+\sum_{\substack{p<q\le n\\p,q>\sqrt n}}
+(\log p)(\log q)|D_{p,q}^{\rm pole}|
+&\ll_\epsilon
+B_2^2U^{-1/2+\epsilon}\log n
+\sum_{q\le n\atop q\ {\rm prime}}
+\frac{\log q}{q}\sum_{p<q}\log p\\
+&\ll_\epsilon
+nB_2^2U^{-1/2+\epsilon}\log n.
+\end{aligned}
+\tag{3.3}
+\]
+This is not $o(n)$. The failure is not in the one-variable
+resolvent estimate. It is the loss of the signed $b$-sum in
+(3.1).
+
+In particular, the phase cannot be discarded:
+\[
+\e(x_b)=\e(n/q)\e(-bp/q).
+\tag{3.4}
+\]
+The remaining estimate is a Möbius-weighted additive twist
+coupled to the slowly varying resolvent $S_U(x_b)$.
+
+\section*{4. The holomorphic part is already sublinear}
+
+For completeness, the holomorphic remainder of the exact
+kernel is controlled in this upper tail by the positive moments
+from Note 0073. Write $A_b=n-bp$ and
+$L_{a,b}=A_b-aq$. Uniformly for the present range,
+\[
+\frac{|A_b|+B_2q}{pq}
+\le
+\frac{n}{pq}+\frac{B_2}{p}+\frac{B_2}{q}
+=o(1),
+\]
+since $p>\sqrt n$ and $q\ge n/(B_1+1)$. Thus the Taylor series
+of the holomorphic function
+\[
+H(z)=\frac1{1-\e(z)}+\frac1{2\pi iz}
+\]
+is absolutely dominated on all relevant arguments. The
+positive-moment estimate of Note 0073 gives
+\[
+\left|\sum_a c_U(a)L_{a,b}^{\,j}\right|
+\ll_\epsilon
+B_2U^{-15/32}(|A_b|+B_2q)^j.
+\]
+After summing $b$ absolutely, the holomorphic contribution
+satisfies
+\[
+|D_{p,q}^{\rm hol}|
+\ll_\epsilon
+\frac{B_2^2U^{-15/32}\log n}{pq}.
+\tag{4.1}
+\]
+Since
+\[
+\sum_{p\le n\atop p\ {\rm prime}}\frac{\log p}{p}
+\ll\log n,
+\]
+its full weighted prime-pair sum is
+\[
+\boxed{
+\sum_{p<q}
+(\log p)(\log q)|D_{p,q}^{\rm hol}|
+\ll_\epsilon
+B_2^2U^{-15/32}(\log n)^3=o(n).
+}
+\tag{4.2}
+\]
+Therefore the upper-tail obstruction is entirely in the pole
+term (3.1), not in the holomorphic remainder.
+
+\section*{5. The precise next estimate}
+
+The required new input is a bound for the signed twisted sum
+\[
+\boxed{
+\sum_{B_1<b\le B_2}
+c_U(b)\bigl(\e((n-bp)/q)-1\bigr)
+S_U\!\left(\frac{n-bp}{q}\right),
+}
+\tag{5.1}
+\]
+averaged over the prime pairs with their logarithmic weights.
+The untwisted RH estimate (2.2) does not imply cancellation in
+(5.1): the additive factor in (3.4) is not a multiplicative
+Dirichlet character, and the ordinary Mertens bound cannot be
+applied to it without an additional argument.
+
+A possible route is to open $b=el$ and study the resulting
+additive Möbius sums
+\[
+\sum_{e\in I_l}\mu(e)\e(-ple/q),
+\]
+uniformly in the prime modulus $q$ and the coupled parameters
+$p,l$. Any use of GRH for Dirichlet $L$-functions must explicitly
+justify the conversion from this additive twist to multiplicative
+characters and account for the Gauss-sum and modulus losses.
+No such conversion or saving is claimed here.
+
+The result of this note is therefore a rigorous RH bound for the
+untwisted one-variable resolvent, together with a precise
+identification of the remaining twisted outer sum. It does not
+prove the upper-tail pole contribution is $o(n)$, does not close
+the full reciprocal discrepancy, and does not prove Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Notes 0066, 0072, 0073, and 0074.
+\item The standard RH consequence
+$\sum_{d\le x}\mu(d)\ll_\epsilon x^{1/2+\epsilon}$,
+used with ordinary partial summation.
+\end{enumerate}
+\end{document}
