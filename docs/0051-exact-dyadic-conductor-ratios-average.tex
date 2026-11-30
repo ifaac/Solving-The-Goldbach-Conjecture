@@ -130,7 +130,9 @@ K_{q_r}(s,s)
 \tag{6}
 \]
 For the top window $0\leq r<R_k$ of Note 0050, where
-$R_k=O(\log L)$, Taylor expansion is uniform:
+$R_k=O(\log L)$, we have $c_r\in[c/2,c]$ for all sufficiently
+large $N$. The $O(1)$ remainder in Note 0049 is therefore uniform
+through this window. Taylor expansion is uniform as well:
 \[
 e^{-2c_r}
 =e^{-2c}\left(1+\frac{2cr\ell}{L}
@@ -169,9 +171,20 @@ The exact weighted mean of the conductor drop is
 \tag{9}
 \]
 Thus the weighted mean of $r-1$ is $-2^{-m}$, exponentially
-small in $k$. The tail $r\geq R_k$ contributes $O_c(L^{-4})$
-to the ratios model, since $K_{q_r}(s,s)=O_c(L^2)$ uniformly
-and $\sum_{r\geq R_k}2^{-r-1}=O(L^{-6})$. Averaging (8) therefore
+small in $k$. For the full conductor range $0\leq r\leq m$,
+the explicit formula in Note 0049 gives
+\[
+K_{q_r}(s,s)
+=(\pi/q_r)^w\,\zeta(1+w)\zeta(1-w)\,
+\cS(q_r)R(w)X_1(s)^2.
+\]
+Here $q_r\geq4$, $(\pi/q_r)^w\ll1$, $\cS(q_r)R(w)=O(1)$
+uniformly for real $w\downarrow0$, $X_1(s)=O_c(1)$, and
+$\zeta(1+w)\zeta(1-w)=O(w^{-2})$. Hence
+$K_{q_r}(s,s)=O_c(L^2)$ uniformly even for the low-conductor
+endpoint. The tail $r\geq R_k$ therefore contributes $O_c(L^{-4})$
+to the ratios model, since
+$\sum_{r\geq R_k}2^{-r-1}=O(L^{-6})$. Averaging (8) therefore
 recovers the full linear coefficient
 \[
 -\frac{e^{-2c}(\log(2\pi)-\psi_0(3/4))}{2c}L+O_c(1),
