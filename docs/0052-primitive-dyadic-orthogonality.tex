@@ -121,7 +121,6 @@ The first congruence is equivalent to $n=m$. Hence
 \qquad(1\leq n,m<q/4,\ n,m\ {\rm odd}).}
 \tag{5}
 \]
-
 Consequently, for any complex coefficients supported on odd
 $n\leq X<q/4$,
 \[
@@ -134,6 +133,40 @@ $n\leq X<q/4$,
 \tag{6}
 \]
 This is an exact finite identity, not an asymptotic.
+
+There is a second, more revealing range. If instead
+$1\leq n,m\leq X<q/2$ are odd, the first two non-diagonal
+classes in (3) are still impossible, and the difference class
+$n\equiv(1+q/2)m$ is impossible because
+$|n-m|<q/2$. The final class is now possible and is equivalent
+to $n+m=q/2$, since $0<n+m<q$. Therefore
+\[
+\boxed{
+\mathfrak K_j(n,m)
+=\mathbf1_{n=m}+\mathbf1_{n+m=q/2}
+\qquad(1\leq n,m<q/2,\ n,m\ {\rm odd}).
+}
+\tag{7}
+\]
+It follows that
+\[
+\boxed{
+\begin{aligned}
+&\frac1{2^{j-3}}\sum_{\chi\ {\rm primitive\ odd}\pmod q}
+\left|\sum_{\substack{n\leq X\\2\nmid n}}a_n\chi(n)\right|^2\\
+&\qquad=\sum_{\substack{n\leq X\\2\nmid n}}|a_n|^2
++\sum_{\substack{n,m\leq X\\2\nmid nm\\n+m=q/2}}
+a_n\overline{a_m},
+\qquad X<q/2.
+\end{aligned}
+}
+\tag{8}
+\]
+At $X=q/2-1$, the second sum contains the complete
+prime-power Goldbach line $n+m=q/2$. Thus the primitive
+character orthogonality turns on a genuine binary
+prime-pair correlation exactly when the polynomial support
+crosses the quarter-modulus threshold.
 
 \section*{4. The short prime-polynomial diagonal}
 
@@ -203,6 +236,15 @@ the desired $L'/L$ moment. The missing contribution is of the
 same order as the main term; it must be carried by the
 zero-sum/truncation remainder in a Selberg-type formula, or by
 equivalent long-range correlations.
+
+The four-residue formula also explains why extending the
+polynomial support is dangerous: once $X\geq q/4$, its second
+moment acquires the off-diagonal sum $n+m=q/2$ in (8). At
+$X=q/2-1$ this is exactly the weighted Goldbach correlation at
+the even target $q/2=2^{j-1}$. Thus the primitive-family
+orthogonality does not simply produce a longer diagonal prime
+sum; it exposes the same parity-sensitive binary correlation
+that obstructs the Goldbach problem.
 
 This is a useful diagnostic, not a proof of the required moment:
 (6)--(9) concern a finite Dirichlet polynomial, not
