@@ -1,6 +1,6 @@
 # Solving the Goldbach Conjecture
 
-**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0038 sharpen the pointwise spectral bottleneck to a discrete matrix estimate, but that matrix norm remains open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
+**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0039 sharpen the pointwise spectral bottleneck to an explicit discrete tail-Sobolev bilinear estimate, but that arithmetic estimate remains open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
 
 ## Mathematical notes
 
@@ -54,6 +54,7 @@
 - [0036 — Type-II intermediate window and cumulative kernel (LaTeX)](docs/0036-type-ii-intermediate-window-and-cumulative-kernel.tex) — records Meng's unrefereed reduction of Hypothesis S to signed prime-pair cancellation on `b N^2 < X Y < N^(6 log log N)`; explains why absolute-value Schur bounds cannot close it.
 - [0037 — Weighted Sobolev form of the Type-II discrepancy (LaTeX)](docs/0037-weighted-sobolev-form-of-type-ii-discrepancy.tex) — rewrites the arithmetic and continuous kernels as an exact quadratic-form discrepancy on a weighted Sobolev space; gives the tail transform and neighboring-cutoff coupling constraints.
 - [0038 — Integer-knot compression of the Goldbach discrepancy operator (LaTeX)](docs/0038-integer-knot-compression-of-goldbach-discrepancy.tex) — proves the arithmetic operator is supported on the weighted integer-cell subspace, bounds the continuous model's bubble and mixed blocks by explicit logarithmic savings, and reduces the leading norm to a discrete cumulative prime-power matrix; that matrix estimate remains open.
+- [0039 — Discrete tail-Sobolev form of the Goldbach matrix (LaTeX)](docs/0039-discrete-tail-sobolev-form-of-goldbach-matrix.tex) — takes mixed finite differences of the cell-averaged continuous model and writes the remaining matrix exactly as a signed local prime-power defect tested against discrete Sobolev tails; the uniform bilinear estimate remains open.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
 - [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
@@ -65,6 +66,7 @@
 - [Active rankwise R/T cap verifier](scripts/verify_zhao_active_rank_caps.py) — replays the three low-zero allocations, support caps, and countable aligned-cap greedy energy used in Note 0029.
 - [Active joint packet verifier](scripts/verify_zhao_active_joint_packet.py) — builds classwise joint-mass LP bounds, rationalizes candidate duals, checks every dual inequality exactly, and closes the active branch allocations.
 - [Integer-knot compression verifier](scripts/verify_goldbach_integer_knot_compression.py) — exactly checks finite truncations of the cumulative arithmetic matrix identity and the unit-cell spline orthogonality/energy identity.
+- [Discrete tail-Sobolev verifier](scripts/verify_goldbach_discrete_tail_bilinear.py) — exactly checks finite local-defect telescoping, the tail-transform quadratic-form identity, and the discrete energy identity with rational toy data.
 
 
 ## Primary references
