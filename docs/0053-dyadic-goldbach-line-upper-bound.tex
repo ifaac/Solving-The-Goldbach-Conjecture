@@ -84,26 +84,33 @@ S(X,z)
 \]
 where
 \[
-G(z)=\sum_{\substack{m<z\\m\ {\rm odd}}}
-\frac{2^{\Omega(m)}}{m},
+G(z)=
+\sum_{\substack{m<z,\ m\ {\rm squarefree}\\
+p\mid m\Rightarrow 2<p<z}}
+\frac{2^{\omega(m)}}m.
 \]
-where $\Omega(m)$ counts prime factors with multiplicity.
-Since $2^{\Omega(m)}\geq d(m)$, where $d(m)$ is the divisor
-function, we have
+To see the required lower bound without replacing the squarefree
+sieve sum by a larger nonsquarefree sum, put $y=z^{1/100}$ and
 \[
-\begin{aligned}
-G(z)
-&\geq\sum_{\substack{m<z\\m\ {\rm odd}}}\frac{d(m)}m
-=\sum_{\substack{a,b\ {\rm odd}\\ab<z}}\frac1{ab}\\
-&\geq\left(
-\sum_{\substack{a\leq\sqrt{z/2}\\a\ {\rm odd}}}\frac1a
-\right)^2
-\gg(\log z)^2.
-\end{aligned}
-\tag{6}
+Z(y)=\prod_{2<p<y}\left(1+\frac2p\right)
+=\sum_{\substack{m\ {\rm squarefree}\\p\mid m\Rightarrow 2<p<y}}
+\frac{2^{\omega(m)}}m.
 \]
-The lower bound follows directly from the harmonic series over
-odd integers. The elementary inequality
+Mertens' theorem gives $Z(y)\asymp(\log y)^2\asymp(\log z)^2$.
+Give the terms in this finite product their normalized positive
+weights. The corresponding weighted mean of $\log m$ is
+\[
+\sum_{2<p<y}\frac{2\log p}{p+2}
+\sim 2\log y=\frac1{50}\log z.
+\]
+By Markov's inequality, at most (say) one tenth of the product
+weight can lie on $m\geq z$, once $z$ is sufficiently large.
+The remaining at least nine tenths is included in $G(z)$.
+Therefore
+\[
+G(z)\gg Z(y)\gg(\log z)^2.
+\tag{6}
+\] The elementary inequality
 $6^{\omega(d)}\leq d^{\log_2 6}$ gives
 \[
 \sum_{d<z^2}6^{\omega(d)}
