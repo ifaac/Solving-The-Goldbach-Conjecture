@@ -173,8 +173,11 @@ than AGR: it estimates each conductor separately before
 summing. AGR asks only for the final signed sum over conductors.
 
 \section*{5. Where cancellation can enter}
-Before absolute values, the primitive-conductor sum is exactly
-the character decomposition of the modulus-$N$ parity projection.
+At the level of character coefficients, the primitive-conductor
+sum reconstructs the exact modulus-$N$ parity projection. The
+induced logarithmic derivatives differ from the primitive ones
+by the finite Euler-factor corrections recorded in Note 0061;
+those corrections are handled separately in the non-ratio terms.
 For integers coprime to $N$,
 \[
 \frac1{\varphi(N)}
@@ -184,8 +187,9 @@ For integers coprime to $N$,
 \mathbf 1_{m\equiv -n\;(\mathrm{mod}\;N)}.
 \tag{5.1}
 \]
-Grouping the characters on the left by primitive conductor
-recovers the sum over $q\mid N$ in Note 0061. Thus the
+Grouping characters by primitive conductor and then inserting
+the induced Euler-factor corrections recovers the full expression
+used in Note 0061. Thus the
 conductor aggregation is not an independent averaging
 parameter: it reconstructs the original additive congruence.
 
