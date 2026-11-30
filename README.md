@@ -204,6 +204,7 @@ $$
 $$
 
 This estimate remains open.
+
 - [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf) —     $X=n^{2/3}(\log n)^{-1-\eta}$; $Y=\sqrt n\log n$; $F_{p,q}=0\ (p<q\le X)$; $|D_{p,q}|\ll B_2^2(\log n)^2/(B_1q)\ (q\le Y)$; $|D_{p,q}|\ll B_2^2(\log n)^2/n\ (q\ge Y)$; $F_{p,q}\ne0\Rightarrow n/(2B_2)<q<n/(B_1+1)$; $\sum_{p<q\le X}(\log p)(\log q)O_{p,q}=o(n)$.
 
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
