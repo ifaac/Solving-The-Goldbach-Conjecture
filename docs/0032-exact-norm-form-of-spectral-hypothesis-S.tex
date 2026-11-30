@@ -23,7 +23,7 @@ Research note 0032 \hfill 30 November 2026
 
 We use the definitions of Li and Liu, \emph{A Conditional Proof of the
 Goldbach Conjecture}, Sections 1, 6 and 7. For each sufficiently large
-even integer $N$ satisfying $\mathrm{GRH}(N)$, their residual operator
+even integer $N$, their residual operator (the former $\mathrm{GRH}(N)$ premise is discharged by Note 0045),
 $T_N$ is compact and self-adjoint, and
 \[
 \delta_N^2=\frac{\cS(N)(\log N)^3}{N}.
@@ -65,7 +65,7 @@ Consequently Hypothesis S implies
 \longrightarrow0
 \tag{4}
 \]
-along the sufficiently large even moduli satisfying $\mathrm{GRH}(N)$.
+along all sufficiently large even moduli.
 
 \section*{3. The converse: norm decay produces an admissible width}
 
@@ -75,7 +75,7 @@ r_N:=\frac{\|T_N\|}{\cS(N)}\longrightarrow0
 \tag{5}
 \]
 along those eligible even moduli. The singular series has a positive
-absolute lower bound $\cS(N)\ge2C_2>0$. Define, on the eligible moduli,
+absolute lower bound $\cS(N)\ge2C_2>0$. Define, on all sufficiently large even moduli,
 \[
 h(N)=
 \begin{cases}
@@ -106,8 +106,7 @@ Because $\sqrt{1-\eta_N}\le1$, the right side of (8) is no larger than
 the right side of (3). The converse implication in (1) therefore gives
 the zero-free half-space required by Hypothesis S.
 
-This proves the equivalence, with the original quantifiers over
-sufficiently large even moduli satisfying $\mathrm{GRH}(N)$:
+This proves the equivalence, with the quantifiers over all sufficiently large even moduli:
 \[
 \boxed{
 \text{There exists an admissible }h\text{ for Hypothesis S}
@@ -120,10 +119,11 @@ The function in (6) is an existence construction depending on the
 unknown norms. It is not an explicit bound for them and does not prove
 (5).
 
-\section*{4. What the GRH estimate does not yet give}
+\section*{4. What the Hilbert--Schmidt estimate does not yet give}
 
-Li and Liu's Theorem 6.2 establishes under $\mathrm{GRH}(N)$ the
-baseline estimate
+Li and Liu's Theorem 6.2 establishes the baseline estimate for each
+$N$ satisfying $\mathrm{GRH}(N)$; by Note 0045 this is now every such
+sufficiently large even $N$:
 \[
 \|T_N\|\le\|T_N\|_{\mathrm{HS}}\ll(\log N)^2.
 \tag{10}
@@ -191,7 +191,7 @@ Consequently (11) would already force
 \|T_{2^k}\|\longrightarrow0
 \tag{15}
 \]
-along sufficiently large powers of two satisfying $\mathrm{GRH}(2^k)$.
+along all sufficiently large powers of two.
 The known $O((\log N)^2)$ estimate does not approach this requirement.
 Any proposed kernel estimate should therefore be tested first against
 this constant-singular-series subsequence.
@@ -202,8 +202,7 @@ The spectral route is reduced to one clean analytic statement:
 \[
 \boxed{
 \|T_N\|=o(\cS(N))
-\quad\text{uniformly over sufficiently large even }N
-\text{ satisfying }\mathrm{GRH}(N).
+\quad\text{uniformly over all sufficiently large even }N.
 }
 \tag{16}
 \]
