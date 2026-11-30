@@ -135,11 +135,26 @@ normalized operator-norm decay.
 
 The stronger Hypothesis R is not needed for Goldbach: Li and Liu's
 Theorem 1.1 uses S. R would impose the substantially stronger bound
-$\|T_N\|\le\delta_N$. A public Lean repository by Leiming Fu reports a
-formal refutation of R and separately records the equivalence (9).
-Those are external claims; this repository has not independently
-rebuilt or audited that development. No part of the present note relies
-on the claimed refutation of R.
+\[
+\sqrt N\,\|T_N\|\leq(\log N)^{3/2}\sqrt{\mathfrak S(N)}.
+\]
+Note 0047 records a 21 November 2026 preprint by Yilin Liu claiming
+that R fails for a set of at least
+$X\exp(-(\log X)^\varepsilon)$ even moduli in every sufficiently
+large interval $[X,2X]$. Its first assertion gives many binary
+representations on that sparse set; its norm assertion is conditional
+on $\mathrm{GRH}(N)$, now supplied for every such $N$ by Note 0045.
+Taking $D=2$ and using $\mathfrak S(N)\ll\log\log N$ contradicts the
+R bound. This is an asymptotic claim, unlike the finite examples
+reported separately by Meng.
+
+The Yilin Liu preprint is labelled primarily AI-generated, with no
+human understanding declared, and is unrefereed. This repository has
+not independently verified its Maier-matrix progression estimates
+or its transfer to the operator norm. We record the result as an
+external claim, not as a theorem proved here. It does not contradict
+S: Li and Liu's Goldbach theorem requires S, not R, and S remains
+unproved.
 
 \section*{5. The kernel-level bottleneck}
 
