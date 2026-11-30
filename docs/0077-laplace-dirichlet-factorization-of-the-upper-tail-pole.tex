@@ -165,7 +165,69 @@ Summing (2.3) over the pair set gives the exact aggregate formula
 Again, this is an identity of finite sums and absolutely convergent
 integrals, not an estimate.
 
-\section*{4. The new analytic target and the limitation}
+\section*{4. Effective support of the Laplace integral}
+
+The Laplace variable can be truncated uniformly at a short scale.
+For every pair in the stated range,
+\[
+\Delta_{a,b}(p,q)=aq-n+bp\geq bp
+>(B_1+1)\sqrt n=:L_n.
+\tag{4.1}
+\]
+Fix $\varepsilon>0$ and put
+\[
+T_n=n^{-3/4+\varepsilon}.
+\tag{4.2}
+\]
+Since $B_1+1>n^{1/4}$, we have
+\[
+L_nT_n>(B_1+1)n^{-1/4+\varepsilon}>n^\varepsilon.
+\tag{4.3}
+\]
+Using $|\,\e(n/q)\e(-bp/q)-1\,|\leq2$ in (1.2), the tail of
+the Laplace integral satisfies
+\[
+\begin{aligned}
+\left|
+\int_{T_n}^{\infty}
+\sum_{a,b}
+\frac{c_U(a)c_U(b)
+\bigl(\e(n/q)\e(-bp/q)-1\bigr)}
+{1}\,e^{-t\Delta_{a,b}(p,q)}\,dt
+\right|
+&\leq
+2\sum_{a,b}|c_U(a)c_U(b)|
+\frac{e^{-T_n\Delta_{a,b}(p,q)}}{\Delta_{a,b}(p,q)}\\
+&\leq
+\frac{2e^{-n^\varepsilon}}{L_n}
+\left(\sum_{B_1<m\leq B_2}|c_U(m)|\right)^2.
+\end{aligned}
+\tag{4.4}
+\]
+The elementary bound $|c_U(m)|\leq\tau(m)$ and the divisor-sum
+estimate $\sum_{m\leq x}\tau(m)\ll x\log(2x)$ therefore give
+\[
+\boxed{
+\text{Laplace tail for each }(p,q)
+\ll
+n^{-1/12}(\log(2n))^2e^{-n^\varepsilon}.
+}
+\tag{4.5}
+\]
+The harmless factor $1/(2\pi)$ in the definition of the pole has
+been absorbed into the implied constant.
+
+Thus, for each prime pair, the exact integral (2.3) may be restricted
+to
+\[
+0\leq t\leq n^{-3/4+\varepsilon}
+\]
+with an exponentially small error. This is a genuine uniform
+truncation, not a power-saving estimate for the main part. In
+particular, it does not by itself control the damped prime sums on
+the remaining short interval.
+
+\section*{5. The new analytic target and the limitation}
 
 Formula (3.4) changes the order in which the problem is viewed.
 Instead of first bounding the modular resonance factor for each pair,
