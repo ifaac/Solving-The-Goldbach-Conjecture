@@ -1,6 +1,6 @@
 # Solving the Goldbach Conjecture
 
-**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0040 sharpen the pointwise spectral bottleneck to an explicit discrete tail-Sobolev bilinear estimate supported on narrow resonant bands, but that arithmetic estimate remains open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
+**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0041 sharpen the pointwise spectral bottleneck to an explicit discrete tail-Sobolev bilinear estimate supported on narrow resonant bands, but that arithmetic estimate remains open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
 
 ## Mathematical notes
 
@@ -56,6 +56,7 @@
 - [0038 — Integer-knot compression of the Goldbach discrepancy operator (LaTeX)](docs/0038-integer-knot-compression-of-goldbach-discrepancy.tex) — proves the arithmetic operator is supported on the weighted integer-cell subspace, bounds the continuous model's bubble and mixed blocks by explicit logarithmic savings, and reduces the leading norm to a discrete cumulative prime-power matrix; that matrix estimate remains open.
 - [0039 — Discrete tail-Sobolev form of the Goldbach matrix (LaTeX)](docs/0039-discrete-tail-sobolev-form-of-goldbach-matrix.tex) — takes mixed finite differences of the cell-averaged continuous model and writes the remaining matrix exactly as a signed local prime-power defect tested against discrete Sobolev tails; the uniform bilinear estimate remains open.
 - [0040 — Resonant-band support of the local Goldbach defect (LaTeX)](docs/0040-resonant-band-support-of-local-goldbach-defect.tex) — uses the distributional mixed derivative of the continuous model to prove that the local defect is supported only within one lattice step of the sum/difference congruence bands (with a separately bounded-width boundary row).
+- [0041 — The three-point stencil of the local Goldbach model (LaTeX)](docs/0041-three-point-stencil-of-local-goldbach-model.tex) — derives the universal unit-tent correlations 1/6, 2/3, 1/6 for neighboring resonant diagonals, giving a local asymptotic formula for the arithmetic-minus-continuous defect; the prime-pair bilinear estimate remains open.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
 - [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
@@ -68,6 +69,7 @@
 - [Active joint packet verifier](scripts/verify_zhao_active_joint_packet.py) — builds classwise joint-mass LP bounds, rationalizes candidate duals, checks every dual inequality exactly, and closes the active branch allocations.
 - [Integer-knot compression verifier](scripts/verify_goldbach_integer_knot_compression.py) — exactly checks finite truncations of the cumulative arithmetic matrix identity and the unit-cell spline orthogonality/energy identity.
 - [Discrete tail-Sobolev verifier](scripts/verify_goldbach_discrete_tail_bilinear.py) — exactly checks finite local-defect telescoping, the tail-transform quadratic-form identity, and the discrete energy identity with rational toy data.
+- [Three-point tent-stencil verifier](scripts/verify_goldbach_tent_stencil.py) — checks the exact rational tent correlations for offsets -3 through 3 and their unit total mass.
 
 
 ## Primary references
