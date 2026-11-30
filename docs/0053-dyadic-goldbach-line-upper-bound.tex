@@ -192,10 +192,33 @@ O(\sqrt X)\,
 \ll\frac{(\log H)^2}{\sqrt H}.
 \tag{11}
 \]
-There are $O(\log H)$ dyadic intervals. The same estimate
-holds when $H-n$ is a higher prime power. Thus all terms
-involving a higher prime power contribute
-$O((\log H)^3/\sqrt H)=o(1)$.
+For the other endpoint, $H-n$ lies in $[H-2X,H-X]\subseteq
+[H/2,H]$. For each exponent $a\geq2$, the number of $a$-th
+powers in this interval is at most
+\[
+O\!\left(XH^{1/a-1}+1\right),
+\]
+by the mean value theorem applied to $t^{1/a}$. Summing over
+$a\leq\log_2 H$ gives
+\[
+\#\{m\in[H-2X,H-X]:m=p^a,\ a\geq2\}
+\ll \frac{X}{\sqrt H}+\log H.
+\tag{12}
+\]
+Their contribution on the $X$-shell is therefore
+\[
+\ll
+\left(\frac{X}{\sqrt H}+\log H\right)
+\frac{(\log H)^2}{(XH)^{1/2}}
+\ll
+(\log H)^2\left(\frac{\sqrt X}{H}
++\frac{\log H}{\sqrt{XH}}\right).
+\tag{13}
+\]
+Summing (11) and (13) over dyadic $X\leq H/4$ gives
+$O((\log H)^3/\sqrt H)=o(1)$: the sums of
+$\sqrt X/H$ and $1/\sqrt X$ are both geometrically dominated
+by their respective endpoint terms.
 
 Combining (8)--(11), and restoring the symmetric half of the
 ordered sum, proves (2).
