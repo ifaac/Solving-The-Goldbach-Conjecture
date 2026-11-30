@@ -105,7 +105,9 @@ then $z_n=(F(n)-F(n+1))/\sqrt{I_n}$ belongs to $\ell^2$ and
 (7) recovers $F$. Thus (7) is an isometric bijection from
 $\ell^2(\mathbb N)$ onto the discrete tail-Sobolev space (9).
 
-The embedding is well behaved at infinity. By Cauchy--Schwarz,
+The embedding is well behaved at infinity. For sequences satisfying
+the boundary condition $F(n)\to0$, telescoping and
+Cauchy--Schwarz give
 \[
 |F(n)|^2
 \leq
@@ -114,9 +116,11 @@ The embedding is well behaved at infinity. By Cauchy--Schwarz,
 \left(\sum_{r\geq n}I_r\right),
 \tag{10}
 \]
-and $\sum_{r\geq n}I_r\ll n^{-2-2\alpha}$. Hence every sequence
-in (9) tends to zero automatically; the limit condition in the
-definition is redundant but records the boundary condition.
+and $\sum_{r\geq n}I_r\ll n^{-2-2\alpha}$. Thus the boundary
+condition gives the quantitative decay $F(n)\ll n^{-1-\alpha}
+\|F\|_{\mathcal H_{\alpha}^{\rm disc}}$. It cannot be omitted:
+constant sequences have zero difference seminorm but need not
+vanish at infinity.
 
 \section*{3. Exact quadratic-form identity}
 
@@ -146,7 +150,20 @@ from Note 0038. Finite sequences are dense in $\ell^2$; therefore
 the limit of the forms for finitely supported truncations. No
 absolute convergence of the double series is asserted.
 
-Consequently its norm has the exact variational description
+For $F\in\mathcal H_{\alpha}^{\rm disc}$ define its finite-support
+tail approximant by
+\[
+F^{[R]}(n)=
+\begin{cases}
+F(n)-F(R+1),&n\leq R,\\
+0,&n>R.
+\end{cases}
+\tag{12a}
+\]
+This is exactly the transform (7) of the truncated coefficient
+sequence $z_n=(F(n)-F(n+1))/\sqrt{I_n}$ for $n\leq R$ and
+$z_n=0$ for $n>R$. Hence $F^{[R]}\to F$ in the discrete
+Sobolev norm. The exact variational description is
 \[
 \boxed{
 \|D_{N,\alpha}\|
@@ -157,14 +174,15 @@ Consequently its norm has the exact variational description
 \left|
 \lim_{R\to\infty}
 \sum_{n,m\leq R}
-\cE_{N,\alpha}(n,m)\overline{F(n)}F(m)
+\cE_{N,\alpha}(n,m)
+\overline{F^{[R]}(n)}F^{[R]}(m)
 \right|.
 }
-\tag{12}
+\tag{12b}
 \]
-The limit is taken through the finite-support approximants in
-(7), so it is defined by the bounded operator, not by an
-unproved termwise summability assertion.
+The limit is taken through these finite-support approximants and
+is defined by the bounded operator, not by an unproved
+termwise summability assertion.
 
 \section*{4. The remaining arithmetic estimate}
 
@@ -177,7 +195,8 @@ bilinear estimate
 \left|
 \lim_{R\to\infty}
 \sum_{n,m\leq R}
-\cE_{N,\alpha}(n,m)\overline{F(n)}F(m)
+\cE_{N,\alpha}(n,m)
+\overline{F^{[R]}(n)}F^{[R]}(m)
 \right|
 =o(\cS(N)).
 }
