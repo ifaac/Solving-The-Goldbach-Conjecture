@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\overlineM}{\overline M}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Negligibility of the low-conductor tail in the dyadic moment}\\[4pt]
+Research note 0050 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The geometric conductor mixture}
+
+Use the notation of Note 0048. For $N=2^k$, $L=\log N$,
+$s=c/L$ with fixed $c>1$, and $j\geq3$, put
+\[
+\overlineM_j(s)=
+2^{3-j}
+\sum_{\substack{\chi\;(\mathrm{mod}\;2^j)\\
+\chi\ \mathrm{primitive},\ \chi(-1)=-1}}
+\left|\frac{L'}{L}\left(\frac12+s,\chi\right)\right|^2.
+\]
+The exact character decomposition of Note 0048 is
+\[
+\cA_{2^k}(s)=
+\frac4N\left|\frac{L'}{L}\left(\frac12+s,\chi_4\right)\right|^2
++\sum_{r=0}^{k-3}2^{-r-1}\overlineM_{k-r}(s).
+\tag{1}
+\]
+The weights are geometric. We now prove that, under the
+formally verified Dirichlet GRH of Note 0045, all but the top
+$O(\log\log N)$ conductors contribute $o(1)$ to (1).
+
+\section*{2. A uniform logarithmic-derivative bound}
+
+\textbf{Lemma.} Fix $c>0$. There is a constant $C_c$ such that
+for every sufficiently large $N$ and every primitive odd
+Dirichlet character $\chi$ of conductor $q$ with $4\leq q\leq N$,
+\[
+\boxed{
+\left|\frac{L'}{L}\left(\frac12+\frac c{\log N},\chi\right)\right|
+\leq C_c(\log N)^2.
+}
+\tag{2}
+\]
+
+\emph{Proof.}
+Write
+\[
+\Xi(s,\chi)=
+\left(\frac q\pi\right)^{(s+1)/2}
+\Gamma\left(\frac{s+1}{2}\right)L(s,\chi).
+\]
+For primitive odd nonprincipal $\chi$, this is an entire
+function of order one. Its Hadamard product gives
+\[
+\frac{\Xi'}{\Xi}(s,\chi)
+=B_\chi+
+\sum_\rho\left(\frac1{s-\rho}+\frac1\rho\right),
+\tag{3}
+\]
+where the sum is over nontrivial zeros with multiplicity and
+converges locally normally.
+
+Let $N_\chi(T)$ count these zeros with $|\operatorname{Im}\rho|\leq T$.
+The standard Riemann--von Mangoldt estimate for primitive
+Dirichlet $L$-functions implies
+\[
+N_\chi(T)\ll T\log(q(T+2))\quad(T\geq1),
+\qquad
+N_\chi(1)\ll\log(q+2).
+\tag{4}
+\]
+In particular, partial summation yields
+\[
+\sum_\rho\frac1{1+(\operatorname{Im}\rho)^2}
+\ll\log(q+2).
+\tag{5}
+\]
+Evaluating (3) at $s=2$ shows $B_\chi=O(\log(q+2))$:
+the logarithmic derivative $L'/L(2,\chi)$ is bounded by its
+absolutely convergent Dirichlet series, the conductor and gamma
+terms are $O(\log(q+2))$, and
+\[
+\left|\frac1{2-\rho}+\frac1\rho\right|
+=\frac{2}{|\rho||2-\rho|}
+\ll\frac1{1+(\operatorname{Im}\rho)^2},
+\]
+so (5) controls the zero sum.
+
+By Note 0045, GRH holds for this $\chi$. Thus every nontrivial
+zero has the form $\rho=1/2+i\gamma$. Put
+\[
+\delta=\frac c{\log N},\qquad s_0=\frac12+\delta.
+\]
+For sufficiently large $N$, $s_0\leq1$. The summand in (3)
+satisfies
+\[
+\left|\frac1{s_0-\rho}+\frac1\rho\right|
+=\frac{s_0}{|\rho|\,|s_0-\rho|}.
+\]
+If $|\gamma|\leq1$, this is $O(\delta^{-1})$, and there are
+$O(\log(q+2))$ such zeros by (4). If $|\gamma|>1$, it is
+$O(\gamma^{-2})$, and their total is $O(\log(q+2))$ by (5).
+Consequently
+\[
+\left|\frac{\Xi'}{\Xi}(s_0,\chi)\right|
+\ll \frac{\log(q+2)}{\delta}+\log(q+2).
+\]
+Finally,
+\[
+\frac{L'}{L}(s,\chi)
+=
+\frac{\Xi'}{\Xi}(s,\chi)
+-\frac12\log\frac q\pi
+-\frac12\psi_0\left(\frac{s+1}{2}\right).
+\]
+The last two terms are $O(\log(q+2))$ at $s=s_0$. Since
+$q\leq N$, $\log(q+2)\ll\log N$ and
+$\delta^{-1}=(\log N)/c$, proving (2).
+\hfill$\square$
+
+\section*{3. Truncating the primitive-conductor mixture}
+
+For every $j\geq3$, the normalization in $\overlineM_j$ is
+the reciprocal of the number $2^{j-3}$ of primitive odd
+characters. Hence the lemma gives, uniformly for $3\leq j\leq k$,
+\[
+0\leq\overlineM_j(c/L)\leq C_cL^4.
+\tag{6}
+\]
+The conductor-four term in (1) is likewise
+\[
+\frac4N\left|\frac{L'}{L}
+\left(\frac12+\frac cL,\chi_4\right)\right|^2
+=O_c(L^4/N)=o(1).
+\tag{7}
+\]
+
+Set
+\[
+R_k=\left\lceil6\log_2 L\right\rceil.
+\]
+For sufficiently large $k$, $R_k\leq k-2$. The omitted
+geometric tail in (1) is, by (6),
+\[
+\begin{aligned}
+0\leq
+\sum_{r=R_k}^{k-3}2^{-r-1}\overlineM_{k-r}(c/L)
+&\leq C_cL^4\sum_{r=R_k}^{\infty}2^{-r-1}\\
+&=C_cL^42^{-R_k}\\
+&\leq C_cL^{-2}.
+\end{aligned}
+\tag{8}
+\]
+Combining (1), (7), and (8) proves the reduction
+\[
+\boxed{
+\cA_{2^k}(c/L)
+=
+\sum_{r=0}^{R_k-1}2^{-r-1}\overlineM_{k-r}(c/L)
++O_c(L^{-2}).
+}
+\tag{9}
+\]
+The only analytic hypothesis used in this reduction is
+Dirichlet GRH, which Note 0045 records as formally verified.
+
+\section*{4. What the reduction accomplishes}
+
+The two-term asymptotic required by Hypothesis S in Note 0048
+can now be studied using only primitive odd characters whose
+conductors lie in
+\[
+2^{k-R_k+1}\leq q\leq 2^k,
+\qquad
+R_k=O(\log\log N).
+\]
+In particular, the contribution of every fixed lower conductor,
+and indeed of all conductors below this top logarithmic window,
+is negligible at an error scale much smaller than $o(L)$.
+
+The remaining task is a uniform primitive-family second-moment
+asymptotic for $q=2^{k-r}$ with $0\leq r<R_k$, at the
+near-critical displacement $s=c/\log N$. Estimates that only
+cover $\sigma-1/2\gg1/\log\log q$ do not reach this scale
+$s\asymp1/\log q$. The argument above supplies a pointwise
+$O((\log N)^2)$ majorant for truncating the tail, but it does not
+give the needed two-term average in the top-conductor window.
+
+Thus (9) is a rigorous reduction of the dyadic scalar moment,
+not a proof of its asymptotic, Hypothesis S, or binary Goldbach.
+
+\section*{References}
+
+\begin{enumerate}
+\item M. A. Bennett, G. Martin, K. O'Bryant, and A. Rechnitzer,
+      \emph{Counting zeros of Dirichlet $L$-functions},
+      \emph{Mathematics of Computation} 90 (2021), 1455--1482,
+      \href{https://doi.org/10.1090/mcom/3599}{DOI page}.
+\item Lean FRO and Mathlib Initiative, \emph{Lean verification
+      of the Riemann Hypothesis}, joint statement, 21 November
+      2026:
+      \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the
+      Binary Goldbach Problem}, version 1, 29 November 2026:
+      \url{https://hexagonmath.org/2611.00966v1}.
+      Unrefereed preprint; only the second-moment target is
+      imported, not the truncation bound (9).
+\end{enumerate}
+
+\end{document}
