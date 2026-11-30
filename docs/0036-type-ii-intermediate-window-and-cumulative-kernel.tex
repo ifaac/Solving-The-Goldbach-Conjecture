@@ -115,6 +115,61 @@ Thus (4) retains the full prime-power correlation, not only primes.
 Removing proper prime powers remains a separate elementary step,
 as recorded in Note 0033.
 
+\section*{2.1. Exact odd-character Gram representation}
+
+For each odd Dirichlet character modulo $N$, including imprimitive
+characters extended by zero off the units, define
+\[
+A_\chi(X)=
+\sum_{\substack{1\leq n\leq X\\(n,N)=1}}
+\Lambda(n)\sqrt n\,\chi(n),
+\]
+and the exact diagonal
+\[
+D_N^{\mathrm{diag}}(X,Y)=
+\sum_{\substack{1\leq n\leq\min(X,Y)\\(n,N)=1}}
+\Lambda(n)^2 n.
+\]
+For $N>2$, odd-character orthogonality gives
+\[
+\frac{2}{\varphi(N)}
+\sum_{\substack{\chi\;(\mathrm{mod}\;N)\\\chi(-1)=-1}}
+\chi(n)\overline{\chi(m)}
+=
+\mathbf 1_{n\equiv m\pmod N}
+-\mathbf 1_{n\equiv -m\pmod N}
+\]
+for units $n,m$. On the diagonal $n=m$, the negative-residue
+indicator vanishes because $N>2$ and $(n,N)=1$. Removing the
+remaining diagonal term therefore gives the exact identity
+\[
+\boxed{
+C_N(X,Y)=
+\frac{2}{\varphi(N)}
+\sum_{\substack{\chi\;(\mathrm{mod}\;N)\\\chi(-1)=-1}}
+A_\chi(X)\overline{A_\chi(Y)}
+-D_N^{\mathrm{diag}}(X,Y).
+}
+\tag{6}
+\]
+In particular, the first term on the right is a positive-semidefinite
+Gram kernel: for any finite set of cutoffs $X_j$ and coefficients
+$c_j$,
+\[
+\frac{2}{\varphi(N)}
+\sum_{\chi\ {\rm odd}}
+\left|\sum_j c_jA_\chi(X_j)\right|^2\geq0.
+\]
+The kernel $C_N-M_N$ is consequently a Gram covariance minus the
+exact diagonal and the continuous model. This identifies the
+cancellation that must survive in the intermediate-window operator.
+The finite odd-character projection and diagonal removal are also
+formalized in the companion archive's
+\href{https://github.com/whenpoem/li-liu-spectral-hypotheses/blob/main/Spectral/OddProjection.lean}
+{\texttt{Spectral/OddProjection.lean}}. That formalization verifies
+the finite character identity, not the analytic operator-norm
+estimate (10).
+
 \section*{3. The imported operator reduction and the remaining window}
 
 Meng's Theorem 1.4(a) states that under $\mathrm{GRH}(N)$ the
