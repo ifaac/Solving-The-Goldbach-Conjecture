@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A one-sided aggregate bound sufficient for binary Goldbach}\\[3pt]
+Research note 0065 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Why the full asymptotic is more than we need}
+Note 0063 gives the detector identity
+\[
+S_\Lambda(N):=\sum_{m+n=N}\Lambda(m)\Lambda(n)
+=
+N\mathfrak S(N)+E_N^{\rm det}+R_N,
+\qquad R_N=o(N),
+\tag{1.1}
+\]
+where $E_N^{\rm det}$ is the signed aggregate of the
+parity-filtered ratios errors and $R_N$ contains the separately
+controlled contour, principal-character, induced-character,
+and non-unit terms. Dirichlet GRH in these estimates is
+discharged by the formally verified theorem recorded in Note 0045.
+
+The condition $E_N^{\rm det}=o(N)$ would prove the full
+Hardy--Littlewood asymptotic for the von Mangoldt Goldbach sum.
+That is stronger than the binary Goldbach conjecture, which
+requires only that the genuine-prime contribution be positive.
+
+Write
+\[
+P_{\rm pp}(N)=
+\sum_{\substack{m+n=N\\
+\text{at least one of }m,n\text{ is a proper prime power}}}
+\Lambda(m)\Lambda(n).
+\]
+The standard prime-power count gives
+\[
+P_{\rm pp}(N)\ll \sqrt N\log^2(2N)=o(N).
+\tag{1.2}
+\]
+Thus the genuine-prime weighted count is
+\[
+P_{\rm prime}(N)
+=S_\Lambda(N)-P_{\rm pp}(N).
+\tag{1.3}
+\]
+If $P_{\rm prime}(N)>0$, then $N$ is a sum of two primes.
+
+\section*{2. A strictly weaker sufficient target}
+For every even $N$,
+\[
+\mathfrak S(N)
+=
+2C_2\prod_{\substack{p\mid N\\p>2}}
+\frac{p-1}{p-2}
+\geq 2C_2,
+\qquad
+C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)>0.
+\tag{2.1}
+\]
+Consequently the following one-sided condition is sufficient.
+
+\textbf{One-sided aggregate Goldbach bound (OSAG).}
+There exists a fixed $\delta>0$ such that
+\[
+\boxed{
+\operatorname{Re}E_N^{\rm det}
+\geq(-2C_2+\delta)N
+}
+\tag{2.2}
+\]
+for every sufficiently large even $N$.
+
+Indeed, (1.1), (2.1), and $R_N=o(N)$ imply
+\[
+S_\Lambda(N)
+\geq 2C_2N+(-2C_2+\delta)N-o(N)
+\geq \frac{\delta}{2}N
+\]
+for all sufficiently large even $N$. After subtracting (1.2),
+\[
+P_{\rm prime}(N)\geq\frac{\delta}{3}N>0
+\]
+once $N$ is sufficiently large. This proves eventual strong
+Goldbach under OSAG.
+
+The use of the real part in (2.2) is harmless: the left side
+of (1.1) is real, and the controlled remainder can be replaced
+by its real part.
+
+OSAG is strictly weaker than the two-sided estimate
+$E_N^{\rm det}=o(N)$. It asks only for a lower bound with a
+fixed margin; it allows the detector error to be positive and
+even much larger than $N$.
+
+\section*{3. The trivial lower bound stops exactly at the boundary}
+Nonnegativity of the von Mangoldt summands gives
+$S_\Lambda(N)\geq0$. Substituting (1.1) yields only
+\[
+\operatorname{Re}E_N^{\rm det}
+\geq -N\mathfrak S(N)-o(N).
+\tag{3.1}
+\]
+For powers of two, $\mathfrak S(2^k)=2C_2$, so (3.1) becomes
+\[
+\operatorname{Re}E_{2^k}^{\rm det}
+\geq -2C_2\,2^k-o(2^k).
+\tag{3.2}
+\]
+This is exactly the boundary of OSAG, with no positive
+margin. In other words, the elementary fact that the Goldbach
+sum is nonnegative cannot by itself prove that it is positive.
+
+The one-sided target has therefore isolated the minimum
+uniform gain needed beyond positivity. We do not need to
+reconstruct the entire singular-series asymptotic; we need
+only rule out the possibility that the signed error nearly
+cancels the full main term along some sequence of even
+integers.
+
+\section*{4. Relation to the conductor-cancellation problem}
+The finite orthogonality identity in Note 0064 shows that
+summing over primitive conductors reconstructs the additive
+projection $m+n\equiv0\pmod N$. Thus no independent saving
+comes merely from the number of conductors. The direct GRH
+absolute-value estimate in Note 0062 is also too large to
+imply (2.2).
+
+A successful proof of OSAG must retain a one-sided feature
+of the signed parity correlation. Possible forms include a
+positive-definite decomposition of the detector kernel, a
+lower bound for the relevant parity-weighted zero correlation,
+or an additive minor-arc estimate with a uniform lower bound
+for the total Goldbach convolution. None is established here.
+In particular, positivity of the original summands does not
+automatically give positivity after subtracting the ratios
+model.
+
+\section*{5. Precise next target}
+The next target is now
+\[
+\liminf_{\substack{N\to\infty\\2\mid N}}
+\frac{\operatorname{Re}E_N^{\rm det}}{N}>-2C_2.
+\tag{5.1}
+\]
+A proof of (5.1) would yield OSAG and hence every sufficiently
+large even integer would be a sum of two primes. It would not
+by itself prove the full Hardy--Littlewood asymptotic.
+
+This is still a difficult pointwise prime-pair correlation
+problem. The refinement removes an unnecessary two-sided
+asymptotic demand, but no estimate proving (5.1) is currently
+available in this project.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Notes 0045, 0062, 0063, and 0064.
+\item H. Gou, V. Y. Wang, and M. W. Xu, \emph{Landau's problems
+through ratios of $L$-functions}, arXiv:2611.18825v1,
+Section 3.5: \url{https://arxiv.org/abs/2611.18825}.
+\end{enumerate}
+\end{document}
