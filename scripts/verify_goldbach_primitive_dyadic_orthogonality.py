@@ -56,7 +56,7 @@ def check_modulus(j: int) -> None:
             assert fourier in (-1, 0, 1)
             assert fourier == residue_kernel(n, m, q)
 
-    # Every congruence except n=m vanishes below q/4.
+    # Below q/4, every congruence except n=m vanishes.
     X = q // 4 - 1
     support = [n for n in range(1, X + 1, 2)]
     coeffs = {
@@ -74,13 +74,42 @@ def check_modulus(j: int) -> None:
     diagonal = sum((a * a for a in coeffs.values()), Fraction(0))
     assert quadratic == diagonal
 
+    # Throughout X<q/2, the only possible off-diagonal class is
+    # n+m=q/2. Test the exact diagonal-plus-Goldbach-line formula.
+    X = q // 2 - 1
+    support = [n for n in range(1, X + 1, 2)]
+    coeffs = {
+        n: Fraction(n + 1, 3 * n + 1)
+        for n in support
+    }
+    quadratic = sum(
+        (
+            coeffs[n] * coeffs[m] * residue_kernel(n, m, q)
+            for n in support
+            for m in support
+        ),
+        Fraction(0),
+    )
+    expected = sum((a * a for a in coeffs.values()), Fraction(0))
+    expected += sum(
+        (
+            coeffs[n] * coeffs[m]
+            for n in support
+            for m in support
+            if n + m == q // 2
+        ),
+        Fraction(0),
+    )
+    assert quadratic == expected
+
 
 def main() -> None:
     for j in range(3, 11):
         check_modulus(j)
     print("PASS: dyadic character coordinates are bijective, j=3..10")
     print("PASS: exact primitive odd-character orthogonality, all odd residue pairs")
-    print("PASS: four-residue kernel diagonalizes all tested supports below q/4")
+    print("PASS: support below q/4 is exactly diagonal")
+    print("PASS: support below q/2 has only the n+m=q/2 off-diagonal line")
     print("PASS: rational-coefficient polynomial second moments are exact")
 
 
