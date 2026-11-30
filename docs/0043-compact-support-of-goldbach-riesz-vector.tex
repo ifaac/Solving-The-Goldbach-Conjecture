@@ -161,14 +161,13 @@ W_N(t)=\frac{\Phi(t/N)}t
 \]
 In particular, $W_N$ is supported in $[N/3,2N/3]$.
 
-Tonelli's theorem for the finite-support sums, or direct summation
-followed by Fubini, gives
+Since $W_N$ is compactly supported, the sum is finite; Fubini gives
 \[
 \begin{aligned}
 \iint C_N(X,Y)q_N(X)q_N(Y)\,dX\,dY
 ={}&
 \sum_{n,m\geq1}
-\Lambda(n)\Lambda(m)\sqrt{nm}\\
+\mathbf1_{(nm,N)=1}\Lambda(n)\Lambda(m)\sqrt{nm}\\
 &\times
 \left(
 \mathbf1_{n\equiv m\pmod N,\ n\ne m}
@@ -178,7 +177,7 @@ W_N(n)W_N(m),
 \end{aligned}
 \tag{12}
 \]
-where the coprimality condition is implicit in the indicators.
+with the coprimality condition displayed explicitly.
 
 If both $W_N(n)$ and $W_N(m)$ are nonzero, then
 \[
