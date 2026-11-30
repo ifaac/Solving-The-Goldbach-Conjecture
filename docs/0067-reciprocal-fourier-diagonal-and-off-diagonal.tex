@@ -78,26 +78,29 @@ This also holds when either factor vanishes, since both sides then
 have zero contribution for that ordered prime pair.
 
 \section*{3. Reciprocal-modulus reciprocity}
-\textbf{Lemma.} For distinct primes $p,q$,
+\textbf{Lemma.} For distinct primes \(p,q\), with least positive
+multiplicative inverses,
 \[
 \boxed{
+p\bar p_q+q\bar q_p=pq+1,
+\qquad
 \frac{\bar p_q}{q}+\frac{\bar q_p}{p}
-\equiv\frac1{pq}\pmod1.
+=1+\frac1{pq}.
 }
 \tag{3.1}
 \]
 
 \emph{Proof.}
-Write
+The integer \(p\bar p_q+q\bar q_p-1\) is divisible by both
+\(p\) and \(q\), hence by \(pq\). Also
 \[
-p\bar p_q=1+\ell q,\qquad q\bar q_p=1+mp
+p+q-1
+\le p\bar p_q+q\bar q_p-1
+<2pq-1.
 \]
-for integers $\ell,m$. Then
-\[
-p\bar p_q+q\bar q_p-1
-\]
-is divisible by $p$ and by $q$. Since $(p,q)=1$, it is divisible
-by $pq$. Dividing by $pq$ proves (3.1). \hfill$\square$
+It is therefore a positive multiple of \(pq\) strictly below
+\(2pq\), so it equals \(pq\). Dividing by \(pq\) proves (3.1).
+\hfill\(\square\)
 
 Since
 \[
