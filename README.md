@@ -1,6 +1,6 @@
 # Solving the Goldbach Conjecture
 
-**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0041 sharpen the pointwise spectral bottleneck to an explicit discrete tail-Sobolev bilinear estimate supported on narrow resonant bands, but that arithmetic estimate remains open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
+**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0041 analyze a stronger full-operator-norm route; Note 0042 separates it from the weaker Goldbach-vector target in Notes 0033–0035. All uniform analytic estimates remain open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
 
 ## Mathematical notes
 
@@ -57,6 +57,7 @@
 - [0039 — Discrete tail-Sobolev form of the Goldbach matrix (LaTeX)](docs/0039-discrete-tail-sobolev-form-of-goldbach-matrix.tex) — takes mixed finite differences of the cell-averaged continuous model and writes the remaining matrix exactly as a signed local prime-power defect tested against discrete Sobolev tails; the uniform bilinear estimate remains open.
 - [0040 — Resonant-band support of the local Goldbach defect (LaTeX)](docs/0040-resonant-band-support-of-local-goldbach-defect.tex) — uses the distributional mixed derivative of the continuous model to prove that the local defect is supported only within one lattice step of the sum/difference congruence bands (with a separately bounded-width boundary row).
 - [0041 — The three-point stencil of the local Goldbach model (LaTeX)](docs/0041-three-point-stencil-of-local-goldbach-model.tex) — derives the universal unit-tent correlations 1/6, 2/3, 1/6 for neighboring resonant diagonals, giving a local asymptotic formula for the arithmetic-minus-continuous defect; the prime-pair bilinear estimate remains open.
+- [0042 — Why the full spectral norm is stronger than the Goldbach target (LaTeX)](docs/0042-full-norm-versus-goldbach-directional-target.tex) — distinguishes the shifted-prime-pair strength of the full operator-norm route from the one-vector Goldbach discrepancy, and restores the directional non-concentration route as the primary target.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
 - [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
