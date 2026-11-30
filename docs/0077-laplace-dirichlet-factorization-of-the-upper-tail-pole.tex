@@ -62,26 +62,35 @@ For every $\Delta>0$,
 Apply (2.1) term by term in the finite sum (1.2). Since
 \[
 e^{-t\Delta_{a,b}(p,q)}
-=e^{nt}e^{-aqt}e^{-bpt},
+=e^{-t(aq-n)}e^{-bpt},
 \]
-the sums over $a$ and $b$ separate. The result is the exact identity
+the sums over $a$ and $b$ separate. Define the shifted outer polynomial
+\[
+\boxed{
+Q_{n,q}(t)=\sum_{B_1<a\leq B_2}c_U(a)e^{-t(aq-n)}
+=e^{nt}P_U(e^{-qt}).
+}
+\tag{2.2}
+\]
+The exponent $aq-n$ is nonnegative throughout the stated range.
+The pole is therefore the exact identity
 \[
 \boxed{
 D_{p,q}^{\rm pole}
 =\frac{1}{2\pi i}
-\int_0^\infty e^{nt}
-P_U(e^{-qt})
+\int_0^\infty Q_{n,q}(t)
 \left[
 \e(n/q)P_U\!\left(e^{-pt}\e(-p/q)\right)
 -P_U(e^{-pt})
 \right]dt.
 }
-\tag{2.2}
+\tag{2.3}
 \]
-The integral is absolutely convergent. Indeed, after expanding the finite
+The integral is absolutely convergent. After expanding the finite
 polynomials, every summand is a constant multiple of
 $e^{-t\Delta_{a,b}(p,q)}$, and every such $\Delta_{a,b}(p,q)$ is
-strictly positive.
+strictly positive. This shifted form also avoids treating the factor
+$e^{nt}$ and the decay $e^{-aqt}$ separately.
 
 This identity preserves both signed cofactor sequences. In particular,
 the $a$-cofactor is not replaced by an absolute-value majorant before
@@ -97,7 +106,7 @@ It is useful to split the bracket exactly as
 P_U\!\left(e^{-pt}\e(-p/q)\right)-P_U(e^{-pt})
 \right].
 \end{aligned}
-\tag{2.3}
+\tag{2.4}
 \]
 Thus the pole contains a radial, untwisted component and a genuine
 modular phase-difference component. The split is algebraic and does
@@ -126,8 +135,9 @@ P_U\!\left(e^{-pt}\e(-p/q)\right)\\
 \]
 The inner expression is a prime exponential sum at the rational
 frequency $b/q$, with a Laplace damping factor $e^{-bpt}$.
-The outer factor in (2.2), $P_U(e^{-qt})$, retains the signed
-$q$-dependent cofactor polynomial.
+The outer factor in (2.3), $Q_{n,q}(t)$, retains the signed
+$q$-dependent cofactor polynomial, with the shift $aq-n$ built into
+its Laplace exponent.
 
 For a finite upper-tail prime-pair set $\mathcal Q_n$, define
 \[
