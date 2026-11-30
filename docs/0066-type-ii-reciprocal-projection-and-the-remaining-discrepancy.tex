@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Type-II reciprocal projection and the remaining fixed-target discrepancy}\\[3pt]
+Research note 0066 \hfill 30 November 2026
+\end{center}
+
+\section*{1. A second route to the signed cancellation}
+Notes 0063--0064 show that the primitive-character average in
+the ratios route is exactly the additive congruence projector.
+That observation rules out free cancellation from the number of
+conductors. It does not rule out cancellation in a genuinely
+bilinear prime sum.
+
+This note isolates such a bilinear sum. Its central arithmetic
+identity is elementary: for two distinct primes larger than
+$\sqrt n$, any representation
+\[
+ap+bq=n
+\]
+with both cofactors shorter than $\sqrt n$ has its cofactors
+uniquely determined by reciprocal residues modulo $q$ and $p$.
+The complete-circle integral therefore becomes a finite
+reciprocal-residue sum. Subtracting the same integral on the
+wide arcs leaves the deep minor-arc discrepancy.
+
+An external Lean development gives a quantitative reduction
+from a full Type-II $(2,2)$ deep-minor-arc integral to this
+reciprocal-residue discrepancy, with error $O(n^{125/128})$.
+We reproduce the modular-inverse identity independently below.
+We do not claim to have independently rebuilt or audited every
+analytic estimate in that external reduction.
+
+\section*{2. The finite Type-II factorization}
+Fix an even integer $n\geq64$, and put
+\[
+U=\lfloor n^{1/16}\rfloor,\qquad
+B_1=\lfloor n^{1/4}\rfloor,\qquad
+B_2=\lfloor n^{1/3}\rfloor.
+\]
+Define the truncated Möbius coefficient
+\[
+c_U(a)=\sum_{\substack{d\mid a\\d>U}}\mu(d)
+\]
+and the Type-II weight
+\[
+\tau_1(n,m)=
+\sum_{\substack{a\mid m\\U<a\leq B_1\\U<m/a}}
+c_U(a)\Lambda(m/a).
+\]
+Let $\e(x)=e^{2\pi i x}$ and
+\[
+S_n(\tau_1;\alpha)=\sum_{m\leq n}\tau_1(n,m)\e(m\alpha).
+\]
+Reindexing the finite divisor sum by $m=ar$ gives the exact
+bilinear identity
+\[
+\boxed{
+S_n(\tau_1;\alpha)
+=
+\sum_{U<a\leq B_1}c_U(a)
+\sum_{U<r\leq n/a}\Lambda(r)\e(ar\alpha).
+}
+\tag{2.1}
+\]
+No prime-distribution estimate is used in this step.
+
+Multiplying two copies and retaining the target frequency gives
+\[
+\begin{aligned}
+S_n(\tau_1;\alpha)^2\e(-n\alpha)
+={}&\sum_{\substack{U<a,b\leq B_1}}
+c_U(a)c_U(b)\\
+&\times\sum_{\substack{U<r\leq n/a\\U<s\leq n/b}}
+\Lambda(r)\Lambda(s)\e((ar+bs-n)\alpha).
+\end{aligned}
+\tag{2.2}
+\]
+Termwise integration over one full period is exact because
+\[
+\int_0^1\e(k\alpha)\,d\alpha
+=\begin{cases}1,&k=0,\\0,&k\in\mathbb Z\setminus\{0\}.\end{cases}
+\]
+Consequently,
+\[
+\boxed{
+\int_0^1S_n(\tau_1;\alpha)^2\e(-n\alpha)\,d\alpha
+=
+\sum_{\substack{U<a,b\leq B_1\\
+U<r\leq n/a,\ U<s\leq n/b\\
+ar+bs=n}}
+c_U(a)c_U(b)\Lambda(r)\Lambda(s).
+}
+\tag{2.3}
+\]
+Equation (2.3) is a finite identity. It makes the remaining
+difficulty explicit: the arithmetic coefficients $c_U(a)$
+are signed, so the diagonal sum has no termwise positivity.
+
+\section*{3. Large-prime pairs and reciprocal residues}
+For the transition band, put
+\[
+\mathcal P_n=\{p\leq n:\ p\text{ is prime},\ p>\sqrt n\},
+\qquad B_2=\lfloor n^{1/3}\rfloor.
+\]
+For $p\in\mathcal P_n$ and $a\leq B_2$, define
+\[
+C_n(p,a)=
+\begin{cases}
+c_U(a)\log p,&B_1<a\leq B_2,\ U<p,\ ap\leq n,\\
+0,&\text{otherwise},
+\end{cases}
+\]
+and the finite prime row
+\[
+R_{n,p}(\alpha)=\sum_{1\leq a\leq B_2}
+C_n(p,a)\e(ap\alpha).
+\]
+Let
+\[
+\mathcal D_n=
+\{(p,q)\in\mathcal P_n^2:\ |p-q|>B_1\}.
+\]
+For distinct primes $p,q$, define the least nonnegative
+reciprocal residues
+\[
+I(n,p,q)\in\{0,\ldots,q-1\},\qquad
+I(n,p,q)\equiv np^{-1}\pmod q,
+\]
+and similarly $I(n,q,p)$ modulo $p$.
+
+\textbf{Lemma (unique short cofactors).}
+Suppose $p,q$ are distinct primes with $p,q>\sqrt n$.
+If positive integers $a,b$ satisfy
+\[
+a\leq B_2,\quad b\leq B_2,\quad ap+bq=n,
+\]
+then
+\[
+a=I(n,p,q),\qquad b=I(n,q,p).
+\tag{3.1}
+\]
+
+\emph{Proof.}
+Since $B_2<\sqrt n<p,q$, one has $0<a<q$ and $0<b<p$.
+Reducing $ap+bq=n$ modulo $q$ gives $ap\equiv n\pmod q$.
+The prime $p$ is invertible modulo $q$, so $a$ is the unique
+representative in $[0,q-1]$ of $np^{-1}$, namely $I(n,p,q)$.
+The same argument modulo $p$ gives the second equality.
+If either residue is zero, no positive cofactor in the stated
+range exists, so there is no such representation. \hfill$\square$
+
+Expanding the two finite rows and applying the Fourier
+orthogonality used in (2.3) now gives the exact identity
+\[
+\boxed{
+\int_0^1R_{n,p}(\alpha)R_{n,q}(\alpha)
+\e(-n\alpha)\,d\alpha
+=
+C_n(p,I(n,p,q))C_n(q,I(n,q,p)).
+}
+\tag{3.2}
+\]
+Indeed, the integral is the sum over $a,b$ of
+$C_n(p,a)C_n(q,b)$ subject to $ap+bq=n$; by (3.1) there
+is at most one such pair.
+
+Summing (3.2) over $\mathcal D_n$ defines the reciprocal-residue
+sum
+\[
+\boxed{
+V_n=
+\sum_{(p,q)\in\mathcal D_n}
+C_n(p,I(n,p,q))C_n(q,I(n,q,p)).
+}
+\tag{3.3}
+\]
+Thus $V_n$ is not an approximation to the complete-circle
+integral of these prime rows: it is exactly that integral.
+
+\section*{4. The wide-arc subtraction}
+Let $\mathfrak M_n$ be the prescribed union of rational arcs
+\[
+\mathfrak M_n=
+\bigcup_{\substack{1\leq q\leq B_2\\0\leq a\leq q\\(a,q)=1}}
+\left\{\alpha\in[0,1]:
+\left|\alpha-\frac aq\right|
+\leq\frac{H_n}{qn}\right\},
+\qquad
+H_n=256B_2\bigl(\lfloor\log_2(n+2)\rfloor\bigr)^2,
+\]
+with intersections with $[0,1]$ understood. Define
+\[
+W_n=
+\int_{\mathfrak M_n}
+\sum_{(p,q)\in\mathcal D_n}
+R_{n,p}(\alpha)R_{n,q}(\alpha)\e(-n\alpha)\,d\alpha.
+\tag{4.1}
+\]
+All sums are finite, so linearity of the integral and (3.2)
+give the exact complement identity
+\[
+\boxed{
+V_n-W_n
+=
+\int_{[0,1]\setminus\mathfrak M_n}
+\sum_{(p,q)\in\mathcal D_n}
+R_{n,p}(\alpha)R_{n,q}(\alpha)\e(-n\alpha)\,d\alpha.
+}
+\tag{4.2}
+\]
+This is the signed Type-II deep-minor-arc correlation. No absolute
+values have been taken, and no cancellation has been assumed.
+
+\section*{5. The imported fixed-target reduction}
+The public Lean file
+\texttt{Type2FixedTargetReciprocalError.lean} in the
+\texttt{CGandGameEngineLearner/goldbach-proofs} repository
+states the following quantitative reduction. With its precise
+Vaughan/Möbius Type-II weight, its distant-prime-pair set,
+and its specified wide arcs, it asserts that there is a constant
+$K>0$ such that
+\[
+\boxed{
+\left|J_{\rm deep}(n)-(V_n-W_n)\right|
+\leq K n^{125/128}\qquad(n\geq64).
+}
+\tag{5.1}
+\]
+Here $J_{\rm deep}(n)$ is the full $(2,2)$ Type-II deep-minor-arc
+integral, while $V_n-W_n$ is the reciprocal-residue discrepancy
+of Sections 3--4. The source file attributes the reduction to
+its full-to-far power-saving, far-to-inverse discrepancy, and
+inverse-to-reciprocal identities. Its own module header calls
+the signed discrepancy the remaining open estimate.
+
+The exponent is already sublinear:
+\[
+n^{125/128}=o(n).
+\]
+Therefore a pointwise proof that
+\[
+\boxed{|V_n-W_n|=o(n)\quad\text{for every even }n\to\infty}
+\tag{5.2}
+\]
+would force $J_{\rm deep}(n)=o(n)$ for that Type-II component.
+The reduction has quantitatively removed higher prime powers,
+small cofactors, and close prime pairs; it has not estimated
+the signed difference (5.2).
+
+We have independently proved the elementary modular-inverse
+identity (3.1)--(4.2). We have not independently rebuilt the
+external Lean development or checked every analytic estimate
+used to obtain (5.1). Accordingly (5.1) is recorded as an
+imported research input, not as a theorem newly proved in this
+repository. Even after (5.2), the remaining major-arc and
+other decomposition estimates must be combined before claiming
+a Goldbach theorem.
+
+\section*{6. What the cancellation must do}
+The two terms in (4.2) are individually much larger than the
+desired error under crude estimates. The sum $V_n$ has signed
+Möbius coefficients $c_U(a)c_U(b)$; the wide-arc term $W_n$
+uses the same coefficients and prime pairs but averages their
+oscillatory phases over rational neighborhoods. The needed
+saving is therefore a comparison of the same arithmetic
+bilinear form in two regimes.
+
+Taking absolute values in (4.1) before summing over $(p,q)$
+destroys this comparison. The modular inverse identity alone
+does not control it either: it identifies the exact full-circle
+coefficient, but supplies no estimate for its signed wide-arc
+remainder.
+
+The next concrete problem is thus not another divisor
+reindexing. It is to prove (5.2), ideally by a dispersion or
+large-sieve inequality which preserves the paired coefficients
+$C_n(p,I(n,p,q))C_n(q,I(n,q,p))$ and the phase relation
+on the same arc. A bound for $V_n$ and a separate bound for
+$W_n$ are not enough unless their leading terms are matched
+with an error $o(n)$.
+
+\section*{References}
+\begin{enumerate}
+\item \texttt{CGandGameEngineLearner/goldbach-proofs},
+\emph{Type2FixedTargetReciprocalError.lean},
+revision \texttt{fdcda9a1bd0954a6cbe9c945c84fc7166eec8194}:
+\url{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fdcda9a1bd0954a6cbe9c945c84fc7166eec8194/lean/Conjectures/Goldbach/Type2FixedTargetReciprocalError.lean}.
+\item Repository Notes 0036 and 0063--0065.
+\end{enumerate}
+\end{document}
