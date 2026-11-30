@@ -63,6 +63,37 @@ Thus the following is an exact finite identity:
 This rewrites the imprimitive-character mean at modulus $2^k$
 as a weighted sum over primitive dyadic conductors.
 
+For $j\geq3$, there are $2^{j-2}$ primitive characters modulo
+$2^j$, exactly half odd: multiplication by the odd character
+induced from modulus $4$ switches parity and preserves primitivity.
+Thus there are $2^{j-3}$ primitive odd characters for $j\geq3$;
+modulo $4$ there is exactly one primitive odd character. If
+\[
+\overline M_j(s):=
+2^{3-j}
+\sum_{\substack{\chi\;(\mathrm{mod}\;2^j)\\
+\chi\ \mathrm{primitive},\ \chi(-1)=-1}}
+\left|\frac{L'}{L}\left(\frac12+s,\chi\right)\right|^2
+\qquad(j\geq3),
+\]
+then (2) becomes the exact geometric mixture
+\[
+\boxed{
+\cA_{2^k}(s)
+=
+2^{2-k}\left|\frac{L'}{L}
+\left(\frac12+s,\chi_4\right)\right|^2
++
+\sum_{r=0}^{k-3}2^{-r-1}\overline M_{k-r}(s),
+}
+\tag{2a}
+\]
+where $\chi_4$ is the unique primitive odd character modulo $4$.
+In particular, the primitive conductors $2^k,2^{k-1},2^{k-2},\ldots$
+carry weights $1/2,1/4,1/8,\ldots$ in the full mean. This gives an
+explicit way to separate the top-conductor contribution from the
+geometrically weighted lower-conductor tail.
+
 \section*{2. A necessary asymptotic consequence of S}
 
 Write the Li--Liu residual diagonal as
