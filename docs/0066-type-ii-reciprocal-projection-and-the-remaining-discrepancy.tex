@@ -322,6 +322,101 @@ on the same arc. A bound for $V_n$ and a separate bound for
 $W_n$ are not enough unless their leading terms are matched
 with an error $o(n)$.
 
+\section*{7. The discrepancy as an averaged two-linear-forms correlation}
+Let
+\[
+\mathcal A_n=\{a\in\mathbb Z:B_1<a\leq B_2\},
+\]
+and for $a,b\in\mathcal A_n$ define
+\[
+T_n(a,b)=
+\sum_{\substack{(p,q)\in\mathcal D_n\\ap+bq=n}}
+(\log p)(\log q).
+\]
+The sum is over ordered pairs, exactly as in $\mathcal D_n$.
+
+The two directions proved in Section 3 imply the exact identity
+\[
+\boxed{
+V_n=\sum_{a,b\in\mathcal A_n}c_U(a)c_U(b)T_n(a,b).
+}
+\tag{7.1}
+\]
+Indeed, expanding the reciprocal-residue definition of $V_n$,
+a nonzero coefficient forces both residues into $\mathcal A_n$;
+the converse (3.1a) then forces $ap+bq=n$. Conversely, every
+solution in $T_n(a,b)$ has the unique residues (3.1), and the
+conditions $ap\leq n$ and $bq\leq n$ in the row coefficients
+hold automatically.
+
+This makes the arithmetic content of the remaining sum explicit.
+Write $g=(a,b)$. If $g\nmid n$, then $T_n(a,b)=0$. If $g\mid n$,
+put $a_0=a/g$, $b_0=b/g$, and $n_0=n/g$. Then
+$(a_0,b_0)=1$, and the equation becomes
+\[
+a_0p+b_0q=n_0.
+\]
+For $b_0>1$ this forces
+\[
+p\equiv n_0\overline{a_0}\pmod{b_0},
+\qquad
+q=\frac{n_0-a_0p}{b_0},
+\tag{7.2}
+\]
+where $\overline{a_0}$ is the inverse of $a_0$ modulo $b_0$.
+For $b_0=1$ the congruence condition is vacuous and the formula
+for $q$ remains valid. Thus each $T_n(a,b)$ is a weighted
+correlation in which both the progression variable $p$ and its
+complementary affine-linear form $q$ must be prime, subject to
+the large-prime and separation cutoffs.
+
+The coefficients are themselves a truncated Möbius weight. Since
+$a> B_1\geq2$, the identity $\sum_{d\mid a}\mu(d)=0$ gives
+\[
+c_U(a)=-\sum_{\substack{d\mid a\\d\leq U}}\mu(d).
+\]
+Equivalently, the finite sum in (7.1) can be opened as
+\[
+V_n=
+\sum_{\substack{U<d,e\leq B_2}}\mu(d)\mu(e)
+\sum_{\substack{a,b\in\mathcal A_n\\d\mid a,\ e\mid b}}
+T_n(a,b).
+\tag{7.3}
+\]
+The cancellation sought in (5.2) must therefore survive both the
+two-prime condition in (7.2) and the signed divisor averaging in
+(7.3).
+
+For comparison, expanding the wide-arc integral gives
+\[
+\begin{aligned}
+W_n={}&
+\sum_{a,b\in\mathcal A_n}c_U(a)c_U(b)
+\sum_{(p,q)\in\mathcal D_n}
+\mathbf 1_{ap\leq n}\mathbf 1_{bq\leq n}
+(\log p)(\log q)\\
+&\qquad\qquad\times
+\int_{\mathfrak M_n}
+\e\bigl((ap+bq-n)\alpha\bigr)\,d\alpha.
+\end{aligned}
+\tag{7.4}
+\]
+Hence $V_n-W_n$ is exactly the same finite bilinear form with
+the complete-circle Fourier projector replaced by integration
+over the minor arcs. This is a useful reformulation, not an
+estimate.
+
+In particular, the GRH prime number theorem in arithmetic
+progressions controls one prime variable at a time; it does not
+by itself estimate the simultaneous primality of $p$ and the
+complementary linear form in (7.2), uniformly after the signed
+averaging (7.3). The required new input must be a bilinear
+dispersion or correlation estimate that preserves these
+Möbius signs and matches the major-arc model to error $o(n)$.
+No such estimate is proved here. This identifies the arithmetic
+obstruction more concretely without claiming that the open
+two-prime correlation has been solved.
+
 \section*{References}
 \begin{enumerate}
 \item \texttt{CGandGameEngineLearner/goldbach-proofs},
