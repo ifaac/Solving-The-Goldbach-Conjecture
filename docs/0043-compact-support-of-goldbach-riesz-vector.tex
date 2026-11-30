@@ -25,7 +25,8 @@ Research note 0043 \hfill 30 November 2026
 
 Fix an even integer $N>e^{10}$ satisfying $\mathrm{GRH}(N)$.
 Let $\phi\in C_c^\infty((0,1))$ be the nonzero, nonnegative,
-symmetric weight of Li--Liu, supported in $[1/3,2/3]$, and put
+symmetric weight of Li--Liu, with $0\leq\phi\leq1$ and support
+in $[1/3,2/3]$, and put
 \[
 \Phi(u)=\sqrt u\,\phi(u),\qquad
 V(u)=\Phi(u)-u\Phi'(u).
@@ -277,9 +278,13 @@ or equivalently
 \[
 \mathcal G(N)>\frac{C_{\rm pp}(N)}N,
 \]
-where $C_{\rm pp}(N)$ is the weighted contribution from
-representations with at least one proper prime power. This leaves
-a positive genuine prime-pair contribution.
+where the ordered proper-prime-power contribution is
+\[
+C_{\rm pp}(N):=\sum_{\substack{n+m=N,\ (nm,N)=1\\
+\text{at least one of }n,m\text{ is a proper prime power}}}
+\Lambda(n)\Lambda(m)\phi(n/N)\phi(m/N).
+\]
+This leaves a positive genuine prime-pair contribution.
 
 Equation (17) is exact, but (18) is still the unresolved
 prime-pair estimate. The proper-prime-power contribution has the
