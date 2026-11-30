@@ -165,6 +165,40 @@ Summing (2.3) over the pair set gives the exact aggregate formula
 Again, this is an identity of finite sums and absolutely convergent
 integrals, not an estimate.
 
+\subsection*{3.1. Reordering as a reciprocal-phase prime sum}
+
+Expanding both finite cofactor polynomials in (3.3) gives a second
+exact form. Let $\mathbf 1_{\mathcal Q_n}(p,q)$ denote the indicator
+of the chosen upper-tail prime-pair set. Since
+\[
+\e(n/q)\e(-bp/q)=\e\!\left(\frac{n-bp}{q}\right),
+\]
+we may interchange the finite sums and write
+\[
+\boxed{
+\begin{aligned}
+\mathfrak L_n(t)
+=\sum_{B_1<a,b\leq B_2}c_U(a)c_U(b)
+\sum_p(\log p)e^{-bpt}
+\sum_{q>p}&\mathbf 1_{\mathcal Q_n}(p,q)(\log q)\\
+{}\times e^{-(aq-n)t}
+&\left[\e\!\left(\frac{n-bp}{q}\right)-1\right].
+\end{aligned}
+}
+\tag{3.5}
+\]
+Thus, after the exact Laplace separation, the inner prime sum may be
+viewed in the $q$-variable as a damped reciprocal-phase sum with
+numerator $n-bp$. The damping is $e^{-(aq-n)t}$, whose exponent is
+nonnegative on the upper-tail range. This form connects the present
+pole directly to the repository's reciprocal-phase and prime-pair
+dispersion framework, while keeping both cofactor signs visible.
+
+Equation (3.5) is only a reordering of finite sums. It supplies no
+cancellation by itself: the required estimate must average the
+reciprocal-phase prime sum over $p,a,b$ with the coupled weights
+$c_U(a)c_U(b)$.
+
 \section*{4. A uniform RH bound for the shifted outer polynomial}
 
 The factor $Q_{n,q}(t)$ retains the signed $a$-cofactor, and that
