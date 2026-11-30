@@ -106,19 +106,25 @@ In particular, partial summation yields
 \ll\log(q+2).
 \tag{5}
 \]
-Evaluating (3) at $s=2$ shows $B_\chi=O(\log(q+2))$:
-the logarithmic derivative $L'/L(2,\chi)$ is bounded by its
-absolutely convergent Dirichlet series, the conductor and gamma
-terms are $O(\log(q+2))$, and
+
+Now invoke Note 0045: GRH holds for this primitive character,
+so every nontrivial zero has the form $\rho=1/2+i\gamma$.
+Only after this step do we estimate the Hadamard constant.
+At $s=2$ we have
 \[
 \left|\frac1{2-\rho}+\frac1\rho\right|
 =\frac{2}{|\rho||2-\rho|}
-\ll\frac1{1+(\operatorname{Im}\rho)^2},
+\ll\frac1{1+\gamma^2},
 \]
-so (5) controls the zero sum.
-
-By Note 0045, GRH holds for this $\chi$. Thus every nontrivial
-zero has the form $\rho=1/2+i\gamma$. Put
+because $|\rho|^2=1/4+\gamma^2$ and
+$|2-\rho|^2=9/4+\gamma^2$. Evaluating (3) at $s=2$,
+using (5), the conductor and gamma terms of size
+$O(\log(q+2))$, and the absolutely convergent bound
+$L'/L(2,\chi)=O(1)$, gives
+\[
+B_\chi=O(\log(q+2)).
+\]
+Put
 \[
 \delta=\frac c{\log N},\qquad s_0=\frac12+\delta.
 \]
@@ -216,11 +222,15 @@ is negligible at an error scale much smaller than $o(L)$.
 
 The remaining task is a uniform primitive-family second-moment
 asymptotic for $q=2^{k-r}$ with $0\leq r<R_k$, at the
-near-critical displacement $s=c/\log N$. Estimates that only
-cover $\sigma-1/2\gg1/\log\log q$ do not reach this scale
-$s\asymp1/\log q$. The argument above supplies a pointwise
-$O((\log N)^2)$ majorant for truncating the tail, but it does not
-give the needed two-term average in the top-conductor window.
+near-critical displacement $s=c/\log N$. For $q\asymp N$ this
+is much closer to the line than the range in the published
+conditional bound of Chirre--Simoni\v{c}--Hagen, which assumes
+$\sigma-\tfrac12\geq1/\log\log q$. Their Selberg-moment formula is
+a relevant starting point, but their stated parameter range does
+not supply the two-term average needed here. The argument above
+supplies a pointwise $O((\log N)^2)$ majorant for truncating the
+tail, but it does not give the needed two-term average in the
+top-conductor window.
 
 Thus (9) is a rigorous reduction of the dyadic scalar moment,
 not a proof of its asymptotic, Hypothesis S, or binary Goldbach.
@@ -228,6 +238,12 @@ not a proof of its asymptotic, Hypothesis S, or binary Goldbach.
 \section*{References}
 
 \begin{enumerate}
+\item A. Chirre, A. Simoni\v{c}, and M. Val\aa s Hagen,
+      \emph{Conditional estimates for the logarithmic derivative
+      of Dirichlet $L$-functions}, Indagationes Mathematicae 35
+      (2024), 14--27, \href{https://arxiv.org/abs/2206.00819}
+      {arXiv:2206.00819}. Their stated range has
+      $\sigma-\tfrac12\geq1/\log\log q$.
 \item M. A. Bennett, G. Martin, K. O'Bryant, and A. Rechnitzer,
       \emph{Counting zeros of Dirichlet $L$-functions},
       \emph{Mathematics of Computation} 90 (2021), 1455--1482,
