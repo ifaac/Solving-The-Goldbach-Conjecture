@@ -189,7 +189,7 @@ $\mathbf 1_{X,Y\geq1}\cB_{\alpha_N}$.
 
 His Theorem 1.4(b) further truncates the product range to
 \[
-\frac{N^2}{L^7}\leq XY\leq N^6\log L
+\frac{N^2}{L^7}\leq XY\leq N^{6\log L}
 \tag{7}
 \]
 with operator-norm error
@@ -198,7 +198,7 @@ O\!\left(L^{-1}+\cS(N)N^{-1/2}\right).
 \tag{8}
 \]
 The small-product corner below $N^2/L^7$ and the large-product tail
-above $N^6\log L$ are therefore negligible at the normalized
+above $N^{6\log L}$ are therefore negligible at the normalized
 $\cS(N)$ scale.
 
 For every $0\leq b_1<b_2<\infty$, Theorem 1.4(c) supplies the
@@ -221,7 +221,7 @@ the following remaining intermediate-window estimate:
 \[
 \boxed{
 \left\|
-\mathbf 1_{b(N)N^2<XY<N^6\log L}
+\mathbf 1_{b(N)N^2<XY<N^{6\log L}}
 \cB_{\alpha_N}
 \right\|=o(\cS(N)),
 }
@@ -239,42 +239,30 @@ The kernel in (4) is a signed difference. Meng's Section 5.3
 reports three phenomena that warn against taking absolute values:
 row growth of one difference family, logarithmic growth of a
 left-boundary model integral, and full-line absolute divergence of
-the residual kernel. These are useful warnings, but they must be
-read with a scale qualification.
+the residual kernel. The source's rendered Theorem 1.4(b), its
+proof in Section 5.1, and Section 5.3 all use the same upper
+product scale \(N^{6\log L}\). The exponent is visually superscripted
+in the PDF; plain-text extraction can flatten it and make it look
+like \(N^6\log L\).
 
-There is an internal cutoff mismatch in the source. Theorem 1.4(b)
-defines the outer product cutoff as
-\[
-XY\leq N^6\log L,
-\]
-and its proof in Section 5.1 uses the same threshold. Theorem
-1.4(c) and the equivalence in the theorem statement therefore
-lead to the window in (10). By contrast, the opening and closing
-paragraphs of Section 5.3 print
-\[
-bN^2<XY<N^{6\log L}.
-\]
-The two upper cutoffs are different. This note follows Theorem
-1.4(b), its proof, and the theorem-level equivalence, namely
-\(N^6\log L\). The Section 5.3 exponent is recorded as an
-unresolved typographical or mathematical inconsistency in the
-source, not silently substituted into (10).
+There is nevertheless a scope distinction worth preserving. The
+first divergence example fixes \(N\), takes \(Y\in[X,2X]\), and
+lets \(X\to\infty\); this is an untruncated row statement. The
+third example is likewise a full-line absolute integral. Those
+calculations warn against global absolute-value estimates, but
+they do not, solely by their stated form, compute the norm or
+Schur integral after restriction to the exact finite product
+window in (10). The left-boundary logarithmic integral is a
+separate warning that the model term can be large on a fixed
+vertical-height interval as \(N\to\infty\).
 
-There is a second logical point. The first divergence example in
-Section 5.3 fixes \(N\), takes \(Y\in[X,2X]\), and lets
-\(X\to\infty\). Eventually this lies outside the bounded-product
-region \(XY<N^6\log L\). The full-line absolute integral in the
-third example is likewise an untruncated integral. Neither
-statement, as written, proves divergence after restriction to the
-finite product window in (10). The left-boundary logarithmic
-integral is a separate warning about estimating the model term
-alone, but it does not repair the cutoff mismatch.
-
-Accordingly, this note does not claim that Section 5.3 has proved
-the failure of every absolute-value or Schur estimate on the
-precise window (10). It records the source's warnings and keeps
-the window-specific question open. A direct estimate on the
-Theorem 1.4(b) window would need its own proof.
+We therefore use these results for what they establish: significant
+cancellation is present in the full signed kernel, and estimating
+its components separately is dangerous. We do not promote the
+untruncated divergence statements into a standalone proof that
+every possible absolute-value estimate on the restricted window
+(10) fails. A window-specific obstruction must be shown on that
+window.
 
 \section*{5. The precise new research task}
 
@@ -291,7 +279,7 @@ The next tractable subproblem is to obtain a genuinely signed
 bilinear-form estimate on dyadic rectangles
 \[
 X\asymp X_0,\qquad Y\asymp Y_0,\qquad
-bN^2<X_0Y_0<N^6\log L,
+bN^2<X_0Y_0<N^{6\log L},
 \]
 uniformly for unit $L^2(dX/X)$ test functions supported in the
 corresponding logarithmic intervals. Such estimates must be
