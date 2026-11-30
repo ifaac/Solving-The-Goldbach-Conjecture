@@ -78,10 +78,10 @@ $$
 
 This is the repository-wide rule for every Markdown file, including this README.
 
-- **Inline mathematics:** use GitHub's protected inline-math form. Put a backtick immediately inside each dollar-sign delimiter, with the LaTeX expression between the backticks. Do not leave inline formulas unprotected.
-- **Displayed mathematics:** put the opening and closing `$` delimiters on separate lines, with the equation between them. Do not use fenced code blocks for equations or `\\[` / `\\]` delimiters.
-- **Preserve mathematical source exactly:** use valid LaTeX commands and subscripts, for example `\\exp\\!`, `\\overline{p}_q`, and `\\widehat f_{n,p}(k)`. Do not replace spacing commands or subscripts with punctuation such as `!` or `*`.
-- **Before committing:** run `python scripts/check_markdown_math.py --all-markdown`. GitHub Actions runs the same check on Markdown changes and pull requests.
+- **Inline mathematics:** use GitHub's protected inline-math form: a dollar sign, an immediately following backtick, the LaTeX expression, then a backtick and a dollar sign. Never leave inline formulas unprotected.
+- **Displayed mathematics:** put `$$` on its own line before the equation and on its own line after it. Do not put equations in fenced code blocks or use `\\[` / `\\]` delimiters.
+- **Preserve mathematical source exactly:** use valid LaTeX commands and subscripts, for example `\exp\!`, `\overline{p}_q`, and `\widehat f_{n,p}(k)`. Do not replace spacing commands or subscripts with punctuation such as `!` or `*`.
+- **Before committing:** run `python scripts/check_markdown_math.py --all-markdown`. GitHub Actions applies the same check to every Markdown file on pushes and pull requests.
 ## Mathematical notes
 
 - [0001 — Fourth-order smoothing kernel (PDF)](docs/0001-fourth-order-smoothing-kernel.pdf)
