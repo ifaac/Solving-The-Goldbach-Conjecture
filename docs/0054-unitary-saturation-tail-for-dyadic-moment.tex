@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The missing dyadic moment coefficient as a unitary saturation tail}\\[4pt]
+Research note 0054 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The exact unitary trace variance}
+
+Let $U_M$ be Haar-distributed on the unitary group $U(M)$.
+Diaconis and Evans prove the exact covariance formula
+\[
+\boxed{
+\mathbb E\!\left[
+\operatorname{Tr}(U_M^r)
+\overline{\operatorname{Tr}(U_M^s)}
+\right]
+=\mathbf1_{r=s}\min(r,M)
+}
+\tag{1}
+\]
+for positive integers $r,s$. In particular, the variance of
+the $r$-th trace grows linearly for $r\leq M$ and saturates
+at $M$ once $r>M$.
+
+For $c>0$, set $u=e^{-2c/M}$ and define the exponentially
+damped trace energy
+\[
+V_M(c):=
+\sum_{r=1}^{\infty}
+e^{-2cr/M}
+\mathbb E|\operatorname{Tr}(U_M^r)|^2
+=
+\sum_{r=1}^{\infty}\min(r,M)u^r.
+\tag{2}
+\]
+A direct geometric-series calculation gives the exact identity
+\[
+\begin{aligned}
+V_M(c)
+&=\sum_{r=1}^{M}r u^r
++M\sum_{r=M+1}^{\infty}u^r\\
+&=\frac{u(1-u^M)}{(1-u)^2}.
+\end{aligned}
+\]
+Since $u^M=e^{-2c}$,
+\[
+\boxed{
+\frac{V_M(c)}{M^2}
+=
+\frac{e^{-2c/M}(1-e^{-2c})}
+{M^2(1-e^{-2c/M})^2}
+\longrightarrow
+\frac{1-e^{-2c}}{4c^2}.
+}
+\tag{3}
+\]
+
+\section*{2. The short and saturated pieces}
+
+The exact decomposition in (2) separates the modes below and
+above the matrix dimension:
+\[
+V_M(c)=
+\underbrace{\sum_{r=1}^{M}r e^{-2cr/M}}_{\text{linear-growth range}}
++
+\underbrace{M\sum_{r=M+1}^{\infty}e^{-2cr/M}}_{\text{saturated range}}.
+\tag{4}
+\]
+The first term is a Riemann sum:
+\[
+\boxed{
+\frac1{M^2}\sum_{r=1}^{M}r e^{-2cr/M}
+\longrightarrow
+\int_0^1 t e^{-2ct}\,dt
+=
+\frac{1-(1+2c)e^{-2c}}{4c^2}.
+}
+\tag{5}
+\]
+The second term is another exact geometric series:
+\[
+\begin{aligned}
+\frac1{M^2}
+M\sum_{r=M+1}^{\infty}e^{-2cr/M}
+&=
+\frac{e^{-2c}e^{-2c/M}}
+{M(1-e^{-2c/M})}\\
+&\longrightarrow
+\boxed{\frac{e^{-2c}}{2c}}.
+\end{aligned}
+\tag{6}
+\]
+Adding (5) and (6) gives (3). Thus the full leading
+coefficient is the sum of a short-mode contribution and a
+positive saturated tail:
+\[
+\frac{1-e^{-2c}}{4c^2}
+=
+\frac{1-(1+2c)e^{-2c}}{4c^2}
++\frac{e^{-2c}}{2c}.
+\tag{7}
+\]
+
+\section*{3. Exact match with the dyadic Goldbach diagnostic}
+
+Put $L=\log N$ in Notes 0048 and 0052. The short prime
+Dirichlet polynomial, cut off at logarithmic length $L$, has
+the diagonal mean-square coefficient
+\[
+\frac{1-(1+2c)e^{-2c}}{4c^2}L^2
++O_c(L\log\log N).
+\tag{8}
+\]
+The necessary full primitive $L'/L$ moment predicted by
+Hypothesis S has leading coefficient
+\[
+\frac{1-e^{-2c}}{4c^2}L^2.
+\tag{9}
+\]
+The difference is exactly
+\[
+\boxed{\frac{e^{-2c}}{2c}L^2.}
+\tag{10}
+\]
+Equations (5)--(7) show that (10) is precisely the high-mode
+saturation contribution in the unitary trace model, after
+identifying the model dimension $M$ with the logarithmic
+conductor scale $L$.
+
+This is a structural match, not a transfer theorem. The
+Dirichlet-character family is not Haar measure on $U(M)$, and
+(1) does not imply the corresponding covariance formula for
+primitive Dirichlet $L$-functions. The analogy only says that
+the missing coefficient has the exact size and damping profile
+of the part of a unitary trace spectrum beyond its linear-growth
+range.
+
+\section*{4. A concrete analytic target suggested by the model}
+
+A Selberg-type formula for $L'/L$ separates a finite prime
+polynomial from a remainder involving zeros. Notes 0052--0053
+show that the explicit dyadic Goldbach sum line in primitive
+orthogonality is only $O(1), so it cannot produce (10).
+The unitary model suggests testing whether the zero-sum
+remainder has a mean-square contribution of the form
+\[
+\boxed{
+\frac{e^{-2c}}{2c}L^2+o(L^2)
+}
+\tag{11}
+\]
+after the prime-polynomial diagonal is removed, with the
+corresponding cross term controlled at $o(L^2)$.
+
+Formula (11) is a proposed diagnostic for the missing
+contribution, not a proved statement. Establishing it for
+primitive odd Dirichlet characters in the top
+$O(\log\log N)$ dyadic conductor window would be substantial
+progress toward the necessary scalar moment in Note 0048.
+It would still not by itself prove the full two-variable
+residual-kernel bound required by Hypothesis S or the binary
+Goldbach conjecture.
+
+\section*{References}
+
+\begin{enumerate}
+\item P. Diaconis and S. N. Evans, \emph{Linear functionals of
+      eigenvalues of random matrices}, Transactions of the
+      American Mathematical Society 353 (2001), 2615--2633,
+      Theorem 2.1(b),
+      \href{https://doi.org/10.1090/S0002-9947-01-02800-8}{DOI}.
+\item Note 0048, \emph{A dyadic logarithmic-derivative moment
+      forced by spectral hypothesis S}.
+\item Note 0052, \emph{Primitive dyadic orthogonality and
+      exact diagonalization of short prime polynomials}.
+\item Note 0053, \emph{The dyadic Goldbach line in primitive
+      orthogonality is only of order one}.
+\end{enumerate}
+
+\end{document}
