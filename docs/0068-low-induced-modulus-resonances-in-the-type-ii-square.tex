@@ -127,21 +127,24 @@ Let
 \[
 F(\beta)=\int_0^1\e(\beta x)\,dx.
 \]
-For fixed $C_*>0$, the Dirichlet-GRH explicit formula and finite
-character orthogonality give the following uniform estimate. If
-$r\leq Q_0$, $(A,r)=1$, $L<v\leq B$, and $|\beta|\leq C_*$
-then
+The Dirichlet-GRH explicit formula and finite character
+orthogonality give the following uniform estimate. If
+$r\leq Q_0$, $(A,r)=1$, $L<v\leq B$, then for every real $\beta$,
 \[
-\sum_{U<k\leq\lfloor n/v\rfloor}
+\begin{aligned}
+&\sum_{U<k\leq\lfloor n/v\rfloor}
 \Lambda(k)\e\left(\frac{Ak}{r}\right)
-\e\left(\frac{v\beta k}{n}\right)
-=
+\e\left(\frac{v\beta k}{n}\right)\\
+&\qquad=
 \frac{\mu(r)}{\phiF(r)}\frac nv F(\beta)
-+O_{C_*}\!\left(\sqrt{\frac{rn}{v}}\,
++O\!\left((1+|\beta|)\sqrt{\frac{rn}{v}}\,
 \log^2(2rn)+U+1\right).
+\end{aligned}
 \tag{4.1}
 \]
-The implied constant is uniform in $r,A,v,n$ in the stated ranges.
+The implied constant is absolute once the standard GRH
+explicit-formula bound is fixed, and is uniform in $r,A,v,n,\beta$
+in the stated ranges.
 
 For clarity, the standard reduction is as follows. On the units modulo
 $r$, expand the additive character in Dirichlet characters:
@@ -181,8 +184,8 @@ P_u\left(\frac{a}{gq}+\frac{\beta}{n}\right)
 \]
 and the analogous formula for $P_v$, where one may take
 \[
-E_n\ll_{C_*}
-\sqrt{\frac{Q_0n}{L}}\log^2(2nQ_0)+U+1.
+E_n\ll
+(1+C_n)\sqrt{\frac{Q_0n}{L}}\log^2(2nQ_0)+U+1.
 \tag{4.3}
 \]
 
