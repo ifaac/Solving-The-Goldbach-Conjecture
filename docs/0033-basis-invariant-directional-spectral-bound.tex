@@ -158,16 +158,22 @@ $\cG(N)>C_{\mathrm{pp}}(N)/N$ and therefore
 $R_{\mathrm{prime}}^{(w)}(N)>0$. In particular,
 $|r(N)|<\theta_N$ is sufficient.
 
-The margin is eventually bounded away from zero. The number of
-proper prime powers not exceeding $N$ is
+The margin is eventually bounded away from zero. Let
+$\psi(N)=\sum_{n\leq N}\Lambda(n)$ and
+$\vartheta(N)=\sum_{p\leq N}\log p$. Then
 \[
-\ll \sum_{2\leq k\leq\log_2N}N^{1/k}
-\ll\sqrt N.
+\sum_{\substack{n\leq N\\n\text{ a proper prime power}}}
+\Lambda(n)=\psi(N)-\vartheta(N)
+\ll\sqrt N\log N.
 \]
-For each such summand the other summand is fixed, and each
-von-Mangoldt weight is at most $\log N$. Since $0\leq\phi\leq1$,
+For each proper prime-power first coordinate $n$, the other
+coordinate $N-n$ is fixed and $\Lambda(N-n)\leq\log N$; the same
+argument applies with the two coordinates reversed. Since
+$0\leq\phi\leq1$, this gives the explicit one-sided estimate
 \[
-C_{\mathrm{pp}}(N)\ll\sqrt N(\log N)^2,
+0\leq C_{\mathrm{pp}}(N)
+\leq 2\log N\,(\psi(N)-\vartheta(N))
+\ll\sqrt N(\log N)^2,
 \qquad
 \frac{C_{\mathrm{pp}}(N)}N=o(1).
 \]
