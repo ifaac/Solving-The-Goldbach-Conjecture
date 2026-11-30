@@ -206,6 +206,53 @@ from the Goldbach-vector problem: the Goldbach Riesz vector kills
 both nontrivial difference families and every sum line $jN$ with
 $j\geq2$.
 
+\subsection*{3.1. Independent finite projection check}
+
+The same support elimination is already present before introducing
+the cumulative coordinates. Li and Liu's odd-character orthogonality
+identity (their equation (2.1)) is
+\[
+\frac{2}{\varphi(N)}
+\sum_{\substack{\chi\;(\mathrm{mod}\;N)\\\chi(-1)=-1}}
+\chi(n)\overline{\chi(m)}
+=
+\mathbf 1_{(nm,N)=1}
+\left(
+\mathbf 1_{n\equiv m\pmod N}
+-\mathbf 1_{n\equiv -m\pmod N}
+\right).
+\tag{13a}
+\]
+On the support of the two weights, $|n-m|\leq N/3<N$, so the first
+congruence is exactly $n=m$. Also
+$2N/3\leq n+m\leq4N/3$, so the second congruence is exactly
+$n+m=N$. Thus the finite character projection has only the diagonal
+and the central Goldbach line. This is an independent finite
+arithmetic verification of the support statement in (12)--(13);
+it does not depend on the cumulative-kernel unitary equivalence
+imported from Meng.
+
+In Li and Liu's original notation this is their exact identity
+$\mathcal G(N)=D(N)-P(N)$, with
+\[
+D(N)=\frac1N\sum_{(n,N)=1}
+\Lambda(n)^2\phi(n/N)^2,\qquad
+P(N)=\frac2{\varphi(N)}
+\sum_{\chi\ {\rm odd}}|P_\chi|^2,
+\]
+and
+\[
+P_\chi=\frac1{\sqrt N}
+\sum_{n\geq1}\Lambda(n)\chi(n)\phi(n/N).
+\]
+The scalar spectral identity is separately established in their
+Theorem 7.1:
+$c_\phi\mathfrak S(N)-\mathcal G(N)=\langle T_Nv_N,v_N\rangle$.
+Hence the exact one-vector target and the finite support reduction
+are already available in the original Li--Liu framework. Meng's
+coordinates provide an additional real-variable representation,
+not a new premise for the finite congruence elimination.
+
 \section*{4. The continuous model contributes exactly the singular-series main term}
 
 Recall
