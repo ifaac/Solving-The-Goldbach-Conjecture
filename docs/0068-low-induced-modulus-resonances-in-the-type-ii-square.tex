@@ -210,12 +210,20 @@ Set
 \[
 C_n=n^{1/100}.
 \]
+For $Q\geq1$ let
+\[
+\mathcal A(Q)=\{a\in\mathbb Z:0\leq a\leq Q,\ (a,Q)=1\}.
+\]
+Thus for $Q>1$ this is the usual set of reduced numerators
+$1\leq a<Q$, while for $Q=1$ it consists of both endpoints
+$a=0$ and $a=1$.
+
 For the fixed pair $(u,v)$ define
 \[
 \mathcal R_{u,v}(n)=
 \mathfrak m_n\cap
 \bigcup_{\substack{h\mid g,\ 1\leq q\leq Q_0\\(q,g/h)=1}}
-\ \bigcup_{\substack{1\leq a<hq\\(a,hq)=1}}
+\ \bigcup_{a\in\mathcal A(hq)}
 \left[
 \frac{a}{hq}-\frac{C_n}{n},
 \frac{a}{hq}+\frac{C_n}{n}
@@ -226,8 +234,8 @@ For all sufficiently large $n$, the full intervals in this union
 are pairwise disjoint for each fixed pair $(u,v)$.
 
 Indeed, every denominator $Q=hq$ is at most $gQ_0\leq BQ_0$.
-Distinct reduced fractions with denominators at most $BQ_0$ are
-separated by at least $(BQ_0)^{-2}$. Since
+Distinct rational numbers in the displayed family are separated
+by at least $(BQ_0)^{-2}$. Since
 $B^2Q_0^2C_n=o(n)$ (the exponent is
 $2/3+1/10+1/100<1$), the full intervals are disjoint.
 
@@ -258,9 +266,11 @@ is exactly
 \frac HQ<|\beta|\leq C_n\right\},
 \tag{5.2}
 \]
-up to endpoints of measure zero. This distinction between
-$Q>B$ and $Q\leq B$ is important: for the latter, the deep part
-is the tail outside its own major arc.
+up to endpoints of measure zero. For $Q=1$, the two endpoints
+$a=0,1$ contribute the positive and negative halves of this
+same symmetric tail. This distinction between $Q>B$ and $Q\leq B$
+is important: for the latter, the deep part is the tail outside
+its own major arc.
 
 
 \section*{6. Exact main term after summing the numerators}
