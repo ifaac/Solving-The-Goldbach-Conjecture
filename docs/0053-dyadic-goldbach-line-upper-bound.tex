@@ -84,11 +84,24 @@ S(X,z)
 where
 \[
 G(z)=\sum_{\substack{m<z\\m\ {\rm odd}}}
-\frac{2^{\Omega(m)}}{m}
-\gg(\log z)^2
+\frac{2^{\Omega(m)}}{m}.
+\]
+Since $2^{\Omega(m)}\geq d(m)$, where $d(m)$ is the divisor
+function, we have
+\[
+\begin{aligned}
+G(z)
+&\geq\sum_{\substack{m<z\\m\ {\rm odd}}}\frac{d(m)}m
+=\sum_{\substack{a,b\ {\rm odd}\\ab<z}}\frac1{ab}\\
+&\geq\left(
+\sum_{\substack{a\leq\sqrt{z/2}\\a\ {\rm odd}}}\frac1a
+\right)^2
+\gg(\log z)^2.
+\end{aligned}
 \tag{6}
 \]
-by the usual Mertens estimate. The elementary inequality
+The lower bound follows directly from the harmonic series over
+odd integers. The elementary inequality
 $6^{\omega(d)}\leq d^{\log_2 6}$ gives
 \[
 \sum_{d<z^2}6^{\omega(d)}
