@@ -23,12 +23,21 @@ B_1=\lfloor n^{1/4}\rfloor,
 B_2=\lfloor n^{1/3}\rfloor.
 $$
 
+Define the restricted pair set
+
+$$
+\mathcal D_n(X_n)
+=
+\left\{(p,q)\in\mathcal D_n:\sqrt n<p<q\le X_n\right\}.
+$$
+
 Then
 
 $$
 \boxed{
-\sum_{\substack{\sqrt n<p<q\le X_n\\(p,q)\in\mathcal D_n}}
-(\log p)(\log q)\,O_{p,q}=o(n).
+\sum_{(p,q)\in\mathcal D_n(X_n)}
+(\log p)(\log q)\,O_{p,q}
+=o(n).
 }
 $$
 
@@ -36,7 +45,7 @@ Throughout this range, the exact pairwise reduction is
 
 $$
 F_{p,q}=0,\qquad O_{p,q}=-D_{p,q}
-\quad(\sqrt n<p<q\le X_n).
+\quad\bigl((p,q)\in\mathcal D_n(X_n)\bigr).
 $$
 
 The diagonal estimate in the first range is
