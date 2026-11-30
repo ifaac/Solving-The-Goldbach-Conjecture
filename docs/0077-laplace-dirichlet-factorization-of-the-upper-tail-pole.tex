@@ -364,6 +364,59 @@ identification of the resulting damped additive prime-sum target.
 It does not prove that the upper-tail pole is $o(n)$, does not close
 the reciprocal discrepancy, and does not prove Goldbach.
 
+\section*{7. The quantitative loss in a termwise prime-pair sum}
+
+The pointwise estimate (4.4) improves the earlier resolvent bound,
+but it is important to quantify exactly what it yields after the
+prime-pair sum is taken absolutely. Since
+\[
+B_2U^{-1/2+\varepsilon}
+\ll_\varepsilon n^{29/96+\varepsilon},
+\]
+we have
+\[
+\begin{aligned}
+&\sum_{\substack{p<q\leq n\\p,q>\sqrt n\\
+q\geq n/(B_1+1)}}
+(\log p)(\log q)|D_{p,q}^{\rm pole}|\\
+&\qquad\ll_\varepsilon
+n^{29/96+\varepsilon}(\log n)^2
+\sum_{\substack{q\leq n\\q\ {\rm prime}}}
+(\log q)
+\sum_{\substack{p<q\\p\ {\rm prime}}}\frac{\log p}{p}.
+\end{aligned}
+\tag{7.1}
+\]
+The standard prime-sum bounds
+\[
+\sum_{\substack{p\leq x\\p\ {\rm prime}}}\frac{\log p}{p}
+\ll\log(2x),
+\qquad
+\sum_{\substack{q\leq n\\q\ {\rm prime}}}(\log q)^2
+\ll n\log(2n)
+\]
+therefore give
+\[
+\boxed{
+\sum_{p<q}(\log p)(\log q)|D_{p,q}^{\rm pole}|
+\ll_\varepsilon
+n^{125/96+\varepsilon}(\log n)^3.
+}
+\tag{7.2}
+\]
+This is not sublinear. Relative to the desired $o(n)$ scale, the
+termwise use of (4.4) loses a factor
+$n^{29/96-o(1)}$. Thus the pointwise RH estimate is a genuine
+improvement in the local pole analysis, but it does not put the
+global pole estimate within a negligible error by itself.
+
+The missing input must act before absolute values are taken: it
+must average the reciprocal phase and the signed cofactor weights
+over the prime pairs, with enough cancellation to recover at least
+the power lost in (7.2). The exact rearrangement (3.5) is the
+current interface for that task. No such aggregate saving is
+claimed in this note.
+
 \section*{References}
 \begin{enumerate}
 \item Repository Note 0075, \emph{The upper-tail resolvent: an
