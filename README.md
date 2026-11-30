@@ -82,6 +82,7 @@
 - [Three-point tent-stencil verifier](scripts/verify_goldbach_tent_stencil.py) — checks the exact rational tent correlations for offsets -3 through 3 and their unit total mass.
 - [Goldbach Riesz-support verifier](scripts/verify_goldbach_riesz_support.py) — exactly checks a rational toy tail-transform identity and the finite congruence eliminations on the central support interval.
 - [Dyadic character-weight verifier](scripts/verify_goldbach_dyadic_character_weights.py) — checks the exact primitive odd-character counts and geometric conductor weights in Note 0048 with integer and rational arithmetic for (2leq kleq256).
+- [Dyadic ratios-average verifier](scripts/verify_goldbach_dyadic_ratios_average.py) — checks the exact finite geometric identity, normalized conductor weights, weighted drop mean, and full endpoint tail with rational arithmetic for (1leq mleq256); it does not validate the ratios recipe.
 - [Spectral non-concentration obstruction verifier](scripts/verify_goldbach_spectral_nonconcentration_obstruction.py) — checks the exact finite-dimensional countermodel from Note 0044: simple spectrum, large rank, small operator-norm/HS ratio, but block concentration and effective dimension both equal to one.
 
 
