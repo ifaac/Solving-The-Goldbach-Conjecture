@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Integer-knot compression of the Goldbach discrepancy operator}\\[4pt]
+Research note 0038 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The arithmetic kernel only sees integer-cell moments}
+
+Fix an even integer $N>2$ and $\alpha=1/\log N$. Let
+\[
+\cH_\alpha=L^2((1,\infty),dX/X).
+\]
+Use the cumulative kernels $C_N(X,Y)$ and $M_N(X,Y)$ from Note 0036, and
+write their self-adjoint integral operators as
+\[
+\cA_N(X,Y)=2\pi (XY)^{-1-\alpha}C_N(X,Y),\qquad
+\cM_N(X,Y)=2\pi (XY)^{-1-\alpha}M_N(X,Y).
+\]
+Thus $\cB_\alpha=\cA_N-\cM_N$ on the restricted space.
+
+For $n\geq1$ put
+\[
+I_{n,\alpha}=\int_n^{n+1}x^{-3-2\alpha}\,dx,
+\qquad
+\phi_{n,\alpha}(x)=I_{n,\alpha}^{-1/2}
+x^{-1-\alpha}\mathbf 1_{[n,n+1)}(x).
+\tag{1}
+\]
+The functions $\phi_{n,\alpha}$ form an orthonormal family in $\cH_\alpha$.
+Let $P_\alpha$ be the orthogonal projection onto their closed span
+$\cP_\alpha$.
+
+The arithmetic cumulative kernel is constant almost everywhere on every
+unit cell:
+\[
+C_N(X,Y)=C_N(r,s)
+\quad\text{if }X\in(r,r+1),\ Y\in(s,s+1),
+\tag{2}
+\]
+where $r,s$ are positive integers. Hence, for $u,v\in\cH_\alpha$,
+\[
+\begin{aligned}
+\langle \cA_Nu,v\rangle
+=2\pi\sum_{r,s\geq1} C_N(r,s)
+&\left(\int_r^{r+1}u(X)X^{-1-\alpha}\frac{dX}{X}\right)\\
+{}\times&
+\overline{\left(\int_s^{s+1}v(Y)Y^{-1-\alpha}\frac{dY}{Y}\right)}.
+\end{aligned}
+\tag{3}
+\]
+It follows exactly that
+\[
+\boxed{\cA_N=P_\alpha\cA_NP_\alpha.}
+\tag{4}
+\]
+In particular, the arithmetic part annihilates the infinite-dimensional
+orthogonal complement $\cP_\alpha^\perp$. This is an exact structural
+fact, not an estimate.
+
+The matrix of the arithmetic operator on $\cP_\alpha$, in the
+orthonormal basis (1), is
+\[
+\boxed{
+\langle \cA_N\phi_s,\phi_r\rangle
+=2\pi\sqrt{I_{r,\alpha}I_{s,\alpha}}\ C_N(r,s).
+}
+\tag{5}
+\]
+Here the finite cumulative coefficient is
+\[
+C_N(r,s)=
+\sum_{\substack{1\leq n\leq r,\ 1\leq m\leq s\\(nm,N)=1}}
+\Lambda(n)\Lambda(m)\sqrt{nm}
+\left(
+\mathbf 1_{n\equiv m\pmod N,\ n\ne m}
+-\mathbf 1_{n\equiv -m\pmod N}
+\right).
+\tag{6}
+\]
+Thus the compressed arithmetic operator is an explicit weighted
+infinite matrix of cumulative prime-power correlations.
+
+\section*{2. The corresponding continuous matrix}
+
+For the continuous model, its compression to $\cP_\alpha$ has entries
+\[
+\boxed{
+\langle \cM_N\phi_s,\phi_r\rangle
+=\frac{2\pi}{\sqrt{I_{r,\alpha}I_{s,\alpha}}}
+\int_r^{r+1}\int_s^{s+1}
+M_N(X,Y)X^{-3-2\alpha}Y^{-3-2\alpha}\,dY\,dX.
+}
+\tag{7}
+\]
+Consequently the compressed discrepancy is the self-adjoint matrix
+\[
+D_{N,\alpha}(r,s)=
+2\pi\sqrt{I_{r,\alpha}I_{s,\alpha}}\,C_N(r,s)
+-\frac{2\pi}{\sqrt{I_{r,\alpha}I_{s,\alpha}}}
+\int_r^{r+1}\int_s^{s+1}
+M_N(X,Y)X^{-3-2\alpha}Y^{-3-2\alpha}\,dY\,dX.
+\tag{8}
+\]
+All integrals in (7)--(8) are ordinary finite cell integrals.
+
+\section*{3. The orthogonal complement consists of cell bubbles}
+
+Let $F\in\cH_\alpha$ be represented in the weighted Sobolev form of
+Note 0037, so that
+\[
+\|F\|_{\cH_\alpha}^2
+=\int_1^\infty x^{3+2\alpha}|F'(x)|^2\,dx,
+\qquad F(\infty)=0,
+\]
+and $F$ is extended constantly to $(0,1]$. Under the unitary
+tail-transform correspondence of Note 0037, the space
+$\cP_\alpha^\perp$ consists exactly of functions $G$ satisfying
+\[
+G(n)=0\qquad(n=1,2,\ldots).
+\tag{9}
+\]
+Since $G$ is constant on $(0,1]$, it also vanishes there.
+
+For $G\in\cP_\alpha^\perp$, write
+\[
+G_n(t)=G(n+t),\quad 0\leq t\leq1,\qquad
+E_n=\int_n^{n+1}x^{3+2\alpha}|G'(x)|^2\,dx.
+\]
+Then $G_n(0)=G_n(1)=0$, $\sum_nE_n=\|G\|_{\cH_\alpha}^2$, and
+Cauchy--Schwarz gives the cell Poincaré estimate
+\[
+\|G_n\|_{L^1(0,1)}
+\leq \sqrt{I_{n,\alpha}}\sqrt{E_n}
+\leq n^{-3/2-\alpha}\sqrt{E_n}.
+\tag{10}
+\]
+
+The continuous form is the sum of line correlations, as in Note 0037:
+\[
+\begin{aligned}
+\mathcal J_h(F,G)={}&
+\int_0^\infty\sqrt{v(v+h)}
+\{F(v+h)\overline{G(v)}+F(v)\overline{G(v+h)}\}\,dv\\
+&-\int_0^h\sqrt{u(h-u)}F(u)\overline{G(h-u)}\,du,\\
+\langle\cM_NF,G\rangle
+={}&2\pi\sum_{j\geq1}\cS(jN)\mathcal J_{jN}(F,G).
+\end{aligned}
+\tag{11}
+\]
+The fact that $h=jN$ is an even integer makes the cell pairing
+particularly simple. For $G,G$ the difference lines pair cells
+$n$ and $n+h$, while the sum line pairs cells $n$ and $h-n-1$.
+Neither pairing has a diagonal cell: $h$ is even, so
+$2n=h-1$ has no integer solution.
+
+\section*{4. The bubble-to-bubble block is negligible}
+
+For even $h\geq N$, (10) bounds the difference-line coefficient
+between cells $n$ and $n+h$ by
+\[
+\sqrt{(n+1)(n+h+1)}
+\sqrt{I_{n,\alpha}I_{n+h,\alpha}}
+\ll n^{-1-\alpha}(n+h)^{-1-\alpha}.
+\tag{12}
+\]
+The sum-line coefficient between cells $n$ and $k=h-n-1$ is similarly
+\[
+\sqrt{(n+1)(k+1)}
+\sqrt{I_{n,\alpha}I_{k,\alpha}}
+\ll n^{-1-\alpha}k^{-1-\alpha}.
+\tag{13}
+\]
+
+For even $q$ the singular series has the Euler product
+\[
+\cS(q)=2C_2\prod_{\substack{p\mid q\\p>2}}
+\left(1+\frac1{p-2}\right)
+\ll \bigl(\log(3q)\bigr)^3,
+\tag{14}
+\]
+where the last bound follows from
+$1/(p-2)\leq3/p$ and the standard upper bound
+$\sum_{p\leq x}1/p\leq\log\log x+O(1)$.
+
+Put $L=\log N$ and $\alpha=L^{-1}$. The elementary logarithmic sum
+\[
+\sum_{j\geq1}\frac{\bigl(\log(3jN)\bigr)^3}{(jN)^{1+\alpha}}
+\ll \frac{L^4}{N}
+\tag{15}
+\]
+follows by comparison with the integral and
+$\int_1^\infty t^{-1-\alpha}(\log t)^k\,dt=k!\alpha^{-k-1}$.
+For the difference-line matrix, (12), (14), and (15) give the row
+bound $O(L^4/N)$. Its column bound follows from
+\[
+k^{-1-\alpha}(\log(3k))^3
+\sum_{m\leq k}m^{-1-\alpha}
+\ll \frac{L^4}{N}\qquad(k\geq N).
+\]
+For the sum-line matrix, fix $n$ and split $h=jN$ into
+$h\leq2(n+1)$ and $h>2(n+1)$. In the first range,
+$h-n-1$ runs through distinct positive integers and
+\[
+n^{-1-\alpha}(\log(6n+6))^3
+\sum_{m\leq n+1}m^{-1-\alpha}
+\ll \frac{L^4}{N}
+\]
+whenever the range is nonempty (then $n\gg N$). In the second range
+$h-n-1\geq h/2$, and (15) applies. The column bound is identical by
+symmetry. Schur's test applied to the nonnegative majorant matrices
+therefore yields
+\[
+\boxed{
+\|P_\alpha^\perp\cM_NP_\alpha^\perp\|
+\ll \frac{(\log N)^4}{N}.
+}
+\tag{16}
+\]
+This estimate is unconditional for the explicit continuous model
+$M_N$ and is $o(\cS(N))$, since $\cS(N)\geq2C_2$ for even $N$.
+
+\section*{5. The mixed block and the signed cancellation}
+
+The mixed block is subtler because only one factor vanishes at the
+integer knots. Let $F\in\cH_\alpha$ be arbitrary and
+$G\in\cP_\alpha^\perp$. Put $H(x)=\sqrt{x}F(x)$ and
+$p=1/2+\alpha$. For $h=jN$, decomposing the line integrals in (11)
+into unit cells gives the coefficient of $\overline{G_n(t)}$:
+\[
+B_{h,n}(F;t)=
+\begin{cases}
+\sqrt{n+t}\{H(h+n+t)-H(h-n-t)\},&n<h,\\[2pt]
+\sqrt{n+t}\{H(n+h+t)+H(n-h+t)\},&n\geq h.
+\end{cases}
+\tag{17}
+\]
+The subtraction in the first line is essential: it is exactly the
+cancellation between the difference progression and the sum
+progression. Taking their absolute values separately would lose it.
+
+The Sobolev envelope from Note 0037 implies
+\[
+|H(x)|\ll \max(1,x)^{-p}\|F\|_{\cH_\alpha}.
+\tag{18}
+\]
+If $n<h/2$, the interval between $h-n-t$ and $h+n+t$ lies in
+$[h/3,2h]$ for $N$ sufficiently large. Since
+\[
+H'(x)=\frac{F(x)}{2\sqrt{x}}+\sqrt{x}F'(x),
+\]
+the envelope and weighted Cauchy--Schwarz give
+\[
+|H(h+n+t)-H(h-n-t)|
+\ll \sqrt n\,h^{-1-\alpha}\|F\|_{\cH_\alpha}.
+\]
+Together with (10), this part of the mixed form is bounded by
+\[
+\|F\|_{\cH_\alpha}\sum_n \sqrt{E_n}\,
+n^{-1/2-\alpha}
+\sum_{jN>2n}\cS(jN)(jN)^{-1-\alpha}
+\ll \frac{L^{9/2}}{N}\|F\|_{\cH_\alpha}\|G\|_{\cH_\alpha}.
+\tag{19}
+\]
+
+For $n\geq h/2$, one has $h\leq2n$. Applying (18) to the two
+terms in (17), and summing over the at most $2n/N$ admissible values
+of $h$, gives the cell coefficient
+\[
+R_n\ll(\log(3n))^3
+\left(n^{-1-\alpha}
++\frac{n^{-1/2-2\alpha}}{N}\right)
+\qquad(n\geq N/2).
+\tag{20}
+\]
+Here we used $p<1$ and
+\[
+\sum_{\substack{j\geq1\\jN\leq2n}}
+\max(1,|n-jN|)^{-p}
+\ll 1+\frac{n^{1-p}}{N}.
+\]
+Cauchy--Schwarz in the cell energies, followed by the integral
+estimates for logarithmic tails, gives
+\[
+\left(\sum_{n\geq N/2}R_n^2\right)^{1/2}
+\ll \frac{L^3}{\sqrt N}+\frac{L^{7/2}}{N}.
+\tag{21}
+\]
+Combining (19)--(21), and recalling that $\alpha=1/L$, yields
+\[
+\boxed{
+\|P_\alpha\cM_NP_\alpha^\perp\|
+\ll \frac{(\log N)^3}{\sqrt N}
++\frac{(\log N)^{9/2}}{N}.
+}
+\tag{22}
+\]
+The mixed block is therefore also $o(\cS(N))$.
+
+\section*{6. Reduction to one explicit discrete matrix}
+
+Since $\cA_N=P_\alpha\cA_NP_\alpha$, the full operator has the
+orthogonal block decomposition
+\[
+\cB_\alpha=
+\begin{pmatrix}
+P_\alpha\cA_NP_\alpha-P_\alpha\cM_NP_\alpha
+&-P_\alpha\cM_NP_\alpha^\perp\\
+-P_\alpha^\perp\cM_NP_\alpha
+&-P_\alpha^\perp\cM_NP_\alpha^\perp
+\end{pmatrix}.
+\tag{23}
+\]
+Equations (16) and (22) imply
+\[
+\boxed{
+\|\cB_\alpha\|
+=
+\|P_\alpha\cB_\alpha P_\alpha\|
++O\!\left(
+\frac{(\log N)^3}{\sqrt N}
++\frac{(\log N)^{9/2}}{N}
+\right).
+}
+\tag{24}
+\]
+The operator $P_\alpha\cB_\alpha P_\alpha$ is precisely the
+self-adjoint matrix (8) on $\ell^2(\mathbb N)$.
+
+Thus, conditional only on the imported Li--Liu/Meng identification
+of this cumulative-kernel norm with the spectral operator norm,
+the remaining Hypothesis-S estimate is reduced to
+\[
+\boxed{
+\|D_{N,\alpha}\|_{\ell^2(\mathbb N)\to\ell^2(\mathbb N)}
+=o(\cS(N)).
+}
+\tag{25}
+\]
+This is a sharper target than the undifferentiated continuous
+intermediate-window norm: the continuous model's two off-lattice
+blocks have now been bounded directly, while the only surviving
+leading block is an explicit discrete matrix of cumulative
+prime-power correlations minus cell-averaged singular-series
+integrals.
+
+\section*{7. What this does not prove}
+
+No bound for the discrete matrix in (25) has been established here.
+In particular, (24) does not give Hypothesis S, GRH, or Goldbach.
+The discrete matrix still contains the signed Type-II arithmetic
+cancellation identified in Note 0036. The estimates (16) and (22)
+are analytic reductions for the continuous model, not estimates
+for the arithmetic matrix.
+
+The finite algebraic identity behind (5) and the orthogonal
+integer-cell decomposition are replayed by
+\texttt{scripts/verify\_goldbach\_integer\_knot\_compression.py}.
+That script checks finite truncations exactly; it does not verify
+the infinite-dimensional estimates (16) or (22).
+
+\section*{References}
+\begin{enumerate}
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Mathematical Research Center, Shandong University,
+      13 November 2026, institutional manuscript page:
+      \url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}.
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the Binary
+      Goldbach Problem}, version 1, 24 November 2026,
+      \url{https://hexagonmath.org/2611.00966v1}.
+      Unrefereed preprint; the reductions imported in Note 0036 have
+      not been independently audited here.
+\end{enumerate}
+
+\end{document}
