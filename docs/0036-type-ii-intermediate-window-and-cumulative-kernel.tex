@@ -189,7 +189,7 @@ $\mathbf 1_{X,Y\geq1}\cB_{\alpha_N}$.
 
 His Theorem 1.4(b) further truncates the product range to
 \[
-\frac{N^2}{L^7}\leq XY\leq N^{6\log L}
+\frac{N^2}{L^7}\leq XY\leq N^6\log L
 \tag{7}
 \]
 with operator-norm error
@@ -198,7 +198,7 @@ O\!\left(L^{-1}+\cS(N)N^{-1/2}\right).
 \tag{8}
 \]
 The small-product corner below $N^2/L^7$ and the large-product tail
-above $N^{6\log L}$ are therefore negligible at the normalized
+above $N^6\log L$ are therefore negligible at the normalized
 $\cS(N)$ scale.
 
 For every $0\leq b_1<b_2<\infty$, Theorem 1.4(c) supplies the
@@ -221,7 +221,7 @@ the following remaining intermediate-window estimate:
 \[
 \boxed{
 \left\|
-\mathbf 1_{b(N)N^2<XY<N^{6\log L}}
+\mathbf 1_{b(N)N^2<XY<N^6\log L}
 \cB_{\alpha_N}
 \right\|=o(\cS(N)),
 }
@@ -233,40 +233,48 @@ Consequently, by Notes 0031--0032, (10) would give the pointwise
 Goldbach asymptotic under the same imported GRH and operator
 identities.
 
-\section*{4. Why absolute-value estimates stop}
+\section*{4. What the source says about absolute-value bounds}
 
-The kernel in (4) is a signed difference. Meng proves three
-obstructions to replacing it, or its individual congruence families,
-by absolute values on the retained intermediate scale.
+The kernel in (4) is a signed difference. Meng's Section 5.3
+reports three phenomena that warn against taking absolute values:
+row growth of one difference family, logarithmic growth of a
+left-boundary model integral, and full-line absolute divergence of
+the residual kernel. These are useful warnings, but they must be
+read with a scale qualification.
 
-First, the continuous difference-family contribution alone has
-row integrals growing without bound at large $X$; bounding the two
-difference families separately loses their cancellation.
-
-Second, along $N=2^k$, a left-boundary row integral of the continuous
-model has a logarithmic main term:
+There is an internal cutoff mismatch in the source. Theorem 1.4(b)
+defines the outer product cutoff as
 \[
-\int_{-H}^{H}
-\left|\frac{K_N(\alpha_N,\alpha_N-iv)}
-{(1+\alpha_N)(1+\alpha_N-iv)}\right|\,dv
-=
-\left(\frac{\pi e^{-2}}2+o(1)\right)\log N
-\tag{11}
+XY\leq N^6\log L,
 \]
-for each fixed $H>0$. Thus the model and arithmetic terms cannot be
-bounded separately by the same absolute-value Schur argument.
+and its proof in Section 5.1 uses the same threshold. Theorem
+1.4(c) and the equivalence in the theorem statement therefore
+lead to the window in (10). By contrast, the opening and closing
+paragraphs of Section 5.3 print
+\[
+bN^2<XY<N^{6\log L}.
+\]
+The two upper cutoffs are different. This note follows Theorem
+1.4(b), its proof, and the theorem-level equivalence, namely
+\(N^6\log L\). The Section 5.3 exponent is recorded as an
+unresolved typographical or mathematical inconsistency in the
+source, not silently substituted into (10).
 
-Third, for almost every fixed boundary height, the full-line
-absolute integral of the residual kernel in the other height
-diverges. The proof uses the nonzero arithmetic jumps of the
-Fourier density and the Riemann--Lebesgue lemma.
+There is a second logical point. The first divergence example in
+Section 5.3 fixes \(N\), takes \(Y\in[X,2X]\), and lets
+\(X\to\infty\). Eventually this lies outside the bounded-product
+region \(XY<N^6\log L\). The full-line absolute integral in the
+third example is likewise an untruncated integral. Neither
+statement, as written, proves divergence after restriction to the
+finite product window in (10). The left-boundary logarithmic
+integral is a separate warning about estimating the model term
+alone, but it does not repair the cutoff mismatch.
 
-These statements are reported from Meng's Section 5.3, not proved
-again here. They rule out a broad family of tempting approaches:
-pointwise majorants for $|C_N|+|M_N|$, separate Schur bounds for
-$P_N-D_N$ and $K_N$, or absolute integration of the residual
-in a boundary variable. A successful proof of (10) must exploit
-the sign cancellation before taking an operator norm.
+Accordingly, this note does not claim that Section 5.3 has proved
+the failure of every absolute-value or Schur estimate on the
+precise window (10). It records the source's warnings and keeps
+the window-specific question open. A direct estimate on the
+Theorem 1.4(b) window would need its own proof.
 
 \section*{5. The precise new research task}
 
@@ -283,7 +291,7 @@ The next tractable subproblem is to obtain a genuinely signed
 bilinear-form estimate on dyadic rectangles
 \[
 X\asymp X_0,\qquad Y\asymp Y_0,\qquad
-bN^2<X_0Y_0<N^{6\log L},
+bN^2<X_0Y_0<N^6\log L,
 \]
 uniformly for unit $L^2(dX/X)$ test functions supported in the
 corresponding logarithmic intervals. Such estimates must be
