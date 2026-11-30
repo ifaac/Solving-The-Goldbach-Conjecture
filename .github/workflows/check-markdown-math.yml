@@ -1,0 +1,39 @@
+name: Check GitHub Markdown mathematics
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "**/*.md"
+      - "scripts/check_markdown_math.py"
+      - "tests/test_markdown_math.py"
+      - ".github/workflows/check-markdown-math.yml"
+  pull_request:
+    paths:
+      - "README.md"
+      - "**/*.md"
+      - "scripts/check_markdown_math.py"
+      - "tests/test_markdown_math.py"
+      - ".github/workflows/check-markdown-math.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: markdown-math-check
+  cancel-in-progress: true
+
+jobs:
+  check-markdown-math:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run math-markup unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Check README math markup
+        run: python scripts/check_markdown_math.py README.md
