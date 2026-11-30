@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Why the full spectral norm is stronger than the Goldbach target}\\[4pt]
+Research note 0042 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The distinction between one quadratic form and an operator norm}
+
+In the Li--Liu setup, the weighted Goldbach discrepancy is represented
+by one vector \(v_N\) and one compact self-adjoint operator \(T_N\):
+\[
+r(N):=c_\phi\cS(N)-\cG(N)
+=\langle T_Nv_N,v_N\rangle.
+\tag{1}
+\]
+To prove positivity of the genuine prime-pair contribution, it is
+enough to prove that this particular scalar error is smaller than the
+positive margin left after removing proper prime powers.
+
+The condition
+\[
+\|T_N\|=o(\cS(N))
+\tag{2}
+\]
+is sufficient, because it controls every unit vector:
+\[
+|r(N)|\leq \|T_N\|\,\|v_N\|^2.
+\]
+It is not necessary. It controls the largest spectral direction even
+when that direction has almost no component in \(v_N\).
+
+Notes 0033--0035 record a weaker, Goldbach-directional sufficient
+condition. If
+\[
+\rho_N^{\rm block}
+=\frac{\sup_{\lambda\ne0}\|P_\lambda v_N\|^2}{\|v_N\|^2},
+\]
+then the basis-invariant estimate
+\[
+|r(N)|
+\leq \|v_N\|^2\sqrt{\rho_N^{\rm block}}\,
+\|T_N\|_{\rm HS}
+\tag{3}
+\]
+shows that, with \(\|v_N\|^2\ll1\) and
+\(\|T_N\|_{\rm HS}\ll(\log N)^2\), it suffices to prove
+\[
+\rho_N^{\rm block}
+\ll(\log N)^{-4-\varepsilon}.
+\tag{4}
+\]
+This controls only the spectral mass of the particular Goldbach
+vector, not the norm of \(T_N\) on the whole Hardy space.
+
+\section*{2. Why the full-norm route asks for more}
+
+A November 29, 2026 manuscript by Wentao Meng, version 1,
+\emph{On the Li--Liu Spectral Hypotheses for the Binary Goldbach
+Problem}, states in Theorem 1.2 that Hypothesis S implies, for every
+fixed nonzero smooth \(f\) supported in \((1/4,1/3)\),
+\[
+\frac1N\sum_{\substack{n\geq1\\(n,N)=1}}
+\Lambda(n)\Lambda(n+N)f(n/N)^2
+=
+\cS(N)\int_0^\infty f(u)^2\,du
++O_f\!\left(\frac{\cS(N)}{h(N)}\right).
+\tag{5}
+\]
+The right side is a Hardy--Littlewood asymptotic for prime pairs
+whose difference is exactly \(N\), with the first prime in a fixed
+subinterval of \((N/4,N/3)\). The manuscript also states analogous
+results for differences \(jN\) and sum equations \(n+m=jN\).
+
+The mechanism is polarization of the quadratic-form identity at two
+different smooth weights. Their supports isolate the single
+congruence line \(m=n+N\); the continuous model contributes the
+singular-series main term, and the operator norm bounds the polarized
+error. If the imported bilinear identity and model calculation are
+correct, (2) therefore implies a moving-shift prime-pair asymptotic,
+not merely existence of a Goldbach representation.
+
+This is a logical consequence of the stated conditional theorem, not
+an objection based on taste or provenance. The source is explicitly
+labelled primarily AI-generated and says the human contributor
+understood some, but not all, of its arguments. The polarization
+calculation should be independently checked before this implication
+is treated as established. Its displayed proof is at
+\href{https://hexagonmath.org/pdf/2611.00966v1}{Section 3, especially
+equations (25)--(11)}.
+
+\section*{3. Research strategy}
+
+The full operator-norm route remains a legitimate stronger theorem.
+Notes 0036--0041 develop its cumulative-kernel, integer-cell, and
+discrete tail-Sobolev formulations. They should be retained as a
+separate research branch, but not confused with the minimum
+Goldbach-specific target.
+
+For the Goldbach conjecture itself, the more economical target is
+the directional quadratic form in (1). The next primary tasks are:
+
+\begin{enumerate}
+\item Derive an explicit representation of the Goldbach Riesz vector
+      \(v_N\) under the Fourier--Laplace transform used for the
+      cumulative kernel.
+\item Express \(\langle T_Nv_N,v_N\rangle\) in the weighted
+      integer-cell or tail-Sobolev coordinates without taking a
+      supremum over all test functions.
+\item Seek a direct arithmetic estimate for this one vector, or a
+      uniform spectral block non-concentration estimate such as (4).
+\item Keep the full norm estimate (2) as a stronger optional route;
+      do not make a proof of (2) a prerequisite for Goldbach.
+\end{enumerate}
+
+The Fej\'er criteria in Notes 0034--0035 translate (4) into
+long-window bounds for the Goldbach vector's spectral time
+correlation. Those estimates remain open, but they are more directly
+aligned with the one-vector problem than Hypothesis S.
+
+\section*{4. Status}
+
+No new bound for \(r(N)\), \(\rho_N^{\rm block}\), or
+\(\|T_N\|/\cS(N)\) is proved here. Equation (5) is imported from an
+unrefereed manuscript and is a conditional consequence, not an
+independent proof of prime-pair asymptotics. The current result is a
+sharper separation of the sufficient full-operator condition from the
+weaker Goldbach-directional objective.
+
+The formalization plan should follow the same separation: first
+formalize the exact finite identities and the spectral lemmas; only
+after the uniform analytic estimate is proved should its complete
+hypotheses and conclusion be transferred to Lean. A Lean proof of an
+incorrect or incomplete analytic reduction would not close the
+missing estimate.
+
+\end{document}
