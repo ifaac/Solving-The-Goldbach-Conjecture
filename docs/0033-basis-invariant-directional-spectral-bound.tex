@@ -223,16 +223,31 @@ mass in the corresponding eigenspaces. It transfers the unresolved
 problem to a uniform non-concentration estimate for the spectral
 projections of the specific arithmetic vector $v_N$.
 
-The usual participation ratio
+Put
 \[
-d_{\mathrm{eff}}=
-\frac{Q_N^2}{\sum_{\lambda\ne0}W_\lambda^2}
+Q_N^{\ne0}=\sum_{\lambda\ne0}W_\lambda,\qquad
+d_{\mathrm{eff}}^{\mathrm{block}}
+=\frac{(Q_N^{\ne0})^2}
+{\sum_{\lambda\ne0}W_\lambda^2}
+\quad(Q_N^{\ne0}>0).
 \]
-does not by itself prove (8). It controls an average of block
-masses, not their maximum. A lower bound on $d_{\mathrm{eff}}$
-therefore needs an accompanying upper bound on the largest block
-mass. Such an upper bound is a genuinely new arithmetic input; it
-is not supplied by the Hilbert--Schmidt estimate alone.
+Since $\max W_\lambda^2\leq\sum W_\lambda^2$, one has
+\[
+\rho_N^{\mathrm{block}}
+\leq\frac{Q_N^{\ne0}}{Q_N}
+\frac{1}{\sqrt{d_{\mathrm{eff}}^{\mathrm{block}}}}
+\leq\frac{1}{\sqrt{d_{\mathrm{eff}}^{\mathrm{block}}}}.
+\tag{9}
+\]
+Consequently a uniform lower bound
+$d_{\mathrm{eff}}^{\mathrm{block}}\geq
+K^{-2}(\log N)^{8+2\varepsilon}$ would imply (8).
+This is a genuine spectral anti-concentration statement. A lower
+bound for the algebraic rank of $T_N$ alone does not imply it:
+even an operator of very large rank can have $v_N$ contained in a
+single eigenspace. Conversely, the participation ratio of the
+actual vector, if proved large enough, would be a useful route to
+(8); the Hilbert--Schmidt estimate alone gives no such lower bound.
 
 A complete proof along this route must establish two independent
 facts: the uniform block non-concentration estimate (7), and the
