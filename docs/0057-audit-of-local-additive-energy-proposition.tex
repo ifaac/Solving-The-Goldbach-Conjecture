@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\begin{center}
+{\Large\bfseries Structural audit of the local additive-energy proposition}\\
+Research note 0057 \hfill 30 November 2026
+\end{center}
+\section*{1. Scope and verdict}
+We audit Proposition 3 of Wren Aquila, \emph{Additive energy and the exceptional set in Goldbach's problem}, Hexagon preprint hexagon:2611.01316v1. The host labels it ``Primarily AI-generated text'' and says no parts are understood by the human contributor. It is treated as an unaudited manuscript, not an established result.
+The proposition asserts, under GRH, that if $R=\lfloor\sqrt X/(\log X)^4\rfloor$, $qH\le X/1000$, and every $a+qk$, $k\in D\subset[-H,H]$, is an even integer in $[X/2,X]$ with no representation $p+p'$ with $p\in[X/10,X/6]$, then
+\[|D|^4\ll(\log X)^{12}\sqrt H\,E(D),\quad E(D)=\#\{(u,v,w,t)\in D^4:u+v=w+t\}.\]
+If $2q\sqrt H\le R$, the logarithmic factor improves to $(\log X)^5$.
+Our structural audit finds the displayed proof of this local proposition internally coherent. We checked the prime-model sign, singular-series Euler factors, progression mean-square transfer, Fourier coefficient identity (including conjugation), taper, and final Holder--Parseval step. This is not a replacement proof of the external analytic inputs: we have not independently reproved the cited GRH prime-number estimate in arithmetic progressions or the Goldston--Yildirim/Prachar mean-square theorem. The later additive-combinatorial proof of the global Theorem 1 is not certified here.
+\section*{2. Prime-model identity}
+The manuscript takes $I=[X/10,X/6]$, $g=\vartheta 1_I$, where $\vartheta(n)=\log n$ on primes and zero otherwise, and
+\[c_d(n)=\sum_{(u,d)=1}e(un/d),\quad F(n)=\sum_{d\le R}\frac{\mu(d)}{\varphi(d)}c_d(n),\quad f(n)=W(n/X)(\vartheta(n)-F(n)).\]
+Since $v\in[X/2,X]$ and $p\in I$ imply $v-p\in[X/3,9X/10]$, the smoothing weight is one throughout the convolution. A missing representation of the specified type therefore gives $(f*g)(v)=-(F*g)(v)$.
+The GRH prime-number theorem in reduced residue classes gives
+\[(F*g)(v)=\frac X{15}\sum_{d\le R}\frac{\mu(d)^2c_d(v)}{\varphi(d)^2}+O(\sqrt X(\log X)^2R\log(2R)).\]
+For squarefree $d$, $c_d(v)=\prod_{p\mid d}c_p(v)$, with $c_p(v)=p-1$ if $p\mid v$ and $-1$ otherwise. For even $v$, the completed Euler product is
+\[2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)\prod_{\substack{p\mid v\\p>2}}\frac{p-1}{p-2},\]
+which is bounded below by an absolute positive constant. The manuscript's tail $O_\delta(R^{-1+\delta}\tau(v))=o(1)$ is uniform for $v\le X$ with fixed sufficiently small $\delta$. Since $R\asymp\sqrt X/(\log X)^4$, the displayed prime-number error is $O(X/\log X)$. Thus the negative convolution $(f*g)(v)\le-c_0X$ follows, conditional on the cited GRH input.
+\section*{3. Progression mean square}
+The key prefix estimate is
+\[\frac1X\sum_{x\in J_0}\left|\sum_{j=1}^J(\vartheta-F)(x+mj)\right|^2\ll J(\log X)^2+J^2\Delta_m,\]
+where $\Delta_m=1_{m>R}m\log X/R^2+(\log X)^2/\sqrt X$. For the prime contribution, set $s=mJ$ in the cited GRH mean-square estimate
+\[\sum_{b\bmod m}^{*}\int_Y^{2Y}\left|\psi(y+s;m,b)-\psi(y;m,b)-\frac{s}{\varphi(m)}\right|^2dy\ll sY\log^2(mY).\]
+For each residue class, the intervals $[x,x+m)$ with $x\equiv b\pmod m$ tile the line; on such an interval the progression points in $(y,y+mJ]$ are exactly $x+m,\ldots,x+mJ$. Summing over classes and dividing by $mX$ gives the $O(J(\log X)^2)$ term for $\Lambda$. Removing higher prime powers by Cauchy--Schwarz costs $O(J^2X^{-1/2}(\log X)^2)$.
+For $F$, expand the Ramanujan sums into reduced fractions of denominator at most $R$. Their separation is at least $R^{-2}\gg X^{-1}$, so the smooth large-sieve kernel has row sum $O(X)$ on intervals of length $O(X)$. Terms $d\mid m$, $d>R$, contribute $O(J^2 1_{m>R}m\log X/R^2)$. Terms $d\nmid m$ have geometric-progression coefficient-square sum $O((\log X)^2/J)$; restoring $J^2$ gives $O(J(\log X)^2)$. This verifies the reduction while leaving source-level checking of the exact external theorem hypotheses and uniformity.
+\section*{4. Fourier-energy deduction}
+With $T=4H$, define $F_x(\alpha)=T^{-1}\sum_{i=1}^T f(x+qi)e(i\alpha)$ and $K_f(\alpha)=X^{-1}\sum_x|F_x(\alpha)|^2$. Dirichlet approximation, blocks of length comparable to $r\sqrt T$, splitting indices modulo $r$, and the prefix estimate give
+\[\sup_\alpha K_f(\alpha)\ll (\log X)^9/\sqrt H.\]
+If $q\sqrt T\le R$, the discarded-divisor term vanishes and the bound improves to $(\log X)^2/\sqrt H$.
+Define $G_x(\alpha)=T^{-1}\sum_{j=1}^Tg(a-x-qj)e(j\alpha)$ and $V(\alpha)=(T/X)\sum_xF_x(\alpha)\overline{G_x(\alpha)}$. The conjugate is essential: it produces $i-j=k$. Direct expansion gives
+\[\widehat V(k)=\left(1-\frac{|k|}{T}\right)_+\frac{(f*g)(a+qk)}X.\]
+For $k\in D$, $|k|\le H=T/4$, so the taper is at least $3/4$ and the coefficients are real and bounded above by a negative absolute constant. Orthogonality gives $\|V\|_1\ll\log X$ and $\|V\|_2^2\ll T\log X\sup_\alpha K_f(\alpha)$; interpolation gives $\|V\|_{4/3}^4\ll T(\log X)^3\sup_\alpha K_f(\alpha)$.
+For $S_D(\alpha)=\sum_{k\in D}e(k\alpha)$, Holder and orthogonality give $c|D|\le\|V\|_{4/3}\|S_D\|_4$ and $\|S_D\|_4^4=E(D)$. Combining the estimates yields the claimed $(\log X)^{12}\sqrt H$ energy inequality and the $(\log X)^5$ improvement in the shorter-stride range.
+\section*{5. Audit boundary}
+This note audits the local Proposition 3 argument, not every line of the global additive-combinatorial argument. The GRH prime-number estimate and Goldston--Yildirim/Prachar mean-square input remain external theorems whose precise hypotheses must be checked against their original sources. The Balog--Szemeredi--Gowers, Konyagin containment, Freiman modelling, and Chang-lemma steps in the global Theorem 1 require a separate audit.
+Even if the advertised bound $E(X)\ll_\beta\sqrt X\exp\{-(\log X)^\beta\}$ for fixed $\beta<1/4$ is correct, its right-hand side tends to infinity. It does not force the exceptional set to be empty and does not prove binary Goldbach.
+\section*{References}
+\begin{enumerate}
+\item W. Aquila, \emph{Additive energy and the exceptional set in Goldbach's problem}, Hexagon preprint hexagon:2611.01316v1 (29 November 2026): \url{https://hexagonmath.org/2611.01316v1}.
+\item D. A. Goldston and C. Y. Yildirim, \emph{Primes in short segments of arithmetic progressions}, Canadian Journal of Mathematics 50 (1998), 563--580: \url{https://doi.org/10.4153/CJM-1998-031-9}.
+\item A.-M. Ernvall-Hytönen and N. Palojärvi, \emph{Explicit bound for the number of primes in arithmetic progressions assuming the Generalized Riemann Hypothesis}, Mathematics of Computation 91 (2022), 1317--1365: \url{https://doi.org/10.1090/mcom/3691}.
+\end{enumerate}
+\end{document}
