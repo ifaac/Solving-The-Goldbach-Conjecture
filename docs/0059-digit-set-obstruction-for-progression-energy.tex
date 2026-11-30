@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Digit-set extremizers and the quantitative ceiling of progression energy}\\[3pt]
+Research note 0059 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Purpose and statement}
+The local proposition audited in Note 0057 controls an exceptional set
+$D$ on every admissible arithmetic progression by an inequality of
+the form
+\[
+ |D|^4\leq C L^A\sqrt H\,E(D),\qquad
+ E(D)=\#\{(u,v,w,t)\in D^4:u+v=w+t\},
+ \tag{1}
+\]
+where $L=\log X$, $D\subset[-H,H]$, and $A=12$ (or $A=5$ in the
+short-stride range). This note checks an explicit digit construction
+showing that inequalities of this form are compatible with sets
+whose size is close to $\sqrt X$ on the exponential scale.
+
+The construction is a set-theoretic obstruction, not a set of known
+Goldbach exceptions. It does not contradict Goldbach or the local
+proposition. It shows exactly what cannot be excluded from the
+progression-energy inequality alone.
+
+\section*{2. A large set of even integers}
+Fix $\nu\in\{10,24\}$ and a sufficiently small constant $\delta>0$.
+For large $X$, put $L=\log X$ and choose a prime
+\[
+ \delta L^\nu\leq s\leq 2\delta L^\nu.
+\]
+Bertrand's postulate supplies such a prime once $\delta L^\nu$ is
+large. Define
+\[
+ n=\left\lfloor\frac{\log(X/4)}{\log s}\right\rfloor,\qquad
+ d=\left\lfloor\frac{\sqrt{s}+1}{2}\right\rfloor
+\]
+and
+\[
+ \mathcal A=
+ \left\{\sum_{i=0}^{n-1}a_i s^i:
+       a_i\in\{0,1,\ldots,d-1\}\right\}.
+\]
+The elements are distinct by uniqueness of base-$s$ expansion and
+satisfy $0\leq a<s^n\leq X/4$. Choose the more numerous parity class
+$\mathcal A_0$ of $\mathcal A$, so
+\[
+ \frac{d^n}{2}\leq|\mathcal A_0|\leq d^n.
+\]
+One of the two consecutive integers
+$\lfloor X/2\rfloor$ and $\lfloor X/2\rfloor+1$ has the parity
+needed to make every element of
+\[
+ \mathcal B=t+\mathcal A_0
+\]
+even. For large $X$, this gives $\mathcal B\subset[X/2,X]$ and
+$|\mathcal B|=|\mathcal A_0|$.
+
+Since
+\[
+ n\log s=L+O(\log s),\qquad
+ \log d=\tfrac12\log s-\log2+O(s^{-1/2}),
+\]
+and $\log s=\nu\log L+O(1)$, we obtain
+\[
+ \boxed{
+ \log|\mathcal B|
+ =\frac12L-\left(\frac{\log2}{\nu}+o(1)\right)
+       \frac{L}{\log L}.
+ }
+ \tag{2}
+\]
+Equivalently,
+$|\mathcal B|=\sqrt X\exp\{-(\log2/\nu+o(1))L/\log L\}$.
+
+\section*{3. Difference-set bound inside every progression}
+Let $q,H\geq1$ be integers and let
+$D\subset[-H,H]\cap\mathbb Z$ satisfy
+\[
+ a+qj\in\mathcal B\qquad(j\in D).
+\]
+We prove
+\[
+ |D-D|\leq 2\sqrt{sH}. \tag{3}
+\]
+Write $q=s^v q_0$ with $v\geq0$ and $s\nmid q_0$. For every
+$j,j'\in D$, subtracting the base-$s$ expansions of
+$a+qj$ and $a+qj'$ gives
+\[
+ q(j-j')=\sum_{i=0}^{n-1}c_i s^i,
+ \qquad -(d-1)\leq c_i\leq d-1.
+ \tag{4}
+\]
+Coefficients beyond the displayed range may be taken to be zero.
+Because $s^v$ divides the left side, reduction of (4) modulo $s$
+shows $c_0=0$: indeed $s\mid c_0$ and $|c_0|<s$. Dividing by $s$
+and repeating shows
+\[
+ c_0=c_1=\cdots=c_{v-1}=0.
+\]
+Let $m$ be the least positive integer with $s^m>4H$. The next
+$m$ coefficients, $c_v,\ldots,c_{v+m-1}$, determine
+$q_0(j-j')$ modulo $s^m$. As $q_0$ is invertible modulo $s^m$,
+they determine $j-j'$ modulo $s^m$. But
+$|j-j'|\leq2H<s^m/2$, so this residue determines the integer
+$j-j'$ uniquely. There are at most $(2d-1)^m$ possible coefficient
+strings. Hence
+\[
+ |D-D|\leq(2d-1)^m\leq s^{m/2}.
+\]
+The choice of $m$ gives $s^m\leq4sH$, while
+$2d-1\leq\sqrt{s}$. This proves (3).
+
+\section*{4. Energy consequence}
+For $x\in D-D$, let
+$r(x)=\#\{(u,v)\in D^2:u-v=x\}$. Then
+\[
+ \sum_xr(x)=|D|^2,\qquad
+ \sum_xr(x)^2=E(D).
+\]
+Cauchy--Schwarz therefore gives
+\[
+ |D|^4\leq |D-D|E(D).
+\]
+Combining this with (3) and $s\leq2\delta L^\nu$ yields
+\[
+ \boxed{
+ |D|^4\leq2\sqrt{2\delta}\,
+ L^{\nu/2}\sqrt H\,E(D).
+ }
+ \tag{5}
+\]
+For $\nu=24$, this has exactly the $L^{12}$ scale in (1).
+For $\nu=10$, it has exactly the $L^5$ scale. Since $\delta$ may
+be fixed sufficiently small, the leading constant in (5) may be
+made smaller than any prescribed positive absolute constant.
+
+Thus the same large set $\mathcal B$ has the property that every
+arithmetic-progression intersection $D$ satisfies the corresponding
+progression-energy inequality, with the same logarithmic power as
+the local proposition. The construction is not using the
+short-stride hypothesis; it works for every $q,H$.
+
+\section*{5. Exact limitation and what it does not say}
+Equation (2) shows that the progression-energy constraint alone
+cannot force a universal exceptional-set bound of the form
+\[
+ |\mathcal B|\ll
+ \sqrt X\exp\{-\omega(L/\log L)\},
+\]
+where $\omega(L/\log L)/(L/\log L)\to\infty$.
+The constructed sets are much larger than that proposed upper-bound
+scale and nevertheless obey (1) on every arithmetic progression.
+For the $L^{12}$ inequality the example uses $\nu=24$; for the
+$L^5$ inequality it uses $\nu=10$.
+
+This is a limitation of the abstract combinatorial inequality, not
+a counterexample to Goldbach. We have not shown that any member of
+$\mathcal B$ fails to be a sum of two primes. The actual exceptional
+set has additional arithmetic content which might support a
+stronger argument. But any proof seeking a saving beyond the
+$L/\log L$ scale must use information beyond (1), rather than
+repeatedly applying that inequality to progressions.
+
+There is a separate, still stronger threshold for proving that the
+exceptional set is empty. If an integer-valued count satisfies
+\[
+ E(X)\leq C\sqrt X e^{-g(L)}
+ =C\exp\{L/2-g(L)\},
+\]
+then this upper bound forces $E(X)=0$ only when its right side is
+eventually less than one; a sufficient asymptotic condition is
+\[
+ g(L)-\tfrac12L\longrightarrow+\infty.
+ \tag{6}
+\]
+In particular, every saving with $g(L)=o(L)$ leaves a diverging
+upper-bound scale. The conditional improvement
+$g(L)\asymp\sqrt L/\log L$ discussed in the source manuscript
+still has this limitation, even though it is stronger than its
+original fixed-power logarithmic saving.
+
+\section*{6. Proof boundary}
+The digit encoding, progression difference count, and energy
+Cauchy--Schwarz step above are elementary and proved here. The
+conclusion is deliberately limited: it identifies a ceiling on
+what follows from the local progression-energy inequality by
+itself. A pointwise Goldbach proof still needs the positive
+prime-pair estimate isolated in Note 0043, or an independent
+arithmetic rigidity theorem for actual Goldbach exceptions.
+
+\section*{References}
+\begin{enumerate}
+\item W. Aquila, \emph{Additive energy and the exceptional set in
+Goldbach's problem}, Hexagon preprint 2611.01316v1,
+29 November 2026, Sections 5 and 6:
+\url{https://hexagonmath.org/pdf/2611.01316v1}.
+The manuscript is marked as primarily AI-generated and has not
+been independently peer reviewed.
+\item Repository research notes 0057 and 0058, auditing the local
+progression-energy proposition and the singleton obstruction.
+\end{enumerate}
+\end{document}
