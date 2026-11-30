@@ -333,7 +333,7 @@ We use the elementary divisor estimate
 }
 \tag{7.2}
 \]
-To prove it, first fix $h$. As in Section 7's divisor expansion,
+To prove it, first fix $h$ and expand the gcd as a divisor sum:
 \[
 (hq,n)\leq\sum_{\substack{d\mid n\\d\mid hq}}d.
 \]
@@ -452,8 +452,8 @@ The complementary part of the deep integral is still not bounded:
 P_u(\alpha)P_v(\alpha)\e(-n\alpha)\,d\alpha.
 \]
 A point in this complement has no simultaneous rational
-approximation of the form $a/(gq)$ with $q\leq Q_0$ at the
-$C_n/n$ scale. Proving cancellation there requires an averaged
+approximation of the form $a/(hq)$ with $h=(Q,\gcd(u,v))$,
+$q\leq Q_0$, and $(q,\gcd(u,v)/h)=1$ at the $C_n/n$ scale. Proving cancellation there requires an averaged
 bilinear estimate for the two prime waves, retaining the gcd
 structure and the Möbius coefficients. GRH supplies the
 single-wave additive-twist estimate used above; it does not by
