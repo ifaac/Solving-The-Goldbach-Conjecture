@@ -155,7 +155,30 @@ without GRH,
 }
 \tag{2.4}
 \]
-For \(p<q\), the factor \(1+P/q\) is bounded by an absolute constant.
+For \(q>P\), let \(N_{q,P}\) be the number of primes in the
+restricted support. Cauchy--Schwarz gives
+\[
+|M(q;A)|^2
+\leq N_{q,P}\sum_{p\in\mathcal I_P}|w_p(A)|^2.
+\]
+The prime number theorem (or its standard Chebyshev upper bound)
+gives \(N_{q,P}\ll P/\log P\). Since \(q>P\), (2.3) therefore
+also gives the lower bound
+\[
+\boxed{
+\left(1-O\!\left(\frac1{\log P}\right)\right)
+\sum_{p\in\mathcal I_P}|w_p(A)|^2
+\leq \mathcal V(q;A)
+\leq \sum_{p\in\mathcal I_P}|w_p(A)|^2.
+}
+\tag{2.5}
+\]
+Thus the residue-class variance is essentially the full diagonal
+energy in this range. The Parseval identity (3.1) is exact, but
+its right-hand side has no power saving over the diagonal scale.
+Any further gain must exploit correlation between the frequency
+weights and the reciprocal phases; a second application of
+Cauchy--Schwarz to the same variance cannot supply it.
 
 \section*{3. Exact Fourier transfer and the per-frequency estimate}
 
