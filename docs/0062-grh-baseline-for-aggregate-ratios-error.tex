@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries The GRH baseline and the missing cancellation in the aggregate Goldbach error}\\[3pt]
+Research note 0062 \hfill 30 November 2026
+\end{center}
+
+\section*{1. GRH is a theorem in this project}
+The Dirichlet generalized Riemann hypothesis is not an outstanding
+assumption here. The Lean FRO and Mathlib Initiative certified the
+formal proof of the Riemann Hypothesis, and the checked theorem
+family includes the generalized Riemann hypothesis for Dirichlet
+$L$-functions. The independent verification record reports kernel
+acceptance of the full development and of the shortened
+development. Note 0045 records the exact theorem statement needed
+here: every nontrivial zero of every primitive Dirichlet
+$L$-function lies on the critical line.
+
+Consequently, all GRH estimates below are unconditional within
+the formally verified theorem. The remaining issue is not zero
+location; it is cancellation in a parity-weighted second moment.
+
+\section*{2. The exact character quantity}
+For a primitive modulus $q>1$, put
+\[
+\mathscr L_q(s,t)
+=
+\sum_{\chi\;(\mathrm{mod}\;q)}^*
+\chi(-1)
+\frac{L'}{L}(s,\chi)
+\frac{L'}{L}(t,\overline\chi).
+\]
+Write $\mathscr M_q(s,t)$ for the mixed derivative of the
+parity-weighted two-term ratios main expression (3.9) in
+Gou--Wang--Xu, evaluated at $a=s$, $b=t$. In the notation of
+that paper it is
+\[
+\begin{aligned}
+\mathscr M_q(s,t)
+={}&\Delta(q)P_q(z)\\
+&+\bigl(M_0(q)X_{q,0}(s)X_{q,0}(t)
+       -M_1(q)X_{q,1}(s)X_{q,1}(t)\bigr)C_q(z),
+\qquad z=s+t-1,
+\end{aligned}
+\tag{2.1}
+\]
+where $M_e(q)$ counts primitive characters of parity $e$ and
+$\Delta(q)=M_0(q)-M_1(q)$, with $|\Delta(q)|\leq2$.
+
+By the functional-equation inversion of the parity factor,
+followed by differentiation in the two numerator shifts, the
+quantity in Note 0061 is precisely
+\[
+\mathcal D_q(s,t)=\mathscr L_q(s,t)-\mathscr M_q(s,t).
+\tag{2.2}
+\]
+Thus AGR is not a statement about the zeros alone. It asks for
+cancellation in the difference between an actual parity-weighted
+mean of products of logarithmic derivatives and its ratios-model
+main term, after all primitive conductors dividing $N$ have been
+combined.
+
+\section*{3. What GRH gives before cancellation}
+Fix $\eta>0$, set $\sigma=1/2+\eta$, and let
+$s=\sigma+i\tau$, $t=\sigma+i\nu$. The standard logarithmic-
+derivative estimate in a fixed zero-free half-plane, applied
+with the formally proved GRH, gives
+\[
+\frac{L'}{L}(\sigma+iu,\chi)
+\ll_\eta \log\bigl(2q(2+|u|)\bigr).
+\tag{3.1}
+\]
+This is the bound recorded as equation (2.21) in
+Gou--Wang--Xu. Since there are at most $q$ primitive characters,
+\[
+|\mathscr L_q(s,t)|
+\ll_\eta q\,
+\log\bigl(2q(2+|\tau|)\bigr)
+\log\bigl(2q(2+|\nu|)\bigr).
+\tag{3.2}
+\]
+
+The ratios-model main term has the same or smaller conductor
+scale. Indeed, $|\Delta(q)|\leq2$; on these lines the gamma
+factors satisfy
+\[
+|X_{q,e}(s)X_{q,e}(t)|
+\ll_\eta q^{-2\eta}
+(1+|\tau|+|\nu|)^C,
+\]
+and the arithmetic factors in $P_q(z)$ and $C_q(z)$ have
+polynomial height growth and at most $q^\varepsilon$ conductor
+growth. As $M_0(q)+M_1(q)=\varphi^*(q)\leq q$, this gives,
+for every $\varepsilon>0$,
+\[
+|\mathscr M_q(s,t)|
+\ll_{\eta,\varepsilon}
+q^{1+\varepsilon}(1+|\tau|+|\nu|)^C.
+\tag{3.3}
+\]
+
+The Mellin transforms of the rational weights in Note 0061,
+together with the parity-inversion factors, have the exponential
+decay proved in equation (3.7) of Gou--Wang--Xu. Integrating
+(3.2)--(3.3) against those weights, and applying Cauchy's
+formula for the numerator derivatives on the fixed shift disks,
+therefore gives the elementary GRH-level estimate
+\[
+\left|
+\frac{1}{(2\pi i)^2}
+\int_{(\sigma)}\int_{(\sigma)}
+N^{s+t}\widetilde f(s)\widetilde f(t)
+\mathcal D_q(s,t)\,ds\,dt
+\right|
+\ll_{f,\eta,\varepsilon}N^{1+2\eta}q^{1+\varepsilon}.
+\tag{3.4}
+\]
+The estimate is intentionally crude: it takes absolute values
+over the primitive characters at a fixed conductor.
+
+Summing (3.4) over $q\mid N$ and dividing by $\varphi(N)$ gives
+\[
+\begin{aligned}
+|\mathfrak E_N(f)|
+&\ll_{f,\eta,\varepsilon}
+N^{1+2\eta}
+\frac{1}{\varphi(N)}
+\sum_{q\mid N}q^{1+\varepsilon}\\
+&\ll_{f,\eta,\varepsilon}
+N^{1+2\eta+O(\varepsilon)}.
+\end{aligned}
+\tag{3.5}
+\]
+Here we used
+\[
+\sum_{q\mid N}q^{1+\varepsilon}
+\leq N^{1+\varepsilon}\zeta(1+\varepsilon),
+\qquad
+\varphi(N)^{-1}\ll_\varepsilon N^{-1+\varepsilon}.
+\]
+This proves a finite bound from GRH, but it does not prove
+$\mathfrak E_N(f)=o(N)$ for any fixed $\eta>0$.
+
+\section*{4. The precise saving required}
+The desired aggregate estimate in Note 0061 is
+\[
+\mathfrak E_N(f)=o(N).
+\tag{4.1}
+\]
+Comparing (3.4)--(3.5) with (4.1), the missing ingredient is
+not another zero-free region. It is cancellation strong enough
+to save more than $N^{2\eta}$ over the absolute-value bound
+after the primitive conductors have been aggregated.
+
+For comparison, the full primitive Ratios Conjecture supplies
+an integrated error $O(q^{1-\omega+\varepsilon})$ at each
+conductor, for some $\omega>2\eta$. The divisor sum then gives
+\[
+\mathfrak E_N(f)
+\ll_{f,\varepsilon}
+N^{1-\omega+2\eta+\varepsilon}
+=o(N)
+\]
+when $\varepsilon$ is small. That is sufficient but stronger
+than AGR: it estimates each conductor separately before
+summing. AGR asks only for the final signed sum over conductors.
+
+\section*{5. Where cancellation can enter}
+Before absolute values, the primitive-conductor sum is exactly
+the character decomposition of the modulus-$N$ parity projection.
+For integers coprime to $N$,
+\[
+\frac1{\varphi(N)}
+\sum_{\chi\;(\mathrm{mod}\;N)}
+\chi(-1)\chi(m)\overline{\chi(n)}
+=
+\mathbf 1_{m\equiv -n\;(\mathrm{mod}\;N)}.
+\tag{5.1}
+\]
+Grouping the characters on the left by primitive conductor
+recovers the sum over $q\mid N$ in Note 0061. Thus the
+conductor aggregation is not an independent averaging
+parameter: it reconstructs the original additive congruence.
+
+This identifies the only plausible source of a gain in (3.5):
+one must retain cancellation in the signed character sum,
+or equivalently exploit cancellation in the additive
+prime-pair correlation after the congruence projection.
+Taking absolute values character by character destroys exactly
+that information. Applying only the pointwise GRH bound (3.1)
+cannot recover it.
+
+A concrete analytic attack is to truncate the two logarithmic
+derivatives by a smoothed explicit formula, keep the parity
+factor through the primitive-conductor summation, and only then
+separate diagonal and off-diagonal terms. The diagonal must
+reproduce the singular-series main term already isolated in
+Note 0061. The remaining off-diagonal sum must be shown to be
+$o(N)$ uniformly for every even $N$. Any truncation error and
+zero-sum tail must be uniform in the full divisor family
+$q\mid N$; bounding them separately by absolute values returns
+the loss in (3.5).
+
+This is a concrete route of attack, not a completed estimate.
+No cancellation of the required strength is proved in this note.
+
+\section*{6. Conclusion}
+Dirichlet GRH is formally proved and supplies the zero-free
+half-plane estimates used throughout the project. Its direct
+absolute-value consequence for the aggregate error is only
+\[
+\mathfrak E_N(f)\ll N^{1+2\eta+o(1)},
+\]
+not $o(N)$. The missing step is a signed, parity-sensitive
+correlation estimate across the primitive conductors. Proving
+that estimate would establish AGR and, by Note 0061, the
+pointwise weighted Goldbach asymptotic for the chosen Riesz
+vector.
+
+\section*{References}
+\begin{enumerate}
+\item Gou, Wang, and Xu, \emph{Landau's problems through ratios
+of $L$-functions}, arXiv:2611.18825v1, equations (2.21),
+(3.3), (3.7), (3.10), and the proof of (3.12):
+\url{https://arxiv.org/abs/2611.18825}.
+\item Lean FRO and Mathlib Initiative, \emph{Lean verification
+of the Riemann Hypothesis}, 21 November 2026:
+\url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\item M. Rubinstein, \emph{Alpöge/Claude proof of the Generalized
+Riemann Hypothesis}, independent verification record:
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+\item Repository Notes 0045 and 0061.
+\end{enumerate}
+\end{document}
