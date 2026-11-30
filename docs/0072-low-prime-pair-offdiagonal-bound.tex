@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries A low-prime-pair bound for the reciprocal Type-II off-diagonal}\\[3pt]
+Research note 0072 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The low-prime-pair range}
+
+Use the support and Fourier transform from Note 0067:
+\[
+B_1=\lfloor n^{1/4}\rfloor,\qquad
+B_2=\lfloor n^{1/3}\rfloor,\qquad
+f_n(a)=c_U(a)\mathbf 1_{B_1<a\le B_2},
+\]
+\[
+\widehat f_{n,r}(h)
+=\frac1r\sum_{a\bmod r}f_n(a)\e(-ha/r).
+\]
+For a fixed \(0<\delta<1/12\), put
+\[
+X=n^{7/12-\delta}.
+\]
+We prove that the part of the reciprocal off-diagonal with
+\[
+\sqrt n<p<q\le X
+\]
+is \(o(n)\), with no GRH input.
+
+For each ordered pair \(p<q\), let
+\[
+F_{p,q}
+=f_n(I(n,p,q))f_n(I(n,q,p))
+\]
+be the full reciprocal-residue contribution and let
+\[
+D_{p,q}
+=\sum_{0\le h<p}
+\widehat f_{n,p}(h)\widehat f_{n,q}(h)
+\e\!\left(\frac{nh}{pq}\right)
+\tag{1.1}
+\]
+be its equal-frequency diagonal. The exact Fourier decomposition in
+Note 0067 gives the pairwise identity
+\[
+\boxed{O_{p,q}=F_{p,q}-D_{p,q},}
+\tag{1.2}
+\]
+where \(O_{p,q}\) is the corresponding off-diagonal contribution
+with \(0\le k<p\), \(0\le h<q\), \(k\ne h\). This is an identity
+before the outer prime-pair sum.
+
+\section*{2. The reciprocal term vanishes in this range}
+
+For sufficiently large \(n\),
+\[
+B_2(p+q)\le 2B_2X
+\le 2n^{11/12-\delta}<n.
+\]
+If \(F_{p,q}\ne0\), the short-cofactor converse from Note 0066
+would give positive integers \(a,b\le B_2\) satisfying
+\[
+ap+bq=n.
+\]
+But
+\[
+ap+bq\le B_2(p+q)<n,
+\]
+a contradiction. Hence
+\[
+\boxed{F_{p,q}=0\qquad(\sqrt n<p<q\le X).}
+\tag{2.1}
+\]
+It follows from (1.2) that \(O_{p,q}=-D_{p,q}\) throughout this
+range.
+
+\section*{3. Exact geometric-kernel formula for the diagonal}
+
+Expanding both Fourier coefficients in (1.1) gives
+\[
+\boxed{
+D_{p,q}
+=\frac1{pq}
+\sum_{\substack{B_1<a\le B_2\\B_1<b\le B_2}}
+c_U(a)c_U(b)
+\sum_{h=0}^{p-1}
+\e\!\left(\frac{h(n-aq-bp)}{pq}\right).
+}
+\tag{3.1}
+\]
+The crossed linear form \(aq+bp\) is forced by the common
+frequency \(h\): the \(p\)-modulus coefficient contributes
+\(e(-ha/p)\), while the \(q\)-modulus coefficient contributes
+\(e(-hb/q)\).
+
+Put
+\[
+L_{a,b}=n-aq-bp.
+\]
+For \(p,q\le X\), the same size estimate as in Section 2 gives
+\[
+\frac n2\le L_{a,b}<n<pq
+\tag{3.2}
+\]
+for all sufficiently large \(n\). Also
+\[
+pq-L_{a,b}
+=pq-n+aq+bp
+\ge aq+bp
+\ge B_1(p+q)
+\ge B_1q.
+\tag{3.3}
+\]
+Since \(B_1q\le n^{5/6-\delta}<n/2\), equations (3.2)--(3.3)
+imply
+\[
+\min(L_{a,b},pq-L_{a,b})\ge B_1q.
+\tag{3.4}
+\]
+
+For every integer \(L\) with \(0<L<pq\), the finite geometric
+sum satisfies
+\[
+\left|\sum_{h=0}^{p-1}\e\!\left(\frac{hL}{pq}\right)\right|
+\le
+\min\!\left(p,\frac{1}{2\|L/(pq)\|}\right)
+\ll
+\frac{pq}{\min(L,pq-L)}.
+\tag{3.5}
+\]
+Combining (3.1), (3.4), and (3.5), we obtain
+\[
+|D_{p,q}|
+\ll
+\frac{1}{B_1q}
+\left(\sum_{B_1<a\le B_2}|c_U(a)|\right)^2.
+\tag{3.6}
+\]
+The divisor bound \(|c_U(a)|\le\tau(a)\ll_\varepsilon n^\varepsilon\)
+therefore gives
+\[
+\boxed{
+|D_{p,q}|
+\ll_\varepsilon
+\frac{B_2^{2+2\varepsilon}}{B_1q}
+\ll_\varepsilon
+\frac{n^{5/12+2\varepsilon}}q.
+}
+\tag{3.7}
+\]
+
+\section*{4. Summation over the prime pairs}
+
+The factor \((\log p)(\log q)\) in the Type-II sum is at most
+\(O((\log n)^2)\). Using only the elementary count
+\(\#\{p<q:p\text{ prime}\}\le q\), equations (1.2), (2.1),
+and (3.7) imply
+\[
+\begin{aligned}
+\left|
+\sum_{\substack{\sqrt n<p<q\le X\\(p,q)\in\mathcal D_n}}
+(\log p)(\log q)\,O_{p,q}
+\right|
+&\le
+\sum_{q\le X}O((\log n)^2)
+\sum_{p<q}\frac{n^{5/12+2\varepsilon}}q\\
+&\ll_\varepsilon
+n^{5/12+2\varepsilon}X(\log n)^2\\
+&\ll_\varepsilon
+n^{1-\delta+2\varepsilon}(\log n)^2.
+\end{aligned}
+\tag{4.1}
+\]
+Choosing \(0<\varepsilon<\delta/2\) proves
+\[
+\boxed{
+\sum_{\substack{\sqrt n<p<q\le n^{7/12-\delta}\\
+(p,q)\in\mathcal D_n}}
+(\log p)(\log q)\,O_{p,q}=o(n).
+}
+\tag{4.2}
+\]
+The estimate is absolute after the pairwise identity (1.2);
+no cancellation over the primes is used.
+
+\section*{5. Remaining prime-pair range}
+
+The argument stops when \(q\) reaches the scale \(n^{7/12}\).
+There the elementary estimate (3.7), summed over all \(p<q\),
+no longer gives \(o(n)\). The remaining part is
+\[
+\sum_{\substack{p<q\\q>n^{7/12-\delta}\\(p,q)\in\mathcal D_n}}
+(\log p)(\log q)\,O_{p,q}.
+\tag{5.1}
+\]
+For this range the reciprocal term \(F_{p,q}\) may be nonzero,
+and the geometric kernel in (3.1) can approach its resonant
+range. It must be treated using the Kloosterman-fraction structure
+of Note 0071 or another estimate that preserves the prime-pair
+correlation.
+
+Thus (4.2) closes a genuine low-prime-pair portion of the
+fixed-target off-diagonal. It does not establish the full
+\(V_n^{\rm off}=o(n)\), the full \(V_n-W_n=o(n)\), or Goldbach.
+
+\section*{References}
+
+\begin{enumerate}
+\item Research notes 0066, 0067, 0070, and 0071.
+\item Standard finite geometric-progression estimate and divisor
+bound \(\tau(m)\ll_\varepsilon m^\varepsilon\).
+\end{enumerate}
+\end{document}
