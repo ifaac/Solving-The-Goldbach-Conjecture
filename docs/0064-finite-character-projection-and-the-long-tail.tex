@@ -174,7 +174,97 @@ correlation among zero sums across characters and heights.
 GRH places the zeros on a line but gives no pair-correlation
 formula for those zero sums.
 
-\section*{6. Conclusion and next target}
+\section*{6. Quantitative truncation test under GRH}
+There is a useful way to quantify the obstruction. For a
+primitive nonprincipal character $\chi$ of conductor $q>1$,
+GRH and the explicit formula give
+\[
+\psi(x,\chi):=\sum_{n\leq x}\Lambda(n)\chi(n)
+\ll \sqrt{x}\log^2(2qx).
+\tag{6.1}
+\]
+Partial summation therefore gives, for
+$s=\tfrac12+\eta+it$,
+\[
+-\frac{L'}{L}(s,\chi)
+=
+\sum_{n\leq X}\frac{\Lambda(n)\chi(n)}{n^s}
++
+O_\eta\!\left(
+(1+|t|)X^{-\eta}\log^2(2qX)
+\right).
+\tag{6.2}
+\]
+The identity is first valid by absolute convergence to the
+right of $1$ and then by analytic continuation; (6.1) ensures
+convergence of the Dirichlet series on every fixed half-plane
+$\Re s>1/2$. On the logarithmic box
+$|t|\leq5\log(2q)$, the remainder is
+$O_\eta(X^{-\eta}\log^3(2qX))$.
+
+Write
+\[
+P_{\chi,X}(s)=
+\sum_{n\leq X}\frac{\Lambda(n)\chi(n)}{n^s}.
+\]
+Combining (6.2) with the GRH pointwise estimate for $L'/L$
+shows, uniformly on the two logarithmic boxes, that
+\[
+\left|
+P_{\chi,X}(s)P_{\overline\chi,X}(t)
+-
+\frac{L'}{L}(s,\chi)
+\frac{L'}{L}(t,\overline\chi)
+\right|
+\ll_\eta X^{-\eta}\log^4(2qX).
+\tag{6.3}
+\]
+The average over primitive conductors does not increase this
+bound: the total number of primitive characters over
+$q\mid N$ is $\varphi(N)$, and the normalization is
+$1/\varphi(N)$. The exponential Mellin decay of Note 0063
+then gives the integrated scale
+\[
+O_{\eta,W}\!\left(
+N^{1+2\eta}X^{-\eta}\log^C(2NX)
+\right).
+\tag{6.4}
+\]
+To make (6.4) $o(N)$ by this individual GRH tail estimate,
+one must take
+\[
+X=N^{2+\delta}
+\qquad\text{for some fixed }\delta>0.
+\tag{6.5}
+\]
+Indeed, (6.4) then becomes
+$O(N^{1-\delta\eta}\log^C N)=o(N)$.
+
+But (6.5) puts the finite polynomial far beyond the Goldbach
+scale. After the induced-character Euler factors and the
+separately treated principal character are restored, its
+character projection is exactly (3.1). The detector has
+already selected the complete line $m+n=N$. Thus the
+polynomial expression whose approximation error is now
+$o(N)$ is itself the Goldbach sum (up to the
+$O(\log^3(2N))$ non-unit correction).
+
+If instead $X<N/2$, the polynomial projection is identically
+zero by Section 2; if $N/2\leq X<N$, it contains only a
+truncated part of the Goldbach line. The GRH tail bound
+does not make either truncation accurate enough at the
+$N^{1+2\eta}$ Mellin scale. The threshold needed to make the
+tail negligible already includes the full unknown prime-pair
+sum.
+
+This is a genuine length barrier for the direct
+GRH-plus-truncation strategy. It does not rule out a more
+subtle cancellation in the long remainder, but it shows
+that the standard individual-character GRH estimate,
+followed by a short Dirichlet-polynomial truncation, cannot
+extract the saving in SDAG.
+
+\section*{7. Conclusion and next target}
 The hoped-for saving cannot be obtained merely by summing
 over primitive conductors: that sum reconstructs the complete
 character projector and hence the additive Goldbach condition.
@@ -185,7 +275,9 @@ is already present.
 
 The next legitimate analytic target is to control the long
 prime-polynomial/zero remainder after the exact projection,
-with its sign and two-height dependence preserved. Any estimate
+with its sign and two-height dependence preserved. A successful
+argument must improve on the individual GRH tail in (6.2),
+using a correlation estimate before absolute values are taken. Any estimate
 strong enough to make the detector error $o(N)$ would, by
 Note 0063, prove the Hardy--Littlewood asymptotic for the
 Goldbach sum. It is therefore a direct attack on the conjecture,
