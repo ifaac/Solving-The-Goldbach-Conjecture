@@ -281,11 +281,26 @@ This proves the proposition. \(\square\)
 
 \section*{6. Why AGR is a different target}
 The full hypothesis $\mathrm{RC}_D(\omega_D)$ from Note 0060
-implies AGR: its per-conductor error, after parity inversion,
-mixed differentiation, and Mellin integration, is
-$O(q^{1-\omega+ \epsilon})$ for some $\omega>2\eta$; summing
-over $q\mid N$ and dividing by $\varphi(N)$ gives
-$o(N)$ in (3.1).
+implies AGR. After parity inversion, mixed differentiation,
+and Mellin integration, its error at conductor $q$ is
+$O(q^{1-\omega+\epsilon})$ for some $\omega>2\eta$, provided
+$\eta$ is chosen sufficiently small relative to $\omega_D$.
+The factor $N^{s+t}$ in (3.1) has modulus $N^{1+2\eta}$.
+Using
+\[
+\sum_{q\mid N}q^{1-\omega+\epsilon}
+\ll_\epsilon N^{1-\omega+2\epsilon},
+\qquad
+\varphi(N)^{-1}\ll_\epsilon N^{-1+\epsilon},
+\]
+we get
+\[
+\mathfrak E_N(f)
+\ll_{f,\epsilon}
+N^{1-\omega+2\eta+O(\epsilon)}
+=o(N)
+\]
+after taking $\epsilon$ small enough.
 
 The converse is not known and is not asserted. AGR allows
 cancellation among different primitive conductors and tests
