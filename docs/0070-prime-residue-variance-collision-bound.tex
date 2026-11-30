@@ -246,6 +246,48 @@ The case \(q\mid n\) is not covered by the permutation in (3.1).
 It is sparse in \(q\), but its contribution must be estimated
 separately rather than absorbed into (3.3).
 
+
+\subsection*{3.1. The exceptional moduli \(q\mid n\)}
+
+For a fixed even \(n\), there is at most one prime \(q>\sqrt n\)
+dividing \(n\): two such distinct prime divisors would have product
+larger than \(n\). This modulus is handled directly, not by the
+frequency permutation.
+
+If \(q\mid n\), the reciprocal phase in (1.2) is identically one.
+For fixed \(k,d,m\), the \(p\)-sum is \(M(q;A)\), independent of
+\(h\), and hence
+\[
+\sum_{\substack{0\leq h<q\\h\ne k}}
+\widehat f_{n,q}(h)M(q;A)
+=-M(q;A)\widehat f_{n,q}(k),
+\tag{3.7}
+\]
+because \(\sum_{h\bmod q}\widehat f_{n,q}(h)=f_n(0)=0\).
+Moreover,
+\[
+|M(q;A)|\ll\log(2P),
+\qquad
+\sum_{k\bmod q}|\widehat f_{n,q}(k)|
+\leq\sqrt q\,\|\widehat f_{n,q}\|_2
+\ll_\varepsilon B_2^{1/2+\varepsilon}.
+\tag{3.8}
+\]
+Using (4.1) for the number of divisor pairs and summing over the
+\(O(\log n)\) dyadic \(p\)-blocks, the complete \(q\mid n\) contribution
+is
+\[
+\boxed{
+V_{n,q\mid n}^{\rm off}
+\ll_\varepsilon B_2^{3/2+\varepsilon}(\log(2n))^{O(1)}
+=n^{1/2+\varepsilon}(\log(2n))^{O(1)}
+=o(n).
+}
+\tag{3.9}
+\]
+Thus the exceptional prime divisor of \(n\) is not the remaining
+obstruction.
+
 \section*{4. Why this does not yet close the full sum}
 
 The divisor expansion in Note 0067 has
