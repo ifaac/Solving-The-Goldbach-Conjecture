@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries A dyadic logarithmic-derivative moment forced by spectral hypothesis S}\\[4pt]
+Research note 0048 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The scalar second moment}
+
+For an even integer $N$, let $\cX_N^-$ be the set of odd
+Dirichlet characters modulo $N$, including imprimitive characters
+extended by zero off the units. Define, for real $s>0$,
+\[
+\cA_N(s)
+:=
+\frac{2}{\varphi(N)}
+\sum_{\chi\in\cX_N^-}
+\left|
+\frac{L'}{L}\left(\frac12+s,\chi\right)
+\right|^2.
+\tag{1}
+\]
+In the notation of Li and Liu and Meng, this is the diagonal
+character kernel $P_N(s,s)$.
+
+Put $N=2^k$, $L=\log N$, and fix $c>1$. The point
+$s=c/L$ lies in the Hardy strip for all sufficiently large $k$.
+The odd characters modulo $2^k$ decompose uniquely according to
+their primitive conductor $2^j$, $2\leq j\leq k$. Since the only
+prime dividing $2^k$ is $2$, induction from a primitive character
+of conductor $2^j$ does not change its Dirichlet $L$-function.
+Thus the following is an exact finite identity:
+\[
+\boxed{
+\cA_{2^k}(s)
+=
+2^{2-k}
+\sum_{j=2}^{k}
+\ \sum_{\substack{\chi\;(\mathrm{mod}\;2^j)\\
+\chi\ \mathrm{primitive},\ \chi(-1)=-1}}
+\left|
+\frac{L'}{L}\left(\frac12+s,\chi\right)
+\right|^2.
+}
+\tag{2}
+\]
+This rewrites the imprimitive-character mean at modulus $2^k$
+as a weighted sum over primitive dyadic conductors.
+
+\section*{2. A necessary asymptotic consequence of S}
+
+Write the Li--Liu residual diagonal as
+\[
+E_N(s,s)=P_N(s,s)-D_N(2s)-K_N(s,s),
+\tag{3}
+\]
+so that $\cA_N(s)=P_N(s,s)$. Meng's Proposition 1.3 states that,
+for fixed $c>1$, Dirichlet $\mathrm{GRH}(N)$ together with
+Hypothesis S implies
+\[
+E_{2^k}(c/L,c/L)=o(L).
+\tag{4}
+\]
+By Note 0045, the Dirichlet-GRH premise is now available for
+every $2^k$. Expanding the explicit diagonal $D_N$ and continuous
+model $K_N$ in (3), (4) is equivalent to the two-term asymptotic
+\[
+\boxed{
+\begin{aligned}
+\cA_{2^k}(c/L)
+={}&
+\frac{1-e^{-2c}}{4c^2}L^2\\
+&-\frac{e^{-2c}\big(\log(2\pi)-\psi_0(3/4)\big)}{2c}L
++o(L),
+\qquad k\to\infty,
+\end{aligned}
+}
+\tag{5}
+\]
+where $\psi_0=\Gamma'/\Gamma$ is the digamma function.
+
+Consequently, a proof of Hypothesis S must in particular prove
+(5) for every fixed $c>1$. The condition is only necessary: a
+single real-axis second moment does not control the full
+two-variable residual kernel or its off-diagonal correlations
+across heights.
+
+\section*{3. Ratios prediction and numerical diagnostic}
+
+Meng reports that applying the Conrey--Farmer--Zirnbauer unitary
+ratios recipe separately at all primitive conductors
+$2^j\mid 2^k$, $2\leq j\leq k$, predicts
+\[
+\cA_{2^k}(c/L)
+-
+\big(D_{2^k}(2c/L)+K_{2^k}(c/L,c/L)\big)
+=O_c(L/N).
+\tag{6}
+\]
+This predicts both coefficients in (5), with an error much
+smaller than the necessary $o(L)$ remainder. It is a ratios
+conjecture prediction, not a proof of (5).
+
+The same preprint reports numerical evaluations through
+$k=28$ ($N=268{,}435{,}456$). At $c=2$, it reports
+\[
+\frac{|E_{2^k}(c/L,c/L)|}{L}<3\times10^{-5}
+\qquad(24\leq k\leq26).
+\tag{7}
+\]
+At $c=5/4$, it reports a nonmonotone decrease from
+$4.9\times10^{-3}$ at $k=16$ to $1.9\times10^{-5}$ at $k=28$.
+These computations are diagnostics of the diagonal model only.
+They do not estimate the off-diagonal kernel uniformly and do not
+establish S.
+
+\section*{4. Relation to the failure of R}
+
+The same Meng preprint reports that the failures of the stronger
+critical-line hypothesis R arise from off-diagonal correlations
+across heights, rather than from error in the real-axis diagonal
+moment. This is compatible with (5): the scalar moment can match
+the model extremely closely while the full operator norm is still
+too large for R.
+
+Note 0047 records the separate Maier-matrix claim that R fails
+asymptotically on a sparse set of moduli. Neither that result nor
+the diagonal moment condition contradicts S. The unresolved
+Goldbach problem is still to prove S, or to prove the weaker
+Goldbach-vector estimate in Note 0043 directly.
+
+\section*{5. Audit status and research target}
+
+The conductor decomposition (2) is an exact character-theoretic
+identity. The implication from S to (4)--(5), the ratios
+prediction (6), and the numerical values (7) are imported from
+Meng's 29 November 2026 preprint. This repository has not
+independently reproduced the numerical computations or audited
+the full analytic proof of Proposition 1.3. The preprint is
+labelled primarily AI-generated, with human understanding of
+some parts, and is unrefereed.
+
+A concrete diagnostic task is therefore to derive (5) independently
+from an approximate functional equation and a uniform mean-value
+analysis over the primitive dyadic conductors in (2). Even a
+successful proof of (5) would be only one necessary scalar
+consequence of S; the remaining off-diagonal operator estimate
+would still have to be established.
+
+\section*{References}
+
+\begin{enumerate}
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the
+      Binary Goldbach Problem}, version 1, 29 November 2026,
+      especially Proposition 1.3 and Section 4:
+      \href{https://hexagonmath.org/2611.00966v1}{preprint page}
+      and \href{https://hexagonmath.org/pdf/2611.00966v1}{PDF}.
+      Primarily AI-generated; not independently audited here.
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University, 13 November 2026:
+      \url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}.
+\item Lean FRO and Mathlib Initiative, \emph{Lean verification of
+      the Riemann Hypothesis}, joint statement, 21 November 2026:
+      \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\end{enumerate}
+
+\end{document}
