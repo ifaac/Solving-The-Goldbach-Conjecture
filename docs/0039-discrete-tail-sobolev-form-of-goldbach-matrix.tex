@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The discrete tail-Sobolev form of the Goldbach matrix}\\[4pt]
+Research note 0039 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Normalize the integer-cell matrix}
+
+Use the notation of Notes 0036--0038. Fix an even $N>2$ and
+$\alpha=1/\log N$. Put
+\[
+I_n=\int_n^{n+1}x^{-3-2\alpha}\,dx,\qquad
+d\mu_n(x)=I_n^{-1}x^{-3-2\alpha}
+\mathbf 1_{[n,n+1)}(x)\,dx.
+\tag{1}
+\]
+Thus $\mu_n$ is a probability measure on the $n$th unit cell. Let
+\[
+K_{r,s}=\int\!\!\int M_N(x,y)\,d\mu_r(x)\,d\mu_s(y),
+\qquad K_{0,s}=K_{r,0}=0.
+\tag{2}
+\]
+The matrix in Note 0038 is exactly
+\[
+D_{N,\alpha}(r,s)
+=2\pi\sqrt{I_rI_s}\big(C_N(r,s)-K_{r,s}\big).
+\tag{3}
+\]
+This normalization makes the continuous model a cell average with
+respect to probability measures, rather than an unnormalized
+double integral.
+
+For $n,m\geq1$, set
+\[
+a_n=\Lambda(n)\sqrt n\,\mathbf 1_{(n,N)=1},
+\qquad
+w_N(n,m)=
+\mathbf 1_{\substack{n\equiv m\pmod N\\n\ne m}}
+-\mathbf 1_{n\equiv -m\pmod N},
+\tag{4}
+\]
+and define the local arithmetic-minus-continuous defect
+\[
+\boxed{
+\cE_{N,\alpha}(n,m)
+=a_na_mw_N(n,m)
+-\big(K_{n,m}-K_{n-1,m}-K_{n,m-1}+K_{n-1,m-1}\big).
+}
+\tag{5}
+\]
+All terms in (5) are explicit. The first is a prime-power
+congruence correlation at the pair $(n,m)$. The second is the
+mixed cell difference of the continuous singular-series model.
+
+Since $C_N(r,s)$ is the double cumulative sum of
+$a_na_mw_N(n,m)$, while the mixed differences of $K$ telescope,
+\[
+\boxed{
+C_N(r,s)-K_{r,s}
+=\sum_{n\leq r}\sum_{m\leq s}\cE_{N,\alpha}(n,m).
+}
+\tag{6}
+\]
+Equation (6) is an exact identity, not an asymptotic approximation.
+
+\section*{2. The exact discrete tail transform}
+
+For a finitely supported sequence $z=(z_r)_{r\geq1}$, define
+\[
+F_z(n)=\sum_{r\geq n}\sqrt{I_r}\,z_r,\qquad
+F_z(n)-F_z(n+1)=\sqrt{I_n}\,z_n.
+\tag{7}
+\]
+Therefore
+\[
+\sum_{n\geq1}
+\frac{|F_z(n)-F_z(n+1)|^2}{I_n}
+=\sum_{n\geq1}|z_n|^2.
+\tag{8}
+\]
+Conversely, if a sequence $F:\mathbb N\to\mathbb C$ tends to zero
+and
+\[
+\|F\|_{\mathcal H_{\alpha}^{\rm disc}}^2
+:=\sum_{n\geq1}
+\frac{|F(n)-F(n+1)|^2}{I_n}<\infty,
+\tag{9}
+\]
+then $z_n=(F(n)-F(n+1))/\sqrt{I_n}$ belongs to $\ell^2$ and
+(7) recovers $F$. Thus (7) is an isometric bijection from
+$\ell^2(\mathbb N)$ onto the discrete tail-Sobolev space (9).
+
+The embedding is well behaved at infinity. By Cauchy--Schwarz,
+\[
+|F(n)|^2
+\leq
+\left(\sum_{r\geq n}
+\frac{|F(r)-F(r+1)|^2}{I_r}\right)
+\left(\sum_{r\geq n}I_r\right),
+\tag{10}
+\]
+and $\sum_{r\geq n}I_r\ll n^{-2-2\alpha}$. Hence every sequence
+in (9) tends to zero automatically; the limit condition in the
+definition is redundant but records the boundary condition.
+
+\section*{3. Exact quadratic-form identity}
+
+Let $z$ be finitely supported. By (3), (6), and finite
+rearrangement of the sums,
+\[
+\begin{aligned}
+\langle D_{N,\alpha}z,z\rangle_{\ell^2}
+&=2\pi\sum_{r,s\geq1}
+\sqrt{I_rI_s}\big(C_N(r,s)-K_{r,s}\big)
+\overline{z_r}z_s\\
+&=2\pi\sum_{n,m\geq1}
+\cE_{N,\alpha}(n,m)\,
+\overline{F_z(n)}F_z(m).
+\end{aligned}
+\tag{11}
+\]
+The convention is
+$\langle Dz,z\rangle=\sum_r\overline{z_r}(Dz)_r$.
+The arithmetic and model kernels are symmetric, so
+$\cE_{N,\alpha}(n,m)=\cE_{N,\alpha}(m,n)$ and the form in (11)
+is real.
+
+The matrix $D_{N,\alpha}$ is the bounded self-adjoint compression
+from Note 0038. Finite sequences are dense in $\ell^2$; therefore
+(11) extends by continuity, with the right side interpreted as
+the limit of the forms for finitely supported truncations. No
+absolute convergence of the double series is asserted.
+
+Consequently its norm has the exact variational description
+\[
+\boxed{
+\|D_{N,\alpha}\|
+=
+2\pi
+\sup_{\substack{F\in\mathcal H_{\alpha}^{\rm disc}\\
+\|F\|_{\mathcal H_{\alpha}^{\rm disc}}=1}}
+\left|
+\lim_{R\to\infty}
+\sum_{n,m\leq R}
+\cE_{N,\alpha}(n,m)\overline{F(n)}F(m)
+\right|.
+}
+\tag{12}
+\]
+The limit is taken through the finite-support approximants in
+(7), so it is defined by the bounded operator, not by an
+unproved termwise summability assertion.
+
+\section*{4. The remaining arithmetic estimate}
+
+Combining Note 0038 with (12), the pointwise spectral target
+imported from the Li--Liu/Meng route becomes the uniform discrete
+bilinear estimate
+\[
+\boxed{
+\sup_{\|F\|_{\mathcal H_{\alpha}^{\rm disc}}=1}
+\left|
+\lim_{R\to\infty}
+\sum_{n,m\leq R}
+\cE_{N,\alpha}(n,m)\overline{F(n)}F(m)
+\right|
+=o(\cS(N)).
+}
+\tag{13}
+\]
+This is not a bound for individual entries of $\cE_{N,\alpha}$.
+It is a signed Type-II estimate against every admissible discrete
+tail-Sobolev test sequence. Taking absolute values in (5) destroys
+the cancellation between the two opposite congruence families and
+the continuous model, exactly as in Note 0036.
+
+The point of (13) is organizational but useful: the remaining
+operator is now expressed entirely in terms of (i) local
+prime-power congruence correlations, (ii) mixed differences of
+explicit continuous cell averages, and (iii) a one-dimensional
+discrete Sobolev constraint on the test sequence. It provides a
+precise interface for any future bilinear prime-correlation
+estimate.
+
+\section*{5. Status and provenance}
+
+Equations (5)--(12) are exact algebraic identities for finite
+sequences and extend to the bounded compression by density.
+Equation (13) remains unproved. In particular, this note does not
+prove the pointwise spectral hypothesis, GRH, or the strong
+Goldbach conjecture.
+
+The connection from the Li--Liu spectral operator to the
+cumulative-kernel operator is imported from W. Meng,
+\emph{On the Li--Liu Spectral Hypotheses for the Binary Goldbach
+Problem}, Hexagon preprint, version 1 (29 November 2026),
+\url{https://hexagonmath.org/2611.00966v1}. The source labels
+itself primarily AI-generated and reports that its human
+contributor understood some, but not all, parts. It is
+unrefereed; the analytic equivalence is a conditional research
+lead and has not been independently established in this
+repository.
+
+\end{document}
