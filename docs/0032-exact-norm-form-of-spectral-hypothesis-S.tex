@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cX}{\mathfrak X}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The exact norm formulation of spectral hypothesis S}\\[4pt]
+Research note 0032 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Setup and the zero--norm dictionary}
+
+We use the definitions of Li and Liu, \emph{A Conditional Proof of the
+Goldbach Conjecture}, Sections 1, 6 and 7. For each sufficiently large
+even integer $N$ satisfying $\mathrm{GRH}(N)$, their residual operator
+$T_N$ is compact and self-adjoint, and
+\[
+\delta_N^2=\frac{\cS(N)(\log N)^3}{N}.
+\]
+Their Theorem 6.1 states that, for $0<\eta<1/2$,
+\[
+\cX_N(q)\ne0\quad(\Re q>1-\eta)
+\quad\Longleftrightarrow\quad
+\|T_N\|\le
+\frac{\delta_N}{2\sqrt{\eta(1-\eta)}}.
+\tag{1}
+\]
+The open half-space in (1) is important: equality in the norm bound is
+permitted.
+
+Hypothesis S fixes in advance a positive function $h(N)\to\infty$ and
+sets
+\[
+\eta_N=\frac{h(N)^2(\log N)^3}{N\cS(N)}\le\frac14
+\tag{2}
+\]
+for all sufficiently large even $N$ under consideration. It requires
+$\cX_N$ to have no zero in $\Re q>1-\eta_N$.
+
+\section*{2. Hypothesis S implies normalized norm decay}
+
+Substitute (2) and the definition of $\delta_N$ into (1):
+\[
+\frac{\delta_N}{2\sqrt{\eta_N(1-\eta_N)}}
+=
+\frac{\cS(N)}{2h(N)\sqrt{1-\eta_N}}.
+\tag{3}
+\]
+Since $\eta_N\le1/4$, we have $\sqrt{1-\eta_N}\ge\sqrt3/2$.
+Consequently Hypothesis S implies
+\[
+\frac{\|T_N\|}{\cS(N)}
+\le\frac{1}{\sqrt3\,h(N)}
+\longrightarrow0
+\tag{4}
+\]
+along the sufficiently large even moduli satisfying $\mathrm{GRH}(N)$.
+
+\section*{3. The converse: norm decay produces an admissible width}
+
+Conversely, suppose
+\[
+r_N:=\frac{\|T_N\|}{\cS(N)}\longrightarrow0
+\tag{5}
+\]
+along those eligible even moduli. The singular series has a positive
+absolute lower bound $\cS(N)\ge2C_2>0$. Define, on the eligible moduli,
+\[
+h(N)=
+\begin{cases}
+\min\{\log N,(2r_N)^{-1}\},&r_N>0,\\
+\log N,&r_N=0.
+\end{cases}
+\tag{6}
+\]
+Both entries in the minimum tend to infinity when $r_N>0$; with the
+second entry interpreted as $+\infty$ when $r_N=0$, (5) gives
+$h(N)\to\infty$.
+
+The choice $h(N)\le\log N$ and the lower bound for the singular series
+give
+\[
+0\le\eta_N
+=\frac{h(N)^2(\log N)^3}{N\cS(N)}
+\le\frac{(\log N)^5}{2C_2N}
+\longrightarrow0.
+\tag{7}
+\]
+Thus $\eta_N\le1/4$ eventually. Also, by (6),
+\[
+\|T_N\|\le\frac{\cS(N)}{2h(N)}.
+\tag{8}
+\]
+Because $\sqrt{1-\eta_N}\le1$, the right side of (8) is no larger than
+the right side of (3). The converse implication in (1) therefore gives
+the zero-free half-space required by Hypothesis S.
+
+This proves the equivalence, with the original quantifiers over
+sufficiently large even moduli satisfying $\mathrm{GRH}(N)$:
+\[
+\boxed{
+\text{There exists an admissible }h\text{ for Hypothesis S}
+\quad\Longleftrightarrow\quad
+\frac{\|T_N\|}{\cS(N)}\longrightarrow0.
+}
+\tag{9}
+\]
+The function in (6) is an existence construction depending on the
+unknown norms. It is not an explicit bound for them and does not prove
+(5).
+
+\section*{4. What the GRH estimate does not yet give}
+
+Li and Liu's Theorem 6.2 establishes under $\mathrm{GRH}(N)$ the
+baseline estimate
+\[
+\|T_N\|\le\|T_N\|_{\mathrm{HS}}\ll(\log N)^2.
+\tag{10}
+\]
+This is useful but does not imply (5): the right side of (10) does not
+tend to zero after division by the positive lower bound for $\cS(N)$.
+A stronger estimate with cancellation in the residual kernel is needed.
+In particular, Hilbert--Schmidt control by itself is not the desired
+normalized operator-norm decay.
+
+The stronger Hypothesis R is not needed for Goldbach: Li and Liu's
+Theorem 1.1 uses S. R would impose the substantially stronger bound
+$\|T_N\|\le\delta_N$. A public Lean repository by Leiming Fu reports a
+formal refutation of R and separately records the equivalence (9).
+Those are external claims; this repository has not independently
+rebuilt or audited that development. No part of the present note relies
+on the claimed refutation of R.
+
+\section*{5. Revised research target}
+
+The spectral route is now reduced to one clean analytic statement:
+\[
+\boxed{
+\|T_N\|=o(\cS(N))
+\quad\text{uniformly over sufficiently large even }N
+\text{ satisfying }\mathrm{GRH}(N).
+}
+\tag{11}
+\]
+Any proposed proof must estimate the actual operator norm, not merely
+its Hilbert--Schmidt norm, finitely many eigenvalues, a numerical
+truncation, or an average over moduli. A finite computation can test
+conjectural bounds but cannot establish the uniform limit (11).
+
+This target is logically separate from the Zhao zero-packet certificates
+in Notes 0022--0030. No implication from those certificates to (11) has
+been proved. The circle-method pointwise target in Note 0029 remains an
+independent possible route.
+
+\section*{References}
+
+\begin{enumerate}
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University Mathematical Research Center,
+      posted 13 November 2026. See Theorems 6.1, 6.2, 1.1 and the proof
+      of Theorem 1.1:
+      \href{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}
+      {official manuscript page}.
+\item L. Fu, \emph{The Li--Liu spectral hypotheses in Lean}, public
+      repository, November 2026:
+      \href{https://github.com/RaymondVoldemortFu/li-liu-spectral-hypotheses-lean}
+      {source repository}. Its claims are cited here as external and
+      not independently audited.
+\end{enumerate}
+
+\end{document}
