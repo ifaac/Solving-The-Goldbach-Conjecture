@@ -282,11 +282,29 @@ representations with at least one proper prime power. This leaves
 a positive genuine prime-pair contribution.
 
 Equation (17) is exact, but (18) is still the unresolved
-prime-pair estimate. The support reduction does not prove it:
-it isolates the Goldbach diagonal rather than the stronger
-family of shifted-prime-pair diagonals. The parity barrier remains
-in the required cancellation between the prime-pair sum and its
-singular-series main term.
+prime-pair estimate. The proper-prime-power contribution has the
+elementary bound
+\[
+C_{\rm pp}(N)
+\leq 2\log N\sum_{k\geq2}\vartheta(N^{1/k})
+\ll \sqrt N\log N,
+\tag{19}
+\]
+where $\vartheta(x)=\sum_{p\leq x}\log p$ and the estimate follows
+from the Chebyshev bound $\vartheta(x)\ll x$. Thus
+$C_{\rm pp}(N)/N=o(1)$, while
+$c_\phi\cS(N)\geq2C_2c_\phi>0$. It is consequently sufficient to
+prove the pointwise weighted asymptotic
+\[
+\mathcal G(N)=c_\phi\cS(N)+o(1)
+\quad\text{uniformly over even }N\to\infty.
+\tag{20}
+\]
+The support reduction does not prove (20): it isolates the
+Goldbach diagonal rather than the stronger family of shifted
+prime-pair diagonals. The parity barrier remains in the required
+cancellation between the prime-pair sum and its singular-series
+main term.
 
 \section*{6. Status and formalization boundary}
 
