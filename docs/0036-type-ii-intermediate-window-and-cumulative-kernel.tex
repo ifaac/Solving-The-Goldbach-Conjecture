@@ -202,10 +202,12 @@ The equivalent norm criterion immediately following Theorem 1.4(c),
 and Section 5.3, also print $N^{6\log L}$. We therefore record an
 internal typographical or mathematical inconsistency in the source:
 the displayed outer region has $N^6\log L$, whereas the proof and
-the resulting criterion use $N^{6\log L}$. In this repository we
-adopt the latter, because it is the cutoff used in the actual
-Hilbert--Schmidt tail estimate and in the stated equivalent target.
-Under that reading, the outer truncation error is
+the resulting criterion use $N^{6\log L}$. The stated truncation
+error follows from the proof only if the upper endpoint of
+$\mathcal R_N$ is corrected to $N^{6\log L}$. In this repository
+we adopt that proof-supported endpoint, while retaining the source
+mismatch explicitly. With that correction, the outer truncation
+error is
 \[
 O\!\left(L^{-1}+\cS(N)N^{-1/2}\right).
 \]
