@@ -150,20 +150,20 @@ $$
 $$
 \mathcal E_q(B;A)
 =
-\sum_{a\in(\mathbb Z/q\mathbb Z)^\times}
-E(q,a;A)\,
-\mathrm e\!\left(\frac{B\bar a}{q}\right).
+\sum_{a\bmod q}^{*}
+E(q,a;A)\exp\!\left(\frac{2\pi i B\bar a}{q}\right).
 $$
 
 $$
 \sum_{B\bmod q}\left|\mathcal E_q(B;A)\right|^2
 =
-q\sum_{a\in(\mathbb Z/q\mathbb Z)^\times}
-\left|E(q,a;A)\right|^2.
+q\sum_{a\bmod q}^{*}\left|E(q,a;A)\right|^2.
 $$
 
 $$
-\sum_{q\asymp Q}\mathcal V(q;A)=o(\mathcal N_Q).
+\sum_{q\asymp Q}\mathcal V(q;A)
+=
+o\!\left(\mathcal N(Q)\right).
 $$
 
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf)
@@ -183,10 +183,12 @@ $$
 \sum_{p\in\mathcal I_P}|w_p(A)|^2
 -
 \frac{|M(q;A)|^2}{q-1},
-\qquad (p<q).
+\qquad \text{if }p<q\text{ on the support}.
 $$
 
 $$
+w_p(A)=\frac{\log p}{p}\exp\!\left(\frac{2\pi i A}{p}\right),
+\qquad
 \mathcal V(q;A)
 \ll
 \left(1+\frac Pq\right)\frac{\log^2(2P)}P.
@@ -211,39 +213,56 @@ $$
 \mathcal R_{\mathrm{mean}}+\mathcal R_{q\mid n}
 \ll_\varepsilon
 B_2^{1+2\varepsilon}(\log(2n))^{O(1)}
-=o(n).
+=
+o(n).
 $$
 
 - [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf)
 
 $$
-\mathrm e\!\left(-n(k-h)\frac{\bar p_q}{q}\right)
+\exp\!\left(-\frac{2\pi i n(k-h)\bar p_q}{q}\right)
 =
-\mathrm e\!\left(\vartheta\frac{\bar p_q}{q}\right),
+\exp\!\left(\frac{2\pi i\vartheta\bar p_q}{q}\right),
 \qquad
 \vartheta=-n(k-h).
 $$
 
 $$
+\left|
+\sum_{\substack{m,r\le R\\(m,r)=1}}
+\alpha_m\beta_r
+\exp\!\left(\frac{2\pi i\vartheta\bar m}{r}\right)
+\right|
+\ll
+\|\alpha\|_2\|\beta\|_2
+R^{1+o(1)}
+\left(
+R^{-1/12}
++\frac{|\vartheta|^{1/32}}{R^{1/8}}
++\frac{\sqrt{|\vartheta|}}R
+\right).
+$$
+
+$$
 |\vartheta|\ll R^{4/3}
 \quad\Longrightarrow\quad
-R^{-1/12+o(1)}\ \text{saving}.
+R^{-1/12+o(1)}\text{ saving}.
 $$
 
 $$
-\mathrm e\!\left(\frac{nk}{pq}\right)
+\exp\!\left(\frac{2\pi i nk}{pq}\right)
 \ne
-\alpha(p)\beta(q).
-$$
-
-$$
+\alpha(p)\beta(q),
+\qquad
 \widehat f_{n,p}(h+a)\ne\beta_p(h)\nu_a.
 $$
 
 $$
 \sum_{\substack{P,Q\ {\rm dyadic}\\P,Q>\sqrt n}}
 \left|\mathfrak K_n(P,Q)\right|
-=o(n).
+=
+o(n)
+\qquad\text{(target)}.
 $$
 
 - [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf)
@@ -261,7 +280,7 @@ $$
 $$
 F_{p,q}=0
 \qquad
-(\sqrt n<p<q\le X).
+\text{for }\sqrt n<p<q\le X.
 $$
 
 $$
@@ -287,14 +306,16 @@ $$
 $$
 \mathcal D_n(X)
 =
-\{(p,q)\in\mathcal D_n:\sqrt n<p<q\le X\}.
+\left\{(p,q)\in\mathcal D_n:
+\sqrt n<p<q\le X\right\}.
 $$
 
 $$
 \sum_{(p,q)\in\mathcal D_n(X)}
 (\log p)(\log q)\,O_{p,q}
-=o(n)
-\qquad(\eta>0\ \text{fixed}).
+=
+o(n)
+\qquad(\eta>0\text{ fixed}).
 $$
 
 $$
