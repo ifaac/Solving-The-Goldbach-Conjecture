@@ -46,6 +46,41 @@ bounds its contribution separately.
 Thus, away from that exceptional modulus, the remaining problem
 contains genuine bilinear Kloosterman-fraction oscillation.
 
+\subsection*{1.1. Exact Farey-neighbour form}
+
+The reciprocity congruence can be sharpened because the inverses
+are least positive. The integer
+\(p\bar p_q+q\bar q_p-1\) is a positive multiple of \(pq\),
+and it is strictly less than \(2pq\). Hence
+\[
+\boxed{p\bar p_q+q\bar q_p=pq+1.}
+\tag{1.3}
+\]
+Put
+\[
+r=q-\bar p_q,\qquad s=\bar q_p.
+\]
+Then \(1\le r<q\), \(1\le s<p\), and
+\[
+\boxed{qs-pr=1,\qquad \frac{s}{p}-\frac rq=\frac1{pq}.}
+\tag{1.4}
+\]
+Thus \(r/q<s/p\) is a Farey-neighbour pair. The two-sided phase
+in the original Fourier decomposition has the exact form
+\[
+\begin{aligned}
+\e\!\left(\frac{nh\bar p_q}{q}
+          +\frac{nk\bar q_p}{p}\right)
+&=\e\!\left(-\frac{nhr}{q}+\frac{nks}{p}\right)\\
+&=\boxed{\e\!\left(\frac{nh}{pq}\right)
+          \e\!\left(\frac{n(k-h)s}{p}\right)}.
+\end{aligned}
+\tag{1.5}
+\]
+This is the Farey-neighbour version of the Kloosterman-fraction
+kernel in (1.2). It makes explicit that the transferred phase
+retains information from both reciprocal moduli.
+
 \section*{2. A current bilinear estimate}
 
 Pascadi's preprint, submitted 25 November 2026, proves the following
