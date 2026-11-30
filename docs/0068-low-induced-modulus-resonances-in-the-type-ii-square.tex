@@ -181,8 +181,11 @@ hold uniformly in the required range, with the omitted prime powers
 at primes dividing $r$ absorbed in the error. Partial summation against
 $\e(v\beta x/n)$ costs a factor $O(1+|\beta|)$. The principal-character
 Gauss sum is the Ramanujan sum $c_r(A)=\mu(r)$ because $(A,r)=1$.
-Finally, extending the main integral from $[U,n/v]$ to $[0,n/v]$
-costs $O(U+1)$ and gives $(n/v)F(\beta)$ after scaling.
+Finally, the omitted initial sum is bounded by the classical
+Chebyshev estimate
+$\sum_{k\leq U}\Lambda(k)\ll U$, and extending the main integral
+from $[U,n/v]$ to $[0,n/v]$ costs $O(U+1)$. After the scaling
+$x=(n/v)y$, the resulting main term is $(n/v)F(\beta)$.
 
 The Dirichlet-GRH input is the formally verified theorem recorded in
 Note 0045. The explicit-formula and character-orthogonality reduction
