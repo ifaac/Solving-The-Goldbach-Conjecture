@@ -285,7 +285,16 @@ restricted interval. The exact variance identity therefore gives
 \]
 The phase in (4.2) has modulus one.
 
-For \(q\nmid n\), the centered Fourier transform and Parseval give
+For fixed \(q,k\), define the centered transform
+\[
+\mathcal E_{q,k}(B)
+=\sum_{a\bmod q}^{*}E_q(a;k)\e\!\left(\frac{B\bar a}{q}\right).
+\]
+Parseval gives
+\[
+\sum_{B\bmod q}|\mathcal E_{q,k}(B)|^2=q\mathcal V_q(k).
+\]
+For \(q\nmid n\), the centered Fourier transform and Cauchy--Schwarz give
 \[
 \left|
 \sum_{\substack{0\leq h<q\\h\ne k}}
@@ -353,7 +362,7 @@ Summing (4.7) over the dyadic blocks therefore gives
 \mathcal R_{\rm centered}
 \ll_\varepsilon
 B_2^{1+2\varepsilon}n^{3/2}(\log(2n))^{O(1)}
-\ll_\varepsilon n^{11/6+2\varepsilon}(\log(2n))^{O(1}).
+\ll_\varepsilon n^{11/6+2\varepsilon}(\log(2n))^{O(1)}.
 }
 \tag{4.8}
 \]
@@ -422,19 +431,21 @@ the centered variance term (4.8).
 The exact collision formula, the short-interval diagonalization,
 and the Fourier transfer establish the per-frequency estimate
 (3.3). The remaining task is a joint estimate that retains
-cancellation across at least one of the still-coupled indices
+cancellation across the still-coupled frequency and modulus variables
 \[
-(k,d,m,q),
+(k,q),
 \]
-rather than summing (3.3) absolutely. In particular, one needs a
-bilinear or multilinear dispersion estimate for the centered
-sequence \(E(q,a;A)\), uniform in the linked parameter
-\(A=-kdm+nk/q\), together with a separate bound for \(q\mid n\).
-No such aggregate \(o(n)\) estimate is proved in this note.
+rather than summing (4.4) absolutely. The divisor variables have
+already been recombined exactly into \(\widehat f_{n,p}(k)\); the
+class-average contribution and the exceptional moduli \(q\mid n\)
+are \(o(n)\) by (4.12)--(4.13). What remains is the centered
+variance contribution (4.8), for which the present estimate is only
+\(O_\varepsilon(n^{11/6+\varepsilon})\).
 
-Accordingly, Note 0070 proves an exact and uniform residue-class
-variance bound and an \(n^{-1/12+\varepsilon}\) saving for each fixed
-frequency/divisor tuple in the symmetric half-range \(p<q\). It does
-not prove \(V_n^{\rm off}=o(n)\), \(V_n-W_n=o(n)\), or Goldbach.
+Accordingly, Note 0070 proves an exact collision formula, a diagonal
+prime-class variance bound in the half-range \(p<q\), and an
+\(n^{-1/12+\varepsilon}\) saving for each fixed frequency/divisor
+tuple. It does not prove \(V_n^{\rm off}=o(n)\),
+\(V_n-W_n=o(n)\), or Goldbach.
 
 \end{document}
