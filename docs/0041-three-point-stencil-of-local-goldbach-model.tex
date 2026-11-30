@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The three-point stencil of the local Goldbach model}\\[4pt]
+Research note 0041 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The normalized cell-difference profile}
+
+Fix an even $N\geq4$ and $0<\alpha=1/\log N<1$. Put
+\[
+I_n=\int_n^{n+1}x^{-3-2\alpha}\,dx,\qquad
+d\mu_n(x)=I_n^{-1}x^{-3-2\alpha}
+\mathbf 1_{[n,n+1)}(x)\,dx,
+\]
+and, for $n\geq2$, let
+\[
+\Theta_n(x)=(\mu_n-\mu_{n-1})((0,x]).
+\]
+Define the unit tent
+\[
+\tau(t)=(1-|t|)_+.
+\]
+There is an absolute constant $C$ such that
+\[
+\boxed{
+\sup_{x>0}|\Theta_n(x)+\tau(x-n)|\leq \frac Cn
+\qquad(n\geq2,\ 0<\alpha\leq1).
+}
+\tag{1}
+\]
+To see this, write the density of $\mu_k$ on $[k,k+1]$ as
+\[
+\rho_k(k+t)=
+\frac{(1+t/k)^{-3-2\alpha}}
+{\int_0^1(1+s/k)^{-3-2\alpha}\,ds},
+\qquad 0\leq t\leq1.
+\]
+Since $3+2\alpha\leq5$, the numerator and denominator are
+uniformly $1+O(1/k)$, hence $\rho_k=1+O(1/k)$ uniformly. On
+$[n-1,n]$, $\Theta_n$ is minus the cumulative distribution
+function of $\mu_{n-1}$; on $[n,n+1]$, it is minus the remaining
+tail of $\mu_n$. These are the two halves of $-\tau(x-n)$,
+up to $O(1/n)$.
+
+\section*{2. The exact universal correlation stencil}
+
+For integer $q$, define
+\[
+c_q=\int_{\mathbb R}\tau(t)\tau(t-q)\,dt.
+\]
+The only nonzero values are
+\[
+\boxed{
+c_0=\frac23,\qquad c_{1}=c_{-1}=\frac16,
+\qquad c_q=0\quad(|q|\geq2).
+}
+\tag{2}
+\]
+In particular, $c_{-1}+c_0+c_1=1$. The three coefficients are
+exact: they are the correlations of two unit tents displaced by
+an integer number of cells.
+
+\section*{3. Asymptotics for a difference resonance}
+
+For $h=jN$ and $n,m\geq2$, set
+\[
+D_h(n,m)=
+\int_0^\infty\sqrt{y(y+h)}
+\,\Theta_n(y+h)\Theta_m(y)\,dy.
+\]
+If $q=n-m-h\in\{-1,0,1\}$, then
+\[
+\boxed{
+D_h(n,m)
+=c_q\sqrt{nm}
++O\!\left(\sqrt{nm}\left(\frac1n+\frac1m\right)\right).
+}
+\tag{3}
+\]
+If $|n-m-h|\geq2$, the integral is zero by support. For (3), put
+$y=m+t$. The two profiles in (1) become
+$-\tau(t-q)$ and $-\tau(t)$, respectively. Their product has
+integral $c_q$. On their common support, $|t|\leq1$ and
+\[
+\sqrt{(m+t)(m+h+t)}
+=\sqrt{nm}\left(1+O\!\left(\frac1m+\frac1n\right)\right),
+\]
+because $n=m+h+q$. Replacing each $\Theta$ by its tent incurs
+the same relative-order error by (1).
+
+The other difference orientation has the identical formula with
+$n,m$ interchanged.
+
+\section*{4. Asymptotics for a sum resonance}
+
+For $h=jN$, define
+\[
+P_h(n,m)=
+\int_0^h\sqrt{x(h-x)}
+\,\Theta_n(x)\Theta_m(h-x)\,dx.
+\]
+If $q=n+m-h\in\{-1,0,1\}$, then
+\[
+\boxed{
+P_h(n,m)
+=c_q\sqrt{nm}
++O\!\left(\sqrt{nm}\left(\frac1n+\frac1m\right)\right).
+}
+\tag{4}
+\]
+Otherwise $P_h(n,m)=0$ whenever $|n+m-h|\geq2$. Indeed, put
+$x=n+t$. The two tent profiles are $-\tau(t)$ and
+$-\tau(t+q)$; their product again integrates to $c_q$, while
+$\sqrt{(n+t)(m-q-t)}=\sqrt{nm}(1+O(n^{-1}+m^{-1}))$
+on the common support.
+
+\section*{5. The local defect as a smoothed prime-pair discrepancy}
+
+Let
+\[
+A_N(n,m)=
+\mathbf1_{(nm,N)=1}\Lambda(n)\Lambda(m)
+\left(
+\mathbf1_{n-m\in N\mathbb Z\setminus\{0\}}
+-\mathbf1_{n+m\in N\mathbb Z}
+\right).
+\]
+For each pair $n,m\geq2$, there is at most one positive difference
+resonance among $n-m$ and $m-n$, and at most one positive sum
+resonance. For a difference resonance define its offset
+$q=n-m-jN$ (or $q=m-n-jN$ for the reverse orientation); for a
+sum resonance define $q=n+m-jN$. A resonance is retained only
+when $q\in\{-1,0,1\}$.
+
+Combining Notes 0039--0040 with (3)--(4) gives
+\[
+\boxed{
+\begin{aligned}
+\cE_{N,\alpha}(n,m)
+=\sqrt{nm}\bigg\{&
+A_N(n,m)
+-\sum_{\text{difference resonances }(j,q)}
+\cS(jN)c_q\\
+&+\sum_{\text{sum resonances }(j,q)}
+\cS(jN)c_q
+\bigg\}\\
+&+O\!\left(
+\sqrt{nm}\left(\frac1n+\frac1m\right)
+\sum_{\text{retained resonances }j}\cS(jN)
+\right).
+\end{aligned}
+}
+\tag{5}
+\]
+There are at most two retained resonances in the error term.
+The arithmetic term is supported only at the central offset
+$q=0$, whereas the continuous model distributes its mass over
+$q=-1,0,1$ with weights $1/6,2/3,1/6$.
+
+This identifies the continuous model as a three-point local
+smoothing stencil around each sum and difference progression.
+It is not a pointwise approximation to $\Lambda(n)\Lambda(m)$.
+The cancellation needed for Goldbach is the cancellation of the
+central prime-pair term against this neighboring-diagonal model
+after testing with the discrete tail-Sobolev functions of Note 0039.
+
+\section*{6. What remains}
+
+Substituting (5) into the variational identity of Note 0039
+reduces the desired estimate to a weighted sum of three neighboring
+prime-pair diagonals for every admissible tail sequence, plus the
+explicit lower-order profile error. The stencil has total mass one,
+which is the correct normalization for comparison with the
+singular-series density.
+
+However, no uniform estimate for the resulting arithmetic
+correlations has been proved here. The parity barrier is not
+overcome by the stencil calculation, and the pointwise
+Goldbach estimate remains open. This note sharpens the exact
+arithmetic target; it is not a proof of the strong Goldbach
+conjecture.
+
+\section*{Verification and status}
+
+The exact values in (2) are replayed with rational arithmetic by
+\texttt{scripts/verify\_goldbach\_tent\_stencil.py}. The script
+checks the tent correlations and their unit total mass. It does
+not verify the asymptotic error bounds in (3)--(5), nor the
+uniform bilinear estimate.
+
+\end{document}
