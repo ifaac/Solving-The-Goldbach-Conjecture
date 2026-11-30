@@ -158,7 +158,9 @@ def check_math(text: str, errors: list[str]) -> None:
             display_body.append(line)
             continue
 
-        if r"\[" in line or r"\]" in line:
+        # Backslash-bracket examples inside inline code are documentation, not delimiters.
+        visible_line = INLINE_CODE.sub("", line)
+        if r"\[" in visible_line or r"\]" in visible_line:
             errors.append(
                 f"line {line_number}: use GitHub display delimiters on separate lines, "
                 "not backslash-bracket delimiters"
