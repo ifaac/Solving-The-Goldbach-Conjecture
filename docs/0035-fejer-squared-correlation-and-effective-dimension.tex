@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Fej\'er energy and effective spectral dimension}\\[4pt]
+Research note 0035 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Setup}
+
+Use the compact self-adjoint Li--Liu operator $T_N$, its Goldbach
+vector $v_N$, and the nonzero spectral block masses
+\[
+Q_N=\|v_N\|^2,\qquad
+W_\lambda=\|P_\lambda v_N\|^2
+\quad(\lambda\ne0).
+\]
+Assume $Q_N>0$ and $T_N\ne0$. Let
+\[
+p_\lambda=\frac{W_\lambda}{Q_N},\qquad
+\nu_N=\sum_{\lambda\ne0}p_\lambda\delta_\lambda,\qquad
+\Phi_N(t)=\int e^{itx}\,d\nu_N(x).
+\tag{1}
+\]
+The total mass of $\nu_N$ is at most one, since a possible kernel
+component of $v_N$ has been removed. The directional concentration
+parameter is
+\[
+\rho_N^{\mathrm{block}}=\sup_{\lambda\ne0}p_\lambda.
+\]
+
+\section*{2. The squared Fej\'er identity}
+
+For $L>0$, define
+\[
+F_L(y)=\frac1L\left|\int_0^L e^{ity}\,dt\right|^2
+=\int_{-L}^{L}\left(1-\frac{|t|}{L}\right)e^{ity}\,dt.
+\tag{2}
+\]
+This function is nonnegative for every real $y$ and $F_L(0)=L$.
+By Fubini's theorem,
+\[
+\begin{aligned}
+\frac1L\int_{-L}^{L}
+\left(1-\frac{|t|}{L}\right)|\Phi_N(t)|^2\,dt
+&=\frac1L
+\iint F_L(x-y)\,d\nu_N(x)d\nu_N(y)\\
+&\geq\frac1L
+\sum_{\lambda\ne0}
+p_\lambda^2 F_L(0)\\
+&=\sum_{\lambda\ne0}p_\lambda^2.
+\end{aligned}
+\tag{3}
+\]
+The inequality retains the diagonal atoms $(x,y)=(\lambda,\lambda)$;
+all off-diagonal contributions are nonnegative because $F_L\geq0$.
+This argument remains valid for infinitely many eigenvalues by
+Tonelli's theorem, since the integrand in the double integral is
+nonnegative and $\nu_N$ is finite.
+
+Since $\rho_N^{\mathrm{block}\,2}\leq\sum p_\lambda^2$, (3) gives
+\[
+\boxed{
+\rho_N^{\mathrm{block}}
+\leq
+\left[
+\frac1L\int_{-L}^{L}|\Phi_N(t)|^2\,dt
+\right]^{1/2}.
+}
+\tag{4}
+\]
+The triangular weight was dropped only after using its nonnegativity
+and the bound $0\leq1-|t|/L\leq1$.
+
+\section*{3. A sufficient uniform correlation-energy hypothesis}
+
+Fix $\varepsilon>0$ and take
+\[
+L_N=(\log N)^{8+2\varepsilon}.
+\tag{5}
+\]
+Suppose the following uniform time-correlation energy bound holds
+for all sufficiently large even $N$ satisfying $\mathrm{GRH}(N)$:
+\[
+\boxed{
+\int_{-L_N}^{L_N}|\Phi_N(t)|^2\,dt
+\leq C_\varepsilon,
+}
+\tag{6}
+\]
+where $C_\varepsilon$ is independent of $N$. Equations (4)--(6)
+imply
+\[
+\rho_N^{\mathrm{block}}
+\leq \sqrt{C_\varepsilon}\,
+(\log N)^{-4-\varepsilon}.
+\tag{7}
+\]
+The directional inequality in Note 0033 then gives, using
+$Q_N\leq Q_\infty$ and
+$\|T_N\|_{\mathrm{HS}}\leq C_{\mathrm{HS}}(\log N)^2$,
+\[
+|c_\phi\cS(N)-\cG(N)|
+\leq Q_\infty C_{\mathrm{HS}}C_\varepsilon^{1/4}
+(\log N)^{-\varepsilon/2}=o(1).
+\tag{8}
+\]
+The prime-power margin proved in Note 0033 is eventually bounded
+below by a positive constant. Thus (6) would imply a genuine
+prime-pair representation for every sufficiently large even $N$
+satisfying the imported GRH hypothesis.
+
+\section*{4. Relation to the time-correlation criterion in Note 0034}
+
+Note 0034 gives a different sufficient input: a uniform bound for
+the first absolute moment $\int_{-L}^{L}|\Phi_N(t)|\,dt$ on a
+logarithmic window of length $L$. The present criterion uses the
+second moment on a longer window. The two criteria are alternatives;
+neither is known to follow from the Li--Liu Hilbert--Schmidt estimate.
+
+The second-moment formulation has a useful spectral interpretation.
+For a fixed $N$, the long-time Ces\`aro mean of $|\Phi_N(t)|^2$ detects
+the sum of squared atoms of $\nu_N$ (the pure-point form of Wiener's
+lemma). Inequality (3) is a finite-window, quantitative version
+with an explicit Fej\'er kernel. It directly bounds the participation
+ratio and hence the largest spectral block.
+
+\section*{5. The open analytic problem}
+
+The elementary bound $|\Phi_N(t)|\leq1$ gives only
+\[
+\int_{-L_N}^{L_N}|\Phi_N(t)|^2dt\leq2L_N,
+\]
+which is far too large for (6). The new input must prove cancellation
+in the spectral time-correlation of the full residual operator,
+uniformly on the growing window (5) and uniformly in the even
+modulus. No argument in the current repository proves this estimate.
+
+This is not a finite-dimensional numerical task: compactness gives
+a discrete nonzero spectrum for each $N$, but the number, spacing,
+multiplicities, and Goldbach-vector masses of the eigenvalues all
+vary with $N$. Finite truncations can suggest a mechanism but cannot
+establish (6) uniformly.
+
+The criterion is a rigorous reduction, not a proof of (6), and
+therefore not a proof of strong Goldbach.
+
+\end{document}
