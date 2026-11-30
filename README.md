@@ -150,20 +150,21 @@ $$
 $$
 \mathcal E_q(B;A)
 =
-\sum_{a\bmod q}^{*}
-E(q,a;A)\exp\!\left(\frac{2\pi i B\bar a}{q}\right).
+\sum_{\substack{a\bmod q\\ \gcd(a,q)=1}}
+E(q,a;A)\exp\left(\frac{2\pi i B\bar a}{q}\right).
 $$
 
 $$
 \sum_{B\bmod q}\left|\mathcal E_q(B;A)\right|^2
 =
-q\sum_{a\bmod q}^{*}\left|E(q,a;A)\right|^2.
+q\sum_{\substack{a\bmod q\\ \gcd(a,q)=1}}
+\left|E(q,a;A)\right|^2.
 $$
 
 $$
 \sum_{q\asymp Q}\mathcal V(q;A)
 =
-o\!\left(\mathcal N(Q)\right).
+o\left(\mathcal N(Q)\right).
 $$
 
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf)
@@ -171,7 +172,7 @@ $$
 $$
 \mathcal V(q;A)
 =
-\sum_{\substack{p_1,p_2\in\mathcal I_P\\p_1\equiv p_2\pmod q}}
+\sum_{\substack{p_1,p_2\in\mathcal I_P,\ p_1\equiv p_2\pmod q}}
 w_{p_1}(A)\overline{w_{p_2}(A)}
 -
 \frac{|M(q;A)|^2}{q-1}.
@@ -183,11 +184,11 @@ $$
 \sum_{p\in\mathcal I_P}|w_p(A)|^2
 -
 \frac{|M(q;A)|^2}{q-1},
-\qquad \text{if }p<q\text{ on the support}.
+\qquad \text{when every supported }p<q.
 $$
 
 $$
-w_p(A)=\frac{\log p}{p}\exp\!\left(\frac{2\pi i A}{p}\right),
+w_p(A)=\frac{\log p}{p}\exp\left(\frac{2\pi i A}{p}\right),
 \qquad
 \mathcal V(q;A)
 \ll
@@ -197,7 +198,7 @@ $$
 $$
 \sum_{B\bmod q}\left|\mathcal E_q(B;A)\right|^2
 =
-q\,\mathcal V(q;A).
+q\mathcal V(q;A).
 $$
 
 $$
@@ -213,25 +214,24 @@ $$
 \mathcal R_{\mathrm{mean}}+\mathcal R_{q\mid n}
 \ll_\varepsilon
 B_2^{1+2\varepsilon}(\log(2n))^{O(1)}
-=
-o(n).
+=o(n).
 $$
 
 - [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf)
 
 $$
-\exp\!\left(-\frac{2\pi i n(k-h)\bar p_q}{q}\right)
+\exp\left(-\frac{2\pi i n(k-h)\bar p_q}{q}\right)
 =
-\exp\!\left(\frac{2\pi i\vartheta\bar p_q}{q}\right),
+\exp\left(\frac{2\pi i\vartheta\bar p_q}{q}\right),
 \qquad
 \vartheta=-n(k-h).
 $$
 
 $$
 \left|
-\sum_{\substack{m,r\le R\\(m,r)=1}}
+\sum_{\substack{m,r\le R,\ (m,r)=1}}
 \alpha_m\beta_r
-\exp\!\left(\frac{2\pi i\vartheta\bar m}{r}\right)
+\exp\left(\frac{2\pi i\vartheta\bar m}{r}\right)
 \right|
 \ll
 \|\alpha\|_2\|\beta\|_2
@@ -250,7 +250,7 @@ R^{-1/12+o(1)}\text{ saving}.
 $$
 
 $$
-\exp\!\left(\frac{2\pi i nk}{pq}\right)
+\exp\left(\frac{2\pi i nk}{pq}\right)
 \ne
 \alpha(p)\beta(q),
 \qquad
@@ -258,10 +258,9 @@ $$
 $$
 
 $$
-\sum_{\substack{P,Q\ {\rm dyadic}\\P,Q>\sqrt n}}
+\sum_{\substack{P,Q\text{ dyadic},\ P,Q>\sqrt n}}
 \left|\mathfrak K_n(P,Q)\right|
-=
-o(n)
+=o(n)
 \qquad\text{(target)}.
 $$
 
@@ -306,15 +305,13 @@ $$
 $$
 \mathcal D_n(X)
 =
-\left\{(p,q)\in\mathcal D_n:
-\sqrt n<p<q\le X\right\}.
+\{(p,q)\in\mathcal D_n:\sqrt n<p<q\le X\}.
 $$
 
 $$
 \sum_{(p,q)\in\mathcal D_n(X)}
-(\log p)(\log q)\,O_{p,q}
-=
-o(n)
+(\log p)(\log q)O_{p,q}
+=o(n)
 \qquad(\eta>0\text{ fixed}).
 $$
 
