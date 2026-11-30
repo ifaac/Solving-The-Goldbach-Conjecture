@@ -279,32 +279,53 @@ For an integer $Q\geq1$ let
 c_Q(n)=\sum_{\substack{a\,(\mathrm{mod}\,Q)\\(a,Q)=1}}
 \e\left(-\frac{na}{Q}\right)
 \]
-be the Ramanujan sum. Define
+be the Ramanujan sum. For each denominator $Q$ define
 \[
-\mathfrak J_n=\int_{-C_n}^{C_n}F(\beta)^2\e(-\beta)\,d\beta.
+\mathfrak J_{Q,n}=
+\begin{cases}
+\displaystyle\int_{-C_n}^{C_n}F(\beta)^2\e(-\beta)\,d\beta,
+&Q>B,\\[2mm]
+\displaystyle\int_{\substack{H/Q<|\beta|\leq C_n}}
+F(\beta)^2\e(-\beta)\,d\beta,
+&Q\leq B.
+\end{cases}
+\tag{6.1}
 \]
-Since $|F(\beta)|\leq\min(1,(\pi|\beta|)^{-1})$, one has
-$|\mathfrak J_n|\ll1$ uniformly in $n$.
+The elementary bound
+$|F(\beta)|\leq\min(1,(\pi|\beta|)^{-1})$ gives
+\[
+|\mathfrak J_{Q,n}|\ll
+\begin{cases}
+1,&Q>B,\\
+Q/H,&Q\leq B.
+\end{cases}
+\tag{6.2}
+\]
 
-Apply (4.2) to both factors on each interval in (5.1), and write
-$\alpha=a/(hq)+\beta/n$. Summing the main term over the reduced
-numerators $a$ gives the exact Ramanujan factor $c_{hq}(n)$.
-Consequently the main term of the total low-induced-modulus
-contribution is
+Apply (4.2) to both factors on each neighborhood in (5.1),
+and write $\alpha=a/(hq)+\beta/n$. By Section 5, the
+$\beta$-range is $[-C_n,C_n]$ when $Q=hq>B$, and is the tail
+$H/Q<|\beta|\leq C_n$ when $Q\leq B$. For $Q>1$, summing the
+main term over the reduced numerators $a$ gives the Ramanujan
+factor $c_Q(n)$. When $Q=1$, the two endpoint neighborhoods
+$a=0$ and $a=1$ contribute the positive and negative halves
+of the symmetric tail in (6.1); their combined factor is
+$c_1(n)=1$. Consequently the main term of the total
+low-induced-modulus contribution is
 \[
 \boxed{
 \mathcal M_n=
-n\mathfrak J_n
-\sum_{L<u,v\leq B}\frac{c_U(u)c_U(v)}{uv}
-\sum_{\substack{h\mid g,\ hq>B\\q\leq Q_0\\(q,g/h)=1}}
+n\sum_{L<u,v\leq B}\frac{c_U(u)c_U(v)}{uv}
+\sum_{\substack{h\mid g,\ 1\leq q\leq Q_0\\(q,g/h)=1}}
 \frac{\mu(r_u(q))\mu(r_v(q))}
 {\phiF(r_u(q))\phiF(r_v(q))}
-c_{hq}(n).
+c_{hq}(n)\,\mathfrak J_{hq,n}.
 }
-\tag{6.1}
+\tag{6.3}
 \]
 This expression retains cancellation over the numerators before
 taking absolute values.
+
 
 \section*{7. Arithmetic bound for the aggregate main term}
 For every $\varepsilon>0$,
