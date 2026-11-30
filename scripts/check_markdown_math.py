@@ -1,164 +1,214 @@
 #!/usr/bin/env python3
-"""Lint GitHub Markdown math delimiters in README.md."""
+"""Enforce one consistent, GitHub-safe mathematics style in Markdown files."""
 
 from __future__ import annotations
+
 import re
 import sys
 from pathlib import Path
 
 TICK = chr(96)
-PROTECTED = re.compile(r"(?<!\\)\$" + re.escape(TICK) + r"([^" + re.escape(TICK) + r"\n]+)" + re.escape(TICK) + r"\$")
-INLINE_CODE = re.compile(r"(?<!\\)" + re.escape(TICK) + r"+[^" + re.escape(TICK) + r"\n]*?" + re.escape(TICK) + r"+")
+PROTECTED_INLINE = re.compile(
+    r"(?<!\\)\$" + re.escape(TICK) + r"([^" + re.escape(TICK) + r"\n]+)"
+    + re.escape(TICK) + r"\$"
+)
+INLINE_CODE = re.compile(
+    r"(?<!\\)" + re.escape(TICK) + r"+[^" + re.escape(TICK) + r"\n]*?"
+    + re.escape(TICK) + r"+"
+)
 
 
-def is_escaped(text: str, pos: int) -> bool:
-    n = 0
-    pos -= 1
-    while pos >= 0 and text[pos] == "\\":
-        n += 1
-        pos -= 1
-    return n % 2 == 1
+def is_escaped(text: str, position: int) -> bool:
+    count = 0
+    position -= 1
+    while position >= 0 and text[position] == "\\":
+        count += 1
+        position -= 1
+    return count % 2 == 1
 
 
-def check_expression(expr: str, where: str, errors: list[str]) -> None:
-    if not expr.strip():
+def check_expression(expression: str, where: str, errors: list[str]) -> None:
+    if not expression.strip():
         errors.append(f"{where}: empty mathematical expression")
-    if re.search(r"\\exp!(?=\\left|\\[({])", expr):
+    if re.search(r"\\exp!(?=\\left|\\[({])", expression):
         errors.append(f"{where}: malformed \\exp!; write \\exp\\!")
 
 
 def remove_code_fences(text: str, errors: list[str]) -> str:
-    out = []
-    fence = None
-    math_mode = False
-    math_lines = []
-    for no, line in enumerate(text.splitlines(), 1):
-        opener = re.match(r"^\s*(" + re.escape(TICK) + r"{3,}|~{3,})(.*)$", line)
-        if fence is None and opener:
+    """Ignore normal code; reject math-labelled fences (which display raw code)."""
+    output: list[str] = []
+    fence_char = ""
+    fence_width = 0
+
+    for line_number, line in enumerate(text.splitlines(), 1):
+        opener = re.match(
+            r"^\s*(" + re.escape(TICK) + r"{3,}|~{3,})(.*)$",
+            line,
+        )
+        if not fence_char and opener:
             marker, info = opener.group(1), opener.group(2).strip()
-            fence = (marker[0], len(marker))
-            math_mode = (info == "math")
-            math_lines = []
-            if not math_mode:
-                out.append("")
+            fence_char, fence_width = marker[0], len(marker)
+            if info == "math":
+                errors.append(
+                    f"line {line_number}: do not use fenced math code; "
+                    "use protected inline math or a $$ display block"
+                )
+            output.append("")
             continue
-        if fence is not None:
-            char, width = fence
-            close = re.match(r"^\s*" + re.escape(char) + r"{" + str(width) + r",}\s*$", line)
-            if close:
-                if math_mode:
-                    check_expression("\n".join(math_lines), f"math fence ending line {no}", errors)
-                    out.append("")
-                fence = None
-                math_mode = False
-                math_lines = []
-            elif math_mode:
-                math_lines.append(line)
+
+        if fence_char:
+            closer = re.match(
+                r"^\s*" + re.escape(fence_char) + r"{" + str(fence_width) + r",}\s*$",
+                line,
+            )
+            if closer:
+                fence_char, fence_width = "", 0
             continue
-        out.append(line)
-    if fence is not None:
+
+        output.append(line)
+
+    if fence_char:
         errors.append("unclosed Markdown code fence")
-    return "\n".join(out)
+    return "\n".join(output)
 
 
-def check_dollars(text: str, errors: list[str]) -> None:
-    display = False
-    display_start = 0
-    display_lines = []
-    for no, line in enumerate(text.splitlines(), 1):
-        if line.strip() == "$$":
-            if display:
-                check_expression("\n".join(display_lines), f"display math from line {display_start}", errors)
-                display = False
-                display_lines = []
-            else:
-                display = True
-                display_start = no
-                display_lines = []
+def check_inline_math(line: str, line_number: int, errors: list[str]) -> None:
+    remainder = line
+    protected = list(PROTECTED_INLINE.finditer(line))
+
+    for match in reversed(protected):
+        check_expression(
+            match.group(1),
+            f"protected inline math on line {line_number}",
+            errors,
+        )
+        remainder = (
+            remainder[:match.start()]
+            + (" " * (match.end() - match.start()))
+            + remainder[match.end():]
+        )
+
+    if remainder.count("$" + TICK) != remainder.count(TICK + "$"):
+        errors.append(
+            f"line {line_number}: malformed protected inline math; expected "
+            "a dollar sign, backtick, expression, backtick, dollar sign"
+        )
+
+    remainder = INLINE_CODE.sub("", remainder)
+
+    position = 0
+    while position < len(remainder):
+        if remainder[position] != "$" or is_escaped(remainder, position):
+            position += 1
             continue
-        if display:
-            display_lines.append(line)
-            continue
-        if "$$" in line:
-            m = re.search(r"(?<!\\)\$\$(.+?)\$\$(?!\$)", line)
-            if not m or len(re.findall(r"(?<!\\)\$\$", line)) != 2:
-                errors.append(f"line {no}: unmatched $$ display delimiter")
-            else:
-                if line[:m.start()].strip() or line[m.end():].strip():
-                    errors.append(f"line {no}: text outside a single-line display equation")
-                check_expression(m.group(1), f"display math line {no}", errors)
+
+        if position + 1 < len(remainder) and remainder[position + 1] == "$":
+            errors.append(
+                f"line {line_number}: display math delimiters must be on separate lines"
+            )
+            position += 2
             continue
 
-        rest = line
-        protected = list(PROTECTED.finditer(line))
-        for m in reversed(protected):
-            check_expression(m.group(1), f"protected inline math line {no}", errors)
-            rest = rest[:m.start()] + (" " * (m.end()-m.start())) + rest[m.end():]
-        if rest.count("$" + TICK) != rest.count(TICK + "$"):
-            errors.append(f"line {no}: malformed protected inline math")
-        rest = INLINE_CODE.sub("", rest)
-
-        i = 0
-        while i < len(rest):
-            if rest[i] != "$" or is_escaped(rest, i):
-                i += 1
-                continue
-            j = i + 1
-            while j < len(rest) and (rest[j] != "$" or is_escaped(rest, j)):
-                j += 1
-            if j == len(rest):
-                errors.append(f"line {no}: unmatched inline $ delimiter")
+        closing = position + 1
+        while closing < len(remainder):
+            if remainder[closing] == "$" and not is_escaped(remainder, closing):
                 break
-            check_expression(rest[i+1:j], f"inline math line {no}", errors)
-            i = j + 1
-    if display:
-        errors.append(f"unclosed $$ display block from line {display_start}")
+            closing += 1
+
+        if closing == len(remainder):
+            errors.append(f"line {line_number}: unmatched inline dollar delimiter")
+            break
+
+        check_expression(
+            remainder[position + 1:closing],
+            f"inline math on line {line_number}",
+            errors,
+        )
+        errors.append(
+            f"line {line_number}: unprotected inline math; use the repository-wide "
+            "protected inline form"
+        )
+        position = closing + 1
 
 
-def check_type_ii_entries(text: str, errors: list[str]) -> None:
-    lines = text.splitlines()
-    for note, following in (("0069", "0070"), ("0071", "0072")):
-        start = next((i for i, line in enumerate(lines) if line.startswith(f"- [{note} ")), None)
-        end = next((i for i, line in enumerate(lines) if start is not None and i > start and line.startswith(f"- [{following} ")), None)
-        if start is None or end is None:
-            if f"- [{note} " in text:
-                errors.append(f"cannot find end of note {note}")
+def check_math(text: str, errors: list[str]) -> None:
+    in_display = False
+    display_start = 0
+    display_body: list[str] = []
+
+    for line_number, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+
+        if stripped == "$$":
+            if in_display:
+                check_expression(
+                    "\n".join(display_body),
+                    f"display math opened at line {display_start}",
+                    errors,
+                )
+                in_display = False
+                display_body = []
+            else:
+                in_display = True
+                display_start = line_number
+                display_body = []
             continue
-        entry_lines = lines[start:end]
-        entry = "\n".join(entry_lines)
-        if len(entry_lines) != 1:
-            errors.append(f"note {note} must remain a single bullet line")
-        if "$$" in entry or r"\[" in entry or r"\]" in entry or TICK * 3 in entry:
-            errors.append(f"note {note} must use inline math, not display blocks")
-        if not list(PROTECTED.finditer(entry)):
-            errors.append(f"note {note} has no protected inline math")
-        if "$" in PROTECTED.sub("", entry):
-            errors.append(f"note {note} has unprotected or unmatched dollar delimiters")
+
+        if in_display:
+            display_body.append(line)
+            continue
+
+        if r"\[" in line or r"\]" in line:
+            errors.append(
+                f"line {line_number}: use GitHub display delimiters on separate lines, "
+                "not backslash-bracket delimiters"
+            )
+
+        check_inline_math(line, line_number, errors)
+
+    if in_display:
+        errors.append(f"unclosed display-math block opened at line {display_start}")
 
 
 def validate_markdown_math(text: str) -> list[str]:
     errors: list[str] = []
     source = remove_code_fences(text, errors)
-    if r"\[" in source or r"\]" in source:
-        errors.append(r"use GitHub math delimiters ($...$, protected inline, $$...$$, or math fence)")
-    check_dollars(source, errors)
-    check_type_ii_entries(source, errors)
+    check_math(source, errors)
     return errors
 
 
+def markdown_files(root: Path) -> list[Path]:
+    return sorted(path for path in root.rglob("*.md") if ".git" not in path.parts)
+
+
 def main() -> int:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("README.md")
-    if not path.is_file():
-        print(f"ERROR: {path} not found", file=sys.stderr)
-        return 2
-    errors = validate_markdown_math(path.read_text(encoding="utf-8"))
-    if errors:
-        print("Markdown math check FAILED:")
-        for error in errors:
-            print(" - " + error)
-        return 1
-    print(f"Markdown math check passed: {path}")
-    return 0
+    arguments = sys.argv[1:]
+    if arguments == ["--all-markdown"] or not arguments:
+        paths = markdown_files(Path("."))
+    else:
+        paths = [Path(argument) for argument in arguments]
+
+    if not paths:
+        print("No Markdown files found.")
+        return 0
+
+    failures = 0
+    for path in paths:
+        if not path.is_file():
+            print(f"ERROR: {path} not found")
+            failures += 1
+            continue
+
+        errors = validate_markdown_math(path.read_text(encoding="utf-8"))
+        if errors:
+            failures += 1
+            print(f"Markdown mathematics check FAILED: {path}")
+            for error in errors:
+                print(" - " + error)
+        else:
+            print(f"Markdown mathematics check passed: {path}")
+
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
