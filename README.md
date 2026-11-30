@@ -152,6 +152,7 @@ $$
   Σ_{B mod q} |𝓔_q(B; A)|² = q Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|².
 
   Target: Σ_{q ≍ Q} 𝓥(q; A) = o(𝓝(Q)).
+
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf) —
 
   𝓥(q; A) = Σ_{p₁ ≡ p₂ (mod q)} w_{p₁} overline(w_{p₂)} − |M|²/(q−1) = Σ_p |w_p|² − |M|²/(q−1),  (p < q).
@@ -161,6 +162,7 @@ $$
   ℛ_centered ≪_ε B₂^(1+2ε) n^(3/2) (log n)^(O(1)) = n^(11/6+2ε) (log n)^(O(1)) ≠ o(n).
 
   ℛ_mean + ℛ_{q ∣ n} ≪_ε B₂^(1+2ε) (log n)^(O(1)) = o(n).
+
 - [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf) —
 
   e(−n(k−h)p̄_q/q),  p̄_q ≡ p⁻¹ (mod q).
@@ -172,18 +174,51 @@ $$
   e(nk/(pq)) ≠ α(p)β(q).
 
   f̂_{n,p}(h+a) ≠ β_p(h)ν_a.
+
 - [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf) —
 
-  Xₙ = n^(2/3) (log n)^(−1−η);
+  X = n^(2/3) (log n)^(−1−η);
 
   Y = √n log n;
 
-  F(p,q) = 0  (p < q ≤ Xₙ);
+  F_{p,q} = 0  (p < q ≤ X);
 
-  |D(p,q)| ≪ B₂² (log n)² / (B₁ q)  (q ≤ Y);
+  |D_{p,q}| ≪ B₂² (log n)² / (B₁ q)  (q ≤ Y);
 
-  |D(p,q)| ≪ B₂² (log n)² / n  (q ≥ Y);
+  |D_{p,q}| ≪ B₂² (log n)² / n  (q ≥ Y);
 
-  F(p,q) ≠ 0  ⇒  n/(2B₂) < q < n/(B₁+1);
+  F_{p,q} ≠ 0  ⇒  n/(2B₂) < q < n/(B₁+1);
 
-  Σ_{p<q≤Xₙ} (log p)(log q) O(p,q) = o(n).
+  Σ_{p<q≤X} (log p)(log q) O_{p,q} = o(n).
+
+- [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
+- [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
+- [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps $a_\infty\leq0.361836$ and $b_\infty\leq0.085626$.
+- [Low/medium prefix-class cap certificate](certificates/zhao_prefix_class_caps.json) and [verifier](scripts/verify_zhao_prefix_class_caps.py) — replay the two remaining first-zero bands and their exact $T$ caps.
+- [Unrestricted aggregate T-budget verifier](scripts/verify_zhao_global_T_budget.py) — evaluates the rational upper bound for the union weighted sum at $\Lambda=733/500$.
+- [High-suffix shifted T-budget verifier](scripts/verify_zhao_high_suffix_T_budget.py) — exactly replays the shifted unrestricted bound and the branchwise $T$-square cap fill using rational arithmetic only.
+- [High-suffix pair-energy verifier](scripts/verify_zhao_high_suffix_pair_energy.py) — exactly replays the aggregate detector bounds and the valid uniform-cap $R+T$ estimate using rational arithmetic only.
+- [Active unrestricted count-mesh verifier](scripts/verify_zhao_active_count_mesh.py) — checks 21 active first-zero boxes at 65 detector levels each; floating-point scans shortlist rational scales that are then replayed with rational enclosures.
+- [Active rankwise R/T cap verifier](scripts/verify_zhao_active_rank_caps.py) — replays the three low-zero allocations, support caps, and countable aligned-cap greedy energy used in Note 0029.
+- [Active joint packet verifier](scripts/verify_zhao_active_joint_packet.py) — builds classwise joint-mass LP bounds, rationalizes candidate duals, checks every dual inequality exactly, and closes the active branch allocations.
+- [Integer-knot compression verifier](scripts/verify_goldbach_integer_knot_compression.py) — exactly checks finite truncations of the cumulative arithmetic matrix identity and the unit-cell spline orthogonality/energy identity.
+- [Discrete tail-Sobolev verifier](scripts/verify_goldbach_discrete_tail_bilinear.py) — exactly checks finite local-defect telescoping, the tail-transform quadratic-form identity, and the discrete energy identity with rational toy data.
+- [Three-point tent-stencil verifier](scripts/verify_goldbach_tent_stencil.py) — checks the exact rational tent correlations for offsets -3 through 3 and their unit total mass.
+- [Goldbach Riesz-support verifier](scripts/verify_goldbach_riesz_support.py) — exactly checks a rational toy tail-transform identity and the finite congruence eliminations on the central support interval.
+- [Dyadic character-weight verifier](scripts/verify_goldbach_dyadic_character_weights.py) — checks the exact primitive odd-character counts and geometric conductor weights in Note 0048 with integer and rational arithmetic for $2\leq k\leq256$.
+- [Dyadic ratios-average verifier](scripts/verify_goldbach_dyadic_ratios_average.py) — checks the exact finite geometric identity, normalized conductor weights, weighted drop mean, and full endpoint tail with rational arithmetic for $1\leq m\leq256$; it does not validate the ratios recipe.
+- [Dyadic recurrence verifier](scripts/verify_goldbach_dyadic_recurrence.py) — checks the exact primitive/inherited odd-character counts, the one-step recurrence coefficients, and the complete $2^{-R}$ tail identity for all $2\leq j\leq256$.
+- [Primitive dyadic orthogonality verifier](scripts/verify_goldbach_primitive_dyadic_orthogonality.py) — exhaustively checks the four-residue character kernel and exact short-support diagonalization with rational arithmetic for moduli $8$ through $1024$.
+- [Unitary saturation identity verifier](scripts/verify_goldbach_unitary_saturation.py) — checks the exact finite damped trace sum and its split into linear-growth and saturated modes with rational arithmetic for $1\leq M\leq256$; it verifies a random-matrix model only.
+- [Spectral non-concentration obstruction verifier](scripts/verify_goldbach_spectral_nonconcentration_obstruction.py) — checks the exact finite-dimensional countermodel from Note 0044: simple spectrum, large rank, small $\frac{\lVert T\rVert_{\mathrm{op}}}{\lVert T\rVert_{\mathrm{HS}}}$ ratio, but block concentration and effective dimension both equal to one.
+
+
+## Primary references
+
+1. G. Bhowmik and L. Grimmelt, [*The exceptional set of the Goldbach problem*](https://doi.org/10.1007/s10476-026-00191-z), *Analysis Mathematica* 52 (2026), 767–808.
+2. J. Pintz, [*A new explicit formula in the additive theory of primes with applications. II. The exceptional set in Goldbach's problem*](https://arxiv.org/abs/1804.09084) (2018).
+3. H. Li and Z. Liu, [*Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes*](https://arxiv.org/abs/2610.26756) (2026). Their result is conditional on a uniform zero-free hypothesis: every nontrivial zero $\rho$ of every primitive Dirichlet $L$-function satisfies $\Re(\rho)\leq\Theta<11/12$.
+4. J. Pintz and I. Althöfer, [*The Goldbach exceptional set: an exponent 7/12 and conditional refinement*](https://arxiv.org/abs/2610.15559) (2026); the title refers to an exceptional-set bound with exponent $7/12$, with a further conditional refinement.
+5. G. Zhao, [*The exceptional set of Goldbach problem and Linnik's constant*](https://arxiv.org/abs/2511.05631) (2026), proving unconditionally that $E(X)=O(X^{7/10})$, where $E(X)$ counts exceptional even integers up to $X$.
+6. L. Schiavone, [*A computer-assisted 23/33 + ε bound for the exceptional set in the binary Goldbach problem*](https://lorenzoschiavone.com/writing/goldbach-exceptional-set-bound/) (2026), unrefereed. It claims that, for every $\varepsilon>0$, $E(X)=O_\varepsilon(X^{23/33+\varepsilon})$. The paper itself identifies the analytic interface with Zhao and Pintz as requiring independent review.
+7. S. Zhou, [*Position-Preserving Zero-Packet Optimization for the Binary Goldbach Exceptional Set*](https://doi.org/10.5281/zenodo.22072882), version 2 (August 23, 2026), unrefereed. It claims that, for every $\varepsilon>0$, $E(X)=O_\varepsilon(X^{183/263+\varepsilon})$. Its method keeps the zero positions in each character class coupled to the corresponding union constraints, deriving cross-class concentration restrictions and a finite interval-safe optimization. The accompanying [exact-replay archive](https://zenodo.org/records/22072335) lists rational certificates, source-audit notes, and Python verification scripts. The analytic argument and the finite replay both require independent checking.
