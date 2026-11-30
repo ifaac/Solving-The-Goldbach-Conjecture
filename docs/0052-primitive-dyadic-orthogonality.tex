@@ -27,9 +27,15 @@ The unit group has the direct-product decomposition
 \cong C_2\times C_M.
 \tag{1}
 \]
-Indeed, $5$ has order $2^{j-2}$ modulo $2^j$, and its powers
-are exactly the units congruent to $1$ modulo $4$. Thus every
-odd residue $n$ has unique coordinates
+The elementary congruence
+\[
+5^{2^t}\equiv1+2^{t+2}\pmod{2^{t+3}}\qquad(t\geq0)
+\]
+follows by induction on $t$. It shows that $5$ has order
+$2^{j-2}$ modulo $2^j$, and its powers are exactly the units
+congruent to $1$ modulo $4$. Multiplication by $-1$ gives the
+other half of the unit group. Thus every odd residue $n$ has
+unique coordinates
 \[
 n\equiv(-1)^{u_n}5^{v_n}\pmod q,
 \qquad
@@ -161,7 +167,7 @@ and partial summation, for $\eta=2c/L$,
 }
 \tag{8}
 \]
-The error is uniform for $0\leq\eta\leq\eta_0$.
+The error is uniform for $0<\eta\leq\eta_0$.
 
 For a top-window conductor $q=2^{k-r}$ with
 $r=O(\log L)$, choose the largest integer support below $q/4$,
