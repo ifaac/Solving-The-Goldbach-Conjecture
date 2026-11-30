@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries A four-prime consequence of the verified Riemann hypothesis}\\[4pt]
+Research note 0046 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The finite binary input}
+
+Let $G_2$ denote the supremum of the real numbers $G$ such that
+every even integer $n$ with $4\leq n\leq G$ is a sum of two
+primes. Deshouillers, te Riele, and Saouter report the following
+computer-assisted theorem in their 1998 CWI paper:
+\[
+\boxed{G_2\geq 10^{14}.}
+\tag{1}
+\]
+The computation extends the verified binary Goldbach range to
+$10^{14}$. This is a finite verification, not an assertion about
+unbounded even integers.
+
+\section*{2. Kaniecki's conditional theorem}
+
+The same paper records Kaniecki's theorem:
+\[
+\boxed{
+\text{If RH holds and }G_2\geq1.405\times10^{12},
+\text{ then every even positive integer is a sum of at most
+four primes.}
+}
+\tag{2}
+\]
+The numerical hypothesis follows from (1), since
+\[
+10^{14}=100{,}000{,}000{,}000{,}000
+>
+1{,}405{,}000{,}000{,}000
+=1.405\times10^{12}.
+\tag{3}
+\]
+
+\section*{3. Removing the RH assumption}
+
+Note 0045 records the formally verified theorem for all Dirichlet
+$L$-functions. The Riemann zeta function is the Dirichlet
+$L$-function associated with the unique character modulo $1$.
+Therefore the verified Dirichlet-GRH theorem includes the ordinary
+Riemann hypothesis for $\zeta(s)$.
+
+Combining this theorem with the finite computation (1) and
+Kaniecki's implication (2) gives the following unconditional
+corollary.
+
+\textbf{Theorem.} Every even positive integer is a sum of at most
+four primes.
+
+The only finite computational input in this deduction is the
+published verification $G_2\geq10^{14}$; the analytic hypothesis
+in Kaniecki's theorem is discharged by the verified RH theorem.
+
+\section*{4. What this does not prove}
+
+The conclusion is an at-most-four-primes theorem. It does not show
+that every even integer is a sum of two primes. A representation
+using three or four primes cannot in general be regrouped into two
+prime summands: the sum of two primes need not itself be prime.
+
+Thus the strong (binary) Goldbach conjecture remains open. In
+particular, the corollary above does not establish Li--Liu's
+additional spectral Hypothesis S, the one-vector estimate in
+Note 0043, or the signed Type-II estimate in Notes 0036--0041.
+Those are still the outstanding binary Goldbach bottlenecks in
+this repository.
+
+\section*{References}
+
+\begin{enumerate}
+\item J.-M. Deshouillers, H.J.J. te Riele, and Y. Saouter,
+      \emph{New experimental results concerning the Goldbach
+      conjecture}, CWI Report MAS-R9804, 31 March 1998,
+      especially Theorem 1 and Theorem B:
+      \url{https://ir.cwi.nl/pub/4680}.
+\item Lean FRO and Mathlib Initiative, \emph{Lean verification of
+      the Riemann Hypothesis}, joint statement, 21 November 2026:
+      \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\item Lean community, \emph{riemann-hypothesis}, formal theorem
+      statements for Dirichlet $L$-functions:
+      \url{https://github.com/leanprover-community/riemann-hypothesis}.
+\item M. Rubinstein, \emph{Alpoge/Claude proof of the Generalized
+      Riemann Hypothesis}, independent verification record, updated
+      26 November 2026:
+      \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+\end{enumerate}
+
+\end{document}
