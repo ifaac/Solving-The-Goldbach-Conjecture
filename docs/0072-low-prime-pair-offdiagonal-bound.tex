@@ -25,9 +25,10 @@ f_n(a)=c_U(a)\mathbf 1_{B_1<a\le B_2},
 \widehat f_{n,r}(h)
 =\frac1r\sum_{a\bmod r}f_n(a)\e(-ha/r).
 \]
-Fix \(0<\delta<1/12\), and put
+Fix any \(\eta>0\), and put
 \[
-X=n^{2/3-\delta},\qquad Y=n^{13/24}.
+X=\frac{n^{2/3}}{(\log n)^{1+\eta}},
+\qquad Y=n^{13/24}.
 \]
 We prove that the part of the reciprocal off-diagonal with
 \[
@@ -63,7 +64,7 @@ before the outer prime-pair sum.
 For sufficiently large \(n\),
 \[
 B_2(p+q)\le 2B_2X
-\le 2n^{1-\delta}<n.
+\le \frac{2n}{(\log n)^{1+\eta}}<n.
 \]
 If \(F_{p,q}\ne0\), the short-cofactor converse from Note 0066
 would give positive integers \(a,b\le B_2\) satisfying
@@ -108,7 +109,7 @@ L_{a,b}=n-aq-bp.
 For \(p<q\le X\), since \(p+q\le2q\),
 \[
 L_{a,b}\ge n-B_2(p+q)
-\ge n-2n^{1-\delta}\ge n/2
+\ge n-\frac{2n}{(\log n)^{1+\eta}}\ge n/2
 \tag{3.2}
 \]
 for sufficiently large \(n\). Also
@@ -134,15 +135,17 @@ sum satisfies
 \frac{pq}{\min(L,pq-L)}.
 \tag{3.4}
 \]
-Combining (3.1)--(3.4), and using
-\(|c_U(a)|\le\tau(a)\ll_\varepsilon n^\varepsilon\), we have
+The elementary divisor-sum estimate gives
 \[
+\begin{aligned}
 \sum_{B_1<a\le B_2}|c_U(a)|
-\ll_\varepsilon B_2^{1+\varepsilon}.
+&\le \sum_{a\le B_2}\tau(a)
+=\sum_{d\le B_2}\left\lfloor\frac{B_2}{d}\right\rfloor\\
+&\ll B_2\log(2B_2).
+\end{aligned}
 \tag{3.5}
 \]
-
-We use two ranges for \(q\).
+Combining (3.1), (3.4), and (3.5), we treat two ranges.
 
 \subsection*{3.1. The near-square range \(\sqrt n<q\le Y\)}
 
@@ -154,13 +157,14 @@ equations (3.2)--(3.3) imply
 \[
 \min(L_{a,b},pq-L_{a,b})\ge B_1q.
 \]
-Thus (3.1), (3.4), and (3.5) give
+Therefore
 \[
 \boxed{
 |D_{p,q}|
-\ll_\varepsilon
-\frac{B_2^{2+2\varepsilon}}{B_1q}
-\ll_\varepsilon \frac{n^{5/12+2\varepsilon}}q.
+\ll
+\frac{B_2^2(\log n)^2}{B_1q}
+\ll
+\frac{n^{5/12}(\log n)^2}{q}.
 }
 \tag{3.6}
 \]
@@ -172,11 +176,7 @@ Here
 pq>q\sqrt n\ge n^{13/24+1/2}=n^{25/24}.
 \]
 For sufficiently large \(n\), this implies \(pq-n\ge pq/2>n\).
-Since \(L_{a,b}<n\), it follows that
-\[
-pq-L_{a,b}\ge pq-n>n>L_{a,b}.
-\]
-Together with (3.2), this yields
+Thus \(pq-L_{a,b}\ge pq-n>n>L_{a,b}\), and (3.2) yields
 \[
 \min(L_{a,b},pq-L_{a,b})=L_{a,b}\ge n/2.
 \]
@@ -184,81 +184,99 @@ Consequently,
 \[
 \boxed{
 |D_{p,q}|
-\ll_\varepsilon
-\frac{B_2^{2+2\varepsilon}}n
-\ll_\varepsilon n^{-1/3+2\varepsilon}.
+\ll
+\frac{B_2^2(\log n)^2}{n}
+\ll n^{-1/3}(\log n)^2.
 }
 \tag{3.7}
 \]
-The gain comes from \(pq\) being separated from the target scale
-\(n\), which makes the normalized geometric kernel \(O(1/n)\).
 
 \section*{4. Summation over the prime pairs}
 
-The factor \((\log p)(\log q)\) is \(O((\log n)^2)\).
-In the first range, the number of possible integers \(p<q\) is
-at most \(q\). Equations (1.2), (2.1), and (3.6) therefore give
+Use the Chebyshev bounds
 \[
-\begin{aligned}
-\left|
-\sum_{\substack{\sqrt n<p<q\le Y\\(p,q)\in\mathcal D_n}}
-(\log p)(\log q)\,O_{p,q}
-\right|
-&\ll_\varepsilon
-n^{5/12+2\varepsilon}Y(\log n)^2\\
-&\ll_\varepsilon
-n^{23/24+2\varepsilon}(\log n)^2.
-\end{aligned}
+\sum_{p\le t}\log p\ll t,
+\qquad
+\sum_{q\le t,\ q\ {\rm prime}}\log q\ll t.
 \tag{4.1}
 \]
-In the second range, there are at most \(X^2\) ordered integer
-pairs. Equations (1.2), (2.1), and (3.7) give
+In the first range, equations (1.2), (2.1), and (3.6) give
 \[
 \begin{aligned}
-\left|
-\sum_{\substack{Y<q\le X,\ \sqrt n<p<q\\(p,q)\in\mathcal D_n}}
+&\left|
+\sum_{\substack{\sqrt n<p<q\le Y\\(p,q)\in\mathcal D_n}}
 (\log p)(\log q)\,O_{p,q}
-\right|
-&\ll_\varepsilon
-n^{-1/3+2\varepsilon}X^2(\log n)^2\\
-&\ll_\varepsilon
-n^{1-2\delta+2\varepsilon}(\log n)^2.
+\right|\\
+&\qquad\ll
+n^{5/12}(\log n)^2
+\sum_{q\le Y,\ q\ {\rm prime}}
+\frac{\log q}{q}\sum_{p<q}\log p\\
+&\qquad\ll
+n^{5/12}Y(\log n)^2
+=
+n^{23/24}(\log n)^2.
 \end{aligned}
 \tag{4.2}
 \]
-Choose \(0<\varepsilon<\min(1/48,\delta)\). Both exponents
-are strictly below \(1\), and hence
+For the second range, equations (1.2), (2.1), and (3.7) give
 \[
-\boxed{
-\sum_{\substack{\sqrt n<p<q\le n^{2/3-\delta}\\
-(p,q)\in\mathcal D_n}}
-(\log p)(\log q)\,O_{p,q}=o(n).
-}
+\begin{aligned}
+&\left|
+\sum_{\substack{Y<q\le X,\ \sqrt n<p<q\\(p,q)\in\mathcal D_n}}
+(\log p)(\log q)\,O_{p,q}
+\right|\\
+&\qquad\ll
+n^{-1/3}(\log n)^2
+\sum_{q\le X,\ q\ {\rm prime}}
+(\log q)\sum_{p<q}\log p\\
+&\qquad\ll
+n^{-1/3}(\log n)^2
+\sum_{q\le X,\ q\ {\rm prime}}q\log q\\
+&\qquad\ll
+n^{-1/3}X^2(\log n)^2
+=
+\frac{n}{(\log n)^{2\eta}}.
+\end{aligned}
 \tag{4.3}
 \]
-The estimate is absolute after the pairwise identity (1.2);
-no cancellation over the primes is used.
+Both (4.2) and (4.3) are \(o(n)\). We conclude that
+\[
+\boxed{
+\sum_{\substack{\sqrt n<p<q\le
+n^{2/3}/(\log n)^{1+\eta}\\
+(p,q)\in\mathcal D_n}}
+(\log p)(\log q)\,O_{p,q}=o(n)
+\qquad(\eta>0\ {\rm fixed}).
+}
+\tag{4.4}
+\]
+No cancellation over the primes is used after the pairwise identity
+(1.2).
 
 \section*{5. Remaining prime-pair range}
 
-The argument stops when \(q\) reaches the scale \(n^{2/3}\).
-For \(q>n^{2/3-\delta}\), the reciprocal term \(F_{p,q}\)
-may be nonzero, since the elementary obstruction
-\(B_2(p+q)<n\) is no longer available. Moreover, the diagonal
-geometric kernel can approach its resonant range when
-\(n-aq-bp\) is small. This remaining range requires an estimate
-that preserves the prime-pair and reciprocal-phase correlations,
-such as the Kloosterman-fraction structure isolated in Note 0071.
+The argument stops at
+\[
+q>\frac{n^{2/3}}{(\log n)^{1+\eta}}.
+\]
+In this range the reciprocal term \(F_{p,q}\) may be nonzero,
+since the elementary obstruction \(B_2(p+q)<n\) is no longer
+available. Moreover, the diagonal geometric kernel can approach
+its resonant range when \(n-aq-bp\) is small. This remaining range
+requires an estimate that preserves the prime-pair and
+reciprocal-phase correlations, such as the Kloosterman-fraction
+structure isolated in Note 0071.
 
-Thus (4.3) closes a larger low-prime-pair portion of the
-fixed-target off-diagonal. It does not establish the full
-\(V_n^{\rm off}=o(n)\), the full \(V_n-W_n=o(n)\), or Goldbach.
+Thus (4.4) closes a low-prime-pair portion extending to
+\(n^{2/3}/(\log n)^{1+\eta}\) for every fixed \(\eta>0\).
+It does not establish the full \(V_n^{\rm off}=o(n)\), the full
+\(V_n-W_n=o(n)\), or Goldbach.
 
 \section*{References}
 
 \begin{enumerate}
 \item Research notes 0066, 0067, 0070, and 0071.
-\item Standard finite geometric-progression estimate and divisor
-bound \(\tau(m)\ll_\varepsilon m^\varepsilon\).
+\item Standard finite geometric-progression estimate and
+\(\sum_{m\le x}\tau(m)\ll x\log(2x)\).
 \end{enumerate}
 \end{document}
