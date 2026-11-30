@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries An external Maier-matrix claim against the stronger spectral hypothesis R}\\[4pt]
+Research note 0047 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The distinction between S and R}
+
+Li and Liu's conditional binary Goldbach theorem uses either
+their prescribed zero-free hypothesis S or the stronger
+critical-line hypothesis R. Theorem 1.1 of Li--Liu requires S;
+R is not needed if S can be proved. The two conditions must not
+be conflated.
+
+In the notation of Li and Liu, R implies the operator-norm bound
+\[
+\sqrt N\,\|T_N\|
+\leq (\log N)^{3/2}\sqrt{\cS(N)}
+\tag{1}
+\]
+for every sufficiently large even $N$ satisfying
+$\mathrm{GRH}(N)$. Note 0045 discharges this Dirichlet-GRH
+premise for every sufficiently large even $N$.
+
+\section*{2. The claim in Yilin Liu's preprint}
+
+Yilin Liu's four-page preprint, version 1 dated 21 November 2026,
+states the following theorem. For every fixed $D>0$ and
+$0<\varepsilon<1$, there is a constant $C=C(D,\varepsilon)$
+such that for every sufficiently large $X$, at least
+\[
+X\exp\!\big(-(\log X)^\varepsilon\big)
+\tag{2}
+\]
+even integers $N\in[X,2X]$ have both properties:
+\begin{enumerate}
+\item $N$ has at least $(\log N)^D$ distinct representations
+      $N=p+q$ by primes $p<q$ with
+      $p\leq(\log N)^C$;
+\item if $\mathrm{GRH}(N)$ holds, then
+      \[
+      \sqrt N\,\|T_N\|>(\log N)^D.
+      \tag{3}
+      \]
+\end{enumerate}
+The paper says that the moduli are constructed unconditionally
+and that GRH is used only for the operator-norm conclusion (3).
+Its method compares two opposite shifts and uses the different
+Buchstab densities that arise on the arithmetic side, while the
+continuous model terms cancel in the selected matrix entry.
+
+\section*{3. Consequence if the preprint theorem is correct}
+
+The singular series obeys
+\[
+\cS(N)\ll\frac{N}{\varphi(N)}\ll\log\log N.
+\tag{4}
+\]
+Choose $D=2$. By Note 0045, $\mathrm{GRH}(N)$ holds for every
+modulus in the set. Thus (3) gives
+\[
+\sqrt N\,\|T_N\|>(\log N)^2.
+\]
+But the R bound (1) and (4) would give
+\[
+\sqrt N\,\|T_N\|
+\ll(\log N)^{3/2}\sqrt{\log\log N}
+=o\big((\log N)^2\big).
+\]
+The two inequalities are incompatible for sufficiently large
+$N$. Therefore, if Yilin Liu's Theorem 1.1 is valid as stated,
+Hypothesis R fails for infinitely many even moduli, indeed for
+at least the number in (2) inside every sufficiently large
+dyadic interval.
+
+The first property of that same theorem is unconditional as
+stated: it supplies a sparse set of even integers, in every
+sufficiently large dyadic interval, with many binary Goldbach
+representations. It does not assert a representation for every
+even integer and does not prove strong Goldbach.
+
+\section*{4. Why this does not close the binary conjecture}
+
+Li--Liu's weaker Hypothesis S is the condition used in their
+Theorem 1.1. The Maier-matrix statement above contradicts the
+stronger R bound only. It does not contradict S, whose allowed
+operator norm is much larger and may decay through a slowly
+growing width. The main Goldbach target remains the pointwise
+weighted prime-pair estimate in Note 0043, or a valid proof of
+the Li--Liu S hypothesis.
+
+The separate Meng preprint dated 29 November 2026 reports
+finite ball-arithmetic violations of R at
+$N=2^{15},2^{16},2^{17},2^{18}$. Those finite cases are useful
+numerical checks, but they do not by themselves refute an
+eventual hypothesis; the claimed asymptotic obstruction is the
+Maier-matrix theorem above.
+
+\section*{5. Provenance and audit status}
+
+The Yilin Liu manuscript is explicitly labelled by its host as
+primarily AI-generated, with no human understanding declared.
+It is an unrefereed four-page preprint. The proof uses results on
+rough numbers, prime distribution in arithmetic progressions,
+short intervals, and Maier's matrix method. This repository has
+not independently verified its progression estimates, the
+averaging argument, or the transfer from its bilinear form to
+$\|T_N\|$.
+
+Accordingly, this note records the statement and its logical
+consequence conditional on the preprint being correct. It does
+not adopt the claimed theorem as an independently proved
+repository result. The verified GRH premise removes one
+conditional assumption, but does not validate the preprint's
+Maier-matrix argument.
+
+\section*{References}
+
+\begin{enumerate}
+\item Y. Liu, \emph{Failure of the Li--Liu spectral hypothesis R
+      under Dirichlet GRH}, version 1, 21 November 2026,
+      \href{https://hexagonmath.org/2611.00788v1}{preprint page}
+      and \href{https://hexagonmath.org/pdf/2611.00788v1}{PDF}.
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the
+      Binary Goldbach Problem}, version 1, 29 November 2026,
+      \href{https://hexagonmath.org/2611.00966v1}{preprint page}.
+      Primarily AI-generated; not independently audited here.
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University, 13 November 2026:
+      \url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}.
+\end{enumerate}
+
+\end{document}
