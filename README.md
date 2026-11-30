@@ -162,7 +162,7 @@ q\sum_{a\bmod q,\ \gcd(a,q)=1}
 $$
 
 $$
-\sum_{\substack{q\asymp Q\\q\ {\rm prime}}}
+\sum_{q\asymp Q,\ q\ {\rm prime}}
 \left|
 \sum_{a\bmod q}^{*}
 E(q,a;A)\exp\left(\frac{2\pi iB\bar a}{q}\right)
