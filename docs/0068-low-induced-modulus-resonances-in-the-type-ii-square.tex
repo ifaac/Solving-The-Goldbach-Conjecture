@@ -124,14 +124,14 @@ r_u(q)r_v(q)
 The points of present interest have
 \[
 hq>B,\qquad q\leq Q_0,\qquad
-Q_0=\left\lceil(\log(2n))^4\right\rceil,\qquad
+Q_0=\left\lceil n^{1/20}\right\rceil,\qquad
 h\mid g,\quad(q,g/h)=1.
 \tag{3.3}
 \]
 Their original denominator $hq$ exceeds the major-arc cutoff $B$,
 but both induced moduli in (3.1) are at most $q\leq Q_0$.
 Moreover, if both induced moduli are at most
-$R_0=(\log(2n))^2$, then (3.2) gives
+$R_0=n^{1/40}$, then (3.2) gives
 $q\leq R_0^2\leq Q_0$ (up to the harmless ceiling).
 Thus the family (3.3) contains every rational point of denominator
 greater than $B$ at which both waves have induced modulus at most
@@ -373,7 +373,7 @@ $\tau(n)\ll_\varepsilon n^\varepsilon$ yields
 \boxed{
 |\mathcal M_n|
 \ll_\varepsilon
-n^{2/3+7\varepsilon}(\log(2n))^{O(1)}.
+n^{43/60+7\varepsilon}(\log(2n))^{O(1)}.
 }
 \tag{7.3}
 \]
@@ -381,7 +381,7 @@ Thus the aggregate main term is $o(n)$.
 
 \section*{8. Total error from the local GRH approximations}
 Let $Y=n/L$. From (4.3), $E_n\ll_\varepsilon
-n^{3/8+\varepsilon}(\log(2n))^{O(1)}$, while each main factor
+n^{2/5+\varepsilon}(\log(2n))^{O(1)}$, while each main factor
 in (4.2) is at most $Y$. On one interval of length $2C_n/n$,
 the error in replacing $P_uP_v$ by the product of its two main
 terms is therefore
@@ -389,7 +389,7 @@ terms is therefore
 \ll_\varepsilon
 \frac{C_n}{n}(Y E_n+E_n^2)
 \ll_\varepsilon
-n^{1/8+\varepsilon}(\log(2n))^{O(1)}.
+n^{3/20+\varepsilon}(\log(2n))^{O(1)}.
 \tag{8.1}
 \]
 The number of intervals, summed over all ordered pairs $(u,v)$,
@@ -411,7 +411,7 @@ Multiplying (8.1)--(8.2) and the coefficient bound
 $|c_U(u)c_U(v)|\ll_\varepsilon n^{2\varepsilon}$ gives
 \[
 O_\varepsilon\!\left(
-n^{19/24+4\varepsilon}(\log(2n))^{O(1)}
+n^{11/12+4\varepsilon}(\log(2n))^{O(1)}
 \right)=o(n)
 \tag{8.3}
 \]
@@ -439,7 +439,7 @@ denominator $Q>B$ for which
 q=\frac{Q}{(Q,\gcd(u,v))}\leq Q_0.
 \]
 In particular, it removes every such point at which both induced
-moduli are at most $(\log(2n))^2$, since (3.2) then forces
+moduli are at most $n^{1/40}$, since (3.2) then forces
 $q\leq Q_0$. It includes the parity example
 $\alpha=a/(2g)$: here $h=g$, $q=2$, and if $u/g=v/g=1$,
 both prime waves see additive modulus $2$ even though the
