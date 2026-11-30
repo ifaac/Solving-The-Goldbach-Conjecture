@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Independent expansion of the dyadic diagonal counterterms}\\[4pt]
+Research note 0049 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Statement}
+
+Let $N=2^k$, $L=\log N$, fix $c>1$, and put
+\[
+s=\frac cL,\qquad w=2s=\frac{2c}{L}.
+\]
+Use the diagonal and continuous terms from Li--Liu:
+\[
+D_N(w)=\sum_{\substack{n\geq1\\(n,N)=1}}
+\frac{\Lambda(n)^2}{n^{1+w}},
+\]
+\[
+K_N(s,s)=
+\cS(N)\left(\frac{\pi}{N}\right)^w
+P_N(w)\zeta(1-w)X_1(s)^2,
+\]
+where
+\[
+P_N(w)=\prod_{\substack{p>2\\p\nmid N}}
+\left(1+\frac{p^{-w}}{p-2}\right),
+\qquad
+X_1(s)=
+\frac{\Gamma(3/4-s/2)}{\Gamma(3/4+s/2)}.
+\]
+For dyadic $N$, every odd prime is coprime to $N$, and
+$\cS(2^k)=2C_2$. We prove directly that
+\[
+\boxed{
+D_{2^k}(2c/L)+K_{2^k}(c/L,c/L)
+=
+\frac{1-e^{-2c}}{4c^2}L^2
+-\frac{e^{-2c}(\log(2\pi)-\psi_0(3/4))}{2c}L
++O_c(1).
+}
+\tag{1}
+\]
+Here $\psi_0=\Gamma'/\Gamma$. Thus the coefficients of $L^2$
+and $L$ in the necessary moment expansion of Note 0048 come
+entirely from explicit counterterms; the remaining issue is the
+arithmetic character moment and its error.
+
+\section*{2. The diagonal Dirichlet series}
+
+Since $(n,2^k)=1$ is equivalent to $n$ odd,
+\[
+D_{2^k}(w)=
+\sum_{p>2}\sum_{a\geq1}
+\frac{(\log p)^2}{p^{a(1+w)}}.
+\tag{2}
+\]
+On the other hand, for $\operatorname{Re}w>0$,
+\[
+(\log\zeta)''(1+w)
+=
+\sum_p\sum_{a\geq1}
+\frac{a(\log p)^2}{p^{a(1+w)}}.
+\tag{3}
+\]
+Subtracting (3) from (2) gives
+\[
+\begin{aligned}
+D_{2^k}(w)-(\log\zeta)''(1+w)
+={}&-\sum_{p>2}\sum_{a\geq2}
+\frac{(a-1)(\log p)^2}{p^{a(1+w)}}\\
+&-\sum_{a\geq1}
+\frac{a(\log2)^2}{2^{a(1+w)}}.
+\end{aligned}
+\tag{4}
+\]
+The right side is holomorphic and bounded in a fixed
+neighbourhood of $w=0$: the first double series converges
+normally for $\operatorname{Re}w>-1/2$, and the second is
+holomorphic for $\operatorname{Re}w>-1$. Also
+\[
+\zeta(1+w)=w^{-1}f(w),\qquad f(0)=1,
+\]
+with $f$ holomorphic near zero. Therefore
+\[
+(\log\zeta)''(1+w)
+=\frac{1}{w^2}+(\log f)''(w)
+=\frac{1}{w^2}+O(1).
+\]
+Consequently
+\[
+\boxed{D_{2^k}(w)=w^{-2}+O(1)
+=\frac{L^2}{4c^2}+O(1).}
+\tag{5}
+\]
+
+\section*{3. The dyadic Euler product}
+
+For $N=2^k$, write
+\[
+P_{2^k}(w)=\zeta(1+w)R(w).
+\]
+A direct local-factor calculation gives
+\[
+\boxed{
+\cS(2^k)R(w)
+=(2-2^{-w})
+\prod_{p>2}
+\left(
+1-\left(\frac{1-p^{-w}}{p-1}\right)^2
+\right).
+}
+\tag{6}
+\]
+Indeed, at each odd prime the product of the singular-series
+factor $1-(p-1)^{-2}$ and the local factor contributed by
+$P_{2^k}(w)/\zeta(1+w)$ is
+\[
+\left(1-\frac{1}{(p-1)^2}\right)
+\left(1+\frac{p^{-w}}{p-2}\right)
+\left(1-p^{-1-w}\right)
+=
+1-\left(\frac{1-p^{-w}}{p-1}\right)^2.
+\]
+The factor at $p=2$, together with the leading factor $2$ in
+$\cS(2^k)=2C_2$, is $2-2^{-w}$.
+
+For real $w\geq0$,
+\[
+0\leq \frac{1-p^{-w}}{p-1}
+\leq \frac{w\log p}{p-1}.
+\]
+Set
+\[
+C_*=\sum_{n=3}^{\infty}
+\left(\frac{\log n}{n-1}\right)^2<\infty.
+\]
+For numbers $0\leq u_p^2\leq1$, the elementary product
+inequality $0\leq1-\prod_p(1-u_p^2)\leq\sum_pu_p^2$
+(first for finite products, then by monotone passage to the
+limit) gives
+\[
+0\leq
+1-\prod_{p>2}
+\left(
+1-\left(\frac{1-p^{-w}}{p-1}\right)^2
+\right)
+\leq C_*w^2.
+\tag{7}
+\]
+Thus, as $w\to0^+$,
+\[
+\boxed{
+\cS(2^k)R(w)
+=1+w\log2+O(w^2).
+}
+\tag{8}
+\]
+This estimate uses only convergence of an elementary comparison
+series, not a prime number theorem or a conjectural ratios
+formula.
+
+\section*{4. The zeta and archimedean factors}
+
+From the Laurent expansion of $\zeta$ at $1$,
+\[
+\zeta(1+w)=\frac1w+\gamma+O(w),\qquad
+\zeta(1-w)=-\frac1w+\gamma+O(w),
+\]
+so the simple-pole cross terms cancel:
+\[
+\boxed{
+\zeta(1+w)\zeta(1-w)=-\frac1{w^2}+O(1).
+}
+\tag{9}
+\]
+Next, since $s=w/2$,
+\[
+X_1(s)^2=
+\left[
+\frac{\Gamma(3/4-w/4)}
+{\Gamma(3/4+w/4)}
+\right]^2.
+\]
+Taylor expansion of $\log\Gamma$ at $3/4$ gives
+\[
+X_1(s)^2
+=1-w\psi_0(3/4)+O(w^2),
+\qquad
+\pi^w=1+w\log\pi+O(w^2).
+\tag{10}
+\]
+Combining (8) and (10),
+\[
+\pi^w\cS(2^k)R(w)X_1(s)^2
+=
+1+w\big(\log(2\pi)-\psi_0(3/4)\big)+O(w^2).
+\tag{11}
+\]
+Since $N^{-w}=e^{-2c}$ exactly, substituting
+$P_{2^k}(w)=\zeta(1+w)R(w)$ into $K_N$ and using (9)--(11)
+yields
+\[
+\boxed{
+K_{2^k}(c/L,c/L)
+=
+-\frac{e^{-2c}}{w^2}
+-\frac{e^{-2c}(\log(2\pi)-\psi_0(3/4))}{w}
++O_c(1).
+}
+\tag{12}
+\]
+Equivalently,
+\[
+K_{2^k}(c/L,c/L)
+=
+-\frac{e^{-2c}}{4c^2}L^2
+-\frac{e^{-2c}(\log(2\pi)-\psi_0(3/4))}{2c}L
++O_c(1).
+\tag{13}
+\]
+
+Adding (5) and (13) proves (1).
+
+\section*{5. What is now isolated}
+
+Let
+\[
+A_N(s)=\frac{2}{\varphi(N)}
+\sum_{\chi\in X_N^-}
+\left|\frac{L'}{L}\left(\frac12+s,\chi\right)\right|^2
+\]
+and $E_N(s,s)=A_N(s)-D_N(2s)-K_N(s,s)$.
+The identity (1) shows that the expansion in Note 0048 is
+equivalent to
+\[
+E_{2^k}(c/L,c/L)=o(L).
+\tag{14}
+\]
+The implication from Hypothesis S to (14) is imported from
+Meng's Proposition 1.3; it is not proved here. What this note
+does prove independently is the complete deterministic
+counterterm expansion, including both coefficients and an
+$O_c(1)$ remainder.
+
+The next arithmetic task is therefore sharply separated:
+prove or disprove (14) for the actual odd-character logarithmic-
+derivative second moment. The ratios-recipe prediction is not
+used anywhere in the proof of (1). Even a proof of (14) would
+remain only a necessary scalar test for S, not a bound for the
+off-diagonal residual kernel and not a proof of binary Goldbach.
+
+\section*{References}
+
+\begin{enumerate}
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University, 13 November 2026:
+      \url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}.
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the
+      Binary Goldbach Problem}, version 1, 29 November 2026,
+      Proposition 1.3 and Section 4:
+      \url{https://hexagonmath.org/2611.00966v1}.
+      Unrefereed preprint; the implication from S to (14) is
+      imported, while the counterterm expansion in this note is
+      independently derived.
+\end{enumerate}
+
+\end{document}
