@@ -147,7 +147,38 @@ $$
 
 - [0069 — Reciprocity transfer and prime-modulus dispersion (PDF)](docs/0069-reciprocity-transfer-prime-modulus-dispersion.pdf) —     𝓔(q; B, A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(Ba⁻¹/q); Σ_{B mod q} |𝓔(q; B, A)|² = q Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|²; target: Σ_{q ≍ Q} 𝓥(q; A) = o(𝓝(Q)).
 - [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf) — $\mathcal V(q;A)=\sum_{p_1\equiv p_2\;(\bmod q)}w_{p_1}\overline{w_{p_2}}-\frac{|M|^2}{q-1}=\sum_p|w_p|^2-\frac{|M|^2}{q-1}\ (p<q)$; $\sum_{B\bmod q}|\mathcal E_q(B;A)|^2=q\mathcal V(q;A)$; $\mathcal R_{\rm centered}\ll_\varepsilon B_2^{1+2\varepsilon}n^{3/2}(\log n)^{O(1)}=n^{11/6+2\varepsilon}(\log n)^{O(1)}\not=o(n)$; $\mathcal R_{\rm mean}+\mathcal R_{q\mid n}\ll_\varepsilon B_2^{1+2\varepsilon}(\log n)^{O(1)}=o(n)$.
-- [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf) — Reciprocal phase: $\exp\!\left(-2\pi i\,\frac{n(k-h)\overline p_q}{q}\right)$, where $\overline p_q\equiv p^{-1}\pmod q$ and $\vartheta=-n(k-h)$. Pascadi's external fixed-numerator estimate:
+- [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf) — Reciprocal phase:
+  \[
+  \exp\!\left(-2\pi i\,\frac{n(k-h)\overline{p}_q}{q}\right),
+  \qquad \overline{p}_q\equiv p^{-1}\pmod q,
+  \qquad \vartheta=-n(k-h).
+  \]
+  Pascadi's external fixed-numerator estimate:
+  \[
+  \left|
+  \sum_{\substack{1\le m,r\le R\\(m,r)=1}}
+  \alpha_m\beta_r
+  \exp\!\left(2\pi i\vartheta\frac{\overline m}{r}\right)
+  \right|
+  \ll
+  \lVert\alpha\rVert_2\lVert\beta\rVert_2
+  R^{1+o(1)}
+  \left(
+  R^{-1/12}
+  +\frac{|\vartheta|^{1/32}}{R^{1/8}}
+  +\frac{\sqrt{|\vartheta|}}{R}
+  \right),
+  \]
+  yielding an \(R^{-1/12+o(1)}\) saving for \(|\vartheta|\ll R^{4/3}\). In the actual Type-II sum, the factor
+  \[
+  \exp\!\left(2\pi i\,\frac{nk}{pq}\right)
+  \]
+  couples \(p\) and \(q\), and \(\widehat f_{n,p}(k)\) and \(\widehat f_{n,q}(h)\) remain frequency-dependent. The required estimate
+  \[
+  \sum_{\substack{P,Q\ \mathrm{dyadic}\\P,Q>\sqrt n}}
+  |\mathfrak K_n(P,Q)|=o(n)
+  \]
+  remains open.
   $\left|\sum_{\substack{1\le m,r\le R\\(m,r)=1}}\alpha_m\beta_r\exp\!\left(2\pi i\vartheta\frac{\overline m}{r}\right)\right|\ll \lVert\alpha\rVert_2\lVert\beta\rVert_2 R^{1+o(1)}\left(R^{-1/12}+\frac{|\vartheta|^{1/32}}{R^{1/8}}+\frac{\sqrt{|\vartheta|}}{R}\right)$, yielding an $R^{-1/12+o(1)}$ saving for $|\vartheta|\ll R^{4/3}$. In the actual Type-II sum, $\exp\!\left(2\pi i\,\frac{nk}{pq}\right)$ couples $p$ and $q$, and $\widehat f_{n,p}(k)$ and $\widehat f_{n,q}(h)$ remain frequency-dependent. The required estimate
   $\sum_{\substack{P,Q\ \mathrm{dyadic}\\P,Q>\sqrt n}}|\mathfrak K_n(P,Q)|=o(n)$
   remains open.
