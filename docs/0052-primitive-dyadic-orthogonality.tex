@@ -261,10 +261,14 @@ The four-residue formula also explains why extending the
 polynomial support is dangerous: once $X>q/4$, its second
 moment acquires the off-diagonal sum $n+m=q/2$ in (8). At
 $X=q/2-1$ this is exactly the weighted Goldbach correlation at
-the even target $q/2=2^{j-1}$. Thus the primitive-family
+the even target $q/2=2^{j-1}$. Note 0053 proves by a short-interval
+Selberg upper-bound sieve that this entire weighted line is
+$O(1)$ for dyadic targets and nonnegative exponent. It therefore
+cannot account for the missing $L^2$ term in the full
+$L'/L$-moment prediction. Thus the primitive-family
 orthogonality does not simply produce a longer diagonal prime
-sum; it exposes the same parity-sensitive binary correlation
-that obstructs the Goldbach problem.
+sum; it exposes the same parity-sensitive binary correlation,
+but that isolated line is too small to close the spectral moment.
 
 This is a useful diagnostic, not a proof of the required moment:
 (6)--(9) concern a finite Dirichlet polynomial, not
@@ -293,6 +297,8 @@ $1/\log q$ scale.
       in the dyadic moment}.
 \item Note 0051, \emph{Exact averaging of the dyadic
       primitive-conductor ratios terms}.
+\item Note 0053, \emph{The dyadic Goldbach line in primitive
+      orthogonality is only of order one}.
 \end{enumerate}
 
 \end{document}
