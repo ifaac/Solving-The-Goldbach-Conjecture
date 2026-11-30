@@ -1,4 +1,4 @@
-# Solving the Goldbach Conjecture.
+# Solving the Goldbach Conjecture
 
 **Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The Dirichlet-GRH premise used by Li–Liu is discharged by the formally verified theorem for all Dirichlet $L$-functions; Note 0045 records the implication to their $\mathrm{GRH}(N)$. The verified Riemann hypothesis also gives the published at-most-four-primes consequence (Note 0046), not the two-prime conclusion. An unrefereed external preprint claims that the stronger spectral hypothesis $R$ fails asymptotically (Note 0047; not independently verified); the weaker Li–Liu hypothesis $S$ remains unresolved and is the one needed for their Goldbach theorem.
 
