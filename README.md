@@ -191,11 +191,17 @@ $$
 \exp\!\left(2\pi i\,\frac{nk}{pq}\right),
 $$
 
-which couples \(p\) and \(q\), while the Fourier coefficients
-\(\widehat f_{n,p}(k)\) and \(\widehat f_{n,q}(h)\) remain
-frequency-dependent. The required estimate is
+which couples \(p\) and \(q\), while the Fourier coefficients are
 
-$$
+$
+\widehat f_{n,p}(k),
+\qquad
+\widehat f_{n,q}(h).
+$
+
+They remain frequency-dependent. The required estimate is
+
+$
 \boxed{
 \sum_{\substack{P,Q\ \mathrm{dyadic}\\P,Q>\sqrt n}}
 \left|\mathfrak K_n(P,Q)\right|
