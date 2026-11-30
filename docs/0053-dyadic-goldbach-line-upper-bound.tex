@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cB}{\mathcal B}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The dyadic Goldbach line in primitive orthogonality is only of order one}\\[4pt]
+Research note 0053 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The weighted Goldbach line}
+
+For an even power of two $H=2^h$ and $\delta\geq0$, define
+\[
+\cB(H,\delta):=
+\sum_{\substack{n+m=H\\n,m\ {\rm odd}}}
+\frac{\Lambda(n)\Lambda(m)}{(nm)^{1/2+\delta}}.
+\tag{1}
+\]
+The sum is over ordered pairs and includes prime powers through
+the von Mangoldt function. We prove
+\[
+\boxed{\cB(H,\delta)\ll 1}
+\tag{2}
+\]
+uniformly for all sufficiently large dyadic $H$ and all
+$\delta\geq0$. The implied constant is absolute.
+
+This is the off-diagonal line that appears in the exact
+primitive-character identity of Note 0052 when the polynomial
+support is extended to $H-1$, with $H=2^{j-1}$.
+
+\section*{2. A short-interval Selberg-sieve bound}
+
+We first establish the only counting input required. Let
+$H=2^h$ and let $X\leq H/4$. For $X\geq H^{1/2}$,
+\[
+\boxed{
+\#\{X<n\leq2X:\ n,\ H-n\ {\rm are\ prime}\}
+\ll \frac{X}{(\log X)^2}.
+}
+\tag{3}
+\]
+The implied constant is absolute.
+
+To see this, sieve the sequence
+\[
+a_n=n(H-n),\qquad X<n\leq2X,
+\]
+by the odd primes $p<z$, where $z=X^{1/8}$. Since $H$ is a
+power of two, every odd prime $p$ has $p\nmid H$, and the
+congruence
+\[
+n(H-n)\equiv0\pmod p
+\]
+has exactly two residue classes, $n\equiv0,H\pmod p$.
+For square-free odd $d$ supported on primes below $z$, the
+Chinese remainder theorem therefore gives
+\[
+\#\{X<n\leq2X:\ d\mid n(H-n)\}
+=\frac{2^{\omega(d)}X}{d}+O(2^{\omega(d)}).
+\tag{4}
+\]
+Thus the Selberg-sieve density is $g(p)=2/p$ for odd primes,
+and the remainder is $r(d)=O(2^{\omega(d)})$.
+
+The standard Selberg upper-bound inequality (Nathanson,
+Theorem 7.1) yields
+\[
+S(X,z)
+\ll \frac{X}{G(z)}
++\sum_{\substack{d<z^2\\d\ {\rm square\!-\!free}}}
+6^{\omega(d)},
+\tag{5}
+\]
+where
+\[
+G(z)=\sum_{\substack{m<z\\m\ {\rm odd}}}
+\frac{2^{\Omega(m)}}{m}
+\gg(\log z)^2
+\tag{6}
+\]
+by the usual Mertens estimate. The elementary inequality
+$6^{\omega(d)}\leq d^{\log_2 6}$ gives
+\[
+\sum_{d<z^2}6^{\omega(d)}
+\ll z^{2+2\log_2 6}
+\ll X^{0.9}.
+\tag{7}
+\]
+Since $z=X^{1/8}$ and $X^{0.9}\ll X/(\log X)^2$,
+\[
+S(X,z)\ll X/(\log X)^2.
+\]
+Every prime pair counted on the left of (3) survives this
+sieve: both $n$ and $H-n$ exceed $z$ in the range under
+consideration. This proves (3). The argument is the
+short-interval version of the standard Selberg-sieve proof of
+the Goldbach upper bound.
+
+\section*{3. Bounding the weighted line}
+
+By symmetry it suffices to sum over odd $n\leq H/2$, and then
+double the result. Write $\delta\geq0$.
+
+First consider the contribution of pairs in which both $n$ and
+$H-n$ are prime. Split $n\leq H/2$ into dyadic intervals
+$(X,2X]$.
+
+For $X\leq H^{1/2}$, the trivial count of at most $X$ integers
+and the inequalities $H-n\geq H/2$, $\Lambda(n),\Lambda(H-n)
+\leq\log H$ give
+\[
+\begin{aligned}
+\sum_{\substack{X<n\leq2X\\n+(H-n)=H\\
+n,H-n\ {\rm prime}}}
+\frac{\Lambda(n)\Lambda(H-n)}
+{(n(H-n))^{1/2+\delta}}
+&\ll
+(\log H)^2\frac{X}{(XH)^{1/2}}\\
+&\ll(\log H)^2\sqrt{\frac XH}.
+\end{aligned}
+\tag{8}
+\]
+Summing these small intervals gives
+$O((\log H)^2H^{-1/4})=o(1)$.
+
+For $H^{1/2}\leq X\leq H/4$, use (3). Since
+$\log X\geq\frac12\log H$, the contribution of such an
+interval is
+\[
+\begin{aligned}
+&\ll
+\frac{(\log H)^2}{(XH)^{1/2+\delta}}
+\frac{X}{(\log X)^2}\\
+&\ll \sqrt{\frac XH}.
+\end{aligned}
+\tag{9}
+\]
+The last inequality uses $(XH)^{-\delta}\leq1$ and
+$\log H/\log X\leq2$. The sum of $\sqrt{X/H}$ over these
+dyadic intervals is a convergent geometric series. Hence the
+prime-pair part of (1) is $O(1)$.
+
+It remains to include higher prime powers. In any interval
+$(X,2X]$, the number of integers of the form $p^a$ with
+$a\geq2$ is $O(\sqrt X)$: indeed it is at most
+\[
+\sum_{2\leq a\leq\log_2(2X)}(2X)^{1/a}
+\ll\sqrt X.
+\tag{10}
+\]
+If $n$ is such a higher prime power, its entire contribution
+on that interval is at most
+\[
+O(\sqrt X)\,
+\frac{(\log H)^2}{(XH)^{1/2}}
+\ll\frac{(\log H)^2}{\sqrt H}.
+\tag{11}
+\]
+There are $O(\log H)$ dyadic intervals. The same estimate
+holds when $H-n$ is a higher prime power. Thus all terms
+involving a higher prime power contribute
+$O((\log H)^3/\sqrt H)=o(1)$.
+
+Combining (8)--(11), and restoring the symmetric half of the
+ordered sum, proves (2).
+
+\section*{4. Consequence for the primitive-character moment}
+
+For $q=2^j$ and $H=q/2$, Note 0052 gives the exact identity
+\[
+\begin{aligned}
+&\frac1{2^{j-3}}\sum_{\chi\ {\rm primitive\ odd}\pmod q}
+\left|\sum_{\substack{n\leq H-1\\n\ {\rm odd}}}
+\frac{\Lambda(n)\chi(n)}{n^{1/2+\delta}}\right|^2\\
+&\quad=
+\sum_{\substack{n\leq H-1\\n\ {\rm odd}}}
+\frac{\Lambda(n)^2}{n^{1+2\delta}}
++\cB(H,\delta).
+\end{aligned}
+\tag{12}
+\]
+By (2), the off-diagonal Goldbach term is $O(1)$. In
+particular, it cannot supply an $L^2$-sized contribution to
+the primitive $L'/L$ second moment in Note 0048. The gap
+identified in Note 0052 is not repaired merely by extending a
+finite prime Dirichlet polynomial until the exact Goldbach
+congruence appears.
+
+This is a useful obstruction. The missing leading term must
+come from the analytic remainder in a Selberg-type formula
+for $L'/L$ (or an equivalent long-range zero correlation),
+not from the isolated prime-pair line of the short-polynomial
+orthogonality identity.
+
+\section*{References}
+
+\begin{enumerate}
+\item M. B. Nathanson, \emph{Additive Number Theory: The
+      Classical Bases}, Graduate Texts in Mathematics 164,
+      Springer, 1996, Chapter 7, Theorems 7.1 and 7.2.
+      Theorem 7.1 is the Selberg upper-bound inequality;
+      Theorem 7.2 gives the full-interval Goldbach upper bound.
+      \href{https://doi.org/10.1007/978-1-4757-3845-2}{DOI}.
+\item Note 0052, \emph{Primitive dyadic orthogonality and
+      exact diagonalization of short prime polynomials}.
+\item A. Chirre, A. Simoni\v{c}, and M. Val\aa s Hagen,
+      \emph{Conditional estimates for the logarithmic derivative
+      of Dirichlet $L$-functions}, Indagationes Mathematicae 35
+      (2024), 14--27:
+      \href{https://arxiv.org/abs/2206.00819}{arXiv:2206.00819}.
+\end{enumerate}
+
+\end{document}
