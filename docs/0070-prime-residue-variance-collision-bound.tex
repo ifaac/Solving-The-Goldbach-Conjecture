@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Prime-residue variance from exact collision counting}\\[3pt]
+Research note 0070 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Symmetry of the transferred off-diagonal}
+
+Use the post-reciprocity expression from Note 0069:
+\[
+V_n^{\rm off}
+=
+\sum_{(p,q)\in\mathcal D_n}(\log p)(\log q)
+\sum_{\substack{0\le h<q,\ 0\le k<p\\k\ne h}}
+\widehat f_{n,q}(h)\widehat f_{n,p}(k)
+\e\!\left(\frac{nk}{pq}\right)
+\e\!\left(-\frac{n(k-h)\bar p_q}{q}\right).
+\tag{1.1}
+\]
+For distinct primes, reciprocity gives
+\[
+\frac{\bar p_q}{q}+\frac{\bar q_p}{p}
+\equiv\frac1{pq}\pmod1.
+\]
+Consequently the summand in (1.1) is invariant under
+\[
+(p,q,h,k)\longmapsto(q,p,k,h).
+\]
+Indeed,
+\[
+\begin{aligned}
+&\e\!\left(\frac{nh}{pq}\right)
+ \e\!\left(\frac{n(k-h)\bar q_p}{p}\right)\\
+&\qquad=
+\e\!\left(\frac{nk}{pq}\right)
+ \e\!\left(-\frac{n(k-h)\bar p_q}{q}\right).
+\end{aligned}
+\]
+Since \(\mathcal D_n\) is symmetric and excludes \(p=q\),
+\[
+\boxed{
+V_n^{\rm off}
+=
+2\sum_{\substack{(p,q)\in\mathcal D_n\\p<q}}
+(\log p)(\log q)
+\sum_{\substack{0\le h<q,\ 0\le k<p\\k\ne h}}
+\widehat f_{n,q}(h)\widehat f_{n,p}(k)
+\e\!\left(\frac{nk}{pq}\right)
+\e\!\left(-\frac{n(k-h)\bar p_q}{q}\right).
+}
+\tag{1.2}
+\]
+Thus it is enough to estimate the half-range \(p<q\).
+
+In this half-range, \(0\le k<p<q\) and \(0\le h<q\). If
+\(q\mid n(k-h)\), then \(q\nmid n\), since \(q>\sqrt n\) is prime and
+\(q\nmid n\) unless it is a prime divisor of \(n\); more directly, for
+\(q\nmid n\) the condition forces \(q\mid k-h\), hence \(k=h\).
+The exceptional case \(q\mid n\) is retained separately below. For
+\(q\nmid n\), every off-diagonal pair \(k\ne h\) is nonresonant:
+\[
+\boxed{q\nmid n(k-h)\qquad(p<q,\ k\ne h,\ q\nmid n).}
+\tag{1.3}
+\]
+The primes \(q\mid n\) are a separate sparse modulus set and are not
+silently included in (1.3).
+
+\section*{2. Exact residue-class variance}
+
+Fix a prime \(q\), a real parameter \(A\), and a dyadic interval
+\[
+\mathcal I_P=(P,2P]\cap\mathbb P,
+\]
+possibly further restricted by \(p<q\) and by \((p,q)\in\mathcal D_n\).
+For a complex weight \(w_p(A)\), supported on this set and with \(p\ne q\),
+put
+\[
+S_a(q;A)=\sum_{\substack{p\in\mathcal I_P\\p\equiv a\;(\bmod q)}}w_p(A),
+\qquad
+M(q;A)=\sum_{(p,q)=1}w_p(A),
+\]
+and
+\[
+E(q,a;A)=S_a(q;A)-\frac{M(q;A)}{q-1}.
+\]
+Then \(\sum_{a\bmod q}^{*}S_a=M\) and
+\(\sum_{a\bmod q}^{*}E(q,a;A)=0\). Expanding the square gives the
+exact collision identity
+\[
+\boxed{
+\mathcal V(q;A)
+:=\sum_{a\bmod q}^{*}|E(q,a;A)|^2
+=
+\sum_{\substack{p_1,p_2\in\mathcal I_P\\p_1\equiv p_2\;(\bmod q)}}
+w_{p_1}(A)\overline{w_{p_2}(A)}
+-\frac{|M(q;A)|^2}{q-1}.
+}
+\tag{2.1}
+\]
+No prime-distribution hypothesis is used.
+
+For each residue class let \(N_a\) be the number of primes in its
+support. Since an interval of length \(P\) contains at most
+\(1+\lfloor P/q\rfloor\) integers in a fixed class,
+\[
+\begin{aligned}
+\mathcal V(q;A)
+&\leq\sum_{a}^{*}|S_a(q;A)|^2\\
+&\leq\left(1+\frac Pq\right)
+  \sum_{p\in\mathcal I_P}|w_p(A)|^2.
+\end{aligned}
+\tag{2.2}
+\]
+In particular, when \(p<q\) throughout the support, the interval
+\((P,2P]\cap(-\infty,q)\) has length less than \(q\). Distinct primes
+in it cannot be congruent modulo \(q\), so (2.1) is exactly diagonal:
+\[
+\boxed{
+\mathcal V(q;A)
+=
+\sum_{p\in\mathcal I_P}|w_p(A)|^2
+-\frac{|M(q;A)|^2}{q-1}.
+}
+\tag{2.3}
+\]
+
+For the weight occurring after the divisor opening in Note 0069,
+\[
+w_p(A)=\frac{\log p}{p}\,e(A/p),
+\qquad |e(A/p)|=1,
+\]
+the elementary integer comparison yields
+\[
+\sum_{P<p\leq2P}|w_p(A)|^2
+\leq
+\sum_{P<m\leq2P}\frac{\log^2(2P)}{P^2}
+\ll\frac{\log^2(2P)}P.
+\]
+Thus, uniformly in \(A\), in the extra support restrictions, and
+without GRH,
+\[
+\boxed{
+\mathcal V(q;A)
+\ll
+\left(1+\frac Pq\right)\frac{\log^2(2P)}P.
+}
+\tag{2.4}
+\]
+For \(p<q\), the factor \(1+P/q\) is bounded by an absolute constant.
+
+\section*{3. Exact Fourier transfer and the per-frequency estimate}
+
+Define
+\[
+\mathcal E_q(B;A)
+=
+\sum_{a\bmod q}^{*}E(q,a;A)
+\e\!\left(\frac{B\bar a}{q}\right).
+\]
+Finite Fourier orthogonality gives
+\[
+\boxed{
+\sum_{B\bmod q}|\mathcal E_q(B;A)|^2
+=q\,\mathcal V(q;A).
+}
+\tag{3.1}
+\]
+Also \(\mathcal E_q(0;A)=0\), because the centered errors sum to zero.
+
+For \(q\nmid n\), the map \(h\mapsto -n(k-h)\pmod q\) is a
+permutation of the residues. The Fourier norm from Note 0067 is
+\[
+\|\widehat f_{n,q}\|_2^2
+\ll_\varepsilon \frac{B_2^{1+2\varepsilon}}q,
+\qquad B_2\leq n^{1/3}.
+\tag{3.2}
+\]
+For \(p\asymp P<q\), apply Cauchy--Schwarz, (3.1), and (2.4):
+\[
+\begin{aligned}
+&\left|
+\sum_{\substack{0\leq h<q\\h\ne k}}
+\widehat f_{n,q}(h)
+\mathcal E_q(-n(k-h);A)
+\right|\\
+&\qquad\leq
+\|\widehat f_{n,q}\|_2
+\left(q\mathcal V(q;A)\right)^{1/2}\\
+&\qquad\ll_\varepsilon
+B_2^{1/2+\varepsilon}\log(2P)
+\left(\frac1P+\frac1q\right)^{1/2}\\
+&\qquad\ll_\varepsilon
+n^{-1/12+\varepsilon}\log(2n).
+\end{aligned}
+\tag{3.3}
+\]
+The final line uses \(P,q>\sqrt n\). The estimate is uniform in the
+fixed frequency \(k\), divisor pair \((d,m)\), and real \(A\).
+It is a genuine saving for each fixed \((k,d,m,q)\).
+
+To connect the centered discrepancy to the original prime sum, note
+that for \(B\not\equiv0\pmod q\),
+\[
+\sum_{a\bmod q}^{*}S_a(q;A)
+\e\!\left(\frac{B\bar a}{q}\right)
+=
+\mathcal E_q(B;A)-\frac{M(q;A)}{q-1}.
+\tag{3.4}
+\]
+In the half-range \(p<q\), the off-diagonal has \(k\ne h\), so
+\(B=-n(k-h)\not\equiv0\pmod q\) when \(q\nmid n\). Since
+\[
+\sum_{h=0}^{q-1}\widehat f_{n,q}(h)=f_n(0)=0,
+\]
+the constant term in (3.4), summed over \(h\ne k\), is exactly
+\[
+\frac{M(q;A)}{q-1}\widehat f_{n,q}(k).
+\tag{3.5}
+\]
+The elementary bound
+\[
+|M(q;A)|
+\leq\sum_{P<p\leq2P}\frac{\log p}{p}
+\ll\log(2P)
+\]
+and (3.2) make (3.5)
+\[
+\ll_\varepsilon
+\frac{B_2^{1/2+\varepsilon}\log(2P)}{q^{3/2}}
+\ll_\varepsilon n^{-7/12+\varepsilon}\log(2n).
+\tag{3.6}
+\]
+Thus (3.3) controls the centered part, while (3.6) controls the
+exact nonresonant class-average contribution.
+
+The case \(q\mid n\) is not covered by the permutation in (3.1).
+It is sparse in \(q\), but its contribution must be estimated
+separately rather than absorbed into (3.3).
+
+\section*{4. Why this does not yet close the full sum}
+
+The divisor expansion in Note 0067 has
+\[
+U<d\leq B_2,\qquad
+\left\lfloor\frac{B_1}{d}\right\rfloor<m
+\leq\left\lfloor\frac{B_2}{d}\right\rfloor,
+\]
+so
+\[
+\sum_{U<d\leq B_2}
+\#\left\{m:
+\left\lfloor\frac{B_1}{d}\right\rfloor<m
+\leq\left\lfloor\frac{B_2}{d}\right\rfloor
+\right\}
+\ll B_2\log(2B_2).
+\tag{4.1}
+\]
+There are \(O(P)\) frequencies \(k\) in a dyadic \(p\)-block and
+\(\sum_{q\asymp Q,\ q\ {\rm prime}}\log q\ll Q\log(2Q)\).
+Taking absolute values in all remaining indices and using (3.3)
+therefore gives only
+\[
+\boxed{
+\mathcal R_{\rm abs}(P,Q)
+\ll_\varepsilon
+P Q B_2\,n^{-1/12+\varepsilon}(\log(2n))^{O(1)}.
+}
+\tag{4.2}
+\]
+Summing the dyadic blocks \(P,Q\leq n\) gives the crude upper bound
+\[
+\sum_{P,Q}\mathcal R_{\rm abs}(P,Q)
+\ll_\varepsilon n^{9/4+\varepsilon},
+\tag{4.3}
+\]
+which is far larger than \(o(n)\). This loss is not a defect in the
+variance identity: it is the cost of taking absolute values before
+the remaining \(k,d,m,q\) correlations have been combined.
+
+\section*{5. Precise remaining target}
+
+The exact collision formula, the short-interval diagonalization,
+and the Fourier transfer establish the per-frequency estimate
+(3.3). The remaining task is a joint estimate that retains
+cancellation across at least one of the still-coupled indices
+\[
+(k,d,m,q),
+\]
+rather than summing (3.3) absolutely. In particular, one needs a
+bilinear or multilinear dispersion estimate for the centered
+sequence \(E(q,a;A)\), uniform in the linked parameter
+\(A=-kdm+nk/q\), together with a separate bound for \(q\mid n\).
+No such aggregate \(o(n)\) estimate is proved in this note.
+
+Accordingly, Note 0070 proves an exact and uniform residue-class
+variance bound and an \(n^{-1/12+\varepsilon}\) saving for each fixed
+frequency/divisor tuple in the symmetric half-range \(p<q\). It does
+not prove \(V_n^{\rm off}=o(n)\), \(V_n-W_n=o(n)\), or Goldbach.
+
+\end{document}
