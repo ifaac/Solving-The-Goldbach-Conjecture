@@ -9,19 +9,21 @@ Note 0052 gives an exact primitive-character orthogonality kernel modulo $2^j$: 
 Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-moment bound is of size $X^{5/2}$ up to logarithmic factors and, by Parseval, yields an exceptional-set bound of size $X^{1/2}$ up to logarithmic factors. Improving the exponent $1/2$ through this same transfer requires a power saving in the fourth moment; forcing zero exceptions by this direct Parseval route would require a fourth moment of size $o(X^2)$. Our dyadic scalar-moment work has not established either gain. The primitive-family second-moment estimate and the full pointwise Goldbach-directional spectral bound both remain open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
 
 
-## Latest partial theorem — Note 0072
+## STOP PRESS — New partial theorem discovered 30 November 2026
 
-For every fixed $\eta>0$, with
+**Discovery date: 30 November 2026.** Research Note 0072 establishes the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a new partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture.
+
+For every fixed $\eta>0$, set
 
 $$
 X_n=\frac{n^{2/3}}{(\log n)^{1+\eta}},
 \qquad
 B_1=\lfloor n^{1/4}\rfloor,
 \qquad
-B_2=\lfloor n^{1/3}\rfloor,
+B_2=\lfloor n^{1/3}\rfloor.
 $$
 
-the low-prime-pair part of the reciprocal Type-II off-diagonal satisfies
+Then
 
 $$
 \boxed{
@@ -30,21 +32,27 @@ $$
 }
 $$
 
-The pairwise reduction and diagonal estimates are
+Throughout this range, the exact pairwise reduction is
 
 $$
 F_{p,q}=0,\qquad O_{p,q}=-D_{p,q}
-\quad(\sqrt n<p<q\le X_n),
+\quad(\sqrt n<p<q\le X_n).
 $$
 
+The diagonal estimate in the first range is
+
 $$
-|D_{p,q}|\ll
-\begin{cases}
-n^{5/12}(\log n)^2/q,
-&\sqrt n<q\le\sqrt n\log n,\\[2mm]
-n^{-1/3}(\log n)^2,
-&\sqrt n\log n\le q\le X_n.
-\end{cases}
+|D_{p,q}|\ll \frac{n^{5/12}(\log n)^2}{q}
+\qquad
+(\sqrt n<q\le\sqrt n\log n).
+$$
+
+In the second range it is
+
+$$
+|D_{p,q}|\ll n^{-1/3}(\log n)^2
+\qquad
+(\sqrt n\log n\le q\le X_n).
 $$
 
 The support of the complementary reciprocal term is confined to
@@ -55,12 +63,7 @@ F_{p,q}\ne0
 \frac{n}{2B_2}<q<\frac{n}{B_1+1}.
 $$
 
-$$
-\text{Unresolved: }\quad
-q>X_n,\qquad
-V_n^{\mathrm{off}}=o(n)\ \text{for the full prime-pair range}.
-$$
-
+**Remaining gap:** the range $q>X_n$ is not controlled by this theorem; the full estimate $V_n^{\mathrm{off}}=o(n)$ remains unproved.
 
 ## Mathematical notes
 
