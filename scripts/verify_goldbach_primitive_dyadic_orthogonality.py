@@ -49,7 +49,8 @@ def check_modulus(j: int) -> None:
             delta = (v_n - v_m) % M
             # The normalized Fourier sum over b odd is exactly 1, -1,
             # or 0 according as delta is 0, M/2, or anything else.
-            fourier = ((-1) ** (u_n - u_m)) * (
+            sign = -1 if (u_n - u_m) % 2 else 1
+            fourier = sign * (
                 1 if delta == 0 else -1 if delta == M // 2 else 0
             )
             assert fourier in (-1, 0, 1)
