@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries The primitive Dirichlet Ratios hypothesis as a pointwise Goldbach bridge}\\[3pt]
+Research note 0060 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Purpose}
+The pointwise weighted estimate in Note 0043 is the unresolved
+analytic target of the current Riesz-vector approach. A November
+2026 preprint of Gou, Wang, and Xu proves a stronger pointwise
+Goldbach asymptotic under GRH together with a separate
+power-saving Ratios Conjecture for primitive Dirichlet
+$L$-functions. This note records the exact additional hypothesis
+and checks its implication for both the unweighted Goldbach count
+and the compactly supported Riesz-vector target.
+
+This is a conditional route, not a proof of the Ratios Conjecture.
+The imported analytic theorem is not reproved here.
+
+\section*{2. The additional ratios input}
+For $q>1$, let
+\[
+ R_q(a,b;s,t)
+ =
+ \sum_{\chi\bmod q}^{*}
+ \frac{L(a,\chi)L(b,\overline\chi)}
+      {L(s,\chi)L(t,\overline\chi)},
+\]
+where the star denotes primitive characters. The paper's
+Hypothesis 1.1, denoted $\mathrm{RC}_D(\omega_D)$, asks for a
+conjectural main term $\mathcal M_q(a,b;s,t)$ such that, for some
+fixed $0<\omega_D\leq\tfrac12$, some $\eta_0>0$, and some $B\geq0$,
+\[
+ R_q(a,b;s,t)
+ =
+ \mathcal M_q(a,b;s,t)
+ +O_{\eta,\varepsilon}\!
+ \left(q^{1-\omega_D+\varepsilon}(1+T)^B\right),
+ \tag{2.1}
+\]
+for every fixed $0<\eta<\eta_0$ and every $\varepsilon>0$,
+uniformly in all $q>1$ and shifts satisfying
+\[
+ \Re a=\Re b=\tfrac12,\qquad
+ \Re s=\Re t=\tfrac12+\eta,\qquad
+ T=\max(|\Im a|,|\Im b|,|\Im s|,|\Im t|)
+ \leq100\log(2q).
+ \tag{2.2}
+\]
+The saving $\omega_D$ is independent of $\eta$, and the
+hypothesis covers all primitive conductors, including composite
+ones.
+
+This is additional information beyond GRH. GRH specifies the
+location of nontrivial zeros; (2.1) predicts a uniform
+two-numerator/two-denominator average of $L$-values with a
+power-saving error. The pointwise conclusion below depends on
+that average, not on zero locations alone.
+
+\section*{3. Pointwise Goldbach consequence}
+Theorem 1.1 of Gou--Wang--Xu states, under GRH and
+$\mathrm{RC}_D(\omega_D)$, that for every even $N$,
+\[
+ \sum_{m+n=N}\Lambda(m)\Lambda(n)
+ =
+ N\mathfrak S(N)+O_\varepsilon
+ \left(N^{1-\omega_D+\varepsilon}\right).
+ \tag{3.1}
+\]
+For even $N$, the singular series has the product form
+\[
+ \mathfrak S(N)
+ =
+ 2C_2\prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2},
+ \qquad
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)>0.
+ \tag{3.2}
+\]
+In particular $\mathfrak S(N)\geq2C_2$.
+
+Choose $0<\varepsilon<\omega_D$. Then the error in (3.1) is
+$o(N)$, uniformly along even $N$, and (3.1)--(3.2) give
+\[
+ \sum_{m+n=N}\Lambda(m)\Lambda(n)\gg N.
+ \tag{3.3}
+\]
+It remains to remove proper prime powers. Define
+\[
+ \Theta_{\rm pp}(N)
+ =\sum_{k\geq2}\vartheta(N^{1/k}),
+ \qquad
+ \vartheta(x)=\sum_{p\leq x}\log p.
+\]
+By the Chebyshev bound $\vartheta(x)\ll x$,
+\[
+ \Theta_{\rm pp}(N)
+ \ll \sqrt N+(\log N)N^{1/3}
+ \ll\sqrt N.
+\]
+If at least one of $m,n$ is a proper prime power, the other
+von Mangoldt factor is at most $\log N$. Thus the total
+contribution of such ordered pairs is
+\[
+ O\!\left(\log N\,\Theta_{\rm pp}(N)\right)
+ =O(\sqrt N\log N)=o(N).
+ \tag{3.4}
+\]
+Subtracting (3.4) from (3.3) leaves a positive contribution from
+pairs of genuine primes for every sufficiently large even $N$.
+This proves strong Goldbach conditionally on GRH and
+$\mathrm{RC}_D(\omega_D)$.
+
+\section*{4. Direct match with the Riesz-vector target}
+The same paper proves a compact-support form before the final
+sharp-counting step. Under the same ratios input, for fixed
+continuous functions $f_0,g_0$ supported in $(0,1)$,
+\[
+ \begin{aligned}
+ &\sum_{m+n=N}\Lambda(m)\Lambda(n)
+ f_0(m/N)g_0(n/N)\\
+ &\quad =
+ N\mathfrak S(N)
+ \int_0^1 f_0(u)g_0(1-u)\,du
+ +o_{f_0,g_0}\!\left(N\mathfrak S(N)\right).
+ \end{aligned}
+ \tag{4.1}
+\]
+Take $f_0=g_0=\phi$, with $\phi$ the nonnegative symmetric
+compactly supported weight of Note 0043. Then
+\[
+ \frac1N\sum_{m+n=N}\Lambda(m)\Lambda(n)
+ \phi(m/N)\phi(n/N)
+ =
+ c_\phi\mathfrak S(N)+o(\mathfrak S(N)),
+ \qquad
+ c_\phi=\int_0^1\phi(u)^2\,du.
+ \tag{4.2}
+\]
+The proper-prime-power contribution to the left side is
+$O(N^{-1/2}\log N)=o(1)$ by (3.4). Consequently (4.2) also
+holds with the sum restricted to genuine prime pairs, up to an
+$o(1)$ error after division by $N$. This is precisely the
+pointwise weighted prime-pair asymptotic isolated in Note 0043.
+
+Thus the ratios route supplies the missing pointwise positivity
+for the Goldbach Riesz vector, not merely an exceptional-set
+estimate. It also supplies the unweighted theorem (3.1).
+
+\section*{5. What the proof architecture contributes}
+The paper identifies and addresses a specific obstruction in
+using character orthogonality. Goldbach imposes
+$m\equiv-n\pmod N$, so the character projection carries the
+parity factor $\chi(-1)$. The assumed ratios formula is untwisted.
+The proof uses the functional equations to express the
+parity-weighted average as a linear combination of two untwisted
+ratios averages.
+
+That linear combination has coefficients which can grow
+exponentially when the two numerator heights have opposite signs.
+The authors use Mellin weights with suitable gamma factors to
+compensate for that growth. For the power-saving sharp count they
+also introduce
+\[
+ w(v)=e^{20(1-v)}
+ \left(\frac{\sin\pi(v-1)}{\pi(v-1)}\right)^2,
+ \qquad w(1)=1,\quad w(k)=0\ (k=2,3,\ldots).
+\]
+Since $N\mid m+n$ and $m,n\geq1$ imply
+$m+n=kN$ for a positive integer $k$, this weight isolates
+$m+n=N$ exactly. The beta factor in its double Mellin transform
+is used to retain the power saving through the parity inversion.
+
+These are the key structural ideas to test against the project's
+existing Mellin and spectral framework. The crucial input remains
+(2.1), uniformly over all primitive conductors and logarithmic
+heights.
+
+\section*{6. Precise status and next target}
+The conditional implication from (3.1) to the existence of a
+prime pair is elementary and checked in Sections 3--4. The
+compactly supported formula (4.1) matches the exact target in
+Note 0043. Neither statement makes the Ratios Conjecture a
+consequence of GRH.
+
+Accordingly, the next meaningful objective is not to restate
+(3.1), but to identify whether the project's existing GRH,
+character-moment, and directional estimates can prove a weaker
+version of (2.1) sufficient for (4.2), or can bypass (2.1) with
+a direct pointwise estimate for the Goldbach vector. No such
+derivation is established in this note. Until it is, the
+unconditional or GRH-only pointwise step remains open.
+
+\section*{References}
+\begin{enumerate}
+\item H. Gou, V. Y. Wang, and M. W. Xu, \emph{Landau's problems
+through ratios of $L$-functions}, arXiv:2611.18825v1,
+13 November 2026, Hypothesis 1.1, Theorem 1.1, and
+Sections 3.3--3.6:
+\url{https://arxiv.org/abs/2611.18825}.
+\item Repository research note 0043, \emph{Compact support of the
+Goldbach Riesz vector in cumulative coordinates}.
+\end{enumerate}
+\end{document}
