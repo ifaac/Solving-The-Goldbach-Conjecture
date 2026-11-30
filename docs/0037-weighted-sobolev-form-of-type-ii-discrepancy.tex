@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The weighted Sobolev form of the Type-II discrepancy}\\[4pt]
+Research note 0037 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Passing from cutoff variables to a single test function}
+
+Fix $N>2$ even and $\alpha=\alpha_N>0$. Work first with a smooth
+function $u$ compactly supported in $[1,\infty)$, viewed in
+$L^2((1,\infty),dX/X)$. Define its weighted tail transform
+\[
+F_u(t)=\int_{\max(1,t)}^\infty
+X^{-1-\alpha}u(X)\,\frac{dX}{X}
+\qquad(t>0).
+\tag{1}
+\]
+Thus $F_u(t)=F_u(1)$ for $0<t\le1$ and $F_u(t)=0$ for $t$ beyond
+the support of $u$.
+
+For $t\ge1$, the function is locally absolutely continuous and
+\[
+F_u'(t)=-t^{-2-\alpha}u(t)
+\quad\text{for a.e. }t\ge1.
+\tag{2}
+\]
+Consequently
+\[
+\boxed{
+\|u\|_{L^2(dX/X)}^2
+=\int_1^\infty t^{3+2\alpha}|F_u'(t)|^2\,dt.
+}
+\tag{3}
+\]
+Conversely, every locally absolutely continuous $F$ on $[1,\infty)$
+with $F(t)\to0$ and finite right side in (3) is obtained from
+$u(t)=-t^{2+\alpha}F'(t)$. Indeed, Cauchy--Schwarz gives
+\[
+|F(t)|^2
+\le
+\left(\int_t^\infty x^{3+2\alpha}|F'(x)|^2dx\right)
+\left(\int_t^\infty x^{-3-2\alpha}dx\right)
+\le
+\frac{t^{-2-2\alpha}}{2+2\alpha}
+\int_t^\infty x^{3+2\alpha}|F'(x)|^2dx.
+\tag{4}
+\]
+The natural test space is therefore a weighted homogeneous Sobolev
+space, not an arbitrary collection of independent cutoff values.
+
+\section*{2. Exact arithmetic quadratic form}
+
+Write $a_n=\Lambda(n)\sqrt n$. The odd-character identity in
+Note 0036 gives
+\[
+C_N(X,Y)=
+\frac{2}{\varphi(N)}
+\sum_{\chi\;(\mathrm{mod}\;N)\atop\chi(-1)=-1}
+A_\chi(X)\overline{A_\chi(Y)}
+-D_N^{\mathrm{diag}}(X,Y),
+\tag{5}
+\]
+where
+\[
+A_\chi(X)=\sum_{\substack{n\le X\\(n,N)=1}}a_n\chi(n),
+\qquad
+D_N^{\mathrm{diag}}(X,Y)
+=\sum_{\substack{n\le\min(X,Y)\\(n,N)=1}}a_n^2.
+\]
+Fubini's theorem applied to (1) shows that the quadratic form of the
+weighted arithmetic kernel $2\pi(XY)^{-1-\alpha}C_N(X,Y)$ is
+\[
+\begin{aligned}
+\mathcal Q_C(F_u)=2\pi\bigg\{&
+\frac{2}{\varphi(N)}
+\sum_{\chi\ {\rm odd}}
+\left|
+\sum_{\substack{n\ge1\\(n,N)=1}}
+a_n\chi(n)F_u(n)
+\right|^2\\
+&-\sum_{\substack{n\ge1\\(n,N)=1}}
+a_n^2|F_u(n)|^2
+\bigg\}.
+\end{aligned}
+\tag{6}
+\]
+The first term is a character mean square. The second removes the
+exact diagonal that is also present in that mean square. Their
+difference is not assumed nonnegative.
+
+Equivalently, writing each residue condition as a positive
+difference $n=m+jN$ or a negative sum $n+m=jN$, one obtains
+\[
+\begin{aligned}
+\mathcal Q_C(F_u)=2\pi\sum_{j\ge1}\bigg\{&
+\sum_{\substack{m\ge1\\(m,N)=1}}
+a_m a_{m+jN}
+\big[
+F_u(m+jN)\overline{F_u(m)}
++F_u(m)\overline{F_u(m+jN)}
+\big]\\
+&-\sum_{\substack{n,m\ge1\\n+m=jN\\(nm,N)=1}}
+a_na_mF_u(n)\overline{F_u(m)}
+\bigg\}.
+\end{aligned}
+\tag{7}
+\]
+Both sums are over ordered pairs in the second line; the entire
+expression is real by symmetry. For compactly supported $u$ these
+sums are finite. The identity extends to the natural form domain
+whenever the displayed expressions converge.
+
+\section*{3. The continuous model in the same variables}
+
+For $h>0$, define the continuous line-correlation functional
+\[
+\begin{aligned}
+\mathcal J_h(F)=&
+\int_0^\infty\sqrt{v(v+h)}
+\big[
+F(v+h)\overline{F(v)}
++F(v)\overline{F(v+h)}
+\big]\,dv\\
+&-\int_0^h\sqrt{u(h-u)}
+F(u)\overline{F(h-u)}\,du.
+\end{aligned}
+\tag{8}
+\]
+The three integrals in $J_h(X,Y)$ from Note 0036 are precisely the
+two difference lines and the sum line. Integrating their cutoff
+indicators against $u$ and $\bar u$ therefore gives
+\[
+\mathcal Q_M(F_u)
+=2\pi\sum_{j\ge1}\cS(jN)\mathcal J_{jN}(F_u).
+\tag{9}
+\]
+For compactly supported $u$, only finitely many $j$ contribute.
+
+Combining (7) and (9), the full quadratic form of the cumulative
+discrepancy operator is exactly
+\[
+\boxed{
+\langle \cB_{\alpha}u,u\rangle
+=
+\mathcal Q_C(F_u)
+-2\pi\sum_{j\ge1}\cS(jN)\mathcal J_{jN}(F_u).
+}
+\tag{10}
+\]
+Thus the remaining operator-norm problem is a uniform quadratic-form
+comparison between a discrete prime-power correlation and its
+continuous singular-series model over the weighted Sobolev unit ball
+\[
+\int_1^\infty t^{3+2\alpha}|F'(t)|^2dt\le1,
+\qquad F(\infty)=0.
+\tag{11}
+\]
+
+\section*{4. A useful pointwise envelope, and why it is insufficient}
+
+Equation (4) gives the universal envelope
+\[
+|F(t)|\le
+\frac{t^{-1-\alpha}}{\sqrt{2+2\alpha}}
+\quad(t\ge1)
+\tag{12}
+\]
+for unit Sobolev norm. The discrete correlation in (7) can
+therefore be bounded termwise, but this discards the relative phases
+of $F(m+jN)\overline{F(m)}$ and the arithmetic sign between
+difference and sum progressions. The continuous term (8) has the
+same leading absolute-value size. This reproduces the obstruction
+described in Note 0036 rather than resolving it.
+
+The useful structure is instead the derivative norm (11): the
+values of $F$ at adjacent integers cannot be chosen independently.
+For example,
+\[
+F(n)-F(n+1)=
+\int_n^{n+1}x^{-1-\alpha}u(x)\,\frac{dx}{x},
+\]
+and Cauchy--Schwarz yields the exact interval bound
+\[
+\frac{|F(n)-F(n+1)|^2}
+{\displaystyle\int_n^{n+1}x^{-2-2\alpha}\frac{dx}{x}}
+\le
+\int_n^{n+1}|u(x)|^2\,\frac{dx}{x}.
+\tag{13}
+\]
+Summing (13) recovers the Sobolev constraint. A viable Type-II
+argument should exploit this coupling of neighboring cutoff values
+before estimating the progression sums.
+
+\section*{5. A concrete bilinear target}
+
+For $h=jN$, the arithmetic part in (7) compares
+\[
+\sum_{m\ge1}a_ma_{m+h}
+F(m+h)\overline{F(m)}
+\quad\text{with}\quad
+\sum_{\substack{n,m\ge1\\n+m=h}}
+a_na_mF(n)\overline{F(m)},
+\]
+while the continuous model compares the corresponding integrals
+along $x-y=h$ and $x+y=h$. The target is not a pointwise estimate
+for either progression separately. It is a uniform bound for their
+signed discrepancy, summed over $h=jN$, for all $F$ satisfying
+(11), after subtraction of the matching continuous line model.
+
+This is a weighted Type-II problem with a concrete function space.
+The sieve bounds in Meng's Theorem 1.4 control the absolute size of
+each progression and yield the short product-window estimate; they
+do not establish cancellation in (10). The required estimate remains
+\[
+\left\|
+\mathbf1_{b(N)N^2<XY<N^{6\log L}}\cB_{\alpha_N}
+\right\|=o(\cS(N)).
+\]
+Nothing in (1)--(13) proves that limit.
+
+\section*{Status}
+
+Equations (3), (6)--(10), and the Sobolev constraints (4), (12),
+(13) are exact changes of variables and Fubini identities on the
+compactly supported form core. Their extension to the completed
+operator domain follows by density once the relevant form is
+controlled by the Hilbert--Schmidt bounds in Li--Liu and Meng.
+The uniform signed Type-II estimate remains open. This note is a
+precise formulation of that open problem, not a proof of strong
+Goldbach.
+
+\end{document}
