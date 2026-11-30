@@ -85,24 +85,32 @@ Fix an ordered pair $u,v$ with $L<u,v\leq B$, and let
 \[
 g=(u,v),\qquad u_0=u/g,\qquad v_0=v/g.
 \]
-Then $(u_0,v_0)=1$. For any positive integer $q$, define
+Then $(u_0,v_0)=1$. Given any reduced rational point $a/Q$,
+write
+\[
+h=(Q,g),\qquad q=Q/h.
+\]
+Then $h\mid g$ and $(q,g/h)=1$. Conversely, every pair
+\[
+h\mid g,\qquad (q,g/h)=1
+\]
+gives a denominator $Q=hq$ with $(Q,g)=h$.
+
+If $(a,hq)=1$, then
+\[
+\frac{u a}{h q}
+=\frac{a(g/h)u_0}{q},\qquad
+\frac{v a}{h q}
+=\frac{a(g/h)v_0}{q}.
+\]
+Because $(q,g/h)=1$, their reduced additive moduli are
 \[
 r_u(q)=\frac{q}{(q,u_0)},\qquad
 r_v(q)=\frac{q}{(q,v_0)}.
-\]
-If $(a,gq)=1$, the rational phases reduce as
-\[
-\frac{ua}{gq}=\frac{a u_0}{q}
-=\frac{A_u}{r_u(q)},\qquad
-\frac{va}{gq}=\frac{a v_0}{q}
-=\frac{A_v}{r_v(q)},
 \tag{3.1}
 \]
-where $(A_u,r_u(q))=(A_v,r_v(q))=1$.
-Thus the two prime waves at $\alpha=a/(gq)$ see the reduced
-additive moduli $r_u(q)$ and $r_v(q)$, not the full denominator $gq$.
-
-A useful elementary inequality is
+The reduced numerators are coprime to the corresponding reduced
+moduli. A useful elementary inequality is
 \[
 \boxed{r_u(q)r_v(q)\geq q.}
 \tag{3.2}
@@ -115,12 +123,19 @@ r_u(q)r_v(q)
 
 The points of present interest have
 \[
-gq>B,\qquad q\leq Q_0,\qquad
-Q_0=\left\lceil(\log(2n))^4\right\rceil.
+hq>B,\qquad q\leq Q_0,\qquad
+Q_0=\left\lceil(\log(2n))^4\right\rceil,\qquad
+h\mid g,\quad(q,g/h)=1.
 \tag{3.3}
 \]
-Their original denominator $gq$ exceeds the major-arc cutoff $B$,
-but the induced moduli in (3.1) are at most $q\leq Q_0$.
+Their original denominator $hq$ exceeds the major-arc cutoff $B$,
+but both induced moduli in (3.1) are at most $q\leq Q_0$.
+Moreover, if both induced moduli are at most
+$R_0=(\log(2n))^2$, then (3.2) gives
+$q\leq R_0^2\leq Q_0$ (up to the harmless ceiling).
+Thus the family (3.3) contains every rational point of denominator
+greater than $B$ at which both waves have induced modulus at most
+$R_0$.
 
 \section*{4. A GRH additive-twist estimate}
 Let
@@ -197,18 +212,18 @@ C_n=600\bigl(\log(2n)\bigr)^2.
 For the fixed pair $(u,v)$ define
 \[
 \mathcal R_{u,v}(n)=
-\bigcup_{\substack{1\leq q\leq Q_0\\gq>B}}
-\ \bigcup_{\substack{1\leq a<gq\\(a,gq)=1}}
+\bigcup_{\substack{h\mid g,\ hq>B\\1\leq q\leq Q_0\\(q,g/h)=1}}
+\ \bigcup_{\substack{1\leq a<hq\\(a,hq)=1}}
 \left[
-\frac{a}{gq}-\frac{C_n}{n},
-\frac{a}{gq}+\frac{C_n}{n}
+\frac{a}{hq}-\frac{C_n}{n},
+\frac{a}{hq}+\frac{C_n}{n}
 \right].
 \tag{5.1}
 \]
 For all sufficiently large $n$, these intervals are contained in
 $\mathfrak m_n$ and are pairwise disjoint for each fixed pair $(u,v)$.
 
-To see containment, write $Q=gq$. Then $B<Q\leq BQ_0$.
+To see containment, write $Q=hq$. Then $B<Q\leq gQ_0\leq BQ_0$.
 Every reduced fraction $a/Q$ is distinct from every reduced
 $a'/r$ with $r\leq B$, so their distance is at least $1/(Qr)$.
 The distance from $a/Q$ to the corresponding wide-arc boundary is
@@ -225,7 +240,8 @@ polylogarithmic. Distinct reduced fractions with denominators at
 most $BQ_0$ are separated by at least $(BQ_0)^{-2}$.
 Since $B^2Q_0^2C_n=o(n)$, the intervals in (5.1) are disjoint
 for large $n$. Also $C_n\geq H/B$, so their width covers the
-natural scaled width $H/(Qn)$ associated with a denominator $Q>B$.
+natural scaled width $H/(Qn)$ associated with a denominator
+$Q>B$.
 
 \section*{6. Exact main term after summing the numerators}
 For an integer $Q\geq1$ let
@@ -241,8 +257,8 @@ Since $|F(\beta)|\leq\min(1,(\pi|\beta|)^{-1})$, one has
 $|\mathfrak J_n|\ll1$ uniformly in $n$.
 
 Apply (4.2) to both factors on each interval in (5.1), and write
-$\alpha=a/(gq)+\beta/n$. Summing the main term over the reduced
-numerators $a$ gives the exact Ramanujan factor $c_{gq}(n)$.
+$\alpha=a/(hq)+\beta/n$. Summing the main term over the reduced
+numerators $a$ gives the exact Ramanujan factor $c_{hq}(n)$.
 Consequently the main term of the total low-induced-modulus
 contribution is
 \[
@@ -250,10 +266,10 @@ contribution is
 \mathcal M_n=
 n\mathfrak J_n
 \sum_{L<u,v\leq B}\frac{c_U(u)c_U(v)}{uv}
-\sum_{\substack{q\leq Q_0\\gq>B}}
+\sum_{\substack{h\mid g,\ hq>B\\q\leq Q_0\\(q,g/h)=1}}
 \frac{\mu(r_u(q))\mu(r_v(q))}
 {\phiF(r_u(q))\phiF(r_v(q))}
-c_{gq}(n).
+c_{hq}(n).
 }
 \tag{6.1}
 \]
@@ -285,58 +301,69 @@ Ramanujan identity, with $d=(Q,n)$,
 c_Q(n)=\mu(Q/d)\frac{\phiF(Q)}{\phiF(Q/d)},
 \]
 and $\phiF(Q)/\phiF(Q/d)\leq d$ give
-$|c_Q(n)|\leq(Q,n)$. Writing $u=gu_0$, $v=gv_0$ and
-dropping the coprimality condition on $u_0,v_0$ gives
+$|c_Q(n)|\leq(Q,n)$.
+
+Since $hq>B$ forces $h>B/Q_0$ and $g\geq h$, the harmonic sums
+over $u_0=u/g$ and $v_0=v/g$ are each at most
+$1+\log(B/g)$. Hence
 \[
 |\mathcal M_n|
 \ll_\varepsilon
 n^{1+4\varepsilon}
-\sum_{B/Q_0<g\leq B}
+\sum_{g\leq B}
 \frac{(1+\log(B/g))^2}{g^2}
-\sum_{\substack{B/g<q\leq Q_0}}
-\frac{(gq,n)}q.
+\sum_{\substack{h\mid g\\h>B/Q_0}}
+\sum_{\substack{B/h<q\leq Q_0}}
+\frac{(hq,n)}q.
 \tag{7.1}
 \]
+We have dropped the coprimality condition $(q,g/h)=1$ in this
+upper bound.
 
 We use the elementary divisor estimate
 \[
 \boxed{
-\sum_{B/Q_0<g\leq B}
+\sum_{g\leq B}
 \frac{(1+\log(B/g))^2}{g^2}
-\sum_{\substack{B/g<q\leq Q_0}}\frac{(gq,n)}q
+\sum_{\substack{h\mid g\\h>B/Q_0}}
+\sum_{\substack{B/h<q\leq Q_0}}
+\frac{(hq,n)}q
 \ll
 \frac{Q_0}{B}(1+\log Q_0)^3\tau(n)^2.
 }
 \tag{7.2}
 \]
-Here is a proof. Since
+To prove it, first fix $h$. As in Section 7's divisor expansion,
 \[
-(gq,n)\leq\sum_{\substack{d\mid n\\d\mid gq}}d,
+(hq,n)\leq\sum_{\substack{d\mid n\\d\mid hq}}d.
 \]
-put $s=d/(d,g)$. The condition $d\mid gq$ is equivalent to $s\mid q$,
-and hence
+Put $s=d/(d,h)$. The condition $d\mid hq$ is equivalent to
+$s\mid q$, so
 \[
-\sum_{\substack{B/g<q\leq Q_0\\s\mid q}}\frac1q
+\sum_{\substack{B/h<q\leq Q_0\\s\mid q}}\frac1q
 \leq\frac{1+\log Q_0}{s}.
 \]
-It follows that the inner sum in (7.2) is at most
-$(1+\log Q_0)\sum_{d\mid n}(d,g)$.
-For fixed $d$, use
+Thus the $q$-sum is at most
+$(1+\log Q_0)\sum_{d\mid n}(d,h)$.
+
+Next, for each fixed $h>B/Q_0$,
 \[
-(d,g)\leq\sum_{\substack{h\mid d\\h\mid g}}h,\qquad g=hm.
+\sum_{\substack{g\leq B\\h\mid g}}
+\frac{(1+\log(B/g))^2}{g^2}
+\ll\frac{(1+\log Q_0)^2}{h^2},
 \]
-The condition $g>B/Q_0$ implies $m>B/(hQ_0)$, while
-$1+\log(B/g)\leq1+\log Q_0$. Therefore
+because $g=ht$ and $\sum_{t\geq1}t^{-2}<\infty$.
+Finally,
 \[
 \begin{aligned}
-\sum_{B/Q_0<g\leq B}
-\frac{(d,g)(1+\log(B/g))^2}{g^2}
-&\ll (1+\log Q_0)^2
-\sum_{h\mid d}\frac1h
-\sum_{m>B/(hQ_0)}\frac1{m^2}\\
-&\ll \frac{Q_0}{B}(1+\log Q_0)^2\tau(d).
+\sum_{h>B/Q_0}\frac{(d,h)}{h^2}
+&\leq
+\sum_{k\mid d}\frac1k
+\sum_{m>B/(kQ_0)}\frac1{m^2}\\
+&\ll \frac{Q_0}{B}\tau(d),
 \end{aligned}
 \]
+using $(d,h)\leq\sum_{k\mid d,\ k\mid h}k$ and writing $h=km$.
 Summing over $d\mid n$ and using
 $\sum_{d\mid n}\tau(d)\leq\tau(n)^2$ proves (7.2).
 
@@ -369,19 +396,22 @@ The number of intervals, summed over all ordered pairs $(u,v)$,
 is at most
 \[
 \begin{aligned}
-\sum_{B/Q_0<g\leq B}
-\left(\frac Bg\right)^2
-\sum_{q\leq Q_0}gq
-&\ll B^2Q_0^2\sum_{B/Q_0<g\leq B}\frac1g\\
-&\ll B^2Q_0^2(1+\log Q_0).
+&\sum_{g>B/Q_0}\left(\frac Bg\right)^2
+\sum_{\substack{h\mid g\\h>B/Q_0}}\sum_{q\leq Q_0}\phiF(hq)\\
+&\qquad\ll
+B^2Q_0^2\sum_{g>B/Q_0}\frac{\tau(g)}g
+\ll_\varepsilon B^2Q_0^2 n^\varepsilon(1+\log Q_0).
 \end{aligned}
 \tag{8.2}
 \]
+Here we used $\sum_{h\mid g}h\leq g\tau(g)$ and the standard
+divisor bound for $g\leq B$.
+
 Multiplying (8.1)--(8.2) and the coefficient bound
 $|c_U(u)c_U(v)|\ll_\varepsilon n^{2\varepsilon}$ gives
 \[
 O_\varepsilon\!\left(
-n^{19/24+3\varepsilon}(\log(2n))^{O(1)}
+n^{19/24+4\varepsilon}(\log(2n))^{O(1)}
 \right)=o(n)
 \tag{8.3}
 \]
@@ -403,12 +433,17 @@ ordered pairs, and each summand is split over its own disjoint
 collection of intervals.
 
 \section*{9. What remains}
-The estimate (8.4) removes all the newly exposed rational
-resonances whose induced modulus $q$ is at most
-$Q_0=(\log(2n))^4$. It includes the parity example
-$\alpha=a/(2g)$: when $q=2$ and $u/g=v/g=1$, the two prime waves
-see the additive modulus $2$, even though the original denominator
-$2g$ can exceed $B$.
+The estimate (8.4) removes every rational point of
+denominator $Q>B$ for which
+\[
+q=\frac{Q}{(Q,\gcd(u,v))}\leq Q_0.
+\]
+In particular, it removes every such point at which both induced
+moduli are at most $(\log(2n))^2$, since (3.2) then forces
+$q\leq Q_0$. It includes the parity example
+$\alpha=a/(2g)$: here $h=g$, $q=2$, and if $u/g=v/g=1$,
+both prime waves see additive modulus $2$ even though the
+original denominator $2g$ can exceed $B$.
 
 The complementary part of the deep integral is still not bounded:
 \[
