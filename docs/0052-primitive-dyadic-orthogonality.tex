@@ -187,7 +187,27 @@ For $X<q/4$, (6) gives
 \frac{\Lambda(n)^2}{n^{1+2c/L}}.
 \tag{7}
 \]
-The prime-power terms with exponent at least two contribute
+On a longer support $q/4<X<q/2$, the same exact
+orthogonality formula (8) from Section 3 instead gives
+\[
+\boxed{
+\begin{aligned}
+&\frac1{2^{j-3}}\sum_{\chi\ {\rm primitive\ odd}\pmod q}
+|\cP_{X,\chi}(s)|^2\\
+&\quad=
+\sum_{\substack{n\leq X\\2\nmid n}}
+\frac{\Lambda(n)^2}{n^{1+2c/L}}
++
+\sum_{\substack{n,m\leq X\\2\nmid nm\\n+m=q/2}}
+\frac{\Lambda(n)\Lambda(m)}{(nm)^{1/2+c/L}}.
+\end{aligned}
+}
+\tag{7a}
+\]
+At $X=q/2-1$, the second term is the full weighted
+prime-power Goldbach correlation for the even integer $q/2$.
+The prime-power terms with exponent at least two in the
+diagonal sum contribute
 $O(1)$ uniformly in $X$ and $L$. By the prime number theorem
 and partial summation, for $\eta=2c/L$,
 \[
