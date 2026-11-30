@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A single aggregate error for the exact Goldbach sum detector}\\[3pt]
+Research note 0063 \hfill 30 November 2026
+\end{center}
+
+\section*{1. Purpose}
+Note 0061 isolates a one-vector error using rational Mellin tests.
+There is a sharper detector in Section 3.5 of Gou--Wang--Xu:
+a fixed nonseparable function of the sum of the two variables
+selects $m+n=N$ exactly. We insert the same parity-filtered
+ratios remainder into that detector.
+
+The result is a single scalar estimate, with the primitive
+conductors already aggregated and with no approximation family
+of test functions. The Dirichlet-GRH premise is discharged by
+the formally verified theorem recorded in Note 0045. The
+aggregate estimate below is the remaining unproved step.
+
+\section*{2. The exact sum detector}
+Define
+\[
+w(x)=e^{20(1-x)}
+\left(\frac{\sin\pi(x-1)}{\pi(x-1)}\right)^2,
+\qquad w(1)=1,
+\]
+where the value at $1$ is removable, and set
+\[
+W(u,v)=w(u+v),\qquad u,v>0.
+\]
+The function $w$ is entire, nonnegative on the positive real
+axis, satisfies $w(x)=O(x^2)$ at zero, and decays exponentially
+on the positive real axis. It also satisfies
+\[
+w(k)=0\quad(k=2,3,\ldots),\qquad w(1)=1.
+\]
+If $N\mid m+n$ with positive integers $m,n$, then $m+n=kN$
+for some integer $k\geq1$. Hence
+\[
+\boxed{
+\sum_{\substack{m,n\geq1\\N\mid m+n}}
+\Lambda(m)\Lambda(n)W(m/N,n/N)
+=
+\sum_{m+n=N}\Lambda(m)\Lambda(n).
+}
+\tag{2.1}
+\]
+This identity is exact.
+
+The Mellin transform of $w$ is
+\[
+\widetilde w(z)=\int_0^\infty w(x)x^{z-1}\,dx.
+\]
+Because $w(x)=O(x^2)$ at zero, it is holomorphic for
+$\Re z>-2$. For $\Re s,\Re t>0$, the double Mellin transform
+of $W$ is
+\[
+\boxed{
+\widetilde W(s,t)
+=\int_0^\infty\!\!\int_0^\infty
+W(u,v)u^{s-1}v^{t-1}\,du\,dv
+=
+\frac{\Gamma(s)\Gamma(t)}{\Gamma(s+t)}
+\widetilde w(s+t).
+}
+\tag{2.2}
+\]
+Indeed, set $x=u+v$ and $y=u/(u+v)$; the inner integral is
+the beta integral. Rotation of the Mellin ray through an angle
+of magnitude one, using $20\cos 1>2\pi\sin 1$, gives
+\[
+|\widetilde w(b+iy)|\ll_b e^{-|y|}
+\tag{2.3}
+\]
+uniformly for $b$ in compact subsets of $(-2,\infty)$.
+Stirling's formula then gives, on fixed positive vertical lines,
+\[
+|\widetilde W(s,t)|
+\ll (1+|\Im s|+|\Im t|)^C
+e^{-|\Im s|-|\Im t|}.
+\tag{2.4}
+\]
+The beta factor in (2.2) is exactly the factor needed in
+Gou--Wang--Xu's parity inversion.
+
+Finally, the additive convolution of $W$ is
+\[
+F(x)=\int_0^xW(u,x-u)\,du=xw(x).
+\]
+Thus
+\[
+F(1)=1,\qquad F(k)=0\quad(k=2,3,\ldots).
+\tag{2.5}
+\]
+The singular-series model sum over positive multiples of $N$
+therefore has only its $k=1$ term.
+
+\section*{3. The parity-filtered ratios error}
+Fix $0<\eta<1/4$, let $\sigma=1/2+\eta$, and choose the
+numerator radius $r$ as in Gou--Wang--Xu Section 3. For a
+primitive modulus $q>1$, let
+\[
+R_q(a,b;s,t)
+=
+\sum_{\chi\;(\mathrm{mod}\;q)}^*
+\frac{L(a,\chi)L(b,\overline\chi)}
+     {L(s,\chi)L(t,\overline\chi)}.
+\]
+Let $\mathcal M_q(a,b;s,t)$ be the two-term ratios model
+in their equation (3.2), and put
+\[
+Q_q(a,b;s,t)=R_q(a,b;s,t)-\mathcal M_q(a,b;s,t).
+\]
+For $a=s+u$, $b=t+v$, define
+\[
+h_e(u,v;s,t)
+=X_{q,e}(1-t-v)X_{q,e}(1-s-u),\qquad e=0,1,
+\]
+where
+\[
+X_{q,e}(z)=
+\left(\frac q\pi\right)^{1/2-z}
+\frac{\Gamma((1-z+e)/2)}{\Gamma((z+e)/2)}.
+\]
+Also write
+\[
+Q_q^\vee(u,v;s,t)
+=Q_q(1-t-v,1-s-u;s,t).
+\]
+The exact functional-equation inversion of the parity factor
+$\chi(-1)$ is
+\[
+\frac{2R_q^\vee-(h_0+h_1)R_q}{h_0-h_1}.
+\]
+It follows that the error after parity inversion is
+\[
+P_q(u,v;s,t)
+=
+\frac{2Q_q^\vee(u,v;s,t)
+-(h_0+h_1)Q_q(s+u,t+v;s,t)}
+{h_0-h_1}.
+\]
+Define the differentiated error
+\[
+\boxed{
+D_q(s,t)=
+\left.
+\frac{\partial^2}{\partial u\,\partial v}
+P_q(u,v;s,t)\right|_{u=v=0}.
+}
+\tag{3.1}
+\]
+Thus $D_q$ is the discrepancy between the actual
+parity-weighted product of logarithmic derivatives and the
+derivative of the parity-weighted two-term ratios model.
+
+\section*{4. The one-number aggregate hypothesis}
+The parity inverse is not integrated over all heights. As in
+Gou--Wang--Xu Section 3.5, it is used only on the logarithmic
+box
+\[
+|\Im s|,|\Im t|\leq H_q,\qquad H_q=5\log(2q).
+\]
+Outside this box one uses the actual signed logarithmic-
+derivative moment and its explicit model directly; the
+exponential decay (2.4) and the GRH polynomial bounds make
+that tail negligible after the normalized conductor sum.
+
+For even $N$, define the single truncated aggregate
+\[
+\boxed{
+E_N^{\rm det}
+=
+\frac1{\varphi(N)}
+\sum_{\substack{q\mid N\\q>1}}
+\frac1{(2\pi i)^2}
+\int_{\sigma-iH_q}^{\sigma+iH_q}
+\int_{\sigma-iH_q}^{\sigma+iH_q}
+N^{s+t}\widetilde W(s,t)D_q(s,t)\,dt\,ds.
+}
+\tag{4.1}
+\]
+The numerator derivatives are taken on the fixed disks of
+radius $r$ before evaluating at zero, as in the source proof.
+The integral is consequently well defined by the uniform
+holomorphic error on those disks.
+
+\textbf{Sum-detector aggregate hypothesis (SDAG).}
+For the fixed detector $W$ above, suppose
+\[
+\boxed{E_N^{\rm det}=o(N)}
+\qquad(N\to\infty,\ N\text{ even}).
+\tag{4.2}
+\]
+This is one scalar signed estimate for each even $N$.
+It does not ask for a power-saving error at every individual
+primitive conductor.
+
+\section*{5. Conditional Goldbach theorem}
+\textbf{Proposition.} Under SDAG, together with the formally
+verified Dirichlet-GRH theorem, one has
+\[
+\boxed{
+\sum_{m+n=N}\Lambda(m)\Lambda(n)
+=N\mathfrak S(N)+o(N)
+}
+\tag{5.1}
+\]
+uniformly over even $N\to\infty$. Consequently every
+sufficiently large even integer is a sum of two primes.
+
+\textbf{Proof.}
+Apply double Mellin inversion and character orthogonality
+\[
+\mathbf 1_{N\mid m+n}
+=
+\frac1{\varphi(N)}
+\sum_{\chi\;(\mathrm{mod}\;N)}
+\chi(-1)\chi(m)\overline{\chi(n)}
+\]
+for $(mn,N)=1$. Group the characters by primitive conductor.
+The functional equations convert the parity-weighted
+primitive average into the two untwisted ratios averages.
+After differentiating in the two numerator shifts, the
+difference between the actual term and its two-term model is
+exactly the truncated aggregate (4.1).
+
+We record the other terms, following the calculation in
+Gou--Wang--Xu Section 3.5. The omitted non-coprime pairs are
+$O(\log^3(2N))$: a surviving pair has both entries powers of
+the same prime dividing $N$. Replacing imprimitive characters
+by their primitive sources costs $O_\varepsilon(N^{\sigma+\varepsilon})$.
+The principal-character terms with one residue are
+$O_\varepsilon(N^{1+\sigma+\varepsilon}/\varphi(N))$;
+the double principal residue is
+$N^2\widetilde w(2)/\varphi(N)$. The terms involving
+$\Delta(q)$ are $O_\varepsilon(N^{2\eta+\varepsilon})$.
+Outside the logarithmic boxes, the actual signed moment and
+its model have polynomial growth by GRH; (2.4) gives a tail
+$O_\varepsilon(N^{2\eta+\varepsilon})$ after the normalized
+conductor sum. All these bounds are $o(N)$ for fixed
+$\eta<1/4$ and sufficiently small $\varepsilon>0$.
+
+For the model contribution, the beta identity (2.2) and
+Barnes's first lemma reduce the two Mellin variables to the
+single Mellin transform $\widetilde w(1+z)$. The primitive-
+conductor projection is the exact identity
+\[
+\frac1{\varphi(N)}
+\sum_{q\mid N}\varphi^*(q)q^{-z}D_q(z)
+=
+\sum_{N\mid h}\frac{\mathfrak S(h)}{h^z},
+\qquad \Re z>1,
+\]
+from Gou--Wang--Xu equation (1.8). Moving the $q>1$
+contours to $\Re z=3/2$ gives the coefficient sum
+\[
+N\sum_{k\geq1}\mathfrak S(kN)F(k)
+-
+\frac{N}{\varphi(N)}
+\sum_{h\geq1}\mathfrak S(h)F(h/N),
+\]
+together with the principal residue
+$N^2\widetilde w(2)/\varphi(N)$.
+The background contour for the $q=1$ term cancels the
+principal residue and the second displayed sum, with
+remainder $O_\varepsilon(N^{1/4+\varepsilon})$.
+By (2.5), the first sum is exactly $N\mathfrak S(N)$.
+Combining these evaluations with (4.1) gives
+\[
+\sum_{\substack{m,n\geq1\\N\mid m+n}}
+\Lambda(m)\Lambda(n)W(m/N,n/N)
+=N\mathfrak S(N)+E_N^{\rm det}+o(N).
+\]
+Equation (2.1) and SDAG prove (5.1).
+
+Proper prime powers contribute
+$O(\sqrt N\log^2 N)=o(N)$, as in the source proof.
+Since
+\[
+\mathfrak S(N)
+=
+2C_2\prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}
+\geq2C_2>0,
+\]
+the contribution from genuine prime pairs is positive for
+every sufficiently large even $N$. \hfill$\square$
+
+\section*{6. What remains to prove}
+The exact detector, its Mellin transform, the coefficient
+selection, and the formal Dirichlet-GRH input are established.
+The unproved statement is solely (4.2): cancellation in the
+signed sum of the parity-filtered ratios errors after
+integration and aggregation over all primitive conductors
+$q\mid N$.
+
+The full primitive Ratios Conjecture of Gou--Wang--Xu
+implies a power-saving bound for (4.1), but it is stronger
+than SDAG because it controls each conductor separately.
+The dyadic calculations in Notes 0048--0054 do not yet imply
+SDAG: they concern one special conductor tower and a scalar
+second moment, whereas (4.1) involves every divisor of every
+even $N$ and the two-height parity correlation.
+
+The next concrete task is to attack (4.1) before taking
+absolute values over conductors. GRH supplies the individual
+logarithmic-derivative bounds; the missing gain must come
+from cancellation retained in the primitive-character
+projection, or equivalently in the additive Goldbach
+correlation.
+
+\section*{References}
+\begin{enumerate}
+\item H. Gou, V. Y. Wang, and M. W. Xu, \emph{Landau's problems
+through ratios of $L$-functions}, arXiv:2611.18825v1,
+Sections 3.1 and 3.5, especially equations (3.18)--(3.24):
+\url{https://arxiv.org/abs/2611.18825}.
+\item Repository Notes 0045, 0061, and 0062.
+\end{enumerate}
+\end{document}
