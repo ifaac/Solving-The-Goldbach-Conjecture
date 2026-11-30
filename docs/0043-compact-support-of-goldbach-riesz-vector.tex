@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cS}{\mathfrak S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cV}{\mathcal V}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Compact support of the Goldbach Riesz vector in cumulative coordinates}\\[4pt]
+Research note 0043 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The Fourier--Laplace form of the Riesz vector}
+
+Fix an even integer $N>e^{10}$ satisfying $\mathrm{GRH}(N)$.
+Let $\phi\in C_c^\infty((0,1))$ be the nonzero, nonnegative,
+symmetric weight of Li--Liu, supported in $[1/3,2/3]$, and put
+\[
+\Phi(u)=\sqrt u\,\phi(u),\qquad
+V(u)=\Phi(u)-u\Phi'(u).
+\tag{1}
+\]
+With Mellin transform
+$\widetilde\Phi(s)=\int_0^\infty\Phi(u)u^{s-1}\,du$,
+integration by parts gives
+\[
+\widetilde V(s)=(1+s)\widetilde\Phi(s).
+\tag{2}
+\]
+The Li--Liu Riesz functional is
+\[
+\ell_N(h)=\frac1{2\pi i}
+\int_{(\sigma)}N^s\widetilde V(s)h(s)\,ds,
+\tag{3}
+\]
+on the strip Hardy space $H_N$, with
+$\alpha_N=1/\log N$ and $\beta=1/8$.
+
+Under its Fourier--Laplace isomorphism
+\[
+(U_H\psi)(s)=\frac1{\sqrt{2\pi}}
+\int_{\mathbb R}\psi(\tau)e^{s\tau}\,d\tau,
+\]
+the Hardy norm is
+\[
+\|\psi\|^2
+=\int_{\mathbb R}|\psi(\tau)|^2
+\big(e^{2\alpha_N\tau}+e^{2\beta\tau}\big)\,d\tau.
+\tag{4}
+\]
+Mellin inversion in (3), followed by $X=e^{-\tau}$, gives
+\[
+\ell_N(U_H\psi)
+=\frac1{\sqrt{2\pi}}\int_0^\infty
+\psi(-\log X)V(X/N)\,\frac{dX}{X}.
+\tag{5}
+\]
+Thus, after the unitary change from the weighted $\tau$-space to
+$L^2((0,\infty),dX/X)$, the Riesz vector is
+\[
+\boxed{
+\xi_N(X)=
+\frac{V(X/N)}
+{\sqrt{2\pi}\sqrt{X^{-2\alpha_N}+X^{-2\beta}}}.
+}
+\tag{6}
+\]
+In particular,
+\[
+\operatorname{supp}\xi_N
+\subseteq [N/3,2N/3].
+\tag{7}
+\]
+The support statement is exact: differentiating $\Phi$ does not
+enlarge the support of the compactly supported smooth weight.
+
+\section*{2. The one-vector quadratic form in cumulative coordinates}
+
+Let
+\[
+\mu_N(X)=\sqrt{1+X^{-2(\beta-\alpha_N)}}
+\]
+and let $\mathcal K_N$ be the unitarily equivalent operator with
+kernel
+\[
+\mu_N(X)\mu_N(Y)\,
+\mathcal B_{\alpha_N}(X,Y),\qquad
+\mathcal B_{\alpha_N}(X,Y)
+=2\pi(XY)^{-1-\alpha_N}(C_N-M_N).
+\]
+Since
+\[
+\frac{\mu_N(X)}
+{\sqrt{X^{-2\alpha_N}+X^{-2\beta}}}
+=X^{\alpha_N},
+\]
+equations (6) and the kernel formula give the exact identity
+\[
+\boxed{
+r(N):=\langle T_Nv_N,v_N\rangle
+=
+\iint_{(0,\infty)^2}
+\frac{V(X/N)V(Y/N)}{XY}
+\big(C_N(X,Y)-M_N(X,Y)\big)
+\frac{dX}{X}\frac{dY}{Y}.
+}
+\tag{8}
+\]
+Equivalently, with
+\[
+q_N(X)=\frac{V(X/N)}{X^2},
+\]
+the right side is
+\[
+\iint(C_N(X,Y)-M_N(X,Y))q_N(X)q_N(Y)\,dX\,dY.
+\tag{9}
+\]
+Both $q_N$ and $\xi_N$ are supported in $[N/3,2N/3]$.
+
+\section*{3. The arithmetic part contains only the Goldbach sum line}
+
+The cumulative arithmetic kernel is
+\[
+C_N(X,Y)=
+\sum_{\substack{n\leq X,\ m\leq Y\\(nm,N)=1}}
+\Lambda(n)\Lambda(m)\sqrt{nm}
+\left(
+\mathbf1_{n\equiv m\pmod N,\ n\ne m}
+-\mathbf1_{n\equiv -m\pmod N}
+\right).
+\]
+Define the tail
+\[
+W_N(t)=\int_t^\infty q_N(X)\,dX
+=\int_t^\infty V(X/N)X^{-2}\,dX.
+\tag{10}
+\]
+Since
+\[
+\frac{V(u)}{u^2}
+=-\left(\frac{\Phi(u)}u\right)',
+\]
+we obtain the exact formula
+\[
+\boxed{
+W_N(t)=\frac{\Phi(t/N)}t
+=\frac{\phi(t/N)}{\sqrt{Nt}}.
+}
+\tag{11}
+\]
+In particular, $W_N$ is supported in $[N/3,2N/3]$.
+
+Tonelli's theorem for the finite-support sums, or direct summation
+followed by Fubini, gives
+\[
+\begin{aligned}
+\iint C_N(X,Y)q_N(X)q_N(Y)\,dX\,dY
+={}&
+\sum_{n,m\geq1}
+\Lambda(n)\Lambda(m)\sqrt{nm}\\
+&\times
+\left(
+\mathbf1_{n\equiv m\pmod N,\ n\ne m}
+-\mathbf1_{n\equiv -m\pmod N}
+\right)
+W_N(n)W_N(m),
+\end{aligned}
+\tag{12}
+\]
+where the coprimality condition is implicit in the indicators.
+
+If both $W_N(n)$ and $W_N(m)$ are nonzero, then
+\[
+N/3\leq n,m\leq2N/3.
+\]
+Thus $|n-m|\leq N/3<N$, so the nontrivial difference
+congruence is impossible. Also
+\[
+2N/3\leq n+m\leq4N/3,
+\]
+so the only possible positive multiple of $N$ is $n+m=N$.
+Using (11), the arithmetic contribution in (12) is therefore
+\[
+\boxed{
+-\frac1N
+\sum_{\substack{n+m=N\\(nm,N)=1}}
+\Lambda(n)\Lambda(m)
+\phi(n/N)\phi(m/N)
+=-\mathcal G(N).
+}
+\tag{13}
+\]
+This is the exact point at which the full operator problem differs
+from the Goldbach-vector problem: the Goldbach Riesz vector kills
+both nontrivial difference families and every sum line $jN$ with
+$j\geq2$.
+
+\section*{4. The continuous model contributes exactly the singular-series main term}
+
+Recall
+\[
+M_N(X,Y)=\sum_{j\geq1}\cS(jN)J_{jN}(X,Y).
+\]
+For $X,Y\in[N/3,2N/3]$ one has
+\[
+X+Y\leq4N/3<2N,\qquad |X-Y|\leq N/3<N.
+\]
+Consequently $J_{jN}(X,Y)=0$ for $j\geq2$, and the two
+difference segments in $J_N$ vanish. Only its sum segment remains:
+\[
+J_N(X,Y)=
+-\int_{\max(0,N-Y)}^{\min(X,N)}
+\sqrt{u(N-u)}\,du.
+\tag{14}
+\]
+Fubini's theorem in (9) yields
+\[
+\begin{aligned}
+\iint J_N(X,Y)q_N(X)q_N(Y)\,dX\,dY
+&=-\int_0^N\sqrt{u(N-u)}\,W_N(u)W_N(N-u)\,du\\
+&=-\frac1N\int_0^N
+\phi(u/N)\phi(1-u/N)\,du\\
+&=-\int_0^1\phi(t)^2\,dt\\
+&=-c_\phi,
+\end{aligned}
+\tag{15}
+\]
+using the symmetry $\phi(1-t)=\phi(t)$.
+Thus
+\[
+\iint M_N(X,Y)q_N(X)q_N(Y)\,dX\,dY
+=-c_\phi\cS(N).
+\tag{16}
+\]
+Combining (8), (13), and (16) gives
+\[
+\boxed{
+\langle T_Nv_N,v_N\rangle
+=c_\phi\cS(N)-\mathcal G(N).
+}
+\tag{17}
+\]
+This reproduces the exact Li--Liu quadratic-form identity directly
+in the cumulative-kernel coordinates.
+
+\section*{5. The sharpened Goldbach-specific target}
+
+The support calculation has an important consequence. The full
+operator norm of $\mathcal B_{\alpha_N}$ tests arbitrary functions
+on $(0,\infty)$ and therefore sees difference lines $n-m=jN$.
+The Goldbach Riesz vector in (6) is supported on the central
+interval and sees only the sum line $n+m=N$.
+
+Accordingly, the shifted-prime-pair asymptotic implied by the
+full operator-norm hypothesis in the separate Meng polarization
+argument is not needed for the Goldbach conclusion. The target for
+Goldbach itself is the one-vector estimate
+\[
+\boxed{
+c_\phi\cS(N)-\mathcal G(N)
+<
+c_\phi\cS(N)-\frac{C_{\rm pp}(N)}N,
+}
+\tag{18}
+\]
+or equivalently
+\[
+\mathcal G(N)>\frac{C_{\rm pp}(N)}N,
+\]
+where $C_{\rm pp}(N)$ is the weighted contribution from
+representations with at least one proper prime power. This leaves
+a positive genuine prime-pair contribution.
+
+Equation (17) is exact, but (18) is still the unresolved
+prime-pair estimate. The support reduction does not prove it:
+it isolates the Goldbach diagonal rather than the stronger
+family of shifted-prime-pair diagonals. The parity barrier remains
+in the required cancellation between the prime-pair sum and its
+singular-series main term.
+
+\section*{6. Status and formalization boundary}
+
+The Fourier--Laplace Riesz-vector formula, the cumulative tail
+identity (11), and the support eliminations in Sections 3--4 are
+exact consequences of the Li--Liu/Meng framework formulas cited
+below. They are suitable for later formalization as Mellin-inversion,
+Fubini, and finite-support lemmas. The remaining inequality (18)
+is not established here.
+
+A Lean development can certify the exact transforms and
+congruence eliminations once their analytic hypotheses are stated.
+It cannot supply the missing uniform estimate for the weighted
+prime-pair sum. This note therefore sharpens the theorem target
+without claiming a proof of strong Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item J. Li and J. Liu, \emph{A Conditional Proof of the Goldbach
+      Conjecture}, Shandong University Mathematical Research Center,
+      13 November 2026, Sections 2.3.3 and 7.2:
+      \url{https://mrc.sdu.edu.cn/english/info/1018/1514.htm}.
+\item W. Meng, \emph{On the Li--Liu Spectral Hypotheses for the Binary
+      Goldbach Problem}, version 1 (29 November 2026), Theorem 1.4:
+      \url{https://hexagonmath.org/pdf/2611.00966v1}.
+      Unrefereed preprint; the unitary cumulative-kernel reduction
+      is imported as a conditional framework input.
+\end{enumerate}
+
+\end{document}
