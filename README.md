@@ -1,6 +1,6 @@
 # Solving the Goldbach Conjecture
 
-**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0041 analyze a stronger full-operator-norm route; Notes 0042–0043 isolate the Goldbach-vector target and show that its exact support removes all difference lines and higher sum lines. The remaining uniform prime-pair estimate is open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
+**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.** The active Zhao zero-packet branch is conditional and local. Notes 0036–0041 analyze a stronger full-operator-norm route; Notes 0042–0043 isolate the Goldbach-vector target and show that its exact support removes all difference lines and higher sum lines. Note 0044 gives an exact finite-dimensional countermodel showing why rank and Hilbert–Schmidt bounds alone cannot force the directional non-concentration needed by one sufficient route. The remaining Goldbach-specific estimate is open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
 
 ## Mathematical notes
 
@@ -59,6 +59,7 @@
 - [0041 — The three-point stencil of the local Goldbach model (LaTeX)](docs/0041-three-point-stencil-of-local-goldbach-model.tex) — derives the universal unit-tent correlations 1/6, 2/3, 1/6 for neighboring resonant diagonals, giving a local asymptotic formula for the arithmetic-minus-continuous defect; the prime-pair bilinear estimate remains open.
 - [0042 — Why the full spectral norm is stronger than the Goldbach target (LaTeX)](docs/0042-full-norm-versus-goldbach-directional-target.tex) — distinguishes the shifted-prime-pair strength of the full operator-norm route from the one-vector Goldbach discrepancy, and restores the directional non-concentration route as the primary target.
 - [0043 — Compact support of the Goldbach Riesz vector in cumulative coordinates (LaTeX)](docs/0043-compact-support-of-goldbach-riesz-vector.tex) — derives the Riesz vector's exact support in [N/3,2N/3], evaluates its tail transform, and proves that its scalar quadratic form sees only the Goldbach sum line n+m=N, with the continuous model contributing exactly cφ S(N).
+- [0044 — Why spectral dimension and Hilbert–Schmidt control do not force directional spread (LaTeX)](docs/0044-spectral-dimension-does-not-force-directional-spread.tex) — constructs simple-spectrum, full-rank finite-dimensional operators with fixed Hilbert–Schmidt norm and vanishing operator norm relative to rank, while the chosen vector remains entirely in one eigenspace; this rules out a generic rank/HS shortcut to the Fejér criteria.
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
 - [High-class rational cap certificate](certificates/zhao_high_class_caps.json) and [verifier](scripts/verify_zhao_high_class_caps.py) — replay all nine first-zero intervals and the uniform suffix, giving the explicit common caps a∞ ≤ 0.361836 and b∞ ≤ 0.085626.
@@ -73,6 +74,7 @@
 - [Discrete tail-Sobolev verifier](scripts/verify_goldbach_discrete_tail_bilinear.py) — exactly checks finite local-defect telescoping, the tail-transform quadratic-form identity, and the discrete energy identity with rational toy data.
 - [Three-point tent-stencil verifier](scripts/verify_goldbach_tent_stencil.py) — checks the exact rational tent correlations for offsets -3 through 3 and their unit total mass.
 - [Goldbach Riesz-support verifier](scripts/verify_goldbach_riesz_support.py) — exactly checks a rational toy tail-transform identity and the finite congruence eliminations on the central support interval.
+- [Spectral non-concentration obstruction verifier](scripts/verify_goldbach_spectral_nonconcentration_obstruction.py) — checks the exact finite-dimensional countermodel from Note 0044: simple spectrum, large rank, small operator-norm/HS ratio, but block concentration and effective dimension both equal to one.
 
 
 ## Primary references
