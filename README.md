@@ -85,7 +85,7 @@ Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-momen
 - [Dyadic recurrence verifier](scripts/verify_goldbach_dyadic_recurrence.py) — checks the exact primitive/inherited odd-character counts, the one-step recurrence coefficients, and the complete $2^{-R}$ tail identity for all $2\leq j\leq256$.
 - [Primitive dyadic orthogonality verifier](scripts/verify_goldbach_primitive_dyadic_orthogonality.py) — exhaustively checks the four-residue character kernel and exact short-support diagonalization with rational arithmetic for moduli $8$ through $1024$.
 - [Unitary saturation identity verifier](scripts/verify_goldbach_unitary_saturation.py) — checks the exact finite damped trace sum and its split into linear-growth and saturated modes with rational arithmetic for $1\leq M\leq256$; it verifies a random-matrix model only.
-- [Spectral non-concentration obstruction verifier](scripts/verify_goldbach_spectral_nonconcentration_obstruction.py) — checks the exact finite-dimensional countermodel from Note 0044: simple spectrum, large rank, small $\frac{\|T\|_{\mathrm{op}}}{\|T\|_{\mathrm{HS}}}$ ratio, but block concentration and effective dimension both equal to one.
+- [Spectral non-concentration obstruction verifier](scripts/verify_goldbach_spectral_nonconcentration_obstruction.py) — checks the exact finite-dimensional countermodel from Note 0044: simple spectrum, large rank, small $\frac{\lVert T\rVert_{\mathrm{op}}}{\lVert T\rVert_{\mathrm{HS}}}$ ratio, but block concentration and effective dimension both equal to one.
 
 
 ## Primary references
