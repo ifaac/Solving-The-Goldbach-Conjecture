@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The square-root exceptional-set exponent and its moment threshold}\\[4pt]
+Research note 0055 \hfill 30 November 2026
+\end{center}
+
+\section*{1. The fourth-moment transfer}
+
+Let $X\geq2$ be large, let $\mathfrak m(X^\kappa)$ be the minor arcs
+in a smoothed binary Goldbach circle-method decomposition, and write
+\[
+\cI_4(X):=
+\int_{\mathfrak m(X^\kappa)}|S_w(\alpha)|^4\,d\alpha.
+\]
+Let $\cE_X$ be the set of even $n\in[X/2,X]$ for which the
+corresponding smoothed prime convolution has no prime-pair
+representation. The major-arc contribution is bounded below by
+a fixed positive multiple of $X$ on this interval. Therefore a
+missing representation forces the minor-arc coefficient to have
+absolute value at least $c_0X$, for a fixed $c_0>0$.
+
+Additive orthogonality (Parseval) gives
+\[
+\sum_{n\in\mathbb Z}|R_{\mathfrak m}(n;X)|^2
+=\cI_4(X),
+\]
+where $R_{\mathfrak m}(n;X)$ denotes the corresponding minor-arc
+Fourier coefficient. Consequently,
+\[
+\boxed{\quad
+|\cE_X|\,c_0^2X^2\leq \cI_4(X),
+\qquad
+|\cE_X|\ll X^{-2}\cI_4(X).
+\quad}
+\tag{1}
+\]
+This is the precise conversion from a fourth moment to an
+exceptional-set bound.
+
+Li and Liu prove, under the quasi-Riemann hypothesis
+$(Q_\Theta)$ for a fixed $1/2\leq\Theta<11/12$, that
+\[
+\cI_4(X)\ll_{\Theta,w}X^{5/2}(\log X)^{100}.
+\tag{2}
+\]
+At $\Theta=1/2$ this includes GRH. Substitution in (1) gives
+\[
+\boxed{\quad
+|\cE_X|\ll_{\Theta,w}X^{1/2}(\log X)^{100}.
+\quad}
+\tag{3}
+\]
+The exponent $1/2$ is not an algebraic accident: it is exactly
+the exponent obtained by dividing the available $X^{5/2}$
+fourth-moment scale by the $X^2$ cost of one missing
+representation.
+
+\section*{2. What improvement would actually beat the square root?}
+
+Suppose, hypothetically, that the same fourth moment could be
+improved to
+\[
+\cI_4(X)\ll X^{5/2-\delta}
+\]
+for a fixed $\delta>0$. Then (1) would yield
+\[
+|\cE_X|\ll X^{1/2-\delta}.
+\tag{4}
+\]
+Thus a power saving in the fourth moment gives the same power
+saving in the exceptional-set exponent. A logarithmic saving,
+such as
+\[
+\cI_4(X)\ll X^{5/2}(\log X)^{-A},
+\]
+would only give
+\[
+|\cE_X|\ll X^{1/2}(\log X)^{-A};
+\]
+it would not improve the power $1/2$.
+
+There is a much larger gap between (4) and eliminating all
+exceptions by this second-moment transfer. From (1), a sufficient
+condition for $\cE_X=\varnothing$ for all sufficiently large
+dyadic blocks is
+\[
+\boxed{\quad \cI_4(X)=o(X^2).\quad}
+\tag{5}
+\]
+Indeed, the right side of (1) would then be less than $1$.
+Relative to the currently available $X^{5/2}$ scale, (5) asks
+for a saving slightly larger than $X^{1/2}$, not merely a
+logarithmic refinement. More generally, a bound
+$\cI_4(X)\leq c_0^2X^2/2$ would already force the same
+conclusion on that block.
+
+This threshold is a statement about what the present
+Parseval--fourth-moment argument can certify. It is not a
+claim that every possible proof of Goldbach must establish
+(5). A different pointwise or structured argument could avoid
+this particular moment threshold.
+
+\section*{3. Two routes must not be conflated}
+
+The repository now contains two related but distinct analytic
+programs.
+
+\textbf{The exceptional-set route.}
+Notes 0052--0054 study primitive-character second moments,
+a short prime-polynomial diagonal, its isolated Goldbach
+off-diagonal, and a unitary trace model for the missing
+coefficient. None of these notes proves an improvement to
+$\cI_4(X)$ in (2), and none proves a pointwise minor-arc bound.
+In particular, the unitary identity in Note 0054 is a model
+calculation; it is not a covariance theorem for Dirichlet
+characters.
+
+\textbf{The directional spectral route.}
+Notes 0042--0044 isolate a Goldbach-vector-directional
+quadratic-form target. A sufficiently strong pointwise
+directional estimate could in principle prove positivity for
+each sufficiently large even target without first forcing the
+fourth moment below $X^2$. But the scalar primitive
+$(L'/L)$ second-moment condition studied in Notes 0048--0054
+is only a necessary consequence of the spectral hypothesis
+under investigation. It is not the full two-variable
+directional estimate.
+
+Accordingly, the next spectral task is still to prove the
+full residual-kernel bound in the Goldbach direction, not
+merely to complete the scalar moment coefficient. The
+alternative circle-method task is to obtain a genuinely
+stronger fourth moment or a structured pointwise minor-arc
+estimate that does not lose the individual target.
+
+\section*{4. Research conclusion}
+
+The current rigorous position is:
+\begin{enumerate}
+\item the square-root exceptional-set power is achieved by a
+      fourth-moment estimate of size $X^{5/2}$;
+\item beating that power through the same transfer requires
+      a power saving in that fourth moment;
+\item eliminating all exceptions through that transfer
+      requires the much stronger scale $o(X^2)$;
+\item the dyadic character calculations in Notes 0052--0054
+      do not yet provide either improvement;
+\item the pointwise Goldbach-directional spectral target
+      remains a separate possible route, and is still open.
+\end{enumerate}
+
+This note is an exponent audit and a separation of proof
+obligations. It does not improve the known exceptional-set
+bound and does not prove binary Goldbach.
+
+\section*{References}
+
+\begin{enumerate}
+\item H. Li and Z. Liu, \emph{Fourth moments of prime
+      exponential sums and exceptional sets for sums and
+      differences of primes}, 19 October 2026,
+      \href{https://arxiv.org/abs/2610.26756}{arXiv:2610.26756}.
+      Their Theorems 1--2 give (2)--(3) under $(Q_\Theta)$.
+\item G. Bhowmik and L. Grimmelt, \emph{The exceptional set
+      of the Goldbach problem}, Analysis Mathematica 52
+      (2026), 767--808,
+      \href{https://doi.org/10.1007/s10476-026-00191-z}{DOI}.
+\item Notes 0042--0044 and 0048--0054 of this repository.
+\end{enumerate}
+
+\end{document}
