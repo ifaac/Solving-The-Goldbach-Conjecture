@@ -145,51 +145,10 @@ $$
 - [0067 — Reciprocal Fourier diagonalization of the fixed-target Type-II sum (PDF)](docs/0067-reciprocal-fourier-diagonal-and-off-diagonal.pdf) — uses exact finite Fourier inversion and modular-inverse reciprocity to split the residual into equal-frequency diagonal and reciprocal-phase off-diagonal pieces, with per-modulus Parseval bounds and an explicit Möbius/geometric-sum formula; the cross-prime dispersion estimate and diagonal major-arc matching remain open.
 - [0068 — Low induced-modulus resonances in the Type-II square (PDF)](docs/0068-low-induced-modulus-resonances-in-the-type-ii-square.pdf) — $\displaystyle\sum_{L<u,v\le B}c_U(u)c_U(v)\int_{\mathcal R_{u,v}(n)}P_u(\alpha)P_v(\alpha)e(-n\alpha)\,d\alpha=o(n)$ for $q\le n^{1/20}$; unresolved: $\max(r_u(q),r_v(q))>n^{1/40}$.
 
-- [0069 — Reciprocity transfer and prime-modulus dispersion (PDF)](docs/0069-reciprocity-transfer-prime-modulus-dispersion.pdf) —
-
-  𝓔_q(B; A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(Ba⁻¹/q), where a·a⁻¹ ≡ 1 (mod q).
-
-  Σ_{B mod q} |𝓔_q(B; A)|² = q Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|².
-
-  Target: Σ_{q ≍ Q} 𝓥(q; A) = o(𝓝(Q)).
-
-- [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf) —
-
-  𝓥(q; A) = Σ_{p₁ ≡ p₂ (mod q)} w_{p₁} overline(w_{p₂)} − |M|²/(q−1) = Σ_p |w_p|² − |M|²/(q−1),  (p < q).
-
-  Σ_{B mod q} |𝓔_q(B; A)|² = q 𝓥(q; A).
-
-  ℛ_centered ≪_ε B₂^(1+2ε) n^(3/2) (log n)^(O(1)) = n^(11/6+2ε) (log n)^(O(1)) ≠ o(n).
-
-  ℛ_mean + ℛ_{q ∣ n} ≪_ε B₂^(1+2ε) (log n)^(O(1)) = o(n).
-
-- [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf) —
-
-  e(−n(k−h)p̄_q/q),  p̄_q ≡ p⁻¹ (mod q).
-
-  ϑ = n(k−h).
-
-  |ϑ| ≤ R^(4/3) ⇒ R^(−1/12+o(1)).
-
-  e(nk/(pq)) ≠ α(p)β(q).
-
-  f̂_{n,p}(h+a) ≠ β_p(h)ν_a.
-
-- [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf) —
-
-  X = n^(2/3) (log n)^(−1−η);
-
-  Y = √n log n;
-
-  F_{p,q} = 0  (p < q ≤ X);
-
-  |D_{p,q}| ≪ B₂² (log n)² / (B₁ q)  (q ≤ Y);
-
-  |D_{p,q}| ≪ B₂² (log n)² / n  (q ≥ Y);
-
-  F_{p,q} ≠ 0  ⇒  n/(2B₂) < q < n/(B₁+1);
-
-  Σ_{p<q≤X} (log p)(log q) O_{p,q} = o(n).
+- [0069 — Reciprocity transfer and prime-modulus dispersion (PDF)](docs/0069-reciprocity-transfer-prime-modulus-dispersion.pdf) — 𝓔(q; B, A) = Σ_{a ∈ (ℤ/qℤ)×} E(q, a; A) · e(Ba⁻¹/q); Σ_{B mod q} |𝓔(q; B, A)|² = q Σ_{a ∈ (ℤ/qℤ)×} |E(q, a; A)|²; target: Σ_{q ≍ Q} 𝓥(q; A) = o(𝓝(Q)).
+- [0070 — Prime-residue variance from exact collision counting (PDF)](docs/0070-prime-residue-variance-collision-bound.pdf) — $\mathcal V(q;A)=\sum_{p_1\equiv p_2\;(\bmod q)}w_{p_1}\overline{w_{p_2}}-\frac{|M|^2}{q-1}=\sum_p|w_p|^2-\frac{|M|^2}{q-1}\ (p<q)$; $\sum_{B\bmod q}|\mathcal E_q(B;A)|^2=q\mathcal V(q;A)$; $\mathcal R_{\rm centered}\ll_\varepsilon B_2^{1+2\varepsilon}n^{3/2}(\log n)^{O(1)}=n^{11/6+2\varepsilon}(\log n)^{O(1)}\not=o(n)$; $\mathcal R_{\rm mean}+\mathcal R_{q\mid n}\ll_\varepsilon B_2^{1+2\varepsilon}(\log n)^{O(1)}=o(n)$.
+- [0071 — Kloosterman-fraction structure in the reciprocal Type-II sum (PDF)](docs/0071-kloosterman-fraction-interface.pdf) — e(−n(k−h)p̄_q/q), with p̄_q ≡ p⁻¹ (mod q); ϑ = n(k−h); |ϑ| ≤ R^(4/3) ⇒ R^(−1/12+o(1)); e(nk/(pq)) ≠ α(p)β(q); f̂_{n,p}(h+a) ≠ β_p(h)ν_a.
+- [0072 — A low-prime-pair bound for the reciprocal Type-II off-diagonal (PDF)](docs/0072-low-prime-pair-offdiagonal-bound.pdf) — $X=n^{2/3}(\log n)^{-1-\eta}$; $Y=\sqrt n\log n$; $F_{p,q}=0\ (p<q\le X)$; $|D_{p,q}|\ll B_2^2(\log n)^2/(B_1q)\ (q\le Y)$; $|D_{p,q}|\ll B_2^2(\log n)^2/n\ (q\ge Y)$; $F_{p,q}\ne0\Rightarrow n/(2B_2)<q<n/(B_1+1)$; $\sum_{p<q\le X}(\log p)(\log q)O_{p,q}=o(n)$.
 
 - [Exact rational weighted-cap verifier](scripts/verify_zhao_weighted_cap.py) — checks the sub-100 fixed-class tail constant using rational arithmetic only.
 - [Exact rational Abel-envelope verifier](scripts/verify_count_envelope_abel.py) — exhaustively checks the finite cumulative-count summation-by-parts identity and a counterexample to the invalid intervalwise shortcut.
