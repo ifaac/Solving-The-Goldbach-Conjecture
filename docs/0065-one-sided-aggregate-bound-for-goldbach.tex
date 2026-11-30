@@ -52,7 +52,7 @@ P_{\rm prime}(N)
 \]
 If $P_{\rm prime}(N)>0$, then $N$ is a sum of two primes.
 
-\section*{2. A strictly weaker sufficient target}
+\section*{2. A one-sided sufficient target stronger than mere existence}
 For every even $N$,
 \[
 \mathfrak S(N)
@@ -95,9 +95,14 @@ of (1.1) is real, and the controlled remainder can be replaced
 by its real part.
 
 OSAG is strictly weaker than the two-sided estimate
-$E_N^{\rm det}=o(N)$. It asks only for a lower bound with a
-fixed margin; it allows the detector error to be positive and
-even much larger than $N$.
+$E_N^{\rm det}=o(N)$: it allows the detector error to be
+positive and even much larger than $N$. But OSAG is still
+substantially stronger than binary Goldbach itself. The bound
+above gives $P_{\rm prime}(N)\gg N$ in von Mangoldt weight,
+so the number of genuine prime-pair representations is at
+least $\gg N/(\log N)^2$. Goldbach asks only for one.
+We use OSAG as a convenient uniform sufficient estimate, not
+as a minimal formulation of the conjecture.
 
 \section*{3. The trivial lower bound stops exactly at the boundary}
 Nonnegativity of the von Mangoldt summands gives
@@ -117,12 +122,13 @@ This is exactly the boundary of OSAG, with no positive
 margin. In other words, the elementary fact that the Goldbach
 sum is nonnegative cannot by itself prove that it is positive.
 
-The one-sided target has therefore isolated the minimum
-uniform gain needed beyond positivity. We do not need to
-reconstruct the entire singular-series asymptotic; we need
-only rule out the possibility that the signed error nearly
-cancels the full main term along some sequence of even
-integers.
+The one-sided target isolates a convenient uniform gain
+beyond nonnegativity. It does not identify the weakest
+possible condition for mere existence: any such condition
+would need to approach the exact threshold
+$E_N^{\rm det}>-N\mathfrak S(N)+P_{\rm pp}(N)-R_N$,
+which is simply the original positivity statement rewritten
+through (1.1).
 
 \section*{4. Relation to the conductor-cancellation problem}
 The finite orthogonality identity in Note 0064 shows that
@@ -150,8 +156,9 @@ The next target is now
 \tag{5.1}
 \]
 A proof of (5.1) would yield OSAG and hence every sufficiently
-large even integer would be a sum of two primes. It would not
-by itself prove the full Hardy--Littlewood asymptotic.
+large even integer would be a sum of two primes, in fact with
+$\gg N/(\log N)^2$ representations. It would not by itself
+prove the full Hardy--Littlewood asymptotic.
 
 This is still a difficult pointwise prime-pair correlation
 problem. The refinement removes an unnecessary two-sided
