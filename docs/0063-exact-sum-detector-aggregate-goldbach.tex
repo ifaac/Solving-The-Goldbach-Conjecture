@@ -297,14 +297,37 @@ every sufficiently large even $N$. \hfill$\square$
 \section*{6. What remains to prove}
 The exact detector, its Mellin transform, the coefficient
 selection, and the formal Dirichlet-GRH input are established.
-The unproved statement is solely (4.2): cancellation in the
+The remaining estimate is solely (4.2): cancellation in the
 signed sum of the parity-filtered ratios errors after
 integration and aggregation over all primitive conductors
 $q\mid N$.
 
+The reduction gives the more precise identity
+\[
+\sum_{m+n=N}\Lambda(m)\Lambda(n)
+=N\mathfrak S(N)+E_N^{\rm det}+R_N,
+\qquad R_N=o(N),
+\tag{6.1}
+\]
+where $R_N$ consists only of the explicitly bounded GRH,
+principal-character, induced-character, and contour-tail
+terms listed in Section 5. Thus SDAG is equivalent, up to
+these already-controlled errors, to the full von Mangoldt
+Goldbach asymptotic
+\[
+\sum_{m+n=N}\Lambda(m)\Lambda(n)
+=N\mathfrak S(N)+o(N).
+\tag{6.2}
+\]
+This is an exact analytic reformulation of the missing
+asymptotic, not a consequence of GRH and not by itself a
+weaker theorem. Its value is diagnostic: it identifies the
+precise signed Mellin-tested character correlation that must
+supply the missing cancellation.
+
 The full primitive Ratios Conjecture of Gou--Wang--Xu
-implies a power-saving bound for (4.1), but it is stronger
-than SDAG because it controls each conductor separately.
+implies a power-saving bound for (4.1), but is stronger
+because it controls the error at each conductor separately.
 The dyadic calculations in Notes 0048--0054 do not yet imply
 SDAG: they concern one special conductor tower and a scalar
 second moment, whereas (4.1) involves every divisor of every
