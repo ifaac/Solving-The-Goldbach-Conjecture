@@ -85,6 +85,7 @@
 - [Dyadic character-weight verifier](scripts/verify_goldbach_dyadic_character_weights.py) — checks the exact primitive odd-character counts and geometric conductor weights in Note 0048 with integer and rational arithmetic for (2leq kleq256).
 - [Dyadic ratios-average verifier](scripts/verify_goldbach_dyadic_ratios_average.py) — checks the exact finite geometric identity, normalized conductor weights, weighted drop mean, and full endpoint tail with rational arithmetic for (1leq mleq256); it does not validate the ratios recipe.
 - [Dyadic recurrence verifier](scripts/verify_goldbach_dyadic_recurrence.py) — checks the exact primitive/inherited odd-character counts, the one-step recurrence coefficients, and the complete (2^{-R}) tail identity for all (2leq jleq256).
+- [Primitive dyadic orthogonality verifier](scripts/verify_goldbach_primitive_dyadic_orthogonality.py) — exhaustively checks the four-residue character kernel and exact short-support diagonalization with rational arithmetic for moduli (8) through (1024).
 - [Spectral non-concentration obstruction verifier](scripts/verify_goldbach_spectral_nonconcentration_obstruction.py) — checks the exact finite-dimensional countermodel from Note 0044: simple spectrum, large rank, small operator-norm/HS ratio, but block concentration and effective dimension both equal to one.
 
 
