@@ -145,7 +145,7 @@ For a finite upper-tail prime-pair set $\mathcal Q_n$, define
 \mathfrak L_n(t)
 =\sum_{(p,q)\in\mathcal Q_n}
 (\log p)(\log q)\,
-P_U(e^{-qt})\,
+Q_{n,q}(t)\,
 \bigl[
 &\e(n/q)P_U(e^{-pt}\e(-p/q))\\
 &-P_U(e^{-pt})
@@ -153,12 +153,12 @@ P_U(e^{-qt})\,
 \end{aligned}
 \tag{3.3}
 \]
-Summing (2.2) over the pair set gives the exact aggregate formula
+Summing (2.3) over the pair set gives the exact aggregate formula
 \[
 \boxed{
 \sum_{(p,q)\in\mathcal Q_n}
 (\log p)(\log q)D_{p,q}^{\rm pole}
-=\frac{1}{2\pi i}\int_0^\infty e^{nt}\mathfrak L_n(t)\,dt.
+=\frac{1}{2\pi i}\int_0^\infty \mathfrak L_n(t)\,dt.
 }
 \tag{3.4}
 \]
@@ -174,7 +174,7 @@ one may seek cancellation in the prime-sampled polynomial
 \sum_{p<q}(\log p)
 P_U\!\left(e^{-pt}\e(-p/q)\right)
 \]
-while retaining the signed outer multiplier $P_U(e^{-qt})$.
+while retaining the signed outer multiplier $Q_{n,q}(t)$.
 After expanding (3.1), this is a family of damped additive prime sums
 at frequencies $b/q$, coupled to the $q$-cofactor polynomial.
 
