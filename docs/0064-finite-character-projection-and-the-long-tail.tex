@@ -221,9 +221,10 @@ P_{\chi,X}(s)P_{\overline\chi,X}(t)
 \]
 The average over primitive conductors does not increase this
 bound: the total number of primitive characters over
-$q\mid N$ is $\varphi(N)$, and the normalization is
-$1/\varphi(N)$. The exponential Mellin decay of Note 0063
-then gives the integrated scale
+$q\mid N$, $q>1$, is $\varphi(N)-1$, and the normalization is
+$1/\varphi(N)$. The conductor-$1$ principal character is kept
+separate, as in Note 0063. The exponential Mellin decay of
+Note 0063 then gives the integrated scale
 \[
 O_{\eta,W}\!\left(
 N^{1+2\eta}X^{-\eta}\log^C(2NX)
@@ -241,13 +242,15 @@ Indeed, (6.4) then becomes
 $O(N^{1-\delta\eta}\log^C N)=o(N)$.
 
 But (6.5) puts the finite polynomial far beyond the Goldbach
-scale. After the induced-character Euler factors and the
-separately treated principal character are restored, its
-character projection is exactly (3.1). The detector has
-already selected the complete line $m+n=N$. Thus the
-polynomial expression whose approximation error is now
-$o(N)$ is itself the Goldbach sum (up to the
-$O(\log^3(2N))$ non-unit correction).
+scale. For the complete character family, its finite-polynomial
+projection is exactly (3.1), by Section 3. In the primitive
+conductor decomposition, the nonprincipal characters give this
+projection minus the conductor-$1$ principal-polynomial term;
+that term is handled separately by the principal residue and
+background contour in Note 0063. The detector has already
+selected the complete line $m+n=N$. Thus the arithmetic term
+whose approximation error is now $o(N)$ is itself the Goldbach
+sum (up to the $O(\log^3(2N))$ non-unit correction).
 
 If instead $X<N/2$, the polynomial projection is identically
 zero by Section 2; if $N/2\leq X<N$, it contains only a
