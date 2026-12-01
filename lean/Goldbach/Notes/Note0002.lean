@@ -994,18 +994,16 @@ theorem nodalResolventQuotient_mul
     (Polynomial.X - Polynomial.C (-s)) *
         nodalResolventQuotient m s =
       nodalResolventPolynomial m s := by
-  calc
-    (Polynomial.X - Polynomial.C (-s)) *
-        nodalResolventQuotient m s =
-      nodalResolventPolynomial m s -
-        (nodalResolventPolynomial m s %
-          (Polynomial.X - Polynomial.C (-s))) := by
-            simpa [nodalResolventQuotient] using
-              (Polynomial.X_sub_C_mul_divByMonic_eq_sub_modByMonic
-                (nodalResolventPolynomial m s) (-s))
-    _ = nodalResolventPolynomial m s := by
-      rw [Polynomial.modByMonic_X_sub_C_eq_C_eval]
-      simp [nodalResolventPolynomial]
+  have hrem :
+      Polynomial.modByMonic (nodalResolventPolynomial m s)
+        (Polynomial.X - Polynomial.C (-s)) = 0 := by
+    rw [Polynomial.modByMonic_X_sub_C_eq_C_eval]
+    simp [nodalResolventPolynomial]
+  have hdiv := Polynomial.modByMonic_add_div
+    (nodalResolventPolynomial m s)
+    (Polynomial.X - Polynomial.C (-s))
+  rw [hrem, zero_add] at hdiv
+  simpa [nodalResolventQuotient] using hdiv
 
 /-- The quotient polynomial has the degree required for Lagrange
 interpolation at the m dilation nodes. -/
