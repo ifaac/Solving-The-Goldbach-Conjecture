@@ -1517,4 +1517,75 @@ theorem g4BumpFourier_even (ξ : ℝ) :
         simp [f, smul_eq_mul]
 
 
+
+/-! ### The fourth-order Fourier expansion with a sixth-order remainder -/
+
+/-- The degree-five Taylor polynomial of the Fourier transform at
+zero is exactly its fourth-order term. -/
+theorem g4BumpFourier_taylorPolynomial (x : ℝ) :
+    taylorWithinEval g4BumpFourier 5 (Set.Icc (0 : ℝ) 1) 0 x =
+      Complex.ofReal
+        (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * x ^ 4) := by
+  have hs : UniqueDiffOn ℝ (Set.Icc (0 : ℝ) 1) :=
+    uniqueDiffOn_Icc (by norm_num)
+  have hwithin (k : ℕ) :
+      iteratedDerivWithin k g4BumpFourier (Set.Icc (0 : ℝ) 1) 0 =
+        iteratedDeriv k g4BumpFourier 0 :=
+    iteratedDerivWithin_eq_iteratedDeriv hs
+      ((g4BumpFourier_contDiff.of_le (by simp)).contDiffAt)
+      (by simp)
+  rw [taylor_within_apply]
+  simp_rw [hwithin]
+  simp [g4BumpFourier_at_zero, g4BumpFourier_odd_jets_zero,
+    g4BumpFourier_second_jet_zero, g4BumpFourier_fourth_jet]
+  push_cast
+  ring
+
+/-- On the unit interval, the fourth-order Fourier expansion has a
+uniform sixth-order remainder. -/
+theorem g4BumpFourier_taylor_remainder_bound :
+    ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1,
+      ‖g4BumpFourier x -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * x ^ 4)‖ ≤
+        C * x ^ 6 := by
+  have hcont : ContDiffOn ℝ 6 g4BumpFourier (Set.Icc (0 : ℝ) 1) :=
+    (g4BumpFourier_contDiff.of_le (by simp)).contDiffOn
+  obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound hcont
+  refine ⟨C, fun x hx => ?_⟩
+  simpa [g4BumpFourier_taylorPolynomial] using hC x hx
+
+/-- Since G₄ is even, its Fourier expansion holds for both signs of
+the frequency. -/
+theorem g4BumpFourier_taylor_small_frequency :
+    ∃ C : ℝ, ∀ ξ : ℝ, |ξ| ≤ 1 →
+      ‖g4BumpFourier ξ -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ ≤
+        C * |ξ| ^ 6 := by
+  obtain ⟨C, hC⟩ := g4BumpFourier_taylor_remainder_bound
+  refine ⟨C, fun ξ hξ => ?_⟩
+  have hmem : |ξ| ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨abs_nonneg ξ, hξ⟩
+  have hF : g4BumpFourier ξ = g4BumpFourier |ξ| := by
+    by_cases h : 0 ≤ ξ
+    · rw [abs_of_nonneg h]
+    · rw [abs_of_neg (lt_of_not_ge h)]
+      exact (g4BumpFourier_even (-ξ)).symm
+  have hpow : |ξ| ^ 4 = ξ ^ 4 := by
+    by_cases h : 0 ≤ ξ
+    · rw [abs_of_nonneg h]
+    · rw [abs_of_neg (lt_of_not_ge h), neg_pow]
+      norm_num
+  calc
+    ‖g4BumpFourier ξ -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ =
+      ‖g4BumpFourier |ξ| -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * |ξ| ^ 4)‖ := by
+            rw [hF, ← hpow]
+    _ ≤ C * |ξ| ^ 6 := hC |ξ| hmem
+
+
 end Goldbach.Notes.Note0001
