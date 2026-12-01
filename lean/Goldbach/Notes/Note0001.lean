@@ -1098,155 +1098,6 @@ theorem g4_bump_poisson_sum (T β : ℝ) (hT : 0 < T) :
 
 
 
-/-! ### Fourier scaling, modulation, and the exact Poisson identity -/
-
-set_option maxHeartbeats 5000000 in
-/-- The Fourier transform of the scaled fourth-order kernel is the
-unscaled transform evaluated at the dilated frequency. -/
-theorem g4BumpScale_fourier (T : ℝ) (hT : 0 < T) (ξ : ℝ) :
-    𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) ξ =
-      𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) (T * ξ) := by
-  rw [Real.fourier_real_eq_integral_exp_smul,
-    Real.fourier_real_eq_integral_exp_smul]
-  let g : ℝ → ℂ := fun u =>
-    Complex.exp (↑(-2 * Real.pi * (T * u) * ξ) * Complex.I) *
-      Complex.ofReal (g4Kernel bumpPsi u)
-  have hchange :
-      (∫ t : ℝ, g (T⁻¹ * t)) =
-        |T| • ∫ u : ℝ, g u :=
-    MeasureTheory.Measure.integral_comp_inv_mul_left g T
-  have hleft :
-      (∫ t : ℝ,
-        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
-          Complex.ofReal (g4BumpScale T t)) =
-        Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := by
-    rw [← MeasureTheory.integral_const_mul]
-    apply MeasureTheory.integral_congr_ae
-    filter_upwards with t
-    simp only [smul_eq_mul, g4BumpScale, Complex.ofReal_mul,
-      div_eq_mul_inv, g]
-    have harg : T * (T⁻¹ * t) = t := by
-      calc
-        T * (T⁻¹ * t) = (T * T⁻¹) * t := by ring
-        _ = 1 * t := by rw [mul_inv_cancel₀ hT.ne']
-        _ = t := one_mul t
-    have harg_comm : t * T⁻¹ = T⁻¹ * t := by ring
-    have hphase :
-        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) =
-          Complex.exp (↑(-2 * Real.pi * (T * (T⁻¹ * t)) * ξ) *
-            Complex.I) :=
-      congrArg
-        (fun x : ℝ => Complex.exp (↑(-2 * Real.pi * x * ξ) * Complex.I))
-        harg
-    calc
-      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
-          (Complex.ofReal T⁻¹ *
-            Complex.ofReal (g4Kernel bumpPsi (t * T⁻¹))) =
-        Complex.ofReal T⁻¹ *
-          (Complex.exp (↑(-2 * Real.pi * (T * (T⁻¹ * t)) * ξ) *
-              Complex.I) *
-            Complex.ofReal (g4Kernel bumpPsi (T⁻¹ * t))) := by
-              rw [harg_comm, hphase]
-              ring
-  have hright :
-      (∫ u : ℝ, g u) =
-        ∫ u : ℝ,
-          Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
-            Complex.ofReal (g4Kernel bumpPsi u) := by
-    apply MeasureTheory.integral_congr_ae
-    filter_upwards with u
-    simp only [smul_eq_mul, g]
-    have hphaseReal :
-        -2 * Real.pi * (T * u) * ξ =
-          -2 * Real.pi * u * (T * ξ) := by ring
-    have hphase := congrArg
-      (fun x : ℝ => Complex.exp (↑x * Complex.I)) hphaseReal
-    rw [hphase]
-  calc
-    (∫ t : ℝ,
-      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
-        Complex.ofReal (g4BumpScale T t)) =
-        Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := hleft
-    _ = Complex.ofReal T⁻¹ * (|T| • ∫ u : ℝ, g u) := by
-      rw [hchange]
-    _ = ∫ u : ℝ, g u := by
-      rw [abs_of_pos hT, Complex.real_smul]
-      change Complex.ofReal T⁻¹ *
-        (Complex.ofReal T * (∫ u : ℝ, g u)) = _
-      rw [← mul_assoc, ← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
-      simp
-    _ = ∫ u : ℝ,
-        Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
-          Complex.ofReal (g4Kernel bumpPsi u) := hright
-
-/-- Modulating the scaled kernel by e(βt) shifts its Fourier
-transform from ξ to ξ-β. -/
-theorem g4BumpPoissonInput_fourier (T β ξ : ℝ) :
-    𝓕 (g4BumpPoissonInput T β) ξ =
-      𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) (ξ - β) := by
-  rw [Real.fourier_real_eq_integral_exp_smul,
-    Real.fourier_real_eq_integral_exp_smul]
-  apply MeasureTheory.integral_congr_ae
-  filter_upwards with t
-  simp only [smul_eq_mul, g4BumpPoissonInput, g4BumpCharacter]
-  have hphaseReal :
-      (-2 * Real.pi * t * ξ) + (2 * Real.pi * β * t) =
-        -2 * Real.pi * t * (ξ - β) := by ring
-  have hphase :
-      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
-          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) =
-        Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) := by
-    calc
-      _ = Complex.exp
-          (↑(-2 * Real.pi * t * ξ) * Complex.I +
-            ↑(2 * Real.pi * β * t) * Complex.I) := by
-              rw [← Complex.exp_add]
-      _ = Complex.exp
-          (↑((-2 * Real.pi * t * ξ) + (2 * Real.pi * β * t)) *
-            Complex.I) := by
-              congr 1
-              rw [← add_mul, ← Complex.ofReal_add]
-      _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) := by
-              rw [hphaseReal]
-  calc
-    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
-        (Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) *
-          Complex.ofReal (g4BumpScale T t)) =
-        (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
-          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)) *
-          Complex.ofReal (g4BumpScale T t) := by
-            exact (mul_assoc _ _ _).symm
-    _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) *
-          Complex.ofReal (g4BumpScale T t) := by
-            rw [hphase]
-
-/-- The Fourier transform of the Poisson Schwartz input is the
-unscaled transform evaluated at T(ξ-β). -/
-theorem g4BumpPoissonSchwartz_fourier
-    (T β : ℝ) (hT : 0 < T) (ξ : ℝ) :
-    𝓕 (g4BumpPoissonSchwartz T β hT) ξ =
-      𝓕 (fun t : ℝ =>
-        Complex.ofReal (g4Kernel bumpPsi t)) (T * (ξ - β)) := by
-  rw [SchwartzMap.fourier_coe]
-  change 𝓕 (g4BumpPoissonInput T β) ξ =
-    𝓕 (fun t : ℝ =>
-      Complex.ofReal (g4Kernel bumpPsi t)) (T * (ξ - β))
-  rw [g4BumpPoissonInput_fourier]
-  exact g4BumpScale_fourier T hT (ξ - β)
-
-/-- The precise Poisson identity in Research Note 0001. -/
-theorem g4_bump_poisson_formula (T β : ℝ) (hT : 0 < T) :
-    ∑' n : ℤ, g4BumpPoissonInput T β n =
-      ∑' k : ℤ,
-        𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
-          (T * (k - β)) := by
-  rw [g4_bump_poisson_sum T β hT]
-  apply tsum_congr
-  intro k
-  exact g4BumpPoissonSchwartz_fourier T β hT k
-
-
-
 /-! ### Differentiating the Fourier transform through the integral -/
 
 /-- Complex moment integrands needed for differentiating the Fourier
@@ -1283,7 +1134,7 @@ theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
           t ^ n * Complex.ofReal (g4Kernel bumpPsi t)) :=
     hsupp.mul_left
   have hcompact : HasCompactSupport (g4BumpComplexMomentIntegrand n) := by
-    simpa [g4BumpComplexMomentIntegrand, smul_eq_mul] using hcompact'
+    simpa [g4BumpComplexMomentIntegrand, smul_eq_mul, Complex.ofReal_pow] using hcompact'
   exact (g4BumpComplexMomentIntegrand_contDiff n).continuous
     |>.integrable_of_hasCompactSupport hcompact
 
@@ -1438,7 +1289,7 @@ theorem g4BumpFourier_iteratedDeriv_zero_formula (n : ℕ) :
             rw [MeasureTheory.integral_const_mul]
     _ = (-2 * Real.pi * Complex.I) ^ n *
           Complex.ofReal (g4BumpRealMoment n) := by
-            rw [integral_ofReal, g4BumpRealMoment]
+            rw [MeasureTheory.integral_complex_ofReal, g4BumpRealMoment]
 
 /-- The Fourier transform takes the value one at zero. -/
 theorem g4BumpFourier_at_zero :
@@ -1472,8 +1323,10 @@ theorem g4BumpFourier_fourth_jet :
   have hm : g4BumpRealMoment 4 = g4BumpEvenMoment 2 := by
     simpa using (g4BumpRealMoment_even 2)
   rw [g4BumpFourier_iteratedDeriv_zero_formula, hm, g4_bump_fourth_moment]
-  norm_num [Complex.I_sq]
-  ring
+  have hi : Complex.I ^ 4 = 1 := by norm_num [Complex.I_sq]
+  rw [hi]
+  push_cast
+  ring_nf
 
 
 
@@ -1519,8 +1372,6 @@ theorem g4BumpFourier_even (ξ : ℝ) :
         apply MeasureTheory.integral_congr_ae
         filter_upwards with t
         simp [f, smul_eq_mul, g4_bump_even]
-        congr 1
-        ring
     _ = ∫ t : ℝ, f t := hchange
     _ = ∫ t : ℝ,
         Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
@@ -1547,13 +1398,17 @@ theorem g4BumpFourier_taylorPolynomial (x : ℝ) :
     iteratedDerivWithin_eq_iteratedDeriv hs
       ((g4BumpFourier_contDiff.of_le (by simp)).contDiffAt)
       (by simp)
+  have h1 : deriv g4BumpFourier 0 = 0 := by
+    simpa using (g4BumpFourier_odd_jets_zero 0)
+  have h3 : iteratedDeriv 3 g4BumpFourier 0 = 0 := by
+    simpa using (g4BumpFourier_odd_jets_zero 1)
+  have h5 : iteratedDeriv 5 g4BumpFourier 0 = 0 := by
+    simpa using (g4BumpFourier_odd_jets_zero 2)
   rw [taylor_within_apply]
   simp_rw [hwithin]
-  simp [Finset.sum_range_succ, g4BumpFourier_at_zero,
-    g4BumpFourier_odd_jets_zero, g4BumpFourier_second_jet_zero,
-    g4BumpFourier_fourth_jet]
-  push_cast
-  ring
+  simp [Finset.sum_range_succ, g4BumpFourier_at_zero, h1, h3, h5,
+    g4BumpFourier_second_jet_zero, g4BumpFourier_fourth_jet]
+  ring_nf
 
 /-- On the unit interval, the fourth-order Fourier expansion has a
 uniform sixth-order remainder. -/
@@ -1567,7 +1422,7 @@ theorem g4BumpFourier_taylor_remainder_bound :
     (g4BumpFourier_contDiff.of_le (by simp)).contDiffOn
   obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound (n := 5) hcont
   refine ⟨C, fun x hx => ?_⟩
-  simpa only [g4BumpFourier_taylorPolynomial] using hC x hx
+  simpa [sub_zero] using hC x hx
 
 /-- Since G₄ is even, its Fourier expansion holds for both signs of
 the frequency. -/
@@ -1584,7 +1439,8 @@ theorem g4BumpFourier_taylor_small_frequency :
   have hF : g4BumpFourier ξ = g4BumpFourier |ξ| := by
     by_cases h : 0 ≤ ξ
     · rw [abs_of_nonneg h]
-    · rw [abs_of_neg (lt_of_not_ge h)]
+    · have hneg : ξ < 0 := lt_of_not_ge h
+      rw [abs_of_neg hneg]
       exact g4BumpFourier_even (-ξ)
   have hpow : |ξ| ^ 4 = ξ ^ 4 := by
     by_cases h : 0 ≤ ξ
@@ -1598,7 +1454,8 @@ theorem g4BumpFourier_taylor_small_frequency :
       ‖g4BumpFourier |ξ| -
         Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * |ξ| ^ 4)‖ := by
-            rw [hF, ← hpow]
+            congr 1
+            rw [hF, hpow]
     _ ≤ C * |ξ| ^ 6 := hC |ξ| hmem
 
 
@@ -1650,8 +1507,8 @@ theorem g4BumpFourier_quartic_bound :
     have hsub :
         (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1 =
           -(6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) := by ring
-    rw [hsub, abs_neg, abs_mul, abs_mul, abs_pow]
-    rfl
+    rw [hsub]
+    simp [abs_mul, abs_pow]
   calc
     ‖g4BumpFourier ξ - 1‖ ≤
         ‖g4BumpFourier ξ -
