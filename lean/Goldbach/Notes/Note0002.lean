@@ -1325,7 +1325,7 @@ theorem lagrangeResolventRaw_integrable
     (fun t : ℝ =>
       ∑ j ∈ (Finset.univ : Finset (Fin m)),
         lagrangeWeight m j * (gridNodeX m j + t ^ 2)⁻¹)
-  apply integrable_finset_sum
+  apply MeasureTheory.integrable_finsetSum
   intro j hj
   have hx := gridNodeX_bounds m hm j
   have hx_pos : 0 < gridNodeX m j := by
