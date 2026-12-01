@@ -1,0 +1,186 @@
+# Research-note Lean formalization ledger
+
+**Scope:** all 82 research notes currently published under `docs/` (PDF and matching TeX source).
+
+This ledger is deliberately stricter than a build-status badge. A successful `lake build`
+certifies only Lean declarations actually compiled by that build. It does not certify a
+PDF merely because some related algebraic lemmas exist in Lean.
+
+## Acceptance standard
+
+A note can be marked **FORMALIZED** only when:
+
+1. every theorem, lemma, exact identity, inequality, asymptotic estimate, and finite
+   certificate that the note presents as established has a corresponding Lean statement;
+2. the complete derivation is checked by Lean, including all auxiliary estimates and
+   limit/asymptotic steps needed for the stated conclusion;
+3. all hypotheses (including RH, GRH, ratios, uniformity, support, and range restrictions)
+   are explicit in the theorem statement or discharged by a compatible, pinned,
+   formally verified dependency;
+4. the module contains no `sorry`, `admit`, or user-defined axioms; and
+5. the full project build succeeds with `lake build` run from `./lean/`.
+
+A result conditional on an open hypothesis may be marked **CONDITIONAL** only when the
+whole implication is proved in Lean and the hypothesis is an explicit theorem argument.
+That does not prove the hypothesis. An open conjecture or missing estimate must be
+represented as an explicitly labelled target, not as a theorem. An imported external
+result must identify its exact source, version/commit, compatibility, and trust boundary;
+it is not to be described as independently proved in this repository.
+
+## Status vocabulary
+
+- **NOT FORMALIZED** — no complete Lean derivation of the note's claimed results.
+- **PARTIAL** — some supporting declarations compile, but at least one claimed result or
+  required dependency from the note remains outside Lean.
+- **CONDITIONAL** — the full stated implication is Lean-checked under explicit assumptions.
+- **OPEN** — the note records a target, obstruction, conjecture, or estimate not proved.
+- **FORMALIZED** — every established result in the note meets the acceptance standard above.
+
+A note may contain both proved identities and an open target. Its overall status must
+remain **PARTIAL** or **OPEN** until every claim is accurately classified. A TeX/PDF
+compilation, Python verifier, numerical experiment, or successful build of unrelated
+Lean lemmas is not a substitute for a Lean proof.
+
+## Current repository-wide status
+
+- 82 PDF notes have matching TeX sources.
+- The Lean project currently has three source modules:
+  `Goldbach.lean`,
+  `Goldbach/UpperTail/Arithmetic.lean`, and
+  `Goldbach/UpperTail/KernelAlgebra.lean`.
+- The current Lean CI record is
+  [run 46560031673](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673),
+  commit [c86a370](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/c86a37072d41fdd18ab84b82d07ea2c8d2f24b80).
+  Its **Build every formal proof** step succeeded, with 18,256 Lake jobs.
+- This certifies the Lean source at that commit only. **No complete PDF note is currently
+  certified as fully formalized.** The arithmetic and kernel-algebra files contain useful,
+  verified building blocks, but they do not discharge the complete analytic conclusions
+  in the notes.
+
+## Note-by-note inventory
+
+All entries below begin as **NOT FORMALIZED** at the complete-note level. The existence
+of partial Lean building blocks is recorded separately in `README.md`; a note's status
+will be advanced only after a claim-by-claim audit and a complete successful build.
+
+| Note | Research note | Overall Lean status |
+|---:|---|---|
+| 0001 | Fourth-order smoothing kernel | NOT FORMALIZED |
+| 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
+| 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
+| 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
+| 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
+| 0006 | Fixed-scale second-moment estimate | NOT FORMALIZED |
+| 0007 | Singular-series truncation | NOT FORMALIZED |
+| 0008 | Truncated singular series and exceptional pairs | NOT FORMALIZED |
+| 0009 | Higher-order archimedean factor | NOT FORMALIZED |
+| 0010 | Fourier-to-explicit-formula bridge | NOT FORMALIZED |
+| 0011 | Minor-arc fourth-moment target | NOT FORMALIZED |
+| 0012 | Conditional minor-arc benchmark | NOT FORMALIZED |
+| 0013 | Minor-arc bottleneck lemma | NOT FORMALIZED |
+| 0014 | Fourth-moment square-root transfer | NOT FORMALIZED |
+| 0015 | Zhao–Li–Liu transfer obstruction | NOT FORMALIZED |
+| 0016 | Zhao uniform-modulus aggregation | NOT FORMALIZED |
+| 0017 | Zhao–Li–Liu zero-family mismatch | NOT FORMALIZED |
+| 0018 | Zhao packet-to-density test | NOT FORMALIZED |
+| 0019 | Zhao packet and aligned-majorization improvement | NOT FORMALIZED |
+| 0020 | Position-preserving zero-measure packet model | NOT FORMALIZED |
+| 0021 | Interval-safe common-measure relaxation | NOT FORMALIZED |
+| 0022 | Zhao positional R/T cap inputs | NOT FORMALIZED |
+| 0023 | Countable aligned cap-mass lemma | NOT FORMALIZED |
+| 0024 | Zhao zero-location case tree | NOT FORMALIZED |
+| 0025 | Shifted high-suffix T budget | NOT FORMALIZED |
+| 0026 | High-suffix pair energy | NOT FORMALIZED |
+| 0027 | Rankwise zero-count and cap alignment | NOT FORMALIZED |
+| 0028 | Middle-case prefix caps | NOT FORMALIZED |
+| 0029 | Pointwise minor-arc and active rankwise frontier | NOT FORMALIZED |
+| 0030 | Active-branch joint-packet closure | NOT FORMALIZED |
+| 0031 | Pointwise target and spectral-operator route | NOT FORMALIZED |
+| 0032 | Exact norm form of spectral hypothesis S | NOT FORMALIZED |
+| 0033 | Basis-invariant directional spectral bound | NOT FORMALIZED |
+| 0034 | Fejér time-correlation criterion | NOT FORMALIZED |
+| 0035 | Fejér-squared correlation and effective dimension | NOT FORMALIZED |
+| 0036 | Type-II intermediate window and cumulative kernel | NOT FORMALIZED |
+| 0037 | Weighted Sobolev form of Type-II discrepancy | NOT FORMALIZED |
+| 0038 | Integer-knot compression of Goldbach discrepancy | NOT FORMALIZED |
+| 0039 | Discrete tail-Sobolev form of Goldbach matrix | NOT FORMALIZED |
+| 0040 | Resonant-band support of local Goldbach defect | NOT FORMALIZED |
+| 0041 | Three-point stencil of local Goldbach model | NOT FORMALIZED |
+| 0042 | Full norm versus Goldbach-directional target | NOT FORMALIZED |
+| 0043 | Compact support of Goldbach Riesz vector | NOT FORMALIZED |
+| 0044 | Spectral dimension does not force directional spread | NOT FORMALIZED |
+| 0045 | Discharging the Dirichlet-GRH premise | NOT FORMALIZED |
+| 0046 | Four-prime consequence of verified RH | NOT FORMALIZED |
+| 0047 | Maier-matrix claim against spectral R | NOT FORMALIZED |
+| 0048 | Dyadic second moment for spectral S | NOT FORMALIZED |
+| 0049 | Independent dyadic diagonal counterterms | NOT FORMALIZED |
+| 0050 | Dyadic moment low-conductor tail | NOT FORMALIZED |
+| 0051 | Exact dyadic conductor-ratios average | NOT FORMALIZED |
+| 0052 | Primitive dyadic orthogonality | NOT FORMALIZED |
+| 0053 | Dyadic Goldbach-line upper bound | NOT FORMALIZED |
+| 0054 | Unitary saturation tail for dyadic moment | NOT FORMALIZED |
+| 0055 | Square-root exceptional-set moment threshold | NOT FORMALIZED |
+| 0056 | Li–Liu square-root bound from verified Dirichlet GRH | NOT FORMALIZED |
+| 0057 | Audit of local additive-energy proposition | NOT FORMALIZED |
+| 0058 | Singleton obstruction for additive-energy methods | NOT FORMALIZED |
+| 0059 | Digit-set obstruction for progression energy | NOT FORMALIZED |
+| 0060 | Primitive Dirichlet Ratios pointwise Goldbach bridge | NOT FORMALIZED |
+| 0061 | Aggregate Goldbach ratios error | NOT FORMALIZED |
+| 0062 | GRH baseline for aggregate ratios error | NOT FORMALIZED |
+| 0063 | Exact sum-detector aggregate Goldbach | NOT FORMALIZED |
+| 0064 | Finite character projection and the long tail | NOT FORMALIZED |
+| 0065 | One-sided aggregate bound sufficient for Goldbach | NOT FORMALIZED |
+| 0066 | Type-II reciprocal projection and remaining discrepancy | NOT FORMALIZED |
+| 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | NOT FORMALIZED |
+| 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
+| 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
+| 0070 | Prime-residue variance from exact collision counting | NOT FORMALIZED |
+| 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
+| 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | NOT FORMALIZED |
+| 0073 | RH cofactor-moment extension | NOT FORMALIZED |
+| 0074 | Full diagonal-only range to reciprocal threshold | NOT FORMALIZED |
+| 0075 | Upper-tail resolvent: RH bound and remaining twist | NOT FORMALIZED |
+| 0076 | Small-divisor reduction of upper-tail pole | NOT FORMALIZED |
+| 0077 | Laplace–Dirichlet factorization of upper-tail pole | NOT FORMALIZED |
+| 0078 | Second-moment dispersion and rigid diagonal | NOT FORMALIZED |
+| 0079 | Reciprocal-prime kernel after continuous averaging | NOT FORMALIZED |
+| 0080 | Real projection of the upper-tail pole | NOT FORMALIZED |
+| 0081 | Integer-shift cancellation in first continuous region | NOT FORMALIZED |
+| 0082 | Full continuous real pole by two-variable dispersion | NOT FORMALIZED |
+
+## Execution order
+
+Formalization is dependency-driven, not merely a sequence of copying equations from PDFs.
+
+1. **Audit the dependency spine for Notes 0066–0072.** Verify every imported definition,
+   normalization, reciprocal-residue identity, Fourier convention, support implication,
+   and asymptotic bound. Formalize the exact finite identities first, then the geometric
+   kernel estimates, divisor-sum estimates, prime-pair summations, and finally the full
+   Note 0072 (o(n)) statement.
+2. **Formalize the upstream analytic foundations.** Build reusable modules for finite
+   Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
+   weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
+   normalizations match each note.
+3. **Formalize the spectral/exceptional-set chain (Notes 0001–0065).** Distinguish exact
+   identities, finite rational certificates, imported literature theorems, conditional
+   implications, obstructions, and open conjectures.
+4. **Formalize the upper-tail chain (Notes 0073–0082).** Keep RH inputs explicit or import
+   compatible verified theorems, prove all cofactor and finite-difference estimates, and
+   keep discrete prime-sampling errors separate from continuous main terms.
+5. For every note, record the exact Lean module and theorem names, assumptions, CI run,
+   and any remaining open obligations. Update the PDF/README status only after verification.
+
+## Build rule
+
+All formal Lean sources and proofs belong under `./lean/`. Run every Lake command from
+that directory, especially:
+
+```sh
+cd lean
+lake update
+lake exe cache get
+lake build
+```
+
+Never say a note passes Lean unless the corresponding successful build includes its complete
+proof modules. Do not equate PDF compilation with proof verification.
