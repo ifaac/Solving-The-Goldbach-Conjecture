@@ -1588,4 +1588,61 @@ theorem g4BumpFourier_taylor_small_frequency :
     _ ≤ C * |ξ| ^ 6 := hC |ξ| hmem
 
 
+
+/-- The fourth-order cancellation implies the stated quartic small-frequency
+bound for the Fourier transform. -/
+theorem g4BumpFourier_quartic_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ : ℝ, |ξ| ≤ 1 →
+      ‖g4BumpFourier ξ - 1‖ ≤ C * |ξ| ^ 4 := by
+  obtain ⟨C₀, hC₀⟩ := g4BumpFourier_taylor_remainder_bound
+  let C := max C₀ 0 + |6 * Real.pi ^ 4 * bumpEvenMoment 2|
+  refine ⟨C, by positivity, fun ξ hξ => ?_⟩
+  have hxi4 : 0 ≤ |ξ| ^ 4 := by positivity
+  have hxi6le : |ξ| ^ 6 ≤ |ξ| ^ 4 := by
+    calc
+      |ξ| ^ 6 = |ξ| ^ 4 * |ξ| ^ 2 := by ring
+      _ ≤ |ξ| ^ 4 * 1 := by
+        gcongr
+        nlinarith [abs_nonneg ξ, hξ]
+      _ = |ξ| ^ 4 := by ring
+  have hC₀' : C₀ ≤ max C₀ 0 := le_max_left _ _
+  have hTaylor :
+      ‖g4BumpFourier ξ -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖
+        ≤ max C₀ 0 * |ξ| ^ 6 := by
+    calc
+      _ ≤ C₀ * |ξ| ^ 6 := hC₀ ξ ⟨abs_nonneg ξ, hξ⟩
+      _ ≤ max C₀ 0 * |ξ| ^ 6 :=
+        mul_le_mul_of_nonneg_right hC₀' hxi6le.bot_lt.le
+  have hlead :
+      ‖Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1‖
+        ≤ |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4 := by
+    rw [← Complex.ofReal_sub]
+    simp only [Complex.norm_real, sub_self]
+    rw [abs_mul, abs_mul, abs_pow]
+    ring_nf
+    exact le_of_eq rfl
+  calc
+    ‖g4BumpFourier ξ - 1‖ ≤
+        ‖g4BumpFourier ξ -
+          Complex.ofReal
+            (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ +
+        ‖Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1‖ := by
+            simpa using norm_sub_le
+              (g4BumpFourier ξ)
+              (Complex.ofReal
+                (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4))
+              (1 : ℂ)
+    _ ≤ max C₀ 0 * |ξ| ^ 6 +
+          |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4 :=
+      add_le_add hTaylor hlead
+    _ ≤ C * |ξ| ^ 4 := by
+      dsimp [C]
+      rw [← add_mul]
+      gcongr
+
+
 end Goldbach.Notes.Note0001
