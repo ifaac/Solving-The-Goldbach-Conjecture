@@ -7,7 +7,8 @@ This module formalizes three elementary pieces of Note 0070:
 the centered real residue-class variance identity, the prime
 divisibility alternatives for a resonant frequency, and uniqueness
 of representatives in an interval shorter than the modulus.
-The complex-weight collision identity and the prime-pair/analytic
+The complex centered-variance identity is also included below.
+The frequency-dependent Fourier transfer and prime-pair/analytic
 aggregation remain separate formalization obligations.
 -/
 
