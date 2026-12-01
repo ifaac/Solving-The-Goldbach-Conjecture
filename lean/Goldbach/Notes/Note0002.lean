@@ -540,4 +540,80 @@ theorem bumpPsi_integral : ∫ t : ℝ, bumpPsi t = 1 := by
   exact div_self bumpPhiIntegral_pos.ne'
 
 
+/-! ### Even moments of the normalized bump -/
+
+/-- The integrand defining the even moment of order 2*r. -/
+noncomputable def bumpMomentIntegrand (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * bumpPsi t
+
+/-- The even moments of the normalized bump. -/
+noncomputable def bumpEvenMoment (r : ℕ) : ℝ :=
+  ∫ t : ℝ, bumpMomentIntegrand r t
+
+/-- The moment integrand is infinitely differentiable. -/
+theorem bumpMomentIntegrand_contDiff (r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpMomentIntegrand r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  simpa [bumpMomentIntegrand] using hpow.mul bumpPsi_contDiff
+
+/-- Every even-moment integrand is integrable, since it is a smooth
+polynomial multiple of a compactly supported bump. -/
+theorem bumpMomentIntegrand_integrable (r : ℕ) :
+    MeasureTheory.Integrable (bumpMomentIntegrand r) := by
+  exact (bumpMomentIntegrand_contDiff r).continuous.integrable_of_hasCompactSupport
+    bumpPsi_hasCompactSupport.mul_left
+
+/-- The even-moment integrand is nonnegative everywhere. -/
+theorem bumpMomentIntegrand_nonneg (r : ℕ) (t : ℝ) :
+    0 ≤ bumpMomentIntegrand r t := by
+  have hpow : 0 ≤ t ^ (2 * r) := by
+    rw [pow_mul]
+    exact pow_nonneg (sq_nonneg t) r
+  exact mul_nonneg hpow (bumpPsi_nonneg t)
+
+/-- The even-moment integrand is strictly positive for 0 < t < 7/8. -/
+theorem bumpMomentIntegrand_pos (r : ℕ) {t : ℝ}
+    (ht₀ : 0 < t) (ht₁ : t < (7 / 8 : ℝ)) :
+    0 < bumpMomentIntegrand r t := by
+  have habs : |t| < (7 / 8 : ℝ) := by
+    rw [abs_of_pos ht₀]
+    exact ht₁
+  exact mul_pos (pow_pos ht₀ _) (bumpPsi_pos habs)
+
+/-- All even moments exist as finite real numbers. -/
+theorem bumpEvenMoment_integrable (r : ℕ) :
+    MeasureTheory.Integrable (bumpMomentIntegrand r) :=
+  bumpMomentIntegrand_integrable r
+
+/-- The zeroth moment is one, by normalization. -/
+theorem bumpEvenMoment_zero : bumpEvenMoment 0 = 1 := by
+  simp [bumpEvenMoment, bumpMomentIntegrand, bumpPsi_integral]
+
+/-- Every even moment of the normalized bump is strictly positive. -/
+theorem bumpEvenMoment_pos (r : ℕ) : 0 < bumpEvenMoment r := by
+  apply
+    (MeasureTheory.integral_pos_iff_support_of_nonneg
+      (fun t => bumpMomentIntegrand_nonneg r t)
+      (bumpMomentIntegrand_integrable r)).2
+  have hball :
+      Metric.ball (1 / 2 : ℝ) (1 / 8 : ℝ) ⊆
+        Function.support (bumpMomentIntegrand r) := by
+    intro t ht
+    have hdist : |t - (1 / 2 : ℝ)| < (1 / 8 : ℝ) := by
+      simpa [Real.dist_eq] using ht
+    rcases abs_lt.mp hdist with ⟨hlo, hhi⟩
+    have ht₀ : 0 < t := by
+      norm_num at hlo
+      linarith
+    have ht₁ : t < (7 / 8 : ℝ) := by
+      linarith
+    exact (Function.mem_support).2
+      (bumpMomentIntegrand_pos r ht₀ ht₁).ne'
+  exact lt_of_lt_of_le
+    (Metric.measure_ball_pos MeasureTheory.volume (1 / 2 : ℝ) (by norm_num))
+    (MeasureTheory.measure_mono hball)
+
+
 end Goldbach.Notes.Note0002
