@@ -1678,11 +1678,24 @@ noncomputable def bumpFiniteKernelPoissonInput
 theorem bumpFiniteKernelPoissonInput_contDiff
     (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (bumpFiniteKernelPoissonInput m T β) := by
+  have hreal :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => 2 * Real.pi * β * t) := by
+    fun_prop
+  have hcast :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (2 * Real.pi * β * t)) :=
+    Complex.ofRealCLM.contDiff.comp hreal
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ =>
+          Complex.ofReal (2 * Real.pi * β * t) * Complex.I) :=
+    hcast.mul contDiff_const
   have hchar :
       ContDiff ℝ (⊤ : ℕ∞)
         (fun t : ℝ =>
-          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)) := by
-    fun_prop
+          Complex.exp (Complex.ofReal (2 * Real.pi * β * t) * Complex.I)) :=
+    Complex.contDiff_exp.comp harg
   have hscale :
       ContDiff ℝ (⊤ : ℕ∞)
         (fun t : ℝ => Complex.ofReal (bumpFiniteKernelScale m T t)) :=
@@ -1701,9 +1714,9 @@ theorem bumpFiniteKernelPoissonInput_hasCompactSupport
   have hscale :
       HasCompactSupport
         (fun t : ℝ => Complex.ofReal (bumpFiniteKernelScale m T t)) := by
-    simpa only [Function.comp_apply] using
-      (bumpFiniteKernelScale_hasCompactSupport m hm T hT).comp_left
-        (g := Complex.ofReal) (by simp)
+    change HasCompactSupport (Complex.ofReal ∘ bumpFiniteKernelScale m T)
+    exact (bumpFiniteKernelScale_hasCompactSupport m hm T hT).comp_left
+      (g := Complex.ofReal) (by simp)
   change HasCompactSupport
     (fun t : ℝ =>
       bumpFiniteKernelCharacter β t *
