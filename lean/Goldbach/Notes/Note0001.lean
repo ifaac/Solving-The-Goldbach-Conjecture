@@ -1091,4 +1091,153 @@ theorem g4_bump_poisson_sum (T β : ℝ) (hT : 0 < T) :
         (g4BumpPoissonSchwartz T β hT) 0)
 
 
+
+/-! ### Fourier scaling, modulation, and the exact Poisson identity -/
+
+/-- The Fourier transform of the scaled fourth-order kernel is the
+unscaled transform evaluated at the dilated frequency. -/
+set_option maxHeartbeats 1000000 in
+theorem g4BumpScale_fourier (T : ℝ) (hT : 0 < T) (ξ : ℝ) :
+    𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) ξ =
+      𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) (T * ξ) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  let g : ℝ → ℂ := fun u =>
+    Complex.exp (↑(-2 * Real.pi * (T * u) * ξ) * Complex.I) *
+      Complex.ofReal (g4Kernel bumpPsi u)
+  have hchange :
+      (∫ t : ℝ, g (T⁻¹ * t)) =
+        |T| • ∫ u : ℝ, g u :=
+    MeasureTheory.Measure.integral_comp_inv_mul_left g T
+  have hleft :
+      (∫ t : ℝ,
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+          Complex.ofReal (g4BumpScale T t)) =
+        Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := by
+    rw [← MeasureTheory.integral_const_mul]
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with t
+    simp only [smul_eq_mul, g4BumpScale, Complex.ofReal_mul,
+      div_eq_mul_inv, g]
+    have harg : T * (T⁻¹ * t) = t := by
+      calc
+        T * (T⁻¹ * t) = (T * T⁻¹) * t := by ring
+        _ = 1 * t := by rw [mul_inv_cancel₀ hT.ne']
+        _ = t := one_mul t
+    have harg_comm : t * T⁻¹ = T⁻¹ * t := by ring
+    have hphase :
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) =
+          Complex.exp (↑(-2 * Real.pi * (T * (T⁻¹ * t)) * ξ) *
+            Complex.I) :=
+      congrArg
+        (fun x : ℝ => Complex.exp (↑(-2 * Real.pi * x * ξ) * Complex.I))
+        harg
+    calc
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          (Complex.ofReal T⁻¹ *
+            Complex.ofReal (g4Kernel bumpPsi (t * T⁻¹))) =
+        Complex.ofReal T⁻¹ *
+          (Complex.exp (↑(-2 * Real.pi * (T * (T⁻¹ * t)) * ξ) *
+              Complex.I) *
+            Complex.ofReal (g4Kernel bumpPsi (T⁻¹ * t))) := by
+              rw [harg_comm, hphase]
+              ring
+  have hright :
+      (∫ u : ℝ, g u) =
+        ∫ u : ℝ,
+          Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
+            Complex.ofReal (g4Kernel bumpPsi u) := by
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with u
+    simp only [smul_eq_mul, g]
+    have hphaseReal :
+        -2 * Real.pi * (T * u) * ξ =
+          -2 * Real.pi * u * (T * ξ) := by ring
+    have hphase := congrArg
+      (fun x : ℝ => Complex.exp (↑x * Complex.I)) hphaseReal
+    rw [hphase]
+  calc
+    (∫ t : ℝ,
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+        Complex.ofReal (g4BumpScale T t)) =
+        Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := hleft
+    _ = Complex.ofReal T⁻¹ * (|T| • ∫ u : ℝ, g u) := by
+      rw [hchange]
+    _ = ∫ u : ℝ, g u := by
+      rw [abs_of_pos hT, Complex.real_smul]
+      change Complex.ofReal T⁻¹ *
+        (Complex.ofReal T * (∫ u : ℝ, g u)) = _
+      rw [← mul_assoc, ← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
+      simp
+    _ = ∫ u : ℝ,
+        Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
+          Complex.ofReal (g4Kernel bumpPsi u) := hright
+
+/-- Modulating the scaled kernel by e(βt) shifts its Fourier
+transform from ξ to ξ-β. -/
+theorem g4BumpPoissonInput_fourier (T β ξ : ℝ) :
+    𝓕 (g4BumpPoissonInput T β) ξ =
+      𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) (ξ - β) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with t
+  simp only [smul_eq_mul, g4BumpPoissonInput, g4BumpCharacter]
+  have hphaseReal :
+      (-2 * Real.pi * t * ξ) + (2 * Real.pi * β * t) =
+        -2 * Real.pi * t * (ξ - β) := by ring
+  have hphase :
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) =
+        Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) := by
+    calc
+      _ = Complex.exp
+          (↑(-2 * Real.pi * t * ξ) * Complex.I +
+            ↑(2 * Real.pi * β * t) * Complex.I) := by
+              rw [← Complex.exp_add]
+      _ = Complex.exp
+          (↑((-2 * Real.pi * t * ξ) + (2 * Real.pi * β * t)) *
+            Complex.I) := by
+              congr 1
+              rw [← add_mul, ← Complex.ofReal_add]
+      _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) := by
+              rw [hphaseReal]
+  calc
+    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+        (Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) *
+          Complex.ofReal (g4BumpScale T t)) =
+        (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)) *
+          Complex.ofReal (g4BumpScale T t) := by
+            exact (mul_assoc _ _ _).symm
+    _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) *
+          Complex.ofReal (g4BumpScale T t) := by
+            rw [hphase]
+
+/-- The Fourier transform of the Poisson Schwartz input is the
+unscaled transform evaluated at T(ξ-β). -/
+theorem g4BumpPoissonSchwartz_fourier
+    (T β : ℝ) (hT : 0 < T) (ξ : ℝ) :
+    𝓕 (g4BumpPoissonSchwartz T β hT) ξ =
+      𝓕 (fun t : ℝ =>
+        Complex.ofReal (g4Kernel bumpPsi t)) (T * (ξ - β)) := by
+  rw [SchwartzMap.fourier_coe]
+  change 𝓕 (g4BumpPoissonInput T β) ξ =
+    𝓕 (fun t : ℝ =>
+      Complex.ofReal (g4Kernel bumpPsi t)) (T * (ξ - β))
+  rw [g4BumpPoissonInput_fourier]
+  exact g4BumpScale_fourier T hT (ξ - β)
+
+/-- The precise Poisson identity in Research Note 0001. -/
+theorem g4_bump_poisson_formula (T β : ℝ) (hT : 0 < T) :
+    ∑' n : ℤ, g4BumpPoissonInput T β n =
+      ∑' k : ℤ,
+        𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
+          (T * (k - β)) := by
+  rw [g4_bump_poisson_sum T β hT]
+  apply tsum_congr
+  intro k
+  exact g4BumpPoissonSchwartz_fourier T β hT k
+
+
 end Goldbach.Notes.Note0001
