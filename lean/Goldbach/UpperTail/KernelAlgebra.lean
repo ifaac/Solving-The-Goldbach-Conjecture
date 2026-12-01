@@ -83,4 +83,25 @@ theorem real_part_real_over_imaginary
     (((r : ℂ) - 1) / ((c : ℂ) * Complex.I)).re = 0 := by
   simp [Complex.div_re]
 
+/--
+The imaginary component of the additive character is the real sine.
+-/
+theorem e_im (x : ℝ) :
+    (e x).im = Real.sin (2 * Real.pi * x) := by
+  simp [e, Complex.exp_mul_I]
+
+/--
+Exact real projection of the oscillatory pole factor:
+Re((e(x)-1)/(2πi)) = sin(2πx)/(2π).
+-/
+theorem real_part_phase_term (x : ℝ) :
+    ((e x - 1) / ((2 * Real.pi : ℝ) * Complex.I)).re =
+      Real.sin (2 * Real.pi * x) / (2 * Real.pi) := by
+  have hpi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
+  have him := e_im x
+  rw [Complex.div_re]
+  simp [him, Complex.mul_re, Complex.mul_im, hpi]
+  <;> field_simp
+  <;> ring
+
 end Goldbach.UpperTail
