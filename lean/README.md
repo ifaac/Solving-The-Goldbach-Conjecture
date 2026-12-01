@@ -16,27 +16,25 @@ lake build
 The GitHub Actions workflow uses `./lean/` as its working directory and runs
 `lake build` there.
 
-## Repository-wide note formalization
+## Repository-wide mathematical audit
 
-The complete note-by-note acceptance rules, 82-note inventory, status vocabulary,
-and dependency-driven execution order are maintained in
-[FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md).
+The [repository-wide audit](../REPOSITORY_AUDIT.md) inventories all 82 numbered notes,
+README-only claims, external dependencies, rational certificates, verifier scripts,
+and CI evidence. The separate [note formalization ledger](FORMALIZATION_STATUS.md)
+tracks complete-note Lean status.
 
-A successful build validates only the Lean declarations it compiles. It does not
-certify a research note unless that note's complete proof obligations are formalized
-and included in the build. No complete PDF note is currently certified as fully
-formalized.
+## Latest verified Lean build
 
-## Last previously verified build
-
-The last fully completed successful build before the new Note 0072 module was added is
-[Lean CI run 46560031673](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673),
+The latest completed successful Lean build is
+[CI run 46562333735](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46562333735),
 at commit
-[c86a370](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/c86a37072d41fdd18ab84b82d07ea2c8d2f24b80).
-Its `Build every formal proof` step completed with 18,256 Lake jobs.
+[`ddd263c`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/ddd263c0afcea4c8b41351322d37b83f2abe2a93).
+The forbidden-placeholder/user-axiom scan and **Build every formal proof** step
+succeeded; `lake build` completed all 18,258 Lake jobs.
 
-That build certifies only the Lean source at that commit. It does not verify the
-separate PDF/TeX arguments.
+This certifies the Lean declarations present in that commit only. It does not
+verify any PDF/TeX research-note argument merely because the note uses a related
+algebraic identity.
 
 ## Current formal coverage
 
@@ -56,32 +54,26 @@ separate PDF/TeX arguments.
   - the exact finite upper-tail geometric-kernel identity;
   - the algebraic pole-sign conversion.
 
-These are verified building blocks, not complete analytic estimates.
+- `Goldbach/Notes/Note0072.lean` proves only the supporting lemma
+  `no_short_cofactor_representation`: cofactors bounded by a common cutoff
+  cannot produce a linear-form value larger than the corresponding cutoff bound.
 
-## Initial Note 0072 formalization
-
-`Goldbach/Notes/Note0072.lean` now contains the supporting theorem
-`no_short_cofactor_representation`. It formalizes the elementary fact that
-cofactors bounded by a common cutoff cannot produce a linear-form value larger
-than the corresponding cutoff bound.
-
-This is only the elementary support contradiction used in Section 2 of Note 0072.
-It does not yet formalize the reciprocal-residue converse, Fourier decomposition,
-geometric-kernel magnitude bounds, Chebyshev prime sums, the two prime-pair
-summations, or the final sublinear estimate. The new module remains **pending CI**
-until the current build reports success.
+These are supporting declarations, not complete research-note proofs. In particular,
+the full Note 0072 low-prime-pair estimate is not a Lean theorem. The reciprocal-residue
+converse, Fourier decomposition, geometric-kernel magnitude bounds, divisor-sum
+estimate, Chebyshev prime sums, two prime-pair summations, and final sublinear limit
+still need complete Lean formalization.
 
 ## Remaining formalization
 
-The complete low-prime-pair estimate in Note 0072 is not yet a Lean theorem.
-Neither are the RH cofactor/Mertens estimates, prime-sum replacement errors,
-analytic pole expansion, three continuous-region estimates, two-variable Abel
-summation, or discrete prime-sampling errors in Notes 0075–0082.
-
-The full upper-tail estimate and Goldbach remain unproved in this repository.
+Not yet formalized as complete Lean results are the RH cofactor/Mertens estimates,
+prime-sum replacement errors, analytic pole expansion, three continuous-region
+estimates, two-variable Abel summation, and discrete prime-sampling errors in Notes
+0073–0082. No complete note in the repository currently meets the formalization
+acceptance standard.
 
 No RH/GRH or ratios hypothesis may be hidden in an axiom. Any such input must
-either be imported from a compatible, formally verified development or remain an
-explicit theorem hypothesis until proved.
+either be imported from a compatible, pinned, formally verified development or remain
+an explicit theorem hypothesis until proved.
 
 No `sorry`, `admit`, or user-defined axiom is permitted.
