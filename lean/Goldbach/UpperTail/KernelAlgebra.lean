@@ -28,7 +28,7 @@ theorem reciprocal_phase_factorization
     e ((n - b * p) / q) = e (n / q) * e (-(b * p) / q) := by
   have hquot : (n - b * p) / q = n / q + (-(b * p)) / q := by
     field_simp
-    <;> ring
+    ring
   rw [hquot, e_add]
 
 /--
@@ -98,11 +98,8 @@ Re((e(x)-1)/(2πi)) = sin(2πx)/(2π).
 theorem real_part_phase_term (x : ℝ) :
     ((e x - 1) / ((2 * Real.pi : ℝ) * Complex.I)).re =
       Real.sin (2 * Real.pi * x) / (2 * Real.pi) := by
-  have hpi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
   have him := e_im x
   rw [Complex.div_re]
-  simp [him, Complex.mul_re, Complex.mul_im, hpi]
-  <;> field_simp
-  <;> ring
+  simp [him, Complex.mul_re, Complex.mul_im]
 
 end Goldbach.UpperTail
