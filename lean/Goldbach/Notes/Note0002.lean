@@ -627,7 +627,8 @@ noncomputable def bumpPsiScale (a t : ℝ) : ℝ :=
 /-- Dilation preserves evenness. -/
 theorem bumpPsiScale_even (a t : ℝ) :
     bumpPsiScale a (-t) = bumpPsiScale a t := by
-  simp [bumpPsiScale, bumpPsi_even]
+  unfold bumpPsiScale
+  rw [neg_div, bumpPsi_even]
 
 /-- The moment integrand of the bump dilated by a. -/
 noncomputable def bumpPsiScaleMomentIntegrand (a : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
@@ -648,7 +649,7 @@ theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
     simp only [div_eq_mul_inv]
     rw [mul_comm t a⁻¹, mul_pow]
     field_simp [ha.ne']
-    ring
+    ring_nf
   have hfun :
       (fun t : ℝ => bumpPsiScaleMomentIntegrand a r t) =
         (fun t : ℝ => g (a⁻¹ * t)) :=
@@ -667,7 +668,6 @@ theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
     _ = a ^ (2 * r) * bumpEvenMoment r := by
       rw [smul_eq_mul, abs_of_pos ha, hg]
       field_simp [ha.ne']
-      ring
 
 
 end Goldbach.Notes.Note0002
