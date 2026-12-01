@@ -885,8 +885,10 @@ theorem bumpFiniteKernel_evenMoment (m r : ℕ) (hm : 2 ≤ m) :
               apply Finset.sum_congr rfl
               intro j hj
               have ha := gridNodeA_bounds m hm j
+              have ha_pos : 0 < gridNodeA m j :=
+                lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3 / 2) ha.1
               rw [MeasureTheory.integral_const_mul,
-                bumpPsiScale_evenMoment (gridNodeA m j) ha.1 r]
+                bumpPsiScale_evenMoment (gridNodeA m j) ha_pos r]
       _ =
         ∑ j ∈ (Finset.univ : Finset (Fin m)),
           (lagrangeWeight m j * (gridNodeA m j) ^ (2 * r)) *
@@ -920,8 +922,10 @@ theorem bumpFiniteKernel_evenMoment (m r : ℕ) (hm : 2 ≤ m) :
             lagrangeWeight m j * (gridNodeX m j) ^ r) := by ring
   · intro j hj
     have ha := gridNodeA_bounds m hm j
+    have ha_pos : 0 < gridNodeA m j :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3 / 2) ha.1
     exact (bumpPsiScaleMomentIntegrand_integrable
-      (gridNodeA m j) ha.1 ha.2 r).const_mul (lagrangeWeight m j)
+      (gridNodeA m j) ha_pos ha.2 r).const_mul (lagrangeWeight m j)
 
 /-- The finite kernel has mass one. -/
 theorem bumpFiniteKernel_mass (m : ℕ) (hm : 2 ≤ m) :
