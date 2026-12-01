@@ -11,17 +11,16 @@ estimates are deliberately not inserted as axioms.
 namespace Goldbach.UpperTail
 
 /-- The additive character e(x) = exp(2π i x). -/
-def e (x : ℝ) : ℂ :=
+noncomputable def e (x : ℝ) : ℂ :=
   Complex.exp ((2 * Real.pi * x) * Complex.I)
 
 /-- Additivity of the additive character. -/
 theorem e_add (x y : ℝ) : e (x + y) = e x * e y := by
   unfold e
-  have harg :
-      (2 * Real.pi * (x + y)) * Complex.I =
-        (2 * Real.pi * x) * Complex.I + (2 * Real.pi * y) * Complex.I := by
-    ring
-  rw [harg, Complex.exp_add]
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
 
 /-- The reciprocal phase splits exactly into its two factors. -/
 theorem reciprocal_phase_factorization
@@ -80,8 +79,8 @@ behind the disappearance of the -1 zero-frequency pole under
 real projection.
 -/
 theorem real_part_real_over_imaginary
-    (r c : ℝ) (hc : c ≠ 0) :
+    (r c : ℝ) :
     (((r : ℂ) - 1) / ((c : ℂ) * Complex.I)).re = 0 := by
-  simp [Complex.div_re, hc]
+  simp [Complex.div_re]
 
 end Goldbach.UpperTail
