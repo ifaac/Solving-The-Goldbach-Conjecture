@@ -44,24 +44,26 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has three source modules:
-  `Goldbach.lean`,
-  `Goldbach/UpperTail/Arithmetic.lean`, and
-  `Goldbach/UpperTail/KernelAlgebra.lean`.
-- The current Lean CI record is
-  [run 46560031673](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673),
-  commit [c86a370](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/c86a37072d41fdd18ab84b82d07ea2c8d2f24b80).
-  Its **Build every formal proof** step succeeded, with 18,256 Lake jobs.
+- The Lean project currently has four proof modules:
+  `Goldbach/UpperTail/Arithmetic.lean`,
+  `Goldbach/UpperTail/KernelAlgebra.lean`, and
+  `Goldbach/Notes/Note0072.lean`, imported by `Goldbach.lean`.
+- The latest completed Lean CI record is
+  [run 46561838564](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46561838564),
+  commit [b567ade](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/b567ade155caa75a9e49e23afdd225a8fb71ff83).
+  Its forbidden-placeholder/user-axiom scan and **Build every formal proof** step succeeded;
+  `lake build` completed all 18,258 Lake jobs.
 - This certifies the Lean source at that commit only. **No complete PDF note is currently
-  certified as fully formalized.** The arithmetic and kernel-algebra files contain useful,
-  verified building blocks, but they do not discharge the complete analytic conclusions
-  in the notes.
+  certified as fully formalized.** The current modules verify selected arithmetic and
+  algebraic foundations plus one supporting lemma for Note 0072; none of those modules
+  establishes a complete research-note conclusion.
 
 ## Note-by-note inventory
 
-All entries below begin as **NOT FORMALIZED** at the complete-note level. The existence
-of partial Lean building blocks is recorded separately in `README.md`; a note's status
-will be advanced only after a claim-by-claim audit and a complete successful build.
+The table records the current note-level status, not merely whether some related Lean code
+exists. Notes marked **PARTIAL** have at least one directly relevant supporting declaration
+in the current successful build, but their complete stated results are not formalized.
+All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 | Note | Research note | Overall Lean status |
 |---:|---|---|
@@ -136,15 +138,15 @@ will be advanced only after a claim-by-claim audit and a complete successful bui
 | 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
 | 0070 | Prime-residue variance from exact collision counting | NOT FORMALIZED |
 | 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
-| 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | NOT FORMALIZED |
+| 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
 | 0073 | RH cofactor-moment extension | NOT FORMALIZED |
 | 0074 | Full diagonal-only range to reciprocal threshold | NOT FORMALIZED |
 | 0075 | Upper-tail resolvent: RH bound and remaining twist | NOT FORMALIZED |
 | 0076 | Small-divisor reduction of upper-tail pole | NOT FORMALIZED |
-| 0077 | Laplace–Dirichlet factorization of upper-tail pole | NOT FORMALIZED |
-| 0078 | Second-moment dispersion and rigid diagonal | NOT FORMALIZED |
-| 0079 | Reciprocal-prime kernel after continuous averaging | NOT FORMALIZED |
-| 0080 | Real projection of the upper-tail pole | NOT FORMALIZED |
+| 0077 | Laplace–Dirichlet factorization of upper-tail pole | PARTIAL |
+| 0078 | Second-moment dispersion and rigid diagonal | PARTIAL |
+| 0079 | Reciprocal-prime kernel after continuous averaging | PARTIAL |
+| 0080 | Real projection of the upper-tail pole | PARTIAL |
 | 0081 | Integer-shift cancellation in first continuous region | NOT FORMALIZED |
 | 0082 | Full continuous real pole by two-variable dispersion | NOT FORMALIZED |
 
