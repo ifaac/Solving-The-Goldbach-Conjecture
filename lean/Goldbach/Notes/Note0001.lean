@@ -122,6 +122,8 @@ theorem g4_core_plateau
   unfold g4Kernel psiScale coeff₁ coeff₂
   rw [hψ₁, hψ₂]
   norm_num [scale₁, scale₂]
+  field_simp [scale₁, scale₂]
+  ring
 
 /-- The core plateau is strictly positive when the base plateau is. -/
 theorem g4_core_positive
