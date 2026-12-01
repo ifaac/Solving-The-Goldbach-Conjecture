@@ -101,5 +101,8 @@ theorem real_part_phase_term (x : ℝ) :
   have him := e_im x
   rw [Complex.div_re]
   simp [him, Complex.mul_re, Complex.mul_im]
+  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  field_simp [hpi]
+  <;> ring
 
 end Goldbach.UpperTail
