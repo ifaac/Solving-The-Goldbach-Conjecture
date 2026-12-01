@@ -99,17 +99,23 @@ theorem g4_core_plateau
     (hplateau : ∀ x : ℝ, |x| ≤ 3 / 4 → ψ x = c)
     (ht : |t| ≤ 1) :
     g4Kernel ψ t = (37 / 42) * c := by
+  have hs₁ : 0 < scale₁ := by norm_num [scale₁]
+  have hs₂ : 0 < scale₂ := by norm_num [scale₂]
+  have hdiv₁ : |t / scale₁| = |t| / scale₁ := by
+    simp only [abs_div, abs_of_pos hs₁]
+  have hdiv₂ : |t / scale₂| = |t| / scale₂ := by
+    simp only [abs_div, abs_of_pos hs₂]
   have ha₁ : |t / scale₁| ≤ 3 / 4 := by
-    rw [abs_div, abs_of_pos (by norm_num [scale₁])]
     calc
-      |t| / scale₁ ≤ 1 / scale₁ :=
-        div_le_div_of_nonneg_right ht (by norm_num [scale₁])
+      |t / scale₁| = |t| / scale₁ := hdiv₁
+      _ ≤ 1 / scale₁ :=
+        div_le_div_of_nonneg_right ht (le_of_lt hs₁)
       _ ≤ 3 / 4 := by norm_num [scale₁]
   have ha₂ : |t / scale₂| ≤ 3 / 4 := by
-    rw [abs_div, abs_of_pos (by norm_num [scale₂])]
     calc
-      |t| / scale₂ ≤ 1 / scale₂ :=
-        div_le_div_of_nonneg_right ht (by norm_num [scale₂])
+      |t / scale₂| = |t| / scale₂ := hdiv₂
+      _ ≤ 1 / scale₂ :=
+        div_le_div_of_nonneg_right ht (le_of_lt hs₂)
       _ ≤ 3 / 4 := by norm_num [scale₂]
   have hψ₁ := hplateau (t / scale₁) ha₁
   have hψ₂ := hplateau (t / scale₂) ha₂
@@ -138,16 +144,20 @@ theorem g4_support
     (t : ℝ)
     (ht : 7 / 4 < |t|) :
     g4Kernel ψ t = 0 := by
-  have ha₁ : 7 / 8 < |t / scale₁| := by
-    rw [abs_div, abs_of_pos (by norm_num [scale₁])]
-    apply (lt_div_iff₀ (by norm_num [scale₁] : (0 : ℝ) < scale₁)).2
-    nlinarith [abs_nonneg t]
-  have ha₂ : 7 / 8 < |t / scale₂| := by
-    rw [abs_div, abs_of_pos (by norm_num [scale₂])]
-    apply (lt_div_iff₀ (by norm_num [scale₂] : (0 : ℝ) < scale₂)).2
-    nlinarith [abs_nonneg t]
-  have hψ₁ := hsupp (t / scale₁) ha₁
-  have hψ₂ := hsupp (t / scale₂) ha₂
+  have hs₁ : 0 < scale₁ := by norm_num [scale₁]
+  have hs₂ : 0 < scale₂ := by norm_num [scale₂]
+  have harg₁_div : 7 / 8 < |t| / scale₁ := by
+    apply (lt_div_iff₀ hs₁).2
+    nlinarith [ht, abs_nonneg t]
+  have harg₂_div : 7 / 8 < |t| / scale₂ := by
+    apply (lt_div_iff₀ hs₂).2
+    nlinarith [ht, abs_nonneg t]
+  have harg₁ : 7 / 8 < |t / scale₁| := by
+    simpa only [abs_div, abs_of_pos hs₁] using harg₁_div
+  have harg₂ : 7 / 8 < |t / scale₂| := by
+    simpa only [abs_div, abs_of_pos hs₂] using harg₂_div
+  have hψ₁ := hsupp (t / scale₁) harg₁
+  have hψ₂ := hsupp (t / scale₂) harg₂
   simp [g4Kernel, psiScale, hψ₁, hψ₂]
 
 end Goldbach.Notes.Note0001
