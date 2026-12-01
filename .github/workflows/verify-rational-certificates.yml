@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/verify_*.py"
+      - "certificates/**"
       - ".github/workflows/verify-rational-certificates.yml"
   workflow_dispatch:
 
@@ -18,6 +19,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
