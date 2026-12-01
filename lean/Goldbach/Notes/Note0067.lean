@@ -17,6 +17,12 @@ namespace Goldbach.Notes.Note0067
 open Goldbach.UpperTail
 open Goldbach.Notes.Note0073
 
+/-- Additive-character subtraction, written as an additive phase split. -/
+theorem e_sub (x y : ℝ) : e (x - y) = e x * e (-y) := by
+  calc
+    e (x - y) = e (x + -y) := by congr 1 <;> ring
+    _ = e x * e (-y) := e_add x (-y)
+
 /--
 The two reciprocal phases transform exactly under
 p*x + q*y = p*q + 1. The integer-frequency contribution disappears
@@ -78,7 +84,7 @@ theorem reciprocal_phase_transfer
     _ = e ((n : ℝ) * (d : ℝ)) *
           (e ((n : ℝ) * (d : ℝ) / ((p : ℝ) * (q : ℝ))) *
             e (-((n : ℝ) * (d : ℝ) * (x : ℝ) / (q : ℝ)))) := by
-              rw [e_add]
+              rw [e_sub]
     _ = e ((n : ℝ) * (d : ℝ) / ((p : ℝ) * (q : ℝ))) *
           e (-((n : ℝ) * (d : ℝ) * (x : ℝ) / (q : ℝ))) := by
               rw [hnd]
@@ -113,23 +119,23 @@ theorem two_inverse_phase_transfer
   have hphase :
       (n : ℝ) * (h : ℝ) * (x : ℝ) / (q : ℝ) +
         (n : ℝ) * (k : ℝ) * (y : ℝ) / (p : ℝ) =
-      (n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
-        (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ) +
-        ((n : ℝ) * (h : ℝ)) := by
+      (n : ℝ) * (h : ℝ) +
+        ((n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
+          (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ)) := by
     have hcast : ((k - h : ℤ) : ℝ) = (k : ℝ) - (h : ℝ) := by
       push_cast
       ring
     rw [hcast]
-    have hy :
-        (y : ℝ) / (p : ℝ) =
-          1 + 1 / ((p : ℝ) * (q : ℝ)) - (x : ℝ) / (q : ℝ) := by
+    have hx :
+        (x : ℝ) / (q : ℝ) =
+          1 + 1 / ((p : ℝ) * (q : ℝ)) - (y : ℝ) / (p : ℝ) := by
       linarith [hfrac]
     calc
       _ = (n : ℝ) * (h : ℝ) * ((x : ℝ) / (q : ℝ)) +
           (n : ℝ) * (k : ℝ) * ((y : ℝ) / (p : ℝ)) := by ring
-      _ = (n : ℝ) * (h : ℝ) * ((x : ℝ) / (q : ℝ)) +
-          (n : ℝ) * (k : ℝ) *
-          (1 + 1 / ((p : ℝ) * (q : ℝ)) - (x : ℝ) / (q : ℝ)) := by rw [hy]
+      _ = (n : ℝ) * (h : ℝ) *
+          (1 + 1 / ((p : ℝ) * (q : ℝ)) - (y : ℝ) / (p : ℝ)) +
+          (n : ℝ) * (k : ℝ) * ((y : ℝ) / (p : ℝ)) := by rw [hx]
       _ = _ := by ring
   have hinteger :
       e ((n : ℝ) * (h : ℝ)) = 1 := by
@@ -145,7 +151,6 @@ theorem two_inverse_phase_transfer
         ((n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
           (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ))) := by
             rw [hphase]
-            ring_nf
     _ = e ((n : ℝ) * (h : ℝ)) *
         e ((n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
           (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ)) := by
