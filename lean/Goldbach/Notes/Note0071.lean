@@ -62,6 +62,7 @@ theorem farey_neighbour_fraction_gap
   rw [hdetR] at hfrac
   exact hfrac
 
+set_option maxHeartbeats 1000000 in
 /--
 The two-sided reciprocal Fourier phase in Note 0071 is exactly
 the transferred phase from Note 0067, after replacing the inverse
