@@ -171,9 +171,10 @@ The following new modules provide supporting results only; their notes remain
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a positive
-  multiple below twice its modulus; `reciprocal_modulus_identity` proves
-  (p\bar p_q+q\bar q_p=pq+1) from explicit least-positive inverse congruences;
-  and `farey_neighbour_determinant` derives the determinant-one Farey relation.
+  multiple below twice its modulus; `reciprocal_modulus_identity` proves the
+  exact reciprocal-modulus sum identity from explicit least-positive inverse
+  congruences; and `farey_neighbour_determinant` derives the determinant-one
+  Farey relation.
   The existence and normalization of the inverse representatives, the Type-II
   Fourier-row integral, and the imported analytic reduction remain outside Lean.
 
@@ -183,7 +184,7 @@ The following new modules provide supporting results only; their notes remain
   `exact_diagonal_geometric_kernel` and
   `off_diagonal_is_negative_diagonal`. These are exact support, finite-kernel,
   and decomposition identities. The geometric-progression magnitude estimate,
-  divisor-sum estimate, Chebyshev prime sums, and final (o(n)) aggregation
+  divisor-sum estimate, Chebyshev prime sums, and final sublinear aggregation
   are not formalized.
 
 - `Goldbach/Notes/Note0074.lean`:
