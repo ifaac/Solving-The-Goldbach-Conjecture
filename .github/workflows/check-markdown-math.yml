@@ -18,6 +18,7 @@ on:
       - "**/*.md"
       - "scripts/check_markdown_math.py"
       - "tests/test_markdown_math.py"
+      - ".github/README_MATH_RULES.yml"
       - ".github/workflows/check-markdown-math.yml"
   workflow_dispatch:
 
