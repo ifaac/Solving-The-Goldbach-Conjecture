@@ -830,4 +830,91 @@ theorem g4_bump_L1_bound :
       norm_num
 
 
+
+/-! ### Exact integral moments of the actual fourth-order kernel -/
+
+/-- The moment integrand of a dilated normalized bump is smooth. -/
+theorem bumpPsiScaleMomentIntegrand_contDiff (a : ℝ) (r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpPsiScaleMomentIntegrand a r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * bumpPsiScale a t)
+  exact hpow.mul (bumpPsiScale_contDiff a)
+
+/-- The dilated-bump moment integrands are integrable for the two
+scales used in G₄. -/
+theorem bumpPsiScaleMomentIntegrand_integrable (a : ℝ)
+    (ha : 0 < a) (ha₂ : a ≤ 2) (r : ℕ) :
+    MeasureTheory.Integrable (bumpPsiScaleMomentIntegrand a r) :=
+  (bumpPsiScaleMomentIntegrand_contDiff a r).continuous.integrable_of_hasCompactSupport
+    (bumpPsiScale_hasCompactSupport a ha ha₂).mul_left
+
+/-- The even moments of the actual fourth-order kernel. -/
+noncomputable def g4BumpEvenMoment (r : ℕ) : ℝ :=
+  ∫ t : ℝ, g4BumpMomentIntegrand r t
+
+/-- The integral moment of G₄ is the exact signed combination of the
+scaled moments of the normalized base bump. -/
+theorem g4_bumpEvenMoment_formula (r : ℕ) :
+    g4BumpEvenMoment r =
+      coeff₁ * (scale₁ ^ (2 * r) * bumpEvenMoment r) +
+        coeff₂ * (scale₂ ^ (2 * r) * bumpEvenMoment r) := by
+  have ha₁ : 0 < scale₁ := by norm_num [scale₁]
+  have ha₂ : 0 < scale₂ := by norm_num [scale₂]
+  have hb₁ : scale₁ ≤ 2 := by norm_num [scale₁]
+  have hb₂ : scale₂ ≤ 2 := by norm_num [scale₂]
+  have hi₁ :=
+    bumpPsiScaleMomentIntegrand_integrable scale₁ ha₁ hb₁ r
+  have hi₂ :=
+    bumpPsiScaleMomentIntegrand_integrable scale₂ ha₂ hb₂ r
+  have hpoint (t : ℝ) :
+      g4BumpMomentIntegrand r t =
+        coeff₁ * bumpPsiScaleMomentIntegrand scale₁ r t +
+          coeff₂ * bumpPsiScaleMomentIntegrand scale₂ r t := by
+    simp [g4BumpMomentIntegrand, g4Kernel, psiScale,
+      bumpPsiScaleMomentIntegrand, bumpPsiScale, div_eq_mul_inv]
+    ring
+  calc
+    g4BumpEvenMoment r =
+        ∫ t : ℝ,
+          (coeff₁ * bumpPsiScaleMomentIntegrand scale₁ r t +
+            coeff₂ * bumpPsiScaleMomentIntegrand scale₂ r t) := by
+      apply MeasureTheory.integral_congr_ae
+      exact Filter.Eventually.of_forall hpoint
+    _ =
+        (∫ t : ℝ, coeff₁ * bumpPsiScaleMomentIntegrand scale₁ r t) +
+          (∫ t : ℝ, coeff₂ * bumpPsiScaleMomentIntegrand scale₂ r t) :=
+      MeasureTheory.integral_add (hi₁.const_mul coeff₁) (hi₂.const_mul coeff₂)
+    _ =
+        coeff₁ * (∫ t : ℝ, bumpPsiScaleMomentIntegrand scale₁ r t) +
+          coeff₂ * (∫ t : ℝ, bumpPsiScaleMomentIntegrand scale₂ r t) := by
+      rw [MeasureTheory.integral_const_mul, MeasureTheory.integral_const_mul]
+    _ =
+        coeff₁ * (scale₁ ^ (2 * r) * bumpEvenMoment r) +
+          coeff₂ * (scale₂ ^ (2 * r) * bumpEvenMoment r) := by
+      rw [bumpPsiScale_evenMoment scale₁ ha₁ r,
+        bumpPsiScale_evenMoment scale₂ ha₂ r]
+
+/-- G₄ has total mass one. -/
+theorem g4_bump_mass : g4BumpEvenMoment 0 = 1 := by
+  rw [g4_bumpEvenMoment_formula, bumpEvenMoment_zero]
+  norm_num [coeff₁, coeff₂]
+
+/-- G₄ has exact second-moment cancellation. -/
+theorem g4_bump_second_moment : g4BumpEvenMoment 1 = 0 := by
+  rw [g4_bumpEvenMoment_formula]
+  norm_num [coeff₁, coeff₂, scale₁, scale₂]
+  ring
+
+/-- The fourth moment of G₄ is exactly -9 times the fourth moment of
+the normalized base bump. -/
+theorem g4_bump_fourth_moment :
+    g4BumpEvenMoment 2 = -9 * bumpEvenMoment 2 := by
+  rw [g4_bumpEvenMoment_formula]
+  norm_num [coeff₁, coeff₂, scale₁, scale₂]
+  ring
+
+
 end Goldbach.Notes.Note0001
