@@ -650,16 +650,15 @@ theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
     rw [mul_comm t a⁻¹, mul_pow]
     field_simp [ha.ne']
     have hpow :
-        a ^ (r * 2) * (a⁻¹) ^ (r * 2) = 1 := by
-      rw [← mul_pow, mul_inv_cancel₀ ha.ne', one_pow]
+        a ^ (2 * r) * (1 / a) ^ (2 * r) = 1 := by
+      rw [← mul_pow, div_eq_mul_inv, mul_inv_cancel₀ ha.ne', one_pow]
     calc
-      t ^ (r * 2) * bumpPsi (t * a⁻¹) =
-          t ^ (r * 2) * (a ^ (r * 2) * (a⁻¹) ^ (r * 2)) *
-            bumpPsi (t * a⁻¹) := by
-        rw [hpow]
-        ring
-      _ = t ^ (r * 2) * a ^ (r * 2) * (a⁻¹) ^ (r * 2) *
-            bumpPsi (t * a⁻¹) := by ring
+      t ^ (2 * r) * bumpPsi (t / a) =
+          t ^ (2 * r) * bumpPsi (t / a) * 1 := by ring
+      _ = t ^ (2 * r) * bumpPsi (t / a) *
+            (a ^ (2 * r) * (1 / a) ^ (2 * r)) := by rw [hpow]
+      _ = t ^ (2 * r) * bumpPsi (t / a) *
+            a ^ (2 * r) * (1 / a) ^ (2 * r) := by ring
   have hfun :
       (fun t : ℝ => bumpPsiScaleMomentIntegrand a r t) =
         (fun t : ℝ => g (a⁻¹ * t)) :=
@@ -719,8 +718,7 @@ theorem bumpPsiScale_support_subset (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
     Function.support (bumpPsiScale a) ⊆
       Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
   refine Function.support_subset_iff'.mpr ?_
-  intro t ht
-  by_contra htIcc
+  intro t htIcc
   have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
     simpa [Set.mem_Icc] using htIcc
   rcases not_and_or.mp hnot with hleft | hright
@@ -728,28 +726,12 @@ theorem bumpPsiScale_support_subset (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
     have hlarge : (7 / 4 : ℝ) ≤ |t| := by
       rw [abs_of_neg (by linarith : t < 0)]
       linarith
-    have hscaled : (7 / 8 : ℝ) ≤ |t / a| := by
-      rw [abs_div, abs_of_pos ha]
-      apply (le_div_iff₀ ha).2
-      calc
-        (7 / 8 : ℝ) * a ≤ (7 / 8 : ℝ) * 2 :=
-          mul_le_mul_of_nonneg_left ha2 (by norm_num)
-        _ = 7 / 4 := by norm_num
-        _ ≤ |t| := hlarge
-    exact ht (by simp [bumpPsiScale, bumpPsi_zero_of_abs_ge hscaled])
+    exact bumpPsiScale_zero_of_abs_ge a ha ha2 hlarge
   · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
     have hlarge : (7 / 4 : ℝ) ≤ |t| := by
       rw [abs_of_pos (by linarith : 0 < t)]
       linarith
-    have hscaled : (7 / 8 : ℝ) ≤ |t / a| := by
-      rw [abs_div, abs_of_pos ha]
-      apply (le_div_iff₀ ha).2
-      calc
-        (7 / 8 : ℝ) * a ≤ (7 / 8 : ℝ) * 2 :=
-          mul_le_mul_of_nonneg_left ha2 (by norm_num)
-        _ = 7 / 4 := by norm_num
-        _ ≤ |t| := hlarge
-    exact ht (by simp [bumpPsiScale, bumpPsi_zero_of_abs_ge hscaled])
+    exact bumpPsiScale_zero_of_abs_ge a ha ha2 hlarge
 
 /-- Every admissible dilated bump has compact support. -/
 theorem bumpPsiScale_hasCompactSupport (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
@@ -789,10 +771,10 @@ theorem bumpFiniteKernel_zero_of_abs_ge (m : ℕ) (hm : 2 ≤ m)
     bumpFiniteKernel m t = 0 := by
   have hz (j : Fin m) :
       bumpPsiScale (gridNodeA m j) t = 0 := by
-    apply bumpPsiScale_zero_of_abs_ge
-    · exact (gridNodeA_bounds m hm j).1
-    · exact (gridNodeA_bounds m hm j).2
-    · exact ht
+    have hAj := gridNodeA_bounds m hm j
+    have hpos : 0 < gridNodeA m j :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3 / 2) hAj.1
+    exact bumpPsiScale_zero_of_abs_ge (gridNodeA m j) hpos hAj.2 ht
   simp [bumpFiniteKernel, hz]
 
 /-- The support of the finite kernel is contained in [-7/4,7/4]. -/
@@ -800,8 +782,7 @@ theorem bumpFiniteKernel_support_subset (m : ℕ) (hm : 2 ≤ m) :
     Function.support (bumpFiniteKernel m) ⊆
       Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
   refine Function.support_subset_iff'.mpr ?_
-  intro t ht
-  by_contra htIcc
+  intro t htIcc
   have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
     simpa [Set.mem_Icc] using htIcc
   rcases not_and_or.mp hnot with hleft | hright
@@ -809,12 +790,12 @@ theorem bumpFiniteKernel_support_subset (m : ℕ) (hm : 2 ≤ m) :
     have hlarge : (7 / 4 : ℝ) ≤ |t| := by
       rw [abs_of_neg (by linarith : t < 0)]
       linarith
-    exact ht (bumpFiniteKernel_zero_of_abs_ge m hm hlarge)
+    exact bumpFiniteKernel_zero_of_abs_ge m hm hlarge
   · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
     have hlarge : (7 / 4 : ℝ) ≤ |t| := by
       rw [abs_of_pos (by linarith : 0 < t)]
       linarith
-    exact ht (bumpFiniteKernel_zero_of_abs_ge m hm hlarge)
+    exact bumpFiniteKernel_zero_of_abs_ge m hm hlarge
 
 /-- The finite kernel has compact support. -/
 theorem bumpFiniteKernel_hasCompactSupport (m : ℕ) (hm : 2 ≤ m) :
