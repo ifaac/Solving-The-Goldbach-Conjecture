@@ -1735,6 +1735,7 @@ noncomputable def bumpFiniteKernelPoissonSchwartz
 
 /-- The Fourier transform of the scaled kernel is the unscaled
 Fourier transform evaluated at the dilated frequency. -/
+set_option maxHeartbeats 1000000 in
 theorem bumpFiniteKernelScale_fourier
     (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T) (ξ : ℝ) :
     𝓕 (fun t : ℝ =>
@@ -1831,6 +1832,7 @@ theorem bumpFiniteKernelScale_fourier
 
 /-- Modulating a function by the additive character shifts its
 Fourier transform by the modulation frequency. -/
+set_option maxHeartbeats 1000000 in
 theorem bumpFiniteKernelPoissonInput_fourier
     (m : ℕ) (T β ξ : ℝ) :
     𝓕 (bumpFiniteKernelPoissonInput m T β) ξ =
@@ -1869,7 +1871,7 @@ theorem bumpFiniteKernelPoissonInput_fourier
         (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
           Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)) *
           Complex.ofReal (bumpFiniteKernelScale m T t) := by
-            rw [mul_assoc]
+            exact (mul_assoc _ _ _).symm
     _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) *
           Complex.ofReal (bumpFiniteKernelScale m T t) := by
             rw [hphase]
