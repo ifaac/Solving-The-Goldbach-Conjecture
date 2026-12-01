@@ -927,12 +927,6 @@ noncomputable def g4BumpSchwartz : 𝓢(ℝ, ℂ) :=
   ((g4_bump_hasCompactSupport).comp_left rfl).toSchwartzMap
     (Complex.ofRealCLM.contDiff.comp g4_bump_contDiff)
 
-/-- The Fourier transform of the actual kernel is itself a Schwartz
-function, by the Fourier invariance of the Schwartz space. -/
-theorem g4_bump_fourier_schwartz :
-    𝓕 g4BumpSchwartz ∈ 𝓢(ℝ, ℂ) := by
-  exact SetLike.coe_mem _
-
 /-- Every polynomially weighted Fourier transform of G₄ is bounded.
 This is the rapid-decay estimate required in Research Note 0001. -/
 theorem g4_bump_fourier_rapid_decay (k : ℕ) :
