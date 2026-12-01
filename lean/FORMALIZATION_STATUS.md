@@ -48,9 +48,9 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean library root `Goldbach.lean` imports **16 note-support modules**
+- The Lean library root `Goldbach.lean` imports **17 note-support modules**
   and two shared foundations: `Goldbach/UpperTail/Arithmetic.lean` and
-  `Goldbach/UpperTail/KernelAlgebra.lean`. The 16 note modules are
+  `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
   `Note0066`–`Note0070` and `Note0072`–`Note0082`. Note 0071 is being
   formalized separately and is not yet merged into `main`.
 - The latest completed full Lean verification on `main` is
@@ -141,7 +141,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0068 | Low induced-modulus resonances in the Type-II square | PARTIAL |
 | 0069 | Reciprocity transfer and prime-modulus dispersion | PARTIAL |
 | 0070 | Prime-residue variance from exact collision counting | PARTIAL |
-| 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
+| 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | PARTIAL |
 | 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
 | 0073 | RH cofactor-moment extension | PARTIAL |
 | 0074 | Full diagonal-only range to reciprocal threshold | PARTIAL |
@@ -204,6 +204,17 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
   `congruent_below_modulus_unique`. The frequency-dependent complex Fourier
   transform, Parseval transfer, and final prime-pair variance aggregation
   remain unformalized.
+
+
+- `Goldbach/Notes/Note0071.lean`:
+  `farey_neighbour_determinant` derives the determinant-one relation for the
+  two reduced inverse fractions; `farey_neighbour_fraction_gap` proves their
+  exact reciprocal separation; and `farey_neighbour_phase_identity` proves
+  the two-sided phase identity in Section 1.1 from the modular-inverse
+  reciprocity theorem. Pascadi's bilinear/trilinear estimates are external
+  inputs, not imported Lean theorems here. The frequency-coupled amplitude,
+  its reciprocal phase, and the final dyadic aggregate estimate remain
+  unformalized.
 
 - `Goldbach/Notes/Note0072.lean`:
   `no_short_cofactor_representation`,
