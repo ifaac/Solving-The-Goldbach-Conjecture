@@ -208,7 +208,7 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
 - `Goldbach/Notes/Note0072.lean`:
   `no_short_cofactor_representation`,
   `low_range_geometric_numerator_bounds`,
-  `low_range_complementary_gap`, and `separated_product_gap) prove exact
+  `low_range_complementary_gap`, and `separated_product_gap` prove exact
   support inequalities; `exact_diagonal_geometric_kernel` proves the finite
   geometric-kernel identity; and `off_diagonal_is_negative_diagonal`
   records the exact decomposition when the reciprocal term vanishes. The
