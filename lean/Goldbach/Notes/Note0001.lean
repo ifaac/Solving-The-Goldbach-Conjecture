@@ -1131,13 +1131,9 @@ theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
     g4_bump_hasCompactSupport.comp_left
       (g := Complex.ofReal) (by simp)
   have hcompact : HasCompactSupport (g4BumpComplexMomentIntegrand n) := by
-    simpa [g4BumpComplexMomentIntegrand, Complex.real_smul,
-      Complex.ofReal_pow] using
-      (hsupp.mul_left :
-        HasCompactSupport
-          (fun t : ℝ =>
-            (Complex.ofReal t) ^ n *
-              Complex.ofReal (g4Kernel bumpPsi t)))
+    change HasCompactSupport
+      (fun t : ℝ => t ^ n • Complex.ofReal (g4Kernel bumpPsi t))
+    exact hsupp.smul_left
   exact (g4BumpComplexMomentIntegrand_contDiff n).continuous.integrable_of_hasCompactSupport
     hcompact
 
