@@ -48,7 +48,7 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has fifteen note/support proof modules:
+- The Lean project currently has sixteen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
   and `Goldbach/Notes/Note0066.lean`, `Note0072.lean`, `Note0073.lean`,
@@ -145,7 +145,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0065 | One-sided aggregate bound sufficient for Goldbach | NOT FORMALIZED |
 | 0066 | Type-II reciprocal projection and remaining discrepancy | PARTIAL |
 | 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | PARTIAL |
-| 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
+| 0068 | Low induced-modulus resonances in the Type-II square | PARTIAL |
 | 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
 | 0070 | Prime-residue variance from exact collision counting | NOT FORMALIZED |
 | 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
@@ -196,6 +196,15 @@ The following new modules provide supporting results only; their notes remain
   character's integer periodicity. Finite Fourier inversion, Parseval, the
   full diagonal/off-diagonal decomposition, and the averaged cancellation
   estimate remain unformalized.
+
+
+- `Goldbach/Notes/Note0068.lean`:
+  `inducedModulus`, `gcd_product_divides_modulus`, and
+  `induced_moduli_product_ge` formalize the arithmetic induced-modulus
+  parametrization and the key product lower bound from Section 3. The
+  classification of all rational centres, the uniform GRH additive-twist
+  estimate, and the aggregate low-induced-modulus (o(n)) contribution
+  remain unformalized.
 
 - `Goldbach/Notes/Note0074.lean`:
   `no_representation_below_reciprocal_threshold` proves that
