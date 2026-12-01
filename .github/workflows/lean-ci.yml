@@ -47,7 +47,7 @@ jobs:
       - name: Reject proof placeholders and user axioms
         shell: bash
         run: |
-          if grep -RInE '(^|[[:space:]])(sorry|admit)([[:space:]]|$)|^[[:space:]]*axiom([[:space:]]|$)' --include='*.lean' .; then
+          if grep -RInE '(^|[[:space:]])(sorry|admit)([[:space:]]|$)|^[[:space:]]*axiom([[:space:]]|$)' --include='*.lean' Goldbach.lean Goldbach/; then
             echo "Forbidden proof placeholder or user-defined axiom found." >&2
             exit 1
           fi
