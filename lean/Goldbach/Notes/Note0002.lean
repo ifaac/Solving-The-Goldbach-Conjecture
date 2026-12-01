@@ -172,7 +172,9 @@ theorem lagrange_reproduces_polynomials
         (fun j : Fin m => P.eval (gridNodeX m j)) := by
     exact Lagrange.eq_interpolate hInj hdeg
   have hEval := congrArg (fun Q : Polynomial ℝ => Q.eval 0) hinterp
-  simpa [lagrangeWeight, Lagrange.interpolate, mul_comm] using hEval
+  rw [Polynomial.eval_finsetSum] at hEval
+  simp only [Polynomial.eval_mul, Polynomial.eval_C] at hEval
+  simpa [lagrangeWeight, mul_comm] using hEval
 
 /-- The product formula for the Lagrange weights is exactly the one
 displayed in Note 0002. -/
@@ -225,7 +227,7 @@ noncomputable def momentRemainderPolynomial (m : ℕ) : Polynomial ℝ :=
   Polynomial.X ^ m - gridNodalPolynomial m
 
 theorem momentRemainderPolynomial_degree_lt
-    (m : ℕ) (hm : 2 ≤ m) :
+    (m : ℕ) (_hm : 2 ≤ m) :
     (momentRemainderPolynomial m).degree < (m : WithBot ℕ) := by
   have hdegX : (Polynomial.X ^ m : Polynomial ℝ).degree = (m : WithBot ℕ) := by
     simp
