@@ -83,7 +83,7 @@ If $N<0$, then $u<0$ throughout the interval. Moreover,
 \leq 2B_2
 \tag{2.3}
 \]
-for all sufficiently large $n.
+for all sufficiently large $n$.
 
 \section*{3. Uniform bound for the continuous kernel}
 
@@ -370,6 +370,95 @@ retaining its sign. It does not by itself bound the integral
 from the $-1$ in $\e(u)-1$ remains a separate issue. The RH
 errors in replacing both prime sums by continuous integrals
 also still require an aggregate estimate before absolute values.
+
+\subsection*{6.2. Retaining the distance to the outer cofactor pole}
+
+The RH resolvent proof of Note 0075 gives a sharper form than the
+uniform bound recorded there. For every real $u\leq B_1$,
+\[
+\boxed{
+S_U(u)\ll_\epsilon
+\frac{B_2U^{-1/2+\epsilon}}{B_1+1-u}.
+}
+\tag{6.7}
+\]
+Indeed, in the complementary-divisor expansion used in Note 0075,
+\[
+S_U(u)=
+-\sum_{m\leq B_2/U}
+\sum_{L_m<d\leq D_m}
+\frac{\mu(d)}{md-u},
+\]
+where $L_m=\max(U,\lfloor B_1/m\rfloor)$ and
+$D_m=\lfloor B_2/m\rfloor$. On every nonempty interval,
+$m(L_m+1)-u\geq B_1+1-u$. Partial summation with the RH Mertens
+bound therefore gives
+\[
+\left|
+\sum_{L_m<d\leq D_m}\frac{\mu(d)}{md-u}
+\right|
+\ll_\epsilon
+\frac{(B_2/m)^{1/2+\epsilon}}{B_1+1-u}.
+\]
+Summing over $m\leq B_2/U$ proves (6.7).
+
+On the support in (6.4), the distance in its denominator ranges
+between
+\[
+B_1+1-\left(1-B_2\right)=B_1+B_2
+\]
+and
+\[
+B_1+1-A_0\left(1-\frac{A_0}{\sqrt n}\right)
+=\frac{A_0^2}{\sqrt n}\asymp1.
+\]
+It follows that
+\[
+\int_{1-B_2}^{A_0(1-A_0/\sqrt n)}
+\frac{du}{B_1+1-u}
+\ll\log(2n).
+\tag{6.8}
+\]
+Combining (6.4), (6.6), (6.7), (6.8), and
+$|\e(u)-1|\leq2$, we obtain the explicit bound for the continuous
+two-prime main term:
+\[
+\boxed{
+\begin{aligned}
+\left|\sum_{a,b}c_U(a)c_U(b)\mathfrak C_{a,b}\right|
+&\ll_\epsilon
+nB_2U^{-1/2+\epsilon}
+\left(
+U^{-1/2+\epsilon}(\log(2n))^2
++\frac U{B_1}\log(2n)
+\right)\\
+&\ll_\epsilon
+nB_2\left(
+U^{-1+2\epsilon}(\log(2n))^2
++\frac{U^{1/2+\epsilon}}{B_1}\log(2n)
+\right).
+\end{aligned}
+}
+\tag{6.9}
+\]
+For $U=n^{1/16+o(1)}$, $B_1=n^{1/4+o(1)}$,
+and $B_2=n^{1/3+o(1)}$, the first term dominates, giving
+\[
+\boxed{
+\left|\sum_{a,b}c_U(a)c_U(b)\mathfrak C_{a,b}\right|
+\ll_\epsilon n^{61/48+\epsilon}.
+}
+\tag{6.10}
+\]
+This is a genuine improvement over taking the uniform Note 0075
+resolvent bound and integrating over the full $u$-interval.
+It remains superlinear: the continuous main term has not been
+shown to be $o(n)$. The gain required from here must come from
+additional cancellation in the oscillatory factor, a sharper
+joint estimate for the two cofactor transforms, or a more precise
+treatment of the zero-frequency component. This bound also says
+nothing by itself about the accumulated RH errors in replacing
+the prime sums by continuous integrals.
 
 \section*{References}
 \begin{enumerate}
