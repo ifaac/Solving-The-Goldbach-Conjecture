@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Second-moment dispersion and the rigid diagonal} \\[3pt]
+Research note 0078 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The coupled Laplace expression}
+
+Retain the notation of Notes 0075--0077:
+\[
+U=\lfloor n^{1/16}\rfloor,\qquad
+B_1=\lfloor n^{1/4}\rfloor,\qquad
+B_2=\lfloor n^{1/3}\rfloor,\qquad
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\]
+Put
+\[
+Q_0=\frac{n}{B_1+1}.
+\]
+We consider primes $q$ with $Q_0\leq q\leq n$ and primes
+$p$ with $\sqrt n<p<q$. For $t\geq0$, define
+\[
+Q_{n,q}(t)=
+\sum_{B_1<a\leq B_2}c_U(a)e^{-t(aq-n)}
+\]
+and
+\[
+Z_q(t)=
+\sum_{B_1<b\leq B_2}c_U(b)
+\sum_{\sqrt n<p<q}(\log p)e^{-bpt}\e(-bp/q).
+\]
+The shifted Laplace factorization of Note 0077 gives the exact
+oscillatory aggregate
+\[
+\mathcal O_n^{\rm osc}
+=\frac{1}{2\pi i}\int_0^\infty \mathfrak L_n(t)\,dt,
+\qquad
+\mathfrak L_n(t)=
+\sum_{\substack{q\ {\rm prime}\\Q_0\leq q\leq n}}
+(\log q)\e(n/q)Q_{n,q}(t)Z_q(t).
+\tag{1.1}
+\]
+All sums are finite, and the Laplace integrals converge absolutely.
+
+A natural dispersion step is Cauchy--Schwarz with the prime weight:
+\[
+|\mathfrak L_n(t)|^2
+\leq \mathcal A_n(t)\mathcal M_n(t),
+\tag{1.2}
+\]
+where
+\[
+\mathcal A_n(t)=
+\sum_{\substack{q\ {\rm prime}\\Q_0\leq q\leq n}}
+(\log q)|Q_{n,q}(t)|^2,
+\qquad
+\mathcal M_n(t)=
+\sum_{\substack{q\ {\rm prime}\\Q_0\leq q\leq n}}
+(\log q)|Z_q(t)|^2.
+\tag{1.3}
+\]
+The point of this choice is that the expansion of the second factor
+contains the von Mangoldt prime weight $\log q$.
+
+\section*{2. Exact expansion of the second moment}
+
+For primes $p_1,p_2$ and integers $b_1,b_2$ in the indicated
+ranges, put
+\[
+\Delta=b_1p_1-b_2p_2.
+\]
+Expanding $|Z_q(t)|^2$ and interchanging finite sums gives
+\[
+\boxed{
+\begin{aligned}
+\mathcal M_n(t)
+={}&
+\sum_{\substack{B_1<b_1,b_2\leq B_2}}
+c_U(b_1)c_U(b_2)
+\sum_{\substack{\sqrt n<p_1,p_2\leq n\\p_1,p_2\ {\rm prime}}}
+(\log p_1)(\log p_2)\\
+&\qquad\times
+e^{-(b_1p_1+b_2p_2)t}
+\mathcal K_n(\Delta;p_1,p_2),
+\end{aligned}
+}
+\tag{2.1}
+\]
+where
+\[
+\mathcal K_n(\Delta;p_1,p_2)=
+\sum_{\substack{q\ {\rm prime}\\
+Q_0\leq q\leq n\\q>\max(p_1,p_2)}}
+(\log q)\e(-\Delta/q).
+\tag{2.2}
+\]
+This identity is exact. In particular, it does not replace either
+cofactor sequence by its absolute value.
+
+\section*{3. The diagonal is rigid}
+
+For all sufficiently large $n$, $B_2<\sqrt n$. Therefore
+\[
+b_1p_1=b_2p_2,\qquad
+B_1<b_1,b_2\leq B_2,\qquad
+p_1,p_2>\sqrt n
+\]
+forces
+\[
+\boxed{b_1=b_2,\qquad p_1=p_2.}
+\tag{3.1}
+\]
+Indeed, if $p_1\ne p_2$, primality gives $p_1\mid b_2$ because
+$p_1\mid b_2p_2$ and $p_1\nmid p_2$. This contradicts
+$b_2\leq B_2<p_1$. If $p_1=p_2$, the equality gives $b_1=b_2$.
+
+Consequently, the exact diagonal contribution to (2.1) is
+\[
+\boxed{
+\begin{aligned}
+\mathcal M_n^{\rm diag}(t)
+={}&
+\sum_{B_1<b\leq B_2}c_U(b)^2
+\sum_{\substack{\sqrt n<p\leq n\\p\ {\rm prime}}}
+(\log p)^2e^{-2bpt}\\
+&\qquad\times
+\sum_{\substack{q\ {\rm prime}\\Q_0\leq q\leq n\\q>p}}\log q.
+\end{aligned}
+}
+\tag{3.2}
+\]
+Thus there are no nontrivial zero-frequency collisions among the
+products $bp$ in this range. This identifies the diagonal exactly;
+it does not bound the off-diagonal part of $\mathcal M_n(t)$.
+
+\section*{4. A reciprocal-prime kernel bound under RH}
+
+Assume RH. Write
+\[
+\vartheta(x)=\sum_{p\leq x}\log p
+=x+O_\epsilon(x^{1/2+\epsilon}).
+\tag{4.1}
+\]
+Let
+\[
+X=\max(Q_0,p_1,p_2).
+\]
+For $\Delta\ne0$, partial summation applied to
+$\e(-\Delta/x)$ gives
+\[
+\boxed{
+\mathcal K_n(\Delta;p_1,p_2)
+=
+\int_X^n \e(-\Delta/x)\,dx
++O_\epsilon\left(
+n^{1/2+\epsilon}
++|\Delta|X^{-1/2+\epsilon}
++\log(2n)
+\right).
+}
+\tag{4.2}
+\]
+The possible endpoint discrepancy caused by $q\geq Q_0$ rather
+than $q>Q_0$ is absorbed by the logarithmic term. Integration by
+parts in the main integral yields
+\[
+\left|\int_X^n\e(-\Delta/x)\,dx\right|
+\ll \min\left(n,\frac{n^2}{|\Delta|}\right).
+\tag{4.3}
+\]
+Since
+\[
+|\Delta|\leq b_1p_1+b_2p_2
+\leq 2B_2\max(p_1,p_2)\leq2B_2X,
+\]
+and $X\leq n$, (4.2) implies the uniform but coarse estimate
+\[
+\boxed{
+|\mathcal K_n(\Delta;p_1,p_2)|
+\ll_\epsilon n^{5/6+\epsilon}.
+}
+\tag{4.4}
+\]
+The exponent $5/6$ comes from $B_2X^{1/2}\leq n^{1/3}n^{1/2}$.
+This bound is nontrivial relative to the trivial $O(n)$ kernel
+bound, but it is not sufficiently strong after summing all
+off-diagonal quadruples absolutely.
+
+\section*{5. Counting small product differences}
+
+For $D\geq1$, let
+\[
+\mathcal N_n(D)=
+\#\left\{
+(b_1,b_2,p_1,p_2):
+\begin{array}{l}
+B_1<b_1,b_2\leq B_2,\\
+\sqrt n<p_1,p_2\leq n\ {\rm prime},\\
+0<|b_1p_1-b_2p_2|\leq D
+\end{array}
+\right\}.
+\]
+Fix $b_1,b_2,p_1$. The condition on $p_2$ confines it to an
+interval of length $2D/b_2$, which contains at most
+$2D/b_2+1$ integers. Bounding the number of possible $p_1$
+by $n$ and summing over $b_1,b_2$ gives
+\[
+\begin{aligned}
+\mathcal N_n(D)
+&\ll nB_2\sum_{B_1<b_2\leq B_2}
+\left(\frac{D}{b_2}+1\right)\\
+&\ll nB_2\bigl(D\log(2n)+B_2\bigr).
+\end{aligned}
+\]
+In particular,
+\[
+\boxed{
+\mathcal N_n(n)\ll n^{7/3}\log(2n).
+}
+\tag{5.1}
+\]
+The total number of quadruples, without a difference restriction,
+is at most
+\[
+O(B_2^2n^2)=O(n^{8/3}).
+\tag{5.2}
+\]
+These estimates deliberately count all integers in the $p_2$
+interval and so remain valid when the prime restriction is imposed.
+
+\section*{6. Why the direct RH insertion does not close the moment}
+
+For $0<|\Delta|\leq n$, use the trivial kernel bound
+$|\mathcal K_n(\Delta;p_1,p_2)|\ll n$. By (5.1), the total
+absolute contribution of these near-collisions, with the harmless
+divisor and logarithmic weights absorbed into $n^\epsilon$, is
+\[
+\ll_\epsilon n^{10/3+\epsilon}.
+\tag{6.1}
+\]
+
+For $|\Delta|>n$, split the differences into dyadic ranges
+$D<|\Delta|\leq2D$. The main integral in (4.2) contributes
+$O(n^2/D)$. By (5.1), the number of quadruples in such a range is
+\[
+\ll nB_2D\log(2n)+nB_2^2.
+\]
+Since $D>n>B_2$, the resulting contribution on each dyadic
+range is
+\[
+\ll nB_2D\log(2n)\frac{n^2}{D}
+\ll n^{10/3}\log(2n).
+\]
+There are $O(\log n)$ such ranges, so the main-integral portions
+contribute
+\[
+\ll_\epsilon n^{10/3+\epsilon}.
+\tag{6.2}
+\]
+
+The RH remainder in (4.2), however, is only bounded pointwise by
+$n^{5/6+\epsilon}$. Applying this uniformly to all
+$O(n^{8/3})$ quadruples gives
+\[
+\boxed{
+\text{absolute RH-remainder contribution}
+\ll_\epsilon n^{7/2+\epsilon}.
+}
+\tag{6.3}
+\]
+The divisor and logarithmic coefficients are absorbed by the
+arbitrary $\epsilon$.
+
+Thus the elementary near-collision count controls the small
+differences, and the oscillatory main integral controls the
+large-difference shells, but the pointwise RH remainder loses too
+much when summed over all quadruples. This is an exponent
+diagnostic for the proposed Cauchy--Schwarz route, not a bound
+that closes the Goldbach error.
+
+\section*{7. The estimate that is actually needed}
+
+The exact second moment (2.1) shows what must be improved:
+one cannot estimate each reciprocal-prime kernel separately
+and then sum its RH error absolutely. The signed weights
+$c_U(b_1)c_U(b_2)$, the prime variables $p_1,p_2$, and the
+difference
+\[
+\Delta=b_1p_1-b_2p_2
+\]
+must remain coupled while the $q$-average is taken.
+
+A sufficient next input would be a genuinely averaged
+off-diagonal estimate for
+\[
+\sum_{\substack{b_1,b_2\\p_1,p_2\\\Delta\ne0}}
+c_U(b_1)c_U(b_2)
+(\log p_1)(\log p_2)
+e^{-(b_1p_1+b_2p_2)t}
+\mathcal K_n(\Delta;p_1,p_2),
+\]
+uniform over the effective Laplace range, strong enough that
+\[
+\int_0^\infty
+\bigl(\mathcal A_n(t)\mathcal M_n(t)\bigr)^{1/2}\,dt=o(n).
+\]
+The diagonal has no hidden multiplicity, but this averaged
+off-diagonal estimate is still unproved. The Cauchy--Schwarz
+dispersion step is therefore a useful exact interface, not a
+completion of the upper-tail pole estimate.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0076, \emph{A small-divisor reduction of
+the upper-tail pole}.
+\item Repository Note 0077, \emph{A Laplace--Dirichlet
+factorization of the upper-tail pole}.
+\item The RH consequence
+$\vartheta(x)=x+O_\epsilon(x^{1/2+\epsilon})$, used with
+partial summation.
+\end{enumerate}
+\end{document}
