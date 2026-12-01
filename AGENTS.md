@@ -2,7 +2,7 @@
 
 ## Mandatory gate before editing `README.md`
 
-Read this file before every change to the root `README.md`. These rules apply to every README edit, including edits described as small, cosmetic, or formatting-only.
+Read this file and `.github/README_MATH_RULES.yml` before every change to the root `README.md`. The YAML file is the versioned formatting contract; these instructions explain how to apply it. These rules apply to every README edit, including edits described as small, cosmetic, or formatting-only.
 
 ### Rendering rules
 
