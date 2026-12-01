@@ -81,25 +81,25 @@ def check_unprotected_math(line: str, line_number: int, errors: list[str]) -> No
 
     patterns = (
         # Asymptotic notation and norm/error expressions.
-        r"(?<![A-Za-z0-9])(?:O|o|Theta|Omega)\\s*(?:_\\{[^}]+\\}|_[A-Za-z0-9]+)?\\s*\\(",
+        r"(?<![A-Za-z0-9])(?:O|o|Theta|Omega)\s*(?:_\{[^}]+\}|_[A-Za-z0-9]+)?\s*\(",
         # Powers and subscripts such as n^2, 10^14, and A_b.
-        r"(?<![A-Za-z0-9])(?:10|[A-Za-z])\\s*\\^\\s*(?:\\{[^}]+\\}|[0-9]+)",
-        r"(?<![A-Za-z0-9])(?:[A-Za-z])_\\{?[A-Za-z0-9,]+(?:\\})?",
+        r"(?<![A-Za-z0-9])(?:10|[A-Za-z])\s*\^\s*(?:\{[^}]+\}|[0-9]+)",
+        r"(?<![A-Za-z0-9])(?:[A-Za-z])_\{?[A-Za-z0-9,]+(?:\})?",
         # Short algebraic expressions commonly used in this repository.
-        r"(?<![A-Za-z0-9])(?:[A-Z])\\s*[+/=]\\s*(?:[A-Z]|[0-9])",
-        r"(?<![A-Za-z0-9])(?:n|N|X|p|q|k)\\s*/\\s*(?:[A-Za-z0-9(])",
-        r"(?<![A-Za-z0-9])[A-Z]'\\s*/\\s*[A-Z](?![A-Za-z0-9])",
+        r"(?<![A-Za-z0-9])(?:[A-Z])\s*[+/=]\s*(?:[A-Z]|[0-9])",
+        r"(?<![A-Za-z0-9])(?:n|N|X|p|q|k)\s*/\s*(?:[A-Za-z0-9(])",
+        r"(?<![A-Za-z0-9])[A-Z]'\s*/\s*[A-Z](?![A-Za-z0-9])",
         # Greek symbols and raw TeX commands must be inside math delimiters.
-        r"[\\u0370-\\u03FF]",
-        r"\\\\(?:frac|sum|int|sqrt|log|exp|cdot|leq|geq|ll|mathfrak|mathcal|"
+        r"[\u0370-\u03FF]",
+        r"\\(?:frac|sum|int|sqrt|log|exp|cdot|leq|geq|ll|mathfrak|mathcal|"
         r"operatorname|mathrm|overline|widehat|varphi|vartheta|pi|mu|chi|rho|"
-        r"theta|epsilon|Lambda|Delta|sin|cos|bar|mathbf|infty|partial)\\b",
+        r"theta|epsilon|Lambda|Delta|sin|cos|bar|mathbf|infty|partial)\b",
     )
 
     if any(re.search(pattern, visible) for pattern in patterns):
         errors.append(
             f"line {line_number}: unprotected mathematical notation; use "
-            "the repository's protected inline form or a $ display block"
+            "the repository's protected inline form or a $$ display block"
         )
 
 
