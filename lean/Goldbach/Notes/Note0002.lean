@@ -341,44 +341,44 @@ theorem bumpDenominator_pos (t : ℝ) : 0 < bumpDenominator t := by
 
 /-- The explicit cutoff is infinitely differentiable.  This uses
 Mathlib's independently proved flat transition expNegInvGlue. -/
-theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
-  have hsq : ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2) := by
-    exact (contDiff_id : ContDiff ℝ ⊤ (fun t : ℝ => t)).pow 2
+theorem bumpPhi_contDiff : ContDiff ℝ ∞ bumpPhi := by
+  have hsq : ContDiff ℝ ∞ (fun t : ℝ => t ^ 2) := by
+    exact (contDiff_id : ContDiff ℝ ∞ (fun t : ℝ => t)).pow 2
   have hconstLeft :
-      ContDiff ℝ ⊤ (fun _ : ℝ => (7 / 8 : ℝ) ^ 2) :=
+      ContDiff ℝ ∞ (fun _ : ℝ => (7 / 8 : ℝ) ^ 2) :=
     contDiff_const
   have hconstRight :
-      ContDiff ℝ ⊤ (fun _ : ℝ => (3 / 4 : ℝ) ^ 2) :=
+      ContDiff ℝ ∞ (fun _ : ℝ => (3 / 4 : ℝ) ^ 2) :=
     contDiff_const
   have hleft :
-      ContDiff ℝ ⊤ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) :=
+      ContDiff ℝ ∞ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) :=
     hconstLeft.sub hsq
   have hright :
-      ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) :=
+      ContDiff ℝ ∞ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) :=
     hsq.sub hconstRight
-  have hexp : ContDiff ℝ ⊤ expNegInvGlue :=
-    contDiff_infty.2 (fun n => expNegInvGlue.contDiff (n := n))
+  have hexp : ContDiff ℝ ∞ expNegInvGlue :=
+    expNegInvGlue.contDiff (n := ⊤)
   have hnum :
-      ContDiff ℝ ⊤ (fun t : ℝ =>
+      ContDiff ℝ ∞ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2)) :=
     hexp.comp hleft
   have hden :
-      ContDiff ℝ ⊤ (fun t : ℝ =>
+      ContDiff ℝ ∞ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
           expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2)) :=
     hnum.add (hexp.comp hright)
   have hinv :
-      ContDiff ℝ ⊤ (fun t : ℝ =>
+      ContDiff ℝ ∞ (fun t : ℝ =>
         (expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
           expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2))⁻¹) :=
     hden.inv (fun t => (bumpDenominator_pos t).ne')
   have hquot :
-      ContDiff ℝ ⊤ (fun t : ℝ =>
+      ContDiff ℝ ∞ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) *
           (expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
             expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2))⁻¹) :=
     hnum.mul hinv
-  change ContDiff ℝ ⊤ (fun t : ℝ => bumpPhi t)
+  change ContDiff ℝ ∞ (fun t : ℝ => bumpPhi t)
   simpa [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator, div_eq_mul_inv]
     using hquot
 
