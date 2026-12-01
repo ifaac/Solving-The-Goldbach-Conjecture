@@ -48,7 +48,7 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has sixteen note/support proof modules:
+- The Lean project currently has seventeen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
   and `Goldbach/Notes/Note0066.lean`, `Note0072.lean`, `Note0073.lean`,
@@ -148,7 +148,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
 | 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
 | 0070 | Prime-residue variance from exact collision counting | PARTIAL |
-| 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
+| 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | PARTIAL |
 | 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
 | 0073 | RH cofactor-moment extension | PARTIAL |
 | 0074 | Full diagonal-only range to reciprocal threshold | PARTIAL |
@@ -208,6 +208,17 @@ The following new modules provide supporting results only; their notes remain
   representatives in an interval shorter than the modulus. The full
   complex-weight collision identity, Fourier Parseval transfer, and
   the final prime-pair variance aggregation remain unformalized.
+
+
+- `Goldbach/Notes/Note0071.lean`:
+  `farey_neighbour_determinant` derives the determinant-one relation for the
+  two reduced inverse fractions; `farey_neighbour_fraction_gap` proves their
+  exact reciprocal separation; and `farey_neighbour_phase_identity` proves
+  the two-sided phase identity in Section 1.1 from the modular-inverse
+  reciprocity theorem. Pascadi's bilinear/trilinear estimates are external
+  inputs, not imported Lean theorems here. The frequency-coupled amplitude,
+  its reciprocal phase, and the final dyadic aggregate estimate remain
+  unformalized.
 
 - `Goldbach/Notes/Note0074.lean`:
   `no_representation_below_reciprocal_threshold` proves that
