@@ -1479,4 +1479,111 @@ theorem lagrangeWeight_inverseSqrt_sum_positive
     (mul_nonpos_of_nonneg_of_nonpos Real.pi_pos.le hsum_nonpos)) hpos
 
 
+/-! ### Strict positivity on the central plateau and sign change -/
+
+/-- On the central interval every dilated bump is on its constant
+plateau, so the finite kernel is the bump constant times the
+Lagrange-weighted reciprocal-square-root sum. -/
+theorem bumpFiniteKernel_eq_constant_on_core
+    (m : ℕ) (hm : 2 ≤ m) {t : ℝ} (ht : |t| ≤ 1) :
+    bumpFiniteKernel m t =
+      bumpPhiIntegral⁻¹ *
+        ∑ j : Fin m,
+          lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
+  calc
+    bumpFiniteKernel m t =
+        ∑ j : Fin m,
+          lagrangeWeight m j * bumpPsiScale (gridNodeA m j) t := rfl
+    _ = ∑ j : Fin m,
+          bumpPhiIntegral⁻¹ *
+            (lagrangeWeight m j / Real.sqrt (gridNodeX m j)) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          have ha := gridNodeA_bounds m hm j
+          have ha_pos : 0 < gridNodeA m j :=
+            lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3 / 2) ha.1
+          have hratio :
+              |t / gridNodeA m j| ≤ (3 / 4 : ℝ) := by
+            rw [abs_div, abs_of_pos ha_pos]
+            apply (div_le_iff₀ ha_pos).2
+            calc
+              |t| ≤ 1 := ht
+              _ ≤ (3 / 4 : ℝ) * gridNodeA m j := by
+                nlinarith [ha.1]
+          rw [bumpPsiScale, bumpPsi_eq_inv_integral_of_abs_le hratio]
+          simp only [gridNodeA]
+          ring
+    _ = bumpPhiIntegral⁻¹ *
+          ∑ j : Fin m,
+            lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
+          rw [Finset.mul_sum]
+
+/-- The finite signed kernel is strictly positive throughout its
+central interval [-1,1]. -/
+theorem bumpFiniteKernel_pos_of_abs_le_one
+    (m : ℕ) (hm : 2 ≤ m) {t : ℝ} (ht : |t| ≤ 1) :
+    0 < bumpFiniteKernel m t := by
+  rw [bumpFiniteKernel_eq_constant_on_core m hm ht]
+  exact mul_pos (inv_pos.mpr bumpPhiIntegral_pos)
+    (lagrangeWeight_inverseSqrt_sum_positive m hm)
+
+/-- The finite signed kernel changes sign. Its positive value at
+zero is explicit, while its vanishing second moment forces a
+negative value somewhere. -/
+theorem bumpFiniteKernel_changes_sign
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ t₁ t₂ : ℝ,
+      bumpFiniteKernel m t₁ < 0 ∧ 0 < bumpFiniteKernel m t₂ := by
+  have hnot_nonneg :
+      ¬ ∀ t : ℝ, 0 ≤ bumpFiniteKernel m t := by
+    intro hnonneg
+    have hmoment_nonneg :
+        ∀ t : ℝ, 0 ≤ bumpKernelMomentIntegrand m 1 t := by
+      intro t
+      simpa [bumpKernelMomentIntegrand] using
+        (mul_nonneg (sq_nonneg t) (hnonneg t))
+    have hmoment_integrable :
+        MeasureTheory.Integrable (bumpKernelMomentIntegrand m 1) :=
+      bumpKernelMomentIntegrand_integrable m 1 hm
+    have hball :
+        Metric.ball (1 / 2 : ℝ) (1 / 8 : ℝ) ⊆
+          Function.support (bumpKernelMomentIntegrand m 1) := by
+      intro t ht
+      have hdist : |t - (1 / 2 : ℝ)| < (1 / 8 : ℝ) := by
+        simpa [Real.dist_eq] using ht
+      rcases abs_lt.mp hdist with ⟨hlo, hhi⟩
+      have ht_pos : 0 < t := by
+        norm_num at hlo
+        linarith
+      have ht_le_one : |t| ≤ 1 := by
+        rw [abs_of_pos ht_pos]
+        linarith
+      have hkernel_pos :=
+        bumpFiniteKernel_pos_of_abs_le_one m hm ht_le_one
+      have hmoment_pos :
+          0 < bumpKernelMomentIntegrand m 1 t := by
+        simpa [bumpKernelMomentIntegrand] using
+          (mul_pos (pow_pos ht_pos 2) hkernel_pos)
+      exact (Function.mem_support).2 hmoment_pos.ne'
+    have hball_measure :
+        0 < MeasureTheory.volume (Metric.ball (1 / 2 : ℝ) (1 / 8 : ℝ)) :=
+      Metric.measure_ball_pos MeasureTheory.volume (1 / 2 : ℝ) (by norm_num)
+    have hsupport_measure :
+        0 < MeasureTheory.volume
+          (Function.support (bumpKernelMomentIntegrand m 1)) :=
+      lt_of_lt_of_le hball_measure (MeasureTheory.measure_mono hball)
+    have hpositive_integral :
+        0 < ∫ t : ℝ, bumpKernelMomentIntegrand m 1 t :=
+      (MeasureTheory.integral_pos_iff_support_of_nonneg
+        hmoment_nonneg hmoment_integrable).2 hsupport_measure
+    have hzero :
+        (∫ t : ℝ, bumpKernelMomentIntegrand m 1 t) = 0 :=
+      bumpFiniteKernel_cancel_evenMoments m 1 hm (by norm_num) (by omega)
+    exact (ne_of_gt hpositive_integral) hzero
+  push_neg at hnot_nonneg
+  rcases hnot_nonneg with ⟨t₁, ht₁⟩
+  refine ⟨t₁, 0, lt_of_not_ge ht₁, ?_⟩
+  exact bumpFiniteKernel_pos_of_abs_le_one m hm (by simp)
+
+
 end Goldbach.Notes.Note0002
