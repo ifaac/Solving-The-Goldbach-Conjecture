@@ -48,23 +48,24 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has six note/support proof modules:
+- The Lean project currently has eight note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
-  `Goldbach/Notes/Note0072.lean`,
-  `Goldbach/Notes/Note0074.lean`,
-  `Goldbach/Notes/Note0081.lean`, and
-  `Goldbach/Notes/Note0082.lean`, imported by `Goldbach.lean`.
+  and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0079.lean`,
+  `Note0080.lean`, `Note0081.lean`, and `Note0082.lean`, imported by
+  `Goldbach.lean`.
 - The latest completed Lean CI record is
   [run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
   commit [`311ccfe`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f).
   Its forbidden-placeholder/user-axiom scan and **Build every formal proof** step succeeded;
   `lake build` completed all 18,258 Lake jobs.
-- The earlier run above certifies only its own commit. The newer formalization work is being
-  built on a separate branch/PR; its exact CI result is recorded in the PR and must pass before
-  merging. **No complete PDF note is currently certified as fully formalized.** The current
-  modules verify selected arithmetic, exact identities, a support cutoff, and a finite Abel
-  identity; none establishes a complete research-note conclusion.
+- The latest completed Lean CI for the previous batch is
+  [run 46569746444](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46569746444),
+  which passed the placeholder/axiom scan and `lake build` for the Note 0074/0082 batch.
+  The current Note 0079/0080 batch is being checked separately. **No complete PDF note is
+  currently certified as fully formalized.** The current modules verify selected arithmetic,
+  exact substitutions and projections, a support cutoff, and a finite Abel identity; none
+  establishes a complete research-note conclusion.
 
 ## Note-by-note inventory
 
@@ -173,7 +174,7 @@ The following new modules provide supporting results only; their notes remain
 
 - `Goldbach/Notes/Note0081.lean`:
   `sine_integer_shift`, `first_region_denominator_shift`,
-  `first_region_cofactor_shift`, `first_region_integrand_shift), and
+  `first_region_cofactor_shift`, `first_region_integrand_shift`, and
   `first_region_weighted_integrand_shift` formalize the exact integer-shift
   identities in the first-region change of variables. The RH cofactor partial
   sums, smooth-kernel derivative bounds, and two discrete summations by parts
@@ -185,6 +186,25 @@ The following new modules provide supporting results only; their notes remain
   bound, the two-variable kernel application, all three region-specific
   derivative estimates, and the discrete prime-sampling errors remain
   unformalized.
+
+
+
+- `Goldbach/Notes/Note0079.lean`:
+  `denominator_substitution`, `jacobian_over_denominator`,
+  `phase_after_substitution`, `phase_difference_at_resonance`, and
+  `reciprocal_kernel_jacobian` formalize the pointwise algebra behind the
+  substitution (u=N/x). The definite-integral change of variables, the
+  uniform continuous-kernel bound, and the RH prime-sum replacement estimate
+  remain unformalized.
+
+- `Goldbach/Notes/Note0080.lean`:
+  `oscillatory_factor_real_part`,
+  `scaled_oscillatory_factor_real_part`,
+  `zero_frequency_term_real_part`, and
+  `real_part_finset_sum` formalize the exact real projection and the
+  disappearance of the purely imaginary zero-frequency term. The major-arc
+  symmetry integral, oscillatory-kernel bound, and aggregate prime-sampling
+  errors remain unformalized.
 
 These declarations are intended to be compiled with the whole project; they do
 not replace the missing analytic estimates.
