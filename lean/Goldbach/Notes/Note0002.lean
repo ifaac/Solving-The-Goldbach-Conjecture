@@ -1586,4 +1586,131 @@ theorem bumpFiniteKernel_changes_sign
   exact bumpFiniteKernel_pos_of_abs_le_one m hm (by simp)
 
 
+/-! ### Schwartz preparation for Poisson summation -/
+
+/-- The scaled finite kernel G_T(t) = T⁻¹ G(t/T). -/
+noncomputable def bumpFiniteKernelScale (m : ℕ) (T t : ℝ) : ℝ :=
+  T⁻¹ * bumpFiniteKernel m (t / T)
+
+/-- Scaling preserves smoothness. -/
+theorem bumpFiniteKernelScale_contDiff (m : ℕ) (hm : 2 ≤ m) (T : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpFiniteKernelScale m T) := by
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / T) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).div_const T
+  have hcomp :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => bumpFiniteKernel m (t / T)) :=
+    (bumpFiniteKernel_contDiff m hm).comp harg
+  have hconst : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => T⁻¹) :=
+    contDiff_const
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => T⁻¹ * bumpFiniteKernel m (t / T))
+  exact hconst.mul hcomp
+
+/-- The scaled finite kernel vanishes beyond its scaled support. -/
+theorem bumpFiniteKernelScale_zero_of_abs_ge
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T)
+    {t : ℝ} (ht : (7 / 4 : ℝ) * T ≤ |t|) :
+    bumpFiniteKernelScale m T t = 0 := by
+  have hscaled : (7 / 4 : ℝ) ≤ |t / T| := by
+    rw [abs_div, abs_of_pos hT]
+    apply (le_div_iff₀ hT).2
+    exact ht
+  simp [bumpFiniteKernelScale,
+    bumpFiniteKernel_zero_of_abs_ge m hm hscaled]
+
+/-- The support of the scaled finite kernel is contained in the
+correspondingly scaled compact interval. -/
+theorem bumpFiniteKernelScale_support_subset
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T) :
+    Function.support (bumpFiniteKernelScale m T) ⊆
+      Set.Icc (-((7 / 4 : ℝ) * T)) ((7 / 4 : ℝ) * T) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t htIcc
+  have hnot :
+      ¬ (-((7 / 4 : ℝ) * T) ≤ t ∧
+        t ≤ (7 / 4 : ℝ) * T) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hneg : t < -((7 / 4 : ℝ) * T) :=
+      lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) * T ≤ |t| := by
+      rw [abs_of_neg (by nlinarith [hneg, hT])]
+      linarith
+    exact bumpFiniteKernelScale_zero_of_abs_ge m hm T hT hlarge
+  · have hpos : (7 / 4 : ℝ) * T < t :=
+      lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) * T ≤ |t| := by
+      rw [abs_of_pos (by nlinarith [hpos, hT])]
+      linarith
+    exact bumpFiniteKernelScale_zero_of_abs_ge m hm T hT hlarge
+
+/-- The scaled finite kernel has compact support. -/
+theorem bumpFiniteKernelScale_hasCompactSupport
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T) :
+    HasCompactSupport (bumpFiniteKernelScale m T) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc :
+      IsCompact (Set.Icc (-((7 / 4 : ℝ) * T)) ((7 / 4 : ℝ) * T)))
+    (bumpFiniteKernelScale_support_subset m hm T hT)
+
+/-- The Fourier-transform-side Schwartz representative of the
+unscaled real finite kernel. -/
+noncomputable def bumpFiniteKernelSchwartz (m : ℕ) (hm : 2 ≤ m) :
+    𝓢(ℝ, ℂ) :=
+  ((bumpFiniteKernel_hasCompactSupport m hm).comp_left rfl).toSchwartzMap
+    (Complex.ofRealCLM.contDiff.comp (bumpFiniteKernel_contDiff m hm))
+
+/-- The additive character used to modulate the scaled kernel. -/
+noncomputable def bumpFiniteKernelCharacter (β t : ℝ) : ℂ :=
+  Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)
+
+/-- The complex-valued modulated, scaled kernel appearing on the
+left side of the Poisson formula. -/
+noncomputable def bumpFiniteKernelPoissonInput
+    (m : ℕ) (T β t : ℝ) : ℂ :=
+  bumpFiniteKernelCharacter β t *
+    Complex.ofReal (bumpFiniteKernelScale m T t)
+
+/-- The Poisson input is smooth. -/
+theorem bumpFiniteKernelPoissonInput_contDiff
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpFiniteKernelPoissonInput m T β) := by
+  have hchar :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => bumpFiniteKernelCharacter β t) := by
+    fun_prop
+  have hscale :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (bumpFiniteKernelScale m T t)) :=
+    Complex.ofRealCLM.contDiff.comp
+      (bumpFiniteKernelScale_contDiff m hm T)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ =>
+      bumpFiniteKernelCharacter β t *
+        Complex.ofReal (bumpFiniteKernelScale m T t))
+  exact hchar.mul hscale
+
+/-- The modulated scaled kernel remains compactly supported. -/
+theorem bumpFiniteKernelPoissonInput_hasCompactSupport
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    HasCompactSupport (bumpFiniteKernelPoissonInput m T β) := by
+  have hscale :
+      HasCompactSupport
+        (fun t : ℝ => Complex.ofReal (bumpFiniteKernelScale m T t)) :=
+    (bumpFiniteKernelScale_hasCompactSupport m hm T hT).comp_left rfl
+  change HasCompactSupport
+    (fun t : ℝ =>
+      bumpFiniteKernelCharacter β t *
+        Complex.ofReal (bumpFiniteKernelScale m T t))
+  exact hscale.mul_left
+
+/-- The modulated scaled kernel as an actual Schwartz function. -/
+noncomputable def bumpFiniteKernelPoissonSchwartz
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    𝓢(ℝ, ℂ) :=
+  (bumpFiniteKernelPoissonInput_hasCompactSupport m hm T β hT).toSchwartzMap
+    (bumpFiniteKernelPoissonInput_contDiff m hm T β)
+
+
 end Goldbach.Notes.Note0002
