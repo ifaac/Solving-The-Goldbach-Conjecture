@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries The reciprocal-prime kernel after continuous averaging}\\[3pt]
+Research note 0079 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The combined phase and denominator}
+
+Retain the upper-tail parameters and cofactor sequence from Notes
+0075--0078:
+\[
+U=\lfloor n^{1/16}\rfloor,\quad
+B_1=\lfloor n^{1/4}\rfloor,\quad
+B_2=\lfloor n^{1/3}\rfloor,\quad
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\]
+For fixed $a,b,p$, where
+\[
+B_1<a,b\leq B_2,\qquad p>\sqrt n\ \hbox{prime},
+\]
+put
+\[
+N=n-bp,\qquad Q=\max\left(p,\frac{n}{B_1+1}\right).
+\]
+The $q$-dependent denominator in the pole is
+\[
+aq-n+bp=aq-N.
+\]
+It is positive for every $q\geq Q$, since $aq-n\geq0$ whenever
+$q\geq n/(B_1+1)$.
+
+The useful object is the phase difference kept intact:
+\[
+F_{a,b,p}(x)=\frac{\e(N/x)-1}{ax-N}.
+\tag{1.1}
+\]
+The subtraction of $1$ is essential. Treating the two terms
+separately would create a spurious singularity at $N=0$ after
+the change of variables below.
+
+\section*{2. Exact change of variables in the continuous prime main term}
+
+Define
+\[
+I_{a,b,p}=\int_Q^n F_{a,b,p}(x)\,dx.
+\]
+If $N\ne0$, set $u=N/x$. Then
+\[
+dx=-\frac{N}{u^2}\,du,\qquad
+ax-N=\frac{N(a-u)}u.
+\]
+Consequently,
+\[
+\boxed{
+I_{a,b,p}
+=\int_{N/n}^{N/Q}
+\frac{\e(u)-1}{u(a-u)}\,du.
+}
+\tag{2.1}
+\]
+For $N=0$, both sides are zero by continuity.
+
+The interval in (2.1) has a particularly useful location. If $N>0$,
+the nonresonance inequality of Note 0075 gives
+\[
+0<\frac NQ\leq B_1<a.
+\tag{2.2}
+\]
+If $N<0$, then $u<0$ throughout the interval. Moreover,
+\[
+\frac{|N|}{Q}
+\leq \frac nQ+\frac{bp}{Q}
+\leq B_1+1+B_2
+\leq 2B_2
+\tag{2.3}
+\]
+for all sufficiently large $n.
+
+\section*{3. Uniform bound for the continuous kernel}
+
+We claim
+\[
+\boxed{
+|I_{a,b,p}|\ll \frac{\log(2n)}a.
+}
+\tag{3.1}
+\]
+If $N>0$, use (2.2), $a-u\geq a-B_1\geq1$, and
+$|\e(u)-1|\leq\min(2,2\pi u)$ for $u\geq0$. Splitting at $u=1$,
+\[
+\begin{aligned}
+|I_{a,b,p}|
+&\leq
+\int_0^1\frac{2\pi}{a-u}\,du
++
+2\int_1^{B_1}\frac{du}{u(a-u)}\\
+&\ll \frac1a+
+\frac1a\log\left(\frac{B_1}{a-B_1}\right)
+\ll\frac{\log(2n)}a.
+\end{aligned}
+\]
+In the first integral we used $a-u\geq a-1\asymp a$.
+If $N<0$, write $v=-u$. By (2.3),
+\[
+|I_{a,b,p}|
+\leq
+\int_0^{2B_2}
+\frac{\min(2,2\pi v)}{v(a+v)}\,dv
+\ll \frac{\log(2n)}a.
+\]
+The case $N=0$ is immediate. This proves (3.1), uniformly in
+$a,b,p$ and the admissible lower endpoint $Q$.
+
+The bound is for the combined phase difference. It remains valid
+when $bp$ is close to $n$ and therefore avoids a separate
+near-resonance singularity.
+
+\section*{4. Replacing the prime sum by the continuous kernel under RH}
+
+Assume RH, so that
+\[
+\vartheta(x):=\sum_{q\leq x\atop q\ {\rm prime}}\log q
+=x+O_\epsilon(x^{1/2+\epsilon}).
+\tag{4.1}
+\]
+For $x\geq Q$, write $D(x)=ax-N$. We have
+\[
+D(x)\geq bp.
+\tag{4.2}
+\]
+Differentiating (1.1) gives
+\[
+|F'_{a,b,p}(x)|
+\leq
+\frac{2\pi |N|}{x^2D(x)}
++\frac{2a}{D(x)^2}.
+\]
+Since $Q\geq p>\sqrt n$, $b>B_1$, and
+$|N|\leq n+bp$, partial integration yields
+\[
+\begin{aligned}
+\int_Q^n\frac{|N|}{x^2D(x)}\,dx
+&\leq \frac{|N|}{bpQ}
+\leq \frac{n}{bp^2}+\frac1Q
+\ll \frac1{B_1},\\
+\int_Q^n\frac{a}{D(x)^2}\,dx
+&\leq \frac1{D(Q)}
+\leq \frac1{bp}
+\ll \frac1{B_1}.
+\end{aligned}
+\tag{4.3}
+\]
+Also $|F_{a,b,p}(Q)|+|F_{a,b,p}(n)|\leq4/(bp)$.
+Partial summation with (4.1) therefore proves
+\[
+\boxed{
+\sum_{\substack{Q<q\leq n\\q\ {\rm prime}}}
+(\log q)\frac{\e(N/q)-1}{aq-N}
+=
+I_{a,b,p}
++O_\epsilon\left(\frac{n^{1/2+\epsilon}}{B_1}\right).
+}
+\tag{4.4}
+\]
+If the endpoint $q=Q$ is included (which can occur when
+$Q=n/(B_1+1)$ is itself prime and $p<Q$), its single contribution
+is $O(\log(2n)/(bp))$ and is absorbed by the displayed error.
+
+Combining (3.1) and (4.4) gives a uniform continuous-main-term
+bound and an explicit RH error:
+\[
+\sum_{\substack{Q\leq q\leq n\\q\ {\rm prime}}}
+(\log q)\frac{\e((n-bp)/q)-1}{aq-n+bp}
+\ll_\epsilon
+\frac{\log(2n)}a+\frac{n^{1/2+\epsilon}}{B_1}.
+\tag{4.5}
+\]
+
+\section*{5. What this does and does not close}
+
+The exact substitution (2.1) removes the reciprocal-phase
+singularity and proves the continuous bound (3.1). It does not
+by itself prove an aggregate saving after the signed $a,b$
+cofactors and the prime $p$ are summed.
+
+In particular, summing the RH error in (4.4) absolutely over
+$a,b,p$ gives only
+\[
+\begin{aligned}
+&\frac{n^{1/2+\epsilon}}{B_1}
+\left(\sum_{B_1<a\leq B_2}|c_U(a)|\right)
+\left(\sum_{B_1<b\leq B_2}|c_U(b)|\right)
+\sum_{p\leq n}\log p\\
+&\qquad\ll_\epsilon
+n^{3/2+\epsilon}\frac{B_2^2}{B_1}(\log(2n))^2
+=n^{23/12+\epsilon}(\log(2n))^2,
+\end{aligned}
+\tag{5.1}
+\]
+which is far larger than $o(n)$. Likewise, applying (3.1)
+termwise and discarding both cofactor signs is not sufficient.
+
+The next estimate must therefore average the RH remainder in
+(4.4) over the coupled variables before absolute values, or
+retain enough of the $a$- and $b$-cofactor cancellation to
+control it. The continuous main term is now an ordinary integral
+in $u$ with a denominator separated from zero; the prime-sum
+remainder is the outstanding obstruction.
+
+This note is an exact kernel transformation and a uniform
+RH-based comparison with its continuous main term. It does not
+prove that the upper-tail pole is $o(n)$ and does not prove
+Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0075, \emph{The upper-tail resolvent: an
+RH bound and the remaining twist}.
+\item Repository Note 0076, \emph{A small-divisor reduction of
+the upper-tail pole}.
+\item Repository Note 0077, \emph{A Laplace--Dirichlet
+factorization of the upper-tail pole}.
+\end{enumerate}
+\end{document}
