@@ -388,7 +388,7 @@ The following new modules provide supporting results only; their notes remain
   `denominator_substitution`, `jacobian_over_denominator`,
   `phase_after_substitution`, `phase_difference_at_resonance`, and
   `reciprocal_kernel_jacobian` formalize the pointwise algebra behind the
-u=N/x`$. The definite-integral change of variables, the
+  reciprocal-kernel substitution. The definite-integral change of variables, the
   uniform continuous-kernel bound, and the RH prime-sum replacement estimate
   remain unformalized.
 
