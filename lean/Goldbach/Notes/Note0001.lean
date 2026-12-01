@@ -1319,8 +1319,8 @@ theorem g4BumpOddMomentIntegrand_contDiff (r : ℕ) :
 /-- Every odd-moment integrand is integrable. -/
 theorem g4BumpOddMomentIntegrand_integrable (r : ℕ) :
     MeasureTheory.Integrable (g4BumpOddMomentIntegrand r) :=
-  (g4BumpOddMomentIntegrand_contDiff r).continuous
-    .integrable_of_hasCompactSupport g4_bump_hasCompactSupport.mul_left
+  (g4BumpOddMomentIntegrand_contDiff r).continuous.integrable_of_hasCompactSupport
+    g4_bump_hasCompactSupport.mul_left
 
 /-- Every odd moment of the even fourth-order kernel vanishes. -/
 theorem g4_bump_odd_moment (r : ℕ) :
@@ -1382,8 +1382,8 @@ theorem g4BumpRealMomentIntegrand_contDiff (n : ℕ) :
 
 theorem g4BumpRealMomentIntegrand_integrable (n : ℕ) :
     MeasureTheory.Integrable (g4BumpRealMomentIntegrand n) :=
-  (g4BumpRealMomentIntegrand_contDiff n).continuous
-    .integrable_of_hasCompactSupport g4_bump_hasCompactSupport.mul_left
+  (g4BumpRealMomentIntegrand_contDiff n).continuous.integrable_of_hasCompactSupport
+    g4_bump_hasCompactSupport.mul_left
 
 /-- The n-th real moment of the actual kernel. -/
 noncomputable def g4BumpRealMoment (n : ℕ) : ℝ :=
