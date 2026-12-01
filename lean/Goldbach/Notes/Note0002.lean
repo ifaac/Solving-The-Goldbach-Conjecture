@@ -357,7 +357,7 @@ theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
       ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) :=
     hsq.sub hconstRight
   have hexp : ContDiff ℝ ⊤ expNegInvGlue :=
-    expNegInvGlue.contDiff (n := ⊤)
+    contDiff_infty.2 (fun n => expNegInvGlue.contDiff (n := n))
   have hnum :
       ContDiff ℝ ⊤ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2)) :=
@@ -378,6 +378,7 @@ theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
           (expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
             expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2))⁻¹) :=
     hnum.mul hinv
+  change ContDiff ℝ ⊤ (fun t : ℝ => bumpPhi t)
   simpa [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator, div_eq_mul_inv]
     using hquot
 
