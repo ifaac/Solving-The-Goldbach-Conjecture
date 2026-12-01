@@ -1606,6 +1606,7 @@ theorem g4BumpFourier_quartic_bound :
         nlinarith [abs_nonneg ξ, hξ]
       _ = |ξ| ^ 4 := by ring
   have hC₀' : C₀ ≤ max C₀ 0 := le_max_left _ _
+  have hxi6 : 0 ≤ |ξ| ^ 6 := by positivity
   have hTaylor :
       ‖g4BumpFourier ξ -
         Complex.ofReal
@@ -1614,15 +1615,16 @@ theorem g4BumpFourier_quartic_bound :
     calc
       _ ≤ C₀ * |ξ| ^ 6 := hC₀ ξ ⟨abs_nonneg ξ, hξ⟩
       _ ≤ max C₀ 0 * |ξ| ^ 6 :=
-        mul_le_mul_of_nonneg_right hC₀' hxi6le.bot_lt.le
+        mul_le_mul_of_nonneg_right hC₀' hxi6
   have hlead :
       ‖Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1‖
         ≤ |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4 := by
-    rw [← Complex.ofReal_sub]
-    simp only [Complex.norm_real, sub_self]
-    rw [abs_mul, abs_mul, abs_pow]
-    ring_nf
+    rw [← Complex.ofReal_sub, Complex.norm_real]
+    rw [show
+      (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1 =
+        -(6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) by ring]
+    rw [abs_neg, abs_mul, abs_mul, abs_pow]
     exact le_of_eq rfl
   calc
     ‖g4BumpFourier ξ - 1‖ ≤
