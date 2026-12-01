@@ -400,24 +400,54 @@ $0\leq z\ll\sqrt n$ and
 \end{aligned}
 \]
 Thus the low part of the $m$-sum is $O(1/d)$.
-For $m>q/(2d)$, the denominator is at least $B_1q/(2d)$.
-The permutation of nonzero residues and the harmonic-series bound
-give
+For the remaining residues, group $m$ according to the nearest
+integer $k$ to $dm/q$. The high range $m>q/(2d)$ corresponds to
+$1\leq k\leq d$. In the $k$-th group,
 \[
-\begin{aligned}
-\sum_{q/(2d)<m<q}
-\frac{\min(B_2/d,\|dm/q\|^{-1})}{\lambda+B_1m}
-&\ll
-\frac d{B_1q}
-\sum_{r=1}^{q-1}
-\min\left(\frac{B_2}{d},
-\frac q{\min(r,q-r)}\right)\\
-&\ll \frac d{B_1}\log(2B_2).
-\end{aligned}
+m>\frac{(k-\tfrac12)q}{d},
+\qquad
+\lambda+B_1m\geq
+\frac{B_1(k-\tfrac12)q}{d}.
 \tag{6.3}
 \]
-Summing (6.2)--(6.3) over $d\leq U$ proves the first bound in
-(6.1). Since $U^2/B_1\asymp n^{-1/8}$, the second follows.
+As $m$ runs through this group, the distances $|dm-kq|$ on
+either side of $kq$ increase in steps of $d$. Splitting at
+$|dm-kq|=qd/B_2$ and summing the resulting harmonic tail gives
+\[
+\sum_{m\ {\rm in\ the}\ k{\rm th\ group}}
+\min\left(\frac{B_2}{d},
+\frac q{|dm-kq|}\right)
+\ll \frac qd\log(2B_2).
+\]
+Therefore the weighted contribution of this group is
+\[
+\sum_{m\ {\rm in\ the}\ k{\rm th\ group}}
+\frac{\min(B_2/d,\|dm/q\|^{-1})}{\lambda+B_1m}
+\ll
+\frac{\log(2B_2)}{B_1(k-\tfrac12)}.
+\]
+Summing over $1\leq k\leq d$ yields the sharper high-range bound
+\[
+\boxed{
+\sum_{q/(2d)<m<q}
+\frac{\min(B_2/d,\|dm/q\|^{-1})}{\lambda+B_1m}
+\ll
+\frac{\log(2B_2)\log(2d)}{B_1}.
+}
+\tag{6.4}
+\]
+Combining this with the low-range estimate and summing over
+$d\leq U$ gives
+\[
+\sum_{\lceil\sqrt n\rceil\leq m<q}
+\frac{\mathcal R_U(m,q)}{\lambda+B_1m}
+\ll
+\log(2U)+
+\frac{U}{B_1}\log(2B_2)\log(2U).
+\]
+For the present choice $U=\lfloor n^{1/16}\rfloor$, the second
+term is negligible, proving (6.1). The refined bound also remains
+polylogarithmic for any cutoff $U\leq B_1$.
 
 Recall from Note 0076 that
 \[
