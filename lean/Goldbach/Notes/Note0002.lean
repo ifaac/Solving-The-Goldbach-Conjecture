@@ -1785,15 +1785,15 @@ theorem bumpFiniteKernelScale_fourier
             Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t))) := by
               rw [hphase]
               calc
-                _ = (Complex.ofReal T⁻¹ *
-                    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I)) *
-                    Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t)) := by
-                      rw [mul_assoc]
                 _ = (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
                     Complex.ofReal T⁻¹) *
                     Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t)) := by
-                      rw [mul_comm (Complex.ofReal T⁻¹)
-                        (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I))]
+                      rw [← mul_assoc]
+                _ = (Complex.ofReal T⁻¹ *
+                    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I)) *
+                    Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t)) := by
+                      rw [mul_comm (Complex.exp (↑(-2 * Real.pi * t * ξ) *
+                        Complex.I)) (Complex.ofReal T⁻¹)]
                 _ = Complex.ofReal T⁻¹ *
                     (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
                       Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t))) := by
