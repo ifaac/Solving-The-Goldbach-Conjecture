@@ -172,6 +172,7 @@ theorem lagrange_reproduces_polynomials
         (fun j : Fin m => P.eval (gridNodeX m j)) := by
     exact Lagrange.eq_interpolate hInj hdeg
   have hEval := congrArg (fun Q : Polynomial ℝ => Q.eval 0) hinterp
+  rw [Lagrange.interpolate_apply] at hEval
   rw [Polynomial.eval_finsetSum] at hEval
   simp only [Polynomial.eval_mul, Polynomial.eval_C] at hEval
   simpa [lagrangeWeight, mul_comm] using hEval
