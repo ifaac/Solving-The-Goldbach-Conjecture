@@ -92,11 +92,14 @@ Differentiation under the integral gives
 J^{(r)}(s)=(-1)^r r!
 \int_1^A\sin(2\pi v)g_{r,s}(v)\,dv.
 \]
-Since $g_{r,s}(1)=0$ and $\sin(2\pi v)$ vanishes at both
-integer endpoints $1,A$, two integrations by parts yield
+The first integration by parts has the endpoint term
+$-g_{r,s}(A)/(2\pi)$ (the lower endpoint vanishes because
+$g_{r,s}(1)=0$). In the second integration by parts, the boundary
+term vanishes because $\sin(2\pi v)=0$ at both integer endpoints.
+Thus
 \[
 |J^{(r)}(s)|
-\ll_r\int_1^A|g_{r,s}''(v)|\,dv.
+\ll_r |g_{r,s}(A)|+\int_1^A|g_{r,s}''(v)|\,dv.
 \]
 Now
 \[
