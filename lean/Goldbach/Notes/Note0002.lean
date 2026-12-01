@@ -1218,7 +1218,7 @@ private theorem finset_prod_lt_one_of_pos_lt_one
         have hprod_lt : (∏ i ∈ s, f i) < 1 := ih hs hs_pos hs_lt
         rw [Finset.prod_insert ha]
         exact lt_trans
-          (mul_lt_mul_of_pos_left hprod_lt hfa_pos) hfa_lt
+          (mul_lt_mul_of_pos_left hprod_lt hfa_pos) (by simpa using hfa_lt)
       · have hs_eq : s = ∅ :=
           Finset.not_nonempty_iff_eq_empty.mp hs
         subst s
