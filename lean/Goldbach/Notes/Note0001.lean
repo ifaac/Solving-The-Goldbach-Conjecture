@@ -807,7 +807,7 @@ theorem g4_bump_L1_bound :
       |(16 / 7 : ℝ) * bumpPsiScale scale₁ t -
           (9 / 7 : ℝ) * bumpPsiScale scale₂ t|
           ≤ |(16 / 7 : ℝ) * bumpPsiScale scale₁ t| +
-            |(9 / 7 : ℝ) * bumpPsiScale scale₂ t| := abs_add_le _ _
+            |(9 / 7 : ℝ) * bumpPsiScale scale₂ t| := abs_sub _ _
       _ = (16 / 7 : ℝ) * bumpPsiScale scale₁ t +
             (9 / 7 : ℝ) * bumpPsiScale scale₂ t := by
         rw [abs_of_nonneg (mul_nonneg (by norm_num) hf0),
