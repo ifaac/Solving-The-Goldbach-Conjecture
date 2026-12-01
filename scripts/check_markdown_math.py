@@ -27,15 +27,21 @@ def is_escaped(text: str, position: int) -> bool:
     return count % 2 == 1
 
 
-def check_expression(expression: str, where: str, errors: list[str]) -> None:
+def check_expression(
+    expression: str,
+    where: str,
+    errors: list[str],
+    *,
+    protect_markdown: bool = True,
+) -> None:
     if not expression.strip():
         errors.append(f"{where}: empty mathematical expression")
-    if re.search(r"\\\\[{}]", expression):
+    if protect_markdown and re.search(r"\\[{}]", expression):
         errors.append(
             f"{where}: GitHub Markdown strips backslashes before braces; "
             "use \\lbrace and \\rbrace instead of \\{ and \\}"
         )
-    if "<" in expression:
+    if protect_markdown and "<" in expression:
         errors.append(
             f"{where}: a raw less-than sign can be parsed as HTML by GitHub; "
             "write \\lt instead"
@@ -129,6 +135,7 @@ def check_inline_math(line: str, line_number: int, errors: list[str]) -> None:
             match.group(1),
             f"protected inline math on line {line_number}",
             errors,
+            protect_markdown=False,
         )
         remainder = (
             remainder[:match.start()]
