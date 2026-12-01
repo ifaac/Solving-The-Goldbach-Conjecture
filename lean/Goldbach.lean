@@ -1,4 +1,5 @@
-import Goldbach.UpperTail.Arithmetic
+import Goldbach.UpperTail.Arithmetic-- Supporting note modules are partial until their complete claims meet the ledger's acceptance standard.
+
 import Goldbach.UpperTail.KernelAlgebra
 import Goldbach.Notes.Note0072
 import Goldbach.Notes.Note0081
@@ -6,3 +7,9 @@ import Goldbach.Notes.Note0074
 import Goldbach.Notes.Note0082
 import Goldbach.Notes.Note0079
 import Goldbach.Notes.Note0080
+import Goldbach.Notes.Note0077
+import Goldbach.Notes.Note0078
+import Goldbach.Notes.Note0075
+import Goldbach.Notes.Note0076
+import Goldbach.Notes.Note0073
+import Goldbach.Notes.Note0066
