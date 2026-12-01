@@ -953,4 +953,242 @@ theorem bumpFiniteKernel_moment_m (m : ℕ) (hm : 2 ≤ m) :
   ring
 
 
+/-! ### Rational resolvent identity for the Lagrange weights -/
+
+/-- The nodal polynomial with its value at -s subtracted. -/
+noncomputable def nodalResolventPolynomial (m : ℕ) (s : ℝ) : Polynomial ℝ :=
+  gridNodalPolynomial m -
+    Polynomial.C ((gridNodalPolynomial m).eval (-s))
+
+/-- The quotient by X+s; it has degree at most m-1. -/
+noncomputable def nodalResolventQuotient (m : ℕ) (s : ℝ) : Polynomial ℝ :=
+  nodalResolventPolynomial m s /ₘ
+    (Polynomial.X - Polynomial.C (-s))
+
+/-- The numerator of the resolvent quotient has degree exactly m. -/
+theorem nodalResolventPolynomial_degree
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) :
+    (nodalResolventPolynomial m s).degree = (m : WithBot ℕ) := by
+  have hNdeg :
+      (gridNodalPolynomial m).degree = (m : WithBot ℕ) := by
+    simp [gridNodalPolynomial, Lagrange.degree_nodal]
+  have hNne : gridNodalPolynomial m ≠ 0 :=
+    (Lagrange.nodal_monic (s := Finset.univ)
+      (v := gridNodeX m)).ne_zero
+  have hNnat : (gridNodalPolynomial m).natDegree = m := by
+    have h := hNdeg
+    rw [Polynomial.degree_eq_natDegree hNne] at h
+    exact_mod_cast h
+  have hpNat : (nodalResolventPolynomial m s).natDegree = m := by
+    simp [nodalResolventPolynomial, hNnat]
+  have hpne : nodalResolventPolynomial m s ≠ 0 := by
+    intro hp
+    rw [hp, Polynomial.natDegree_zero] at hpNat
+    omega
+  rw [Polynomial.degree_eq_natDegree hpne]
+  exact_mod_cast hpNat
+
+/-- Multiplication by X+s recovers the numerator exactly. -/
+theorem nodalResolventQuotient_mul
+    (m : ℕ) (s : ℝ) :
+    (Polynomial.X - Polynomial.C (-s)) *
+        nodalResolventQuotient m s =
+      nodalResolventPolynomial m s := by
+  calc
+    (Polynomial.X - Polynomial.C (-s)) *
+        nodalResolventQuotient m s =
+      nodalResolventPolynomial m s -
+        (nodalResolventPolynomial m s %
+          (Polynomial.X - Polynomial.C (-s))) := by
+            simpa [nodalResolventQuotient] using
+              (Polynomial.X_sub_C_mul_divByMonic_eq_sub_modByMonic
+                (nodalResolventPolynomial m s) (-s))
+    _ = nodalResolventPolynomial m s := by
+      rw [Polynomial.modByMonic_X_sub_C_eq_C_eval]
+      simp [nodalResolventPolynomial]
+
+/-- The quotient polynomial has the degree required for Lagrange
+interpolation at the m dilation nodes. -/
+theorem nodalResolventQuotient_degree_lt
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) :
+    (nodalResolventQuotient m s).degree < (m : WithBot ℕ) := by
+  have hpNat :
+      (nodalResolventPolynomial m s).natDegree = m := by
+    have hNdeg :
+        (gridNodalPolynomial m).degree = (m : WithBot ℕ) := by
+      simp [gridNodalPolynomial, Lagrange.degree_nodal]
+    have hNne : gridNodalPolynomial m ≠ 0 :=
+      (Lagrange.nodal_monic (s := Finset.univ)
+        (v := gridNodeX m)).ne_zero
+    have hNnat : (gridNodalPolynomial m).natDegree = m := by
+      have h := hNdeg
+      rw [Polynomial.degree_eq_natDegree hNne] at h
+      exact_mod_cast h
+    simp [nodalResolventPolynomial, hNnat]
+  have hpne : nodalResolventPolynomial m s ≠ 0 := by
+    intro hp
+    rw [hp, Polynomial.natDegree_zero] at hpNat
+    omega
+  have hdenpos :
+      0 < (Polynomial.X - Polynomial.C (-s)).degree := by
+    rw [Polynomial.degree_X_sub_C]
+    norm_num
+  have hdiv := Polynomial.degree_divByMonic_lt
+    (nodalResolventPolynomial m s)
+    (Polynomial.X - Polynomial.C (-s)) hpne hdenpos
+  rw [nodalResolventPolynomial_degree m hm s] at hdiv
+  exact hdiv
+
+/-- The nodal polynomial evaluated at zero. -/
+theorem gridNodalPolynomial_eval_zero
+    (m : ℕ) :
+    (gridNodalPolynomial m).eval 0 =
+      (-1 : ℝ) ^ m * ∏ j : Fin m, gridNodeX m j := by
+  calc
+    (gridNodalPolynomial m).eval 0 =
+        ∏ j : Fin m, (0 - gridNodeX m j) := by
+          simp [gridNodalPolynomial, Lagrange.eval_nodal]
+    _ = ∏ j : Fin m, ((-1 : ℝ) * gridNodeX m j) := by
+          apply Finset.prod_congr rfl
+          intro j hj
+          ring
+    _ = (∏ j : Fin m, (-1 : ℝ)) *
+          ∏ j : Fin m, gridNodeX m j := by
+          rw [Finset.prod_mul_distrib]
+    _ = (-1 : ℝ) ^ m * ∏ j : Fin m, gridNodeX m j := by
+          simp
+
+/-- The nodal polynomial evaluated at -s. -/
+theorem gridNodalPolynomial_eval_neg
+    (m : ℕ) (s : ℝ) :
+    (gridNodalPolynomial m).eval (-s) =
+      (-1 : ℝ) ^ m *
+        ∏ j : Fin m, (gridNodeX m j + s) := by
+  calc
+    (gridNodalPolynomial m).eval (-s) =
+        ∏ j : Fin m, (-s - gridNodeX m j) := by
+          simp [gridNodalPolynomial, Lagrange.eval_nodal]
+    _ = ∏ j : Fin m, ((-1 : ℝ) * (gridNodeX m j + s)) := by
+          apply Finset.prod_congr rfl
+          intro j hj
+          ring
+    _ = (∏ j : Fin m, (-1 : ℝ)) *
+          ∏ j : Fin m, (gridNodeX m j + s) := by
+          rw [Finset.prod_mul_distrib]
+    _ = (-1 : ℝ) ^ m *
+          ∏ j : Fin m, (gridNodeX m j + s) := by
+          simp
+
+/-- The rational resolvent identity for the actual Lagrange weights. -/
+theorem lagrangeWeight_resolvent_identity
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) (hs : 0 < s) :
+    (∑ j : Fin m,
+      lagrangeWeight m j / (gridNodeX m j + s)) =
+      (1 / s) *
+        (1 - ∏ j : Fin m,
+          gridNodeX m j / (gridNodeX m j + s)) := by
+  let N : Polynomial ℝ := gridNodalPolynomial m
+  let Q : Polynomial ℝ := nodalResolventQuotient m s
+  let S : ℝ := ∑ j : Fin m,
+    lagrangeWeight m j / (gridNodeX m j + s)
+  have hfactor :
+      (Polynomial.X - Polynomial.C (-s)) * Q =
+        nodalResolventPolynomial m s := by
+    simpa [Q, N] using nodalResolventQuotient_mul m s
+  have hfactor_eval (x : ℝ) :
+      (x + s) * Q.eval x = N.eval x - N.eval (-s) := by
+    have h := congrArg (fun P : Polynomial ℝ => P.eval x) hfactor
+    simpa [N, Q, nodalResolventPolynomial,
+      Polynomial.eval_mul, Polynomial.eval_sub,
+      Polynomial.eval_X, Polynomial.eval_C,
+      sub_eq_add_neg] using h
+  have hNroot (j : Fin m) :
+      N.eval (gridNodeX m j) = 0 := by
+    simp [N, gridNodalPolynomial, Lagrange.eval_nodal_at_node]
+  have hQnode (j : Fin m) :
+      Q.eval (gridNodeX m j) =
+        -N.eval (-s) / (gridNodeX m j + s) := by
+    have hx := gridNodeX_bounds m hm j
+    have hden : 0 < gridNodeX m j + s := by
+      linarith [hx.1]
+    have hmul :
+        Q.eval (gridNodeX m j) * (gridNodeX m j + s) =
+          -N.eval (-s) := by
+      have h := hfactor_eval (gridNodeX m j)
+      rw [hNroot j] at h
+      simpa [mul_comm] using h
+    exact (eq_div_iff (ne_of_gt hden)).2 hmul
+  have hrep :
+      Q.eval 0 =
+        ∑ j : Fin m,
+          lagrangeWeight m j * Q.eval (gridNodeX m j) :=
+    lagrange_reproduces_polynomials m hm Q
+      (nodalResolventQuotient_degree_lt m hm s)
+  have hsum :
+      (∑ j : Fin m,
+        lagrangeWeight m j * Q.eval (gridNodeX m j)) =
+        -N.eval (-s) * S := by
+    calc
+      (∑ j : Fin m,
+          lagrangeWeight m j * Q.eval (gridNodeX m j)) =
+        ∑ j : Fin m,
+          lagrangeWeight m j *
+            (-N.eval (-s) / (gridNodeX m j + s)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [hQnode j]
+      _ = -N.eval (-s) * S := by
+            dsimp [S]
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+  have hinterp : Q.eval 0 = -N.eval (-s) * S :=
+    hrep.trans hsum
+  have hzero :
+      s * Q.eval 0 = N.eval 0 - N.eval (-s) := by
+    simpa using hfactor_eval 0
+  have hcross :
+      s * N.eval (-s) * S = N.eval (-s) - N.eval 0 := by
+    calc
+      s * N.eval (-s) * S = -(s * Q.eval 0) := by
+        rw [hinterp]
+        ring
+      _ = -(N.eval 0 - N.eval (-s)) := by
+        rw [hzero]
+      _ = N.eval (-s) - N.eval 0 := by
+        ring
+  have hprod_pos :
+      0 < ∏ j : Fin m, (gridNodeX m j + s) := by
+    apply Finset.prod_pos
+    intro j hj
+    have hx := gridNodeX_bounds m hm j
+    linarith [hx.1]
+  have hpow_ne : (-1 : ℝ) ^ m ≠ 0 :=
+    pow_ne_zero m (by norm_num)
+  have hNminus_ne : N.eval (-s) ≠ 0 := by
+    rw [show N.eval (-s) =
+      (-1 : ℝ) ^ m * ∏ j : Fin m, (gridNodeX m j + s) by
+        simpa [N] using gridNodalPolynomial_eval_neg m s]
+    exact mul_ne_zero hpow_ne (ne_of_gt hprod_pos)
+  have hratio :
+      N.eval 0 / N.eval (-s) =
+        ∏ j : Fin m,
+          gridNodeX m j / (gridNodeX m j + s) := by
+    rw [show N.eval 0 =
+      (-1 : ℝ) ^ m * ∏ j : Fin m, gridNodeX m j by
+        simpa [N] using gridNodalPolynomial_eval_zero m]
+    rw [show N.eval (-s) =
+      (-1 : ℝ) ^ m * ∏ j : Fin m, (gridNodeX m j + s) by
+        simpa [N] using gridNodalPolynomial_eval_neg m s]
+    rw [Finset.prod_div_distrib]
+    field_simp [hpow_ne, ne_of_gt hprod_pos]
+  have hresolvent :
+      S = (1 / s) * (1 - N.eval 0 / N.eval (-s)) := by
+    field_simp [hs.ne', hNminus_ne]
+    nlinarith [hcross]
+  rw [hratio] at hresolvent
+  simpa [S] using hresolvent
+
+
 end Goldbach.Notes.Note0002
