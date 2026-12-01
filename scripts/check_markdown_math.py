@@ -190,6 +190,15 @@ def check_math(text: str, errors: list[str]) -> None:
     for line_number, line in enumerate(text.splitlines(), 1):
         stripped = line.strip()
 
+        heading = re.match(r"^\s{0,3}#{1,6}\s+(.+)$", line)
+        if heading:
+            heading_text = heading.group(1)
+            if "$" in heading_text or re.search(r"\\[A-Za-z]+", heading_text):
+                errors.append(
+                    f"line {line_number}: Markdown headings must be plain prose; "
+                    "put mathematical notation in the body below the heading"
+                )
+
         if stripped == "$$":
             if in_display:
                 check_expression(
