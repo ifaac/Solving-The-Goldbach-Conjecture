@@ -25,7 +25,14 @@ theorem two_variable_bump_support
     (hprod :
       φ (v * σ / N) * φ (v * (1 - σ) / N) ≠ 0) :
     (2 / 5 : ℝ) * N < v ∧ v < (8 / 5 : ℝ) * N := by
-  rcases mul_ne_zero.mp hprod with hφ₁ hφ₂
+  have hφ₁ : φ (v * σ / N) ≠ 0 := by
+    intro hzero
+    apply hprod
+    simp [hzero]
+  have hφ₂ : φ (v * (1 - σ) / N) ≠ 0 := by
+    intro hzero
+    apply hprod
+    simp [hzero]
   rcases hsupp (v * σ / N) hφ₁ with ⟨h₁lo, h₁hi⟩
   rcases hsupp (v * (1 - σ) / N) hφ₂ with ⟨h₂lo, h₂hi⟩
   have hsum :
@@ -55,12 +62,14 @@ theorem normalized_cutoff_le_eta
     (hq : q ≤ R) :
     (eta * N * q / R) / N ≤ eta := by
   have hqR : q / R ≤ 1 := (div_le_one hR).2 hq
-  have hscaled : eta * (q / R) ≤ eta :=
-    mul_le_mul_of_nonneg_left hqR heta
+  have hscaled : eta * (q / R) ≤ eta := by
+    calc
+      eta * (q / R) ≤ eta * 1 :=
+        mul_le_mul_of_nonneg_left hqR heta
+      _ = eta := by ring
   calc
     (eta * N * q / R) / N = eta * (q / R) := by
       field_simp [ne_of_gt hN]
-      ring
     _ ≤ eta := hscaled
 
 /--
@@ -69,13 +78,15 @@ desired half-power saving eta^(2m)≤sqrt(1/R). This is the exact
 power conversion behind R^(-1/(4m)) in Note 0003.
 -/
 theorem cutoff_power_halving
-    (m : ℕ) (R eta : ℝ)
+    (m : ℕ) (hm : 2 ≤ m) (R eta : ℝ)
     (hR : 0 < R)
     (heta : 0 ≤ eta)
     (hcut : eta ^ (4 * m) ≤ 1 / R) :
     eta ^ (2 * m) ≤ Real.sqrt (1 / R) := by
   have hpow : (eta ^ (2 * m)) ^ 2 = eta ^ (4 * m) := by
-    rw [show 4 * m = (2 * m) * 2 by omega, pow_mul]
+    calc
+      (eta ^ (2 * m)) ^ 2 = eta ^ ((2 * m) * 2) := by rw [pow_mul]
+      _ = eta ^ (4 * m) := by congr 1 <;> omega
   have hrecip : 0 < 1 / R := by positivity
   have hroot : 0 ≤ Real.sqrt (1 / R) := Real.sqrt_nonneg _
   have hroot_sq :
@@ -97,6 +108,7 @@ theorem normalized_cutoff_power_bound
     (hN : 0 < N)
     (hR : 0 < R)
     (heta : 0 ≤ eta)
+    (hq0 : 0 ≤ q)
     (hq : q ≤ R)
     (hcut : eta ^ (4 * m) ≤ 1 / R) :
     ((eta * N * q / R) / N) ^ (2 * m) ≤ Real.sqrt (1 / R) := by
