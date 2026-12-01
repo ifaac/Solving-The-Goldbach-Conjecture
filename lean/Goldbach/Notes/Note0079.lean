@@ -19,7 +19,6 @@ theorem denominator_substitution
     (a N u : ℝ) (hu : u ≠ 0) :
     a * (N / u) - N = N * (a - u) / u := by
   field_simp [hu]
-  ring
 
 /--
 The Jacobian factor and transformed denominator cancel exactly:
@@ -31,7 +30,6 @@ theorem jacobian_over_denominator
     (-N / u ^ 2) / (N * (a - u) / u) =
       -1 / (u * (a - u)) := by
   field_simp [hN, hu, hau]
-  ring
 
 /-- The phase in the reciprocal kernel is exactly e(u) after u=N/x. -/
 theorem phase_after_substitution
