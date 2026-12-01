@@ -11,6 +11,14 @@ Note 0052 gives an exact primitive-character orthogonality kernel modulo $`2^j`$
 Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-moment bound is of size $`X^{5/2}`$ up to logarithmic factors and, by Parseval, yields an exceptional-set bound of size $`X^{1/2}`$ up to logarithmic factors. Improving the exponent $`1/2`$ through this same transfer requires a power saving in the fourth moment; forcing zero exceptions by this direct Parseval route would require a fourth moment of size $`o(X^2)`$. Our dyadic scalar-moment work has not established either gain. The primitive-family second-moment estimate and the full pointwise Goldbach-directional spectral bound both remain open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
 
 
+
+
+**Repository-wide formalization policy:** all 82 research notes are tracked in the
+[Lean formalization ledger](lean/FORMALIZATION_STATUS.md). Each note remains explicitly
+unformalized at the complete-note level until all its established claims and proof
+dependencies are represented in Lean and pass the project build. Open targets remain open;
+conditional theorems retain explicit assumptions.
+
 ## STOP PRESS — New partial theorem discovered 30 November 2026
 
 **Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final $o(n)$ bound have not yet been formalized in Lean or certified by the Lean CI build.
