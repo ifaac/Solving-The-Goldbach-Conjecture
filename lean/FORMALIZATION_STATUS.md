@@ -199,8 +199,10 @@ The following new modules provide supporting results only; their notes remain
 
 
 - `Goldbach/Notes/Note0070.lean`:
-  `centered_real_variance_identity` proves the exact centered variance
-  formula for real class sums; `prime_resonance_divisibility_split` gives
+  `centered_real_variance_identity` and
+  `centered_real_variance_identity_of_mean` prove exact centered variance
+  formulas for real class sums; `centered_complex_variance_identity_of_mean`
+  proves the corresponding complex-valued identity. `prime_resonance_divisibility_split` gives
   the prime divisibility alternatives for a resonant product; 
   `no_nonzero_small_resonance` excludes nonzero frequency differences
   smaller than the prime modulus when the modulus does not divide n; and
