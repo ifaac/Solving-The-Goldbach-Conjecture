@@ -1450,8 +1450,10 @@ theorem g4BumpFourier_odd_jets_zero (r : ℕ) :
 /-- The second Fourier derivative vanishes at zero. -/
 theorem g4BumpFourier_second_jet_zero :
     iteratedDeriv 2 g4BumpFourier 0 = 0 := by
-  simpa [g4BumpRealMoment_even] using
-    (g4BumpFourier_iteratedDeriv_zero_formula 2)
+  rw [g4BumpFourier_iteratedDeriv_zero_formula,
+    show (2 : ℕ) = 2 * 1 by norm_num,
+    g4BumpRealMoment_even, g4_bump_second_moment]
+  simp
 
 /-- The fourth Fourier derivative at zero is exactly
 (-144π^4 μ_4), where μ₄ is the normalized bump's fourth moment. -/
