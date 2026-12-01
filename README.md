@@ -41,7 +41,7 @@ conditional theorems retain explicit assumptions.
 
 ## STOP PRESS — New partial theorem discovered 30 November 2026
 
-**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final sublinear estimate have not yet been formalized in Lean or certified by the Lean CI build.
+**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** Lean contains only the supporting lemma `no_short_cofactor_representation` for the elementary support contradiction. The Fourier decomposition, geometric-kernel magnitude bounds, divisor-sum estimate, Chebyshev prime sums, two prime-pair summations, and final sublinear estimate are not yet formalized as a complete Lean theorem.
 
 For every fixed $`\eta>0`$, set
 
