@@ -1299,4 +1299,68 @@ theorem g4BumpFourier_iteratedDeriv (n : ℕ) :
       le_top)
 
 
+
+/-! ### Vanishing of odd moments by evenness -/
+
+/-- The odd-moment integrand of the actual kernel. -/
+noncomputable def g4BumpOddMomentIntegrand (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r + 1) * g4Kernel bumpPsi t
+
+/-- The odd-moment integrand is smooth. -/
+theorem g4BumpOddMomentIntegrand_contDiff (r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (g4BumpOddMomentIntegrand r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r + 1)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r + 1)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r + 1) * g4Kernel bumpPsi t)
+  exact hpow.mul g4_bump_contDiff
+
+/-- Every odd-moment integrand is integrable. -/
+theorem g4BumpOddMomentIntegrand_integrable (r : ℕ) :
+    MeasureTheory.Integrable (g4BumpOddMomentIntegrand r) :=
+  (g4BumpOddMomentIntegrand_contDiff r).continuous
+    .integrable_of_hasCompactSupport g4_bump_hasCompactSupport.mul_left
+
+/-- Every odd moment of the even fourth-order kernel vanishes. -/
+theorem g4_bump_odd_moment (r : ℕ) :
+    (∫ t : ℝ, g4BumpOddMomentIntegrand r t) = 0 := by
+  let f : ℝ → ℝ := g4BumpOddMomentIntegrand r
+  have hpow (t : ℝ) : (-t) ^ (2 * r + 1) = -(t ^ (2 * r + 1)) := by
+    calc
+      (-t) ^ (2 * r + 1) = (-t) ^ (2 * r) * (-t) := by
+        rw [pow_succ]
+      _ = t ^ (2 * r) * (-t) := by
+        rw [pow_mul, show (-t) ^ 2 = t ^ 2 by ring]
+      _ = -(t ^ (2 * r + 1)) := by
+        rw [pow_succ]
+        ring
+  have hodd (t : ℝ) : f (-t) = -f t := by
+    simp [f, g4BumpOddMomentIntegrand, hpow, g4_bump_even]
+  have hreflect :
+      (∫ t : ℝ, f (-t)) = ∫ t : ℝ, f t := by
+    simpa [f] using
+      (MeasureTheory.Measure.integral_comp_inv_mul_left f (-1 : ℝ))
+  have hneg :
+      (∫ t : ℝ, f (-t)) = -(∫ t : ℝ, f t) := by
+    rw [← MeasureTheory.integral_neg]
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with t
+    exact hodd t
+  have hzero : (∫ t : ℝ, f t) = 0 := by
+    rw [← hreflect] at hneg
+    linarith
+  simpa [f, g4BumpOddMomentIntegrand] using hzero
+
+/-- Fourier derivatives at zero are the corresponding complex moments. -/
+theorem g4BumpFourier_iteratedDeriv_zero (n : ℕ) :
+    iteratedDeriv n g4BumpFourier 0 =
+      ∫ t : ℝ,
+        (-2 * Real.pi * Complex.I * t) ^ n •
+          Complex.ofReal (g4Kernel bumpPsi t) := by
+  rw [g4BumpFourier_iteratedDeriv]
+  rw [Real.fourier_eq]
+  simp
+
+
 end Goldbach.Notes.Note0001
