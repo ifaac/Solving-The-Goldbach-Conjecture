@@ -35,11 +35,7 @@ $$
 
 where
 
-```math
-\mathcal D_n(X_n)
-=
-\left\lbrace(p,q)\in\mathcal D_n:\sqrt{n}\lt p\lt q\le X_n\right\rbrace.
-```
+<p align="center"><strong>𝒟<sub>n</sub>(X<sub>n</sub>) = { (<i>p</i>, <i>q</i>) ∈ 𝒟<sub>n</sub> : √<i>n</i> &lt; <i>p</i> &lt; <i>q</i> ≤ <i>X</i><sub>n</sub> }</strong></p>
 
 This does not control the remaining large-modulus range. The full estimate $`V_n-W_n=o(n)`$ remains open.
 
