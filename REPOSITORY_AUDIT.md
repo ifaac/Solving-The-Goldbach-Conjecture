@@ -189,10 +189,10 @@ The repository contains 22 mathematical `verify_*.py` scripts, plus the Markdown
 | `verify_zhao_prefix_class_caps.py` | Rational low/medium first-zero class-cap rows. | The JSON says first-four R bounds still use the unrestricted aggregate budget; not a full packet closure. |
 | `verify_zhao_weighted_cap.py` | Exact-rational fixed-class weighted tail cap. | Verifies the finite numerical enclosure, not the source analytic weighted-density lemma. |
 
-The two JSON files are **input/witness data**, not proofs by themselves:
+The two JSON files are **published certificate/metadata artifacts**, not proofs by themselves. In the verifier sources inspected for this audit, the corresponding expected rows and caps are embedded as Python constants; the scripts do not load these JSON files. Therefore the replay workflow does not automatically prove that the JSON bytes exactly match the recomputed output. Add a machine comparison or generate the JSON from the verifier before claiming the JSON files themselves were replayed.
 
-- `zhao_high_class_caps.json`: explicitly covers classes with first-zero defect at least 0.857 and excludes the first four prefix classes and final packet-energy inequality.
-- `zhao_prefix_class_caps.json`: covers low/medium T caps; the first-four R bound is supplied by the unrestricted R budget.
+- `zhao_high_class_caps.json`: its declared scope is classes with first-zero defect at least 0.857; it excludes the first four prefix classes and the final packet-energy inequality.
+- `zhao_prefix_class_caps.json`: its declared scope is low/medium T caps; the first-four R bound is supplied by the unrestricted R budget.
 
 The repository's rational replay workflow was updated so changes to `certificates/**` also trigger it. The first full run is pending at the time of this audit: [run 46563837126](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46563837126). Until its complete job log reports success, do not label all 22 scripts as CI-replayed. Even a successful run will certify finite scripts only.
 
