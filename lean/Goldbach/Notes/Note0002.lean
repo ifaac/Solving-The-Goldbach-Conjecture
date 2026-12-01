@@ -1731,4 +1731,104 @@ noncomputable def bumpFiniteKernelPoissonSchwartz
     (bumpFiniteKernelPoissonInput_contDiff m hm T β)
 
 
+/-! ### Fourier scaling and modulation identities -/
+
+/-- The Fourier transform of the scaled kernel is the unscaled
+Fourier transform evaluated at the dilated frequency. -/
+theorem bumpFiniteKernelScale_fourier
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T) (ξ : ℝ) :
+    𝓕 (fun t : ℝ =>
+      Complex.ofReal (bumpFiniteKernelScale m T t)) ξ =
+      𝓕 (fun t : ℝ =>
+        Complex.ofReal (bumpFiniteKernel m t)) (T * ξ) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  let g : ℝ → ℂ := fun u =>
+    Complex.exp (↑(-2 * Real.pi * (T * u) * ξ) * Complex.I) *
+      Complex.ofReal (bumpFiniteKernel m u)
+  have hchange :
+      (∫ t : ℝ, g (T⁻¹ * t)) =
+        |T| • ∫ u : ℝ, g u :=
+    MeasureTheory.Measure.integral_comp_inv_mul_left g T
+  have hleft :
+      (∫ t : ℝ,
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+          Complex.ofReal (bumpFiniteKernelScale m T t)) =
+        Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := by
+    rw [← MeasureTheory.integral_const_mul]
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with t
+    simp only [smul_eq_mul, bumpFiniteKernelScale, Complex.ofReal_mul,
+      div_eq_mul_inv, g]
+    rw [show T * (T⁻¹ * t) = t by field_simp [hT.ne']]
+    ring
+  have hright :
+      (∫ u : ℝ, g u) =
+        ∫ u : ℝ,
+          Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
+            Complex.ofReal (bumpFiniteKernel m u) := by
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with u
+    simp only [smul_eq_mul, g]
+    congr 1
+    push_cast
+    ring
+  calc
+    (∫ t : ℝ,
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+        Complex.ofReal (bumpFiniteKernelScale m T t)) =
+        Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := hleft
+    _ = Complex.ofReal T⁻¹ * (|T| • ∫ u : ℝ, g u) := by rw [hchange]
+    _ = ∫ u : ℝ, g u := by
+      rw [abs_of_pos hT, smul_eq_mul]
+      change Complex.ofReal T⁻¹ *
+        (Complex.ofReal T * (∫ u : ℝ, g u)) = _
+      rw [← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
+      simp
+    _ = ∫ u : ℝ,
+        Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
+          Complex.ofReal (bumpFiniteKernel m u) := hright
+
+/-- Modulating a function by the additive character shifts its
+Fourier transform by the modulation frequency. -/
+theorem bumpFiniteKernelPoissonInput_fourier
+    (m : ℕ) (T β ξ : ℝ) :
+    𝓕 (bumpFiniteKernelPoissonInput m T β) ξ =
+      𝓕 (fun t : ℝ =>
+        Complex.ofReal (bumpFiniteKernelScale m T t)) (ξ - β) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with t
+  simp only [smul_eq_mul, bumpFiniteKernelPoissonInput,
+    bumpFiniteKernelCharacter]
+  calc
+    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+        (Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) *
+          Complex.ofReal (bumpFiniteKernelScale m T t)) =
+        (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)) *
+          Complex.ofReal (bumpFiniteKernelScale m T t) := by ring
+    _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) *
+          Complex.ofReal (bumpFiniteKernelScale m T t) := by
+          rw [← Complex.exp_add]
+          congr 1
+          push_cast
+          ring
+
+/-- The Fourier transform of the Schwartz Poisson input is the
+unscaled kernel transform at T(k-β). -/
+theorem bumpFiniteKernelPoissonSchwartz_fourier
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) (ξ : ℝ) :
+    𝓕 (bumpFiniteKernelPoissonSchwartz m hm T β hT) ξ =
+      𝓕 (fun t : ℝ =>
+        Complex.ofReal (bumpFiniteKernel m t)) (T * (ξ - β)) := by
+  rw [SchwartzMap.fourier_coe]
+  change 𝓕 (bumpFiniteKernelPoissonInput m T β) ξ =
+    𝓕 (fun t : ℝ =>
+      Complex.ofReal (bumpFiniteKernel m t)) (T * (ξ - β))
+  rw [bumpFiniteKernelPoissonInput_fourier]
+  exact bumpFiniteKernelScale_fourier m hm T hT (ξ - β)
+
+
 end Goldbach.Notes.Note0002
