@@ -17,6 +17,14 @@ namespace Goldbach.Notes.Note0067
 open Goldbach.UpperTail
 open Goldbach.Notes.Note0073
 
+/-- The additive character is one at every integer frequency. -/
+theorem e_int (m : ℤ) : e (m : ℝ) = 1 := by
+  cases m with
+  | ofNat n =>
+      exact e_nat n
+  | negSucc n =>
+      simpa using e_neg_nat (n + 1)
+
 /-- Additive-character subtraction, written as an additive phase split. -/
 theorem e_sub (x y : ℝ) : e (x - y) = e x * e (-y) := by
   calc
@@ -136,7 +144,7 @@ theorem two_inverse_phase_transfer
       _ = (n : ℝ) * (h : ℝ) *
           (1 + 1 / ((p : ℝ) * (q : ℝ)) - (y : ℝ) / (p : ℝ)) +
           (n : ℝ) * (k : ℝ) * ((y : ℝ) / (p : ℝ)) := by rw [hx]
-      _ = _ := by ring
+      _ = _ := by ring_nf
   have hinteger :
       e ((n : ℝ) * (h : ℝ)) = 1 := by
     have hcast : (((n : ℤ) * h : ℤ) : ℝ) =
