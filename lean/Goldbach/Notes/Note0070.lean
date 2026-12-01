@@ -7,7 +7,8 @@ This module formalizes three elementary pieces of Note 0070:
 the centered real residue-class variance identity, the prime
 divisibility alternatives for a resonant frequency, and uniqueness
 of representatives in an interval shorter than the modulus.
-The complex-weight collision identity and the prime-pair/analytic
+The complex centered-variance identity is also included below.
+The frequency-dependent Fourier transfer and prime-pair/analytic
 aggregation remain separate formalization obligations.
 -/
 
@@ -116,5 +117,111 @@ theorem congruent_below_modulus_unique
   have hpos : 0 < p₂ - p₁ := by omega
   have hqle : q ≤ p₂ - p₁ := Nat.le_of_dvd hpos hcong
   omega
+
+
+/--
+A centered real variance formula with an explicit mean identity.
+Keeping the mean relation as a hypothesis avoids introducing any
+division into the complex-valued version below.
+-/
+theorem centered_real_variance_identity_of_mean
+    {α : Type*} [DecidableEq α]
+    (s : Finset α) (S : α → ℝ) (c : ℝ)
+    (hc : (∑ a ∈ s, S a) = (s.card : ℝ) * c) :
+    (∑ a ∈ s, (S a - c) ^ 2) =
+      (∑ a ∈ s, (S a) ^ 2) - (s.card : ℝ) * c ^ 2 := by
+  classical
+  have hlinear :
+      (∑ a ∈ s, (2 * c) * S a) =
+        (2 * c) * (∑ a ∈ s, S a) := by
+    rw [← Finset.mul_sum]
+  have hconstant :
+      (∑ a ∈ s, c ^ 2) = (s.card : ℝ) * c ^ 2 := by
+    simp
+  calc
+    (∑ a ∈ s, (S a - c) ^ 2) =
+        ∑ a ∈ s, ((S a) ^ 2 - (2 * c) * S a + c ^ 2) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          ring
+    _ = (∑ a ∈ s, (S a) ^ 2) -
+          (∑ a ∈ s, (2 * c) * S a) +
+          (∑ a ∈ s, c ^ 2) := by
+          rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    _ = (∑ a ∈ s, (S a) ^ 2) -
+          (2 * c) * (∑ a ∈ s, S a) +
+          (s.card : ℝ) * c ^ 2 := by
+          rw [hlinear, hconstant]
+    _ = (∑ a ∈ s, (S a) ^ 2) -
+          (s.card : ℝ) * c ^ 2 := by
+          rw [hc]
+          ring
+
+/--
+The complex centered-variance identity. If c is the mean of the
+finite family of complex class sums, the squared deviations from
+c equal the uncentered energy minus the mean energy times the
+number of classes. This is the complex-weight form needed for
+the collision identity in Note 0070.
+-/
+theorem centered_complex_variance_identity_of_mean
+    {α : Type*} [DecidableEq α]
+    (s : Finset α) (S : α → ℂ) (c : ℂ)
+    (hc : (∑ a ∈ s, S a) = (s.card : ℂ) * c) :
+    (∑ a ∈ s, Complex.normSq (S a - c)) =
+      (∑ a ∈ s, Complex.normSq (S a)) -
+        (s.card : ℝ) * Complex.normSq c := by
+  classical
+  have hRe :
+      (∑ a ∈ s, (S a).re) = (s.card : ℝ) * c.re := by
+    have h := congrArg Complex.re hc
+    simpa using h
+  have hIm :
+      (∑ a ∈ s, (S a).im) = (s.card : ℝ) * c.im := by
+    have h := congrArg Complex.im hc
+    simpa using h
+  have hvarianceRe :=
+    centered_real_variance_identity_of_mean
+      s (fun a => (S a).re) c.re hRe
+  have hvarianceIm :=
+    centered_real_variance_identity_of_mean
+      s (fun a => (S a).im) c.im hIm
+  have hsplit :
+      (∑ a ∈ s, Complex.normSq (S a)) =
+        (∑ a ∈ s, ((S a).re) ^ 2) +
+          (∑ a ∈ s, ((S a).im) ^ 2) := by
+    calc
+      (∑ a ∈ s, Complex.normSq (S a)) =
+          ∑ a ∈ s, (((S a).re) ^ 2 + ((S a).im) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            simp [Complex.normSq_apply, pow_two]
+      _ = (∑ a ∈ s, ((S a).re) ^ 2) +
+            (∑ a ∈ s, ((S a).im) ^ 2) := by
+            rw [Finset.sum_add_distrib]
+  calc
+    (∑ a ∈ s, Complex.normSq (S a - c)) =
+        (∑ a ∈ s, ((S a).re - c.re) ^ 2) +
+          (∑ a ∈ s, ((S a).im - c.im) ^ 2) := by
+            calc
+              (∑ a ∈ s, Complex.normSq (S a - c)) =
+                  ∑ a ∈ s,
+                    (((S a).re - c.re) ^ 2 +
+                      ((S a).im - c.im) ^ 2) := by
+                        apply Finset.sum_congr rfl
+                        intro a ha
+                        simp [Complex.normSq_apply, Complex.sub_re,
+                          Complex.sub_im, pow_two]
+              _ = _ := by rw [Finset.sum_add_distrib]
+    _ = ((∑ a ∈ s, ((S a).re) ^ 2) -
+          (s.card : ℝ) * c.re ^ 2) +
+        ((∑ a ∈ s, ((S a).im) ^ 2) -
+          (s.card : ℝ) * c.im ^ 2) := by
+            rw [hvarianceRe, hvarianceIm]
+    _ = (∑ a ∈ s, Complex.normSq (S a)) -
+          (s.card : ℝ) * Complex.normSq c := by
+            rw [hsplit]
+            simp [Complex.normSq_apply, pow_two]
+            ring
 
 end Goldbach.Notes.Note0070
