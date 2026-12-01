@@ -221,6 +221,156 @@ RH-based comparison with its continuous main term. It does not
 prove that the upper-tail pole is $o(n)$ and does not prove
 Goldbach.
 
+\section*{6. Integrating the continuous prime variable first}
+
+There is a second exact transformation of the continuous main term.
+Put
+\[
+A_0=B_1+1,\qquad Q_0=\frac n{A_0},
+\]
+and define
+\[
+\mathfrak C_{a,b}
+=\int_{Q_0}^n\int_{\sqrt n}^{q}
+\frac{\e((n-bp)/q)-1}{aq-n+bp}\,dp\,dq.
+\]
+For fixed $q$, substitute $u=(n-bp)/q$. Since
+\[
+p=\frac{n-qu}{b},\qquad dp=-\frac qb\,du,\qquad
+aq-n+bp=q(a-u),
+\]
+we obtain the exact identity
+\[
+\boxed{
+\mathfrak C_{a,b}
+=\frac1b\int_{Q_0}^n
+\int_{n/q-b}^{(n-b\sqrt n)/q}
+\frac{\e(u)-1}{a-u}\,du\,dq.
+}
+\tag{6.1}
+\]
+
+For fixed $b$, let $W_b(u)$ be the length of the set of real
+$q\in[Q_0,n]$ satisfying
+\[
+\frac nq-b\leq u\leq\frac{n-b\sqrt n}{q}.
+\]
+Solving these two inequalities gives the explicit piecewise
+formula
+\[
+\boxed{
+W_b(u)=
+\begin{cases}
+n-\dfrac{n}{b+u},
+&1-b\leq u\leq A_0-b,\\[6pt]
+n-Q_0,
+&A_0-b\leq u\leq1-\dfrac b{\sqrt n},\\[6pt]
+\dfrac{n-b\sqrt n}{u}-Q_0,
+&1-\dfrac b{\sqrt n}\leq u
+\leq A_0\left(1-\dfrac b{\sqrt n}\right),\\[6pt]
+0,&\text{otherwise}.
+\end{cases}
+}
+\tag{6.2}
+\]
+The adjacent formulas agree at their endpoints. In particular,
+$W_b$ vanishes at the two endpoints of its support. Reversing
+the $q,u$ integration in (6.1) yields
+\[
+\mathfrak C_{a,b}
+=\frac1b\int_{1-b}^{A_0(1-b/\sqrt n)}
+\frac{\e(u)-1}{a-u}W_b(u)\,du.
+\tag{6.3}
+\]
+
+Now define
+\[
+S_U(u)=\sum_{B_1<a\leq B_2}\frac{c_U(a)}{a-u},
+\qquad
+T_U(u)=
+\sum_{B_1<b\leq B_2}c_U(b)\frac{W_b(u)}b.
+\]
+All supported $u$ satisfy $u<B_1<a$, by the upper-tail
+nonresonance. Summing (6.3) over both signed cofactors gives
+the exact factorization
+\[
+\boxed{
+\sum_{a,b}c_U(a)c_U(b)\mathfrak C_{a,b}
+=
+\int_{1-B_2}^{A_0(1-A_0/\sqrt n)}
+(\e(u)-1)S_U(u)T_U(u)\,du.
+}
+\tag{6.4}
+\]
+
+\subsection*{6.1. A weighted signed-cofactor bound for $T_U(u)$}
+
+Assume RH and write
+\[
+H_U=\sum_{d\leq U}\frac{\mu(d)}d
+\ll_\epsilon U^{-1/2+\epsilon}.
+\]
+For every supported $u$, the set of $b$ for which $W_b(u)>0$
+is an interval:
+\[
+\max(B_1+1,1-u)<b<
+\min\left(B_2,\sqrt n\left(1-\frac u{A_0}\right)\right).
+\]
+On this interval, regard $w_u(x)=W_x(u)/x$ as a piecewise
+continuously differentiable function of the real variable $x$.
+The three formulas in (6.2) show directly that
+\[
+\sup_x|w_u(x)|+\operatorname{Var}(w_u)
+\ll \frac n{B_1},
+\qquad
+\int |w_u(x)|\,dx\ll n\log(2n),
+\tag{6.5}
+\]
+uniformly in $u$. For the first piece, use $x+u\geq1$ when
+differentiating $x^{-1}(1-(x+u)^{-1})$; for the last piece,
+$u\geq1-B_2/\sqrt n\geq1/2$ for large $n$. The functions match
+continuously at the two internal breakpoints.
+
+Use the complementary divisor identity
+\[
+c_U(b)=-\sum_{\substack{d\mid b\\d\leq U}}\mu(d).
+\]
+For each $d\leq U$, the bounded-variation Riemann-sum estimate
+gives
+\[
+\sum_{\ell:\ d\ell\in I(u)}w_u(d\ell)
+=\frac1d\int_{I(u)}w_u(x)\,dx
++O\!\left(\sup|w_u|+\operatorname{Var}(w_u)\right),
+\]
+where $I(u)$ is the support interval in $b$. Summing over $d$
+therefore yields
+\[
+T_U(u)
+=-H_U\int_{I(u)}w_u(x)\,dx
++O\!\left(U\left(\sup|w_u|+\operatorname{Var}(w_u)\right)\right).
+\]
+By (6.5),
+\[
+\boxed{
+T_U(u)\ll_\epsilon
+n\left(
+U^{-1/2+\epsilon}\log(2n)+\frac U{B_1}
+\right),
+}
+\tag{6.6}
+\]
+uniformly over the full $u$-support.
+
+Equation (6.4) is a useful two-cofactor interface: after the
+continuous $p,q$ main-term replacement, the $a$- and $b$-cofactor
+sums are separated into the resolvent $S_U(u)$ and the weighted
+transform $T_U(u)$. Estimate (6.6) controls the latter while
+retaining its sign. It does not by itself bound the integral
+(6.4) by $o(n)$; in particular, the nonoscillatory part coming
+from the $-1$ in $\e(u)-1$ remains a separate issue. The RH
+errors in replacing both prime sums by continuous integrals
+also still require an aggregate estimate before absolute values.
+
 \section*{References}
 \begin{enumerate}
 \item Repository Note 0075, \emph{The upper-tail resolvent: an
