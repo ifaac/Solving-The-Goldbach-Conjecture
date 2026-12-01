@@ -13,7 +13,7 @@ Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-momen
 
 ## STOP PRESS — New partial theorem discovered 30 November 2026
 
-**Discovery date: 30 November 2026.** Research Note 0072 establishes the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final $o(n)$ bound have not yet been formalized in Lean or certified by the Lean CI build.
+**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final $o(n)$ bound have not yet been formalized in Lean or certified by the Lean CI build.
 
 For every fixed $`\eta>0`$, set
 
