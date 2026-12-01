@@ -1160,13 +1160,15 @@ theorem g4BumpScale_fourier (T ξ : ℝ) (hT : 0 < T) :
     calc
       T * (T⁻¹ * t) = (T * T⁻¹) * t := by ring
       _ = t := by rw [mul_inv_cancel₀ hT.ne', one_mul]
+  have hmulComplex (t : ℝ) :
+      (T : ℂ) * ((T⁻¹ : ℝ) : ℂ) * (t : ℂ) = (t : ℂ) := by
+    exact_mod_cast hmul t
   have hpoint (t : ℝ) :
       Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
           Complex.ofReal (g4BumpScale T t) =
         Complex.ofReal (T⁻¹) * H (T⁻¹ * t) := by
     simp only [g4BumpScale, smul_eq_mul, Complex.ofReal_mul, H]
-    rw [hdiv, hmul]
-    ring
+    rw [hmulComplex t]
   have hchange :
       (∫ t : ℝ, H (T⁻¹ * t)) =
         |T| • ∫ u : ℝ, H u := by
@@ -1184,8 +1186,8 @@ theorem g4BumpScale_fourier (T ξ : ℝ) (hT : 0 < T) :
     _ = Complex.ofReal (T⁻¹) * (|T| • ∫ u : ℝ, H u) := by
       rw [hchange]
     _ = ∫ u : ℝ, H u := by
-      rw [abs_of_pos hT, smul_eq_mul, ← Complex.ofReal_mul]
-      rw [inv_mul_cancel₀ hT.ne']
+      rw [abs_of_pos hT, Complex.real_smul, ← mul_assoc,
+        ← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
       simp
     _ = ∫ u : ℝ,
         Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
@@ -1195,7 +1197,7 @@ theorem g4BumpScale_fourier (T ξ : ℝ) (hT : 0 < T) :
         simp only [H, smul_eq_mul]
         congr 1
         congr 1
-        ring
+        ring_nf
 
 
 /-- Every iterated derivative of the Fourier transform is the Fourier
