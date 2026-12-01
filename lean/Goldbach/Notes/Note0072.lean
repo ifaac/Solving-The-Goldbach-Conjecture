@@ -1,4 +1,5 @@
 import Mathlib
+import Goldbach.UpperTail.KernelAlgebra
 
 /-!
 # Research Note 0072: initial Lean formalization
@@ -34,5 +35,91 @@ theorem no_short_cofactor_representation
         Nat.add_le_add hap hbq
       _ = B * (p + q) := by rw [Nat.mul_add]
   omega
+
+
+/--
+In the low-prime-pair cutoff, the crossed geometric numerator
+n-aq-bp remains positive. This is the support inequality used
+before estimating the finite geometric kernel.
+-/
+theorem low_range_geometric_numerator_bounds
+    {n B p q a b : ℕ}
+    (ha : a ≤ B)
+    (hb : b ≤ B)
+    (hapos : 0 < a)
+    (hqpos : 0 < q)
+    (hcutoff : B * (p + q) < n) :
+    0 < n - (a * q + b * p) ∧ n - (a * q + b * p) < n := by
+  have haq : a * q ≤ B * q := Nat.mul_le_mul_right q ha
+  have hbp : b * p ≤ B * p := Nat.mul_le_mul_right p hb
+  have hsum : a * q + b * p ≤ B * q + B * p :=
+    Nat.add_le_add haq hbp
+  have hfactor : B * q + B * p = B * (p + q) := by
+    rw [Nat.mul_add]
+    omega
+  have hlt : a * q + b * p < n := by
+    calc
+      a * q + b * p ≤ B * q + B * p := hsum
+      _ = B * (p + q) := hfactor
+      _ < n := hcutoff
+  have hpositive : 0 < a * q + b * p := by
+    have hmul : 0 < a * q := Nat.mul_pos hapos hqpos
+    omega
+  omega
+
+/--
+The complementary gap pq-(n-aq-bp) is at least B₁q whenever
+the cofactor a is strictly larger than B₁ and n≤pq.
+-/
+theorem low_range_complementary_gap
+    {n B₁ p q a b : ℕ}
+    (ha : B₁ < a)
+    (hn : n ≤ p * q)
+    (hcutoff : a * q + b * p < n) :
+    B₁ * q ≤ p * q - (n - (a * q + b * p)) := by
+  have hdecomp :
+      n - (a * q + b * p) + (a * q + b * p) = n :=
+    Nat.sub_add_cancel (Nat.le_of_lt hcutoff)
+  have hB₁a : B₁ * q ≤ a * q :=
+    Nat.mul_le_mul_right q (Nat.le_of_lt ha)
+  calc
+    B₁ * q ≤ a * q := hB₁a
+    _ ≤ a * q + b * p := Nat.le_add_right _ _
+    _ ≤ p * q - (n - (a * q + b * p)) := by omega
+
+/--
+When pq≥2n and the geometric numerator lies below n, the
+complementary distance pq-L is larger than n. This is the
+separated-product alternative in Section 3.2 of Note 0072.
+-/
+theorem separated_product_gap
+    {n p q L : ℕ}
+    (hn : 2 * n ≤ p * q)
+    (hL : L < n) :
+    n < p * q - L := by
+  omega
+
+/--
+The exact finite geometric-kernel identity used for the diagonal
+in Note 0072. This is the algebraic formula before any absolute-value
+estimate or prime-pair summation.
+-/
+theorem exact_diagonal_geometric_kernel
+    (L : ℝ) {p q : ℕ} (hp : 0 < p) (hq : 0 < q) :
+    (∑ h ∈ Finset.range p,
+      Goldbach.UpperTail.e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))) *
+      (1 - Goldbach.UpperTail.e (L / ((p : ℝ) * (q : ℝ)))) =
+      1 - Goldbach.UpperTail.e (L / (q : ℝ)) :=
+  Goldbach.UpperTail.upper_tail_geometric_sum hp hq
+
+/--
+If the reciprocal contribution F vanishes and O=F-D is the exact
+pairwise decomposition, then the off-diagonal is exactly -D.
+-/
+theorem off_diagonal_is_negative_diagonal
+    (F D O : ℂ) (hdecomp : O = F - D) (hvanish : F = 0) :
+    O = -D := by
+  rw [hdecomp, hvanish]
+  ring
 
 end Goldbach.Notes.Note0072
