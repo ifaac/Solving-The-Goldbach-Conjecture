@@ -48,7 +48,7 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has fifteen note/support proof modules:
+- The Lean project currently has sixteen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
   and `Goldbach/Notes/Note0066.lean`, `Note0072.lean`, `Note0073.lean`,
@@ -147,7 +147,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | PARTIAL |
 | 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
 | 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
-| 0070 | Prime-residue variance from exact collision counting | NOT FORMALIZED |
+| 0070 | Prime-residue variance from exact collision counting | PARTIAL |
 | 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
 | 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
 | 0073 | RH cofactor-moment extension | PARTIAL |
@@ -196,6 +196,18 @@ The following new modules provide supporting results only; their notes remain
   character's integer periodicity. Finite Fourier inversion, Parseval, the
   full diagonal/off-diagonal decomposition, and the averaged cancellation
   estimate remain unformalized.
+
+
+- `Goldbach/Notes/Note0070.lean`:
+  `centered_real_variance_identity` proves the exact centered variance
+  formula for real class sums; `prime_resonance_divisibility_split` gives
+  the prime divisibility alternatives for a resonant product; 
+  `no_nonzero_small_resonance` excludes nonzero frequency differences
+  smaller than the prime modulus when the modulus does not divide n; and
+  `congruent_below_modulus_unique` proves uniqueness of residue
+  representatives in an interval shorter than the modulus. The full
+  complex-weight collision identity, Fourier Parseval transfer, and
+  the final prime-pair variance aggregation remain unformalized.
 
 - `Goldbach/Notes/Note0074.lean`:
   `no_representation_below_reciprocal_threshold` proves that
