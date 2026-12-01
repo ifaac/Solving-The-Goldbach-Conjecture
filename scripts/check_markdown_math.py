@@ -30,6 +30,16 @@ def is_escaped(text: str, position: int) -> bool:
 def check_expression(expression: str, where: str, errors: list[str]) -> None:
     if not expression.strip():
         errors.append(f"{where}: empty mathematical expression")
+    if re.search(r"\\\\[{}]", expression):
+        errors.append(
+            f"{where}: GitHub Markdown strips backslashes before braces; "
+            "use \\lbrace and \\rbrace instead of \\{ and \\}"
+        )
+    if "<" in expression:
+        errors.append(
+            f"{where}: a raw less-than sign can be parsed as HTML by GitHub; "
+            "write \\lt instead"
+        )
     if re.search(r"\\exp!(?=\\left|\\[({])", expression):
         errors.append(f"{where}: malformed \\exp!; write \\exp\\!")
 
