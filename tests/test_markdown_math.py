@@ -55,7 +55,7 @@ class GitHubMarkdownMathTests(unittest.TestCase):
         self.assertTrue(any("unprotected mathematical notation" in error for error in errors))
 
     def test_unprotected_tex_commands_and_greek_are_rejected(self):
-        errors = validate_markdown_math(r"The term is \\sum_n \\eta_n.")
+        errors = validate_markdown_math(r"The term is \sum_n \eta_n.")
         self.assertTrue(any("unprotected mathematical notation" in error for error in errors))
 
     def test_protected_math_not_flagged_by_unprotected_scan(self):
