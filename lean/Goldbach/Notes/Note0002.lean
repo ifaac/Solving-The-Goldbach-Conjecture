@@ -556,7 +556,9 @@ theorem bumpMomentIntegrand_contDiff (r : ℕ) :
   have hpow :
       ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
     (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
-  simpa [bumpMomentIntegrand] using hpow.mul bumpPsi_contDiff
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * bumpPsi t)
+  exact hpow.mul bumpPsi_contDiff
 
 /-- Every even-moment integrand is integrable, since it is a smooth
 polynomial multiple of a compactly supported bump. -/
