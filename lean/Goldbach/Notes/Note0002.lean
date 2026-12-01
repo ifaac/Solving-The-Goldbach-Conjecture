@@ -700,6 +700,20 @@ theorem bumpPsi_zero_of_abs_ge {t : ℝ}
     (ht : (7 / 8 : ℝ) ≤ |t|) : bumpPsi t = 0 := by
   simp [bumpPsi, bumpPhi_zero_of_abs_ge ht]
 
+/-- A dilated bump vanishes once its argument is outside the scaled support. -/
+theorem bumpPsiScale_zero_of_abs_ge (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2)
+    {t : ℝ} (ht : (7 / 4 : ℝ) ≤ |t|) :
+    bumpPsiScale a t = 0 := by
+  have hscaled : (7 / 8 : ℝ) ≤ |t / a| := by
+    rw [abs_div, abs_of_pos ha]
+    apply (le_div_iff₀ ha).2
+    calc
+      (7 / 8 : ℝ) * a ≤ (7 / 8 : ℝ) * 2 :=
+        mul_le_mul_of_nonneg_left ha2 (by norm_num)
+      _ = 7 / 4 := by norm_num
+      _ ≤ |t| := ht
+  simp [bumpPsiScale, bumpPsi_zero_of_abs_ge hscaled]
+
 /-- Every dilation with scale at most two is supported in [-7/4,7/4]. -/
 theorem bumpPsiScale_support_subset (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
     Function.support (bumpPsiScale a) ⊆
