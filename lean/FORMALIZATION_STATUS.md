@@ -48,10 +48,11 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has thirteen note/support proof modules:
+- The Lean project currently has fourteen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
-  and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0075.lean`,
+  and `Goldbach/Notes/Note0066.lean`, `Note0072.lean`, `Note0073.lean`,
+  `Note0074.lean`, `Note0075.lean`,
   `Note0076.lean`, `Note0077.lean`, `Note0078.lean`, `Note0079.lean`,
   `Note0080.lean`, `Note0081.lean`, and `Note0082.lean`, imported by
   `Goldbach.lean`.
@@ -142,17 +143,17 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0063 | Exact sum-detector aggregate Goldbach | NOT FORMALIZED |
 | 0064 | Finite character projection and the long tail | NOT FORMALIZED |
 | 0065 | One-sided aggregate bound sufficient for Goldbach | NOT FORMALIZED |
-| 0066 | Type-II reciprocal projection and remaining discrepancy | NOT FORMALIZED |
+| 0066 | Type-II reciprocal projection and remaining discrepancy | PARTIAL |
 | 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | NOT FORMALIZED |
 | 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
 | 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
 | 0070 | Prime-residue variance from exact collision counting | NOT FORMALIZED |
 | 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
 | 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
-| 0073 | RH cofactor-moment extension | NOT FORMALIZED |
+| 0073 | RH cofactor-moment extension | PARTIAL |
 | 0074 | Full diagonal-only range to reciprocal threshold | PARTIAL |
-| 0075 | Upper-tail resolvent: RH bound and remaining twist | NOT FORMALIZED |
-| 0076 | Small-divisor reduction of upper-tail pole | NOT FORMALIZED |
+| 0075 | Upper-tail resolvent: RH bound and remaining twist | PARTIAL |
+| 0076 | Small-divisor reduction of upper-tail pole | PARTIAL |
 | 0077 | Laplace–Dirichlet factorization of upper-tail pole | PARTIAL |
 | 0078 | Second-moment dispersion and rigid diagonal | PARTIAL |
 | 0079 | Reciprocal-prime kernel after continuous averaging | PARTIAL |
@@ -167,9 +168,28 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 The following new modules provide supporting results only; their notes remain
 **PARTIAL**, not **FORMALIZED**:
 
+
+- `Goldbach/Notes/Note0066.lean`:
+  `positive_multiple_below_twice` isolates the interval argument for a positive
+  multiple below twice its modulus; `reciprocal_modulus_identity` proves
+  (p\bar p_q+q\bar q_p=pq+1) from explicit least-positive inverse congruences;
+  and `farey_neighbour_determinant` derives the determinant-one Farey relation.
+  The existence and normalization of the inverse representatives, the Type-II
+  Fourier-row integral, and the imported analytic reduction remain outside Lean.
+
+- `Goldbach/Notes/Note0072.lean` now additionally proves
+  `low_range_geometric_numerator_bounds`,
+  `low_range_complementary_gap`, and `separated_product_gap`, alongside
+  `exact_diagonal_geometric_kernel` and
+  `off_diagonal_is_negative_diagonal`. These are exact support, finite-kernel,
+  and decomposition identities. The geometric-progression magnitude estimate,
+  divisor-sum estimate, Chebyshev prime sums, and final (o(n)) aggregation
+  are not formalized.
+
 - `Goldbach/Notes/Note0074.lean`:
   `no_representation_below_reciprocal_threshold` proves that
-  (ap+bq\ne n) when (a,b\le B), (p<q), and (2Bq\le n).
+  the cofactor equation has no solution below the reciprocal-support threshold
+  when both cofactors are at most B and p is smaller than q.
   The RH moment estimate, pair-dependent pole bound, and weighted prime-pair
   summation in Note 0074 remain unformalized.
 
