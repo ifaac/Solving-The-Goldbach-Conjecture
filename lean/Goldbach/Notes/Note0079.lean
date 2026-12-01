@@ -60,6 +60,5 @@ theorem reciprocal_kernel_jacobian
       -1 / (u * (a - u)) := by
   rw [denominator_substitution a N u hu]
   field_simp [hN, hu, hau]
-  ring
 
 end Goldbach.Notes.Note0079
