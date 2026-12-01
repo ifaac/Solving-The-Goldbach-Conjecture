@@ -1189,4 +1189,77 @@ theorem lagrangeWeight_resolvent_identity
   simpa [S] using hresolvent
 
 
+/-- A nonempty finite product of strictly positive factors below one
+is itself strictly below one. -/
+private theorem finset_prod_lt_one_of_pos_lt_one
+    {α : Type*} [DecidableEq α] (s : Finset α) (f : α → ℝ)
+    (hne : s.Nonempty)
+    (hpos : ∀ i ∈ s, 0 < f i)
+    (hlt : ∀ i ∈ s, f i < 1) :
+    (∏ i ∈ s, f i) < 1 := by
+  classical
+  revert hne hpos hlt
+  induction s using Finset.induction_on with
+  | empty =>
+      intro hne
+      simp at hne
+  | @insert a s ha ih =>
+      intro hne hpos hlt
+      have ha_mem : a ∈ insert a s := Finset.mem_insert_self a s
+      have hfa_pos : 0 < f a := hpos a ha_mem
+      have hfa_lt : f a < 1 := hlt a ha_mem
+      by_cases hs : s.Nonempty
+      · have hs_pos : ∀ i ∈ s, 0 < f i := by
+          intro i hi
+          exact hpos i (Finset.mem_insert_of_mem hi)
+        have hs_lt : ∀ i ∈ s, f i < 1 := by
+          intro i hi
+          exact hlt i (Finset.mem_insert_of_mem hi)
+        have hprod_lt : (∏ i ∈ s, f i) < 1 := ih hs hs_pos hs_lt
+        rw [Finset.prod_insert ha]
+        exact lt_trans
+          (mul_lt_mul_of_pos_left hprod_lt hfa_pos) hfa_lt
+      · have hs_eq : s = ∅ :=
+          Finset.not_nonempty_iff_eq_empty.mp hs
+        subst s
+        simpa using hfa_lt
+
+/-- Every factor in the resolvent product lies strictly between
+zero and one. -/
+theorem gridNodeX_resolvent_factor_bounds
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) (hs : 0 < s) (j : Fin m) :
+    0 < gridNodeX m j / (gridNodeX m j + s) ∧
+      gridNodeX m j / (gridNodeX m j + s) < 1 := by
+  have hx := gridNodeX_bounds m hm j
+  have hnum : 0 < gridNodeX m j := by linarith [hx.1]
+  have hden : 0 < gridNodeX m j + s := by linarith
+  constructor
+  · exact div_pos hnum hden
+  · apply (div_lt_iff₀ hden).2
+    linarith
+
+/-- The resolvent product is strictly less than one for every
+positive shift. -/
+theorem gridNodeX_resolvent_product_lt_one
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) (hs : 0 < s) :
+    (∏ j : Fin m,
+      gridNodeX m j / (gridNodeX m j + s)) < 1 := by
+  apply finset_prod_lt_one_of_pos_lt_one
+  · exact ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+  · intro j hj
+    exact (gridNodeX_resolvent_factor_bounds m hm s hs j).1
+  · intro j hj
+    exact (gridNodeX_resolvent_factor_bounds m hm s hs j).2
+
+/-- The rational Lagrange resolvent is strictly positive on the
+positive real axis. -/
+theorem lagrangeWeight_resolvent_positive
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) (hs : 0 < s) :
+    0 < ∑ j : Fin m,
+      lagrangeWeight m j / (gridNodeX m j + s) := by
+  rw [lagrangeWeight_resolvent_identity m hm s hs]
+  apply mul_pos (one_div_pos.mpr hs)
+  exact sub_pos.mpr (gridNodeX_resolvent_product_lt_one m hm s hs)
+
+
 end Goldbach.Notes.Note0002
