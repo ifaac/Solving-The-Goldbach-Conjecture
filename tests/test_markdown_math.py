@@ -53,7 +53,7 @@ class GitHubMarkdownMathTests(unittest.TestCase):
         fence = chr(96) * 3
         text = fence + "math\nx < y\n" + fence
         errors = validate_markdown_math(text)
-        self.assertTrue(any("use \\\\lt" in error for error in errors))
+        self.assertTrue(any("less-than relation inside Markdown math" in error for error in errors))
 
     def test_unmatched_inline_delimiter_is_rejected(self):
         errors = validate_markdown_math("$x^2")
