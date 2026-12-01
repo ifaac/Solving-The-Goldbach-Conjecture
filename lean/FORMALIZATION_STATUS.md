@@ -194,12 +194,18 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
   support, has the same compact support, is integrable, has total integral
   one, and has the claimed constant core plateau.
   
-  The even-moment integrals and their positivity, the scaling identity for
-  `psi_a`, the complete finite kernel `G_{2m}` and its moment/support
-  properties, the positivity/integral representation for the reciprocal
-  square-root sum, the smooth-kernel Fourier estimates, Poisson summation,
-  rational separation estimates, and the major/minor-arc Fourier bounds
-  remain unformalized.
+  The even-moment family `bumpEvenMoment r` is defined by the integral of
+  `t^(2*r) * bumpPsi t`. Lean proves that each integrand is C-infinity,
+  nonnegative, and integrable; it is strictly positive on a fixed open
+  interval. Consequently every even moment is strictly positive, and the
+  zeroth moment is exactly one.
+  
+  The change-of-variables identity for the dilated bump `psi_a`, the
+  complete finite kernel `G_{2m}` and its moment/support properties, the
+  positivity/integral representation for the reciprocal square-root sum,
+  the smooth-kernel Fourier estimates, Poisson summation, rational
+  separation estimates, and the major/minor-arc Fourier bounds remain
+  unformalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
