@@ -1,5 +1,7 @@
 # Solving the Goldbach Conjecture
 
+![Project abandoned](assets/project-abandoned.svg)
+
 **Status (1 December 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
 
 ## Verification status
