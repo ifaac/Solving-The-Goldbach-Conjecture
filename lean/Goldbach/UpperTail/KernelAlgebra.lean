@@ -167,7 +167,6 @@ theorem upper_tail_geometric_sum
         (1 - e (L / ((p : ℝ) * (q : ℝ))))
       = (∑ h ∈ Finset.range p, (e z) ^ h) * (1 - e z) := by
           rw [hsum]
-          rfl
     _ = 1 - (e z) ^ p := geometric_sum_mul_one_sub (e z) p
     _ = 1 - e (L / (q : ℝ)) := by rw [hphase]
 
