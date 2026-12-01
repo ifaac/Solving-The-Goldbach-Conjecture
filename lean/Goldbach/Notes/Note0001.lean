@@ -396,4 +396,209 @@ theorem g4_support
   have hψ₂ := hsupp (t / scale₂) harg₂
   simp [g4Kernel, psiScale, hψ₁, hψ₂]
 
+
+/-! ### Moments and dilation of the normalized bump -/
+
+noncomputable def bumpMomentIntegrand (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * bumpPsi t
+
+/-- The even moments of the normalized bump. -/
+noncomputable def bumpEvenMoment (r : ℕ) : ℝ :=
+  ∫ t : ℝ, bumpMomentIntegrand r t
+
+/-- The moment integrand is infinitely differentiable. -/
+theorem bumpMomentIntegrand_contDiff (r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpMomentIntegrand r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * bumpPsi t)
+  exact hpow.mul bumpPsi_contDiff
+
+/-- Every even-moment integrand is integrable, since it is a smooth
+polynomial multiple of a compactly supported bump. -/
+theorem bumpMomentIntegrand_integrable (r : ℕ) :
+    MeasureTheory.Integrable (bumpMomentIntegrand r) := by
+  exact (bumpMomentIntegrand_contDiff r).continuous.integrable_of_hasCompactSupport
+    bumpPsi_hasCompactSupport.mul_left
+
+/-- The even-moment integrand is nonnegative everywhere. -/
+theorem bumpMomentIntegrand_nonneg (r : ℕ) (t : ℝ) :
+    0 ≤ bumpMomentIntegrand r t := by
+  have hpow : 0 ≤ t ^ (2 * r) := by
+    rw [pow_mul]
+    exact pow_nonneg (sq_nonneg t) r
+  exact mul_nonneg hpow (bumpPsi_nonneg t)
+
+/-- The even-moment integrand is strictly positive for 0 < t < 7/8. -/
+theorem bumpMomentIntegrand_pos (r : ℕ) {t : ℝ}
+    (ht₀ : 0 < t) (ht₁ : t < (7 / 8 : ℝ)) :
+    0 < bumpMomentIntegrand r t := by
+  have habs : |t| < (7 / 8 : ℝ) := by
+    rw [abs_of_pos ht₀]
+    exact ht₁
+  exact mul_pos (pow_pos ht₀ _) (bumpPsi_pos habs)
+
+/-- All even moments exist as finite real numbers. -/
+theorem bumpEvenMoment_integrable (r : ℕ) :
+    MeasureTheory.Integrable (bumpMomentIntegrand r) :=
+  bumpMomentIntegrand_integrable r
+
+/-- The zeroth moment is one, by normalization. -/
+theorem bumpEvenMoment_zero : bumpEvenMoment 0 = 1 := by
+  simp [bumpEvenMoment, bumpMomentIntegrand, bumpPsi_integral]
+
+/-- Every even moment of the normalized bump is strictly positive. -/
+theorem bumpEvenMoment_pos (r : ℕ) : 0 < bumpEvenMoment r := by
+  apply
+    (MeasureTheory.integral_pos_iff_support_of_nonneg
+      (fun t => bumpMomentIntegrand_nonneg r t)
+      (bumpMomentIntegrand_integrable r)).2
+  have hball :
+      Metric.ball (1 / 2 : ℝ) (1 / 8 : ℝ) ⊆
+        Function.support (bumpMomentIntegrand r) := by
+    intro t ht
+    have hdist : |t - (1 / 2 : ℝ)| < (1 / 8 : ℝ) := by
+      simpa [Real.dist_eq] using ht
+    rcases abs_lt.mp hdist with ⟨hlo, hhi⟩
+    have ht₀ : 0 < t := by
+      norm_num at hlo
+      linarith
+    have ht₁ : t < (7 / 8 : ℝ) := by
+      linarith
+    exact (Function.mem_support).2
+      (bumpMomentIntegrand_pos r ht₀ ht₁).ne'
+  exact lt_of_lt_of_le
+    (Metric.measure_ball_pos MeasureTheory.volume (1 / 2 : ℝ) (by norm_num))
+    (MeasureTheory.measure_mono hball)
+
+
+/-! ### Dilating the normalized bump -/
+
+/-- The dilation of the normalized bump by a positive scale a. -/
+noncomputable def bumpPsiScale (a t : ℝ) : ℝ :=
+  a⁻¹ * bumpPsi (t / a)
+
+/-- Dilation preserves evenness. -/
+theorem bumpPsiScale_even (a t : ℝ) :
+    bumpPsiScale a (-t) = bumpPsiScale a t := by
+  unfold bumpPsiScale
+  rw [neg_div, bumpPsi_even]
+
+/-- The moment integrand of the bump dilated by a. -/
+noncomputable def bumpPsiScaleMomentIntegrand (a : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * bumpPsiScale a t
+
+/-- The change-of-variables identity for every even moment of the
+dilated normalized bump. -/
+theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
+    (∫ t : ℝ, bumpPsiScaleMomentIntegrand a r t) =
+      a ^ (2 * r) * bumpEvenMoment r := by
+  let g : ℝ → ℝ :=
+    fun u => (a ^ (2 * r) / a) * bumpMomentIntegrand r u
+  have hpoint (t : ℝ) :
+      bumpPsiScaleMomentIntegrand a r t = g (a⁻¹ * t) := by
+    change t ^ (2 * r) * (a⁻¹ * bumpPsi (t / a)) =
+      (a ^ (2 * r) / a) *
+        ((a⁻¹ * t) ^ (2 * r) * bumpPsi (a⁻¹ * t))
+    simp only [div_eq_mul_inv]
+    rw [mul_comm t a⁻¹, mul_pow]
+    field_simp [ha.ne']
+    have hpow :
+        a ^ (2 * r) * (1 / a) ^ (2 * r) = 1 := by
+      rw [← mul_pow, div_eq_mul_inv, one_mul, mul_inv_cancel₀ ha.ne', one_pow]
+    calc
+      t ^ (2 * r) * bumpPsi (t / a) =
+          t ^ (2 * r) * bumpPsi (t / a) * 1 := by ring
+      _ = t ^ (2 * r) * bumpPsi (t / a) *
+            (a ^ (2 * r) * (1 / a) ^ (2 * r)) := by rw [hpow]
+      _ = t ^ (2 * r) * bumpPsi (t / a) *
+            a ^ (2 * r) * (1 / a) ^ (2 * r) := by ring
+  have hfun :
+      (fun t : ℝ => bumpPsiScaleMomentIntegrand a r t) =
+        (fun t : ℝ => g (a⁻¹ * t)) :=
+    funext hpoint
+  have hchange :
+      (∫ t : ℝ, bumpPsiScaleMomentIntegrand a r t) =
+        |a| • ∫ u : ℝ, g u := by
+    rw [hfun, MeasureTheory.Measure.integral_comp_inv_mul_left]
+  have hg :
+      (∫ u : ℝ, g u) = (a ^ (2 * r) / a) * bumpEvenMoment r := by
+    simp [g, bumpEvenMoment, bumpMomentIntegrand,
+      MeasureTheory.integral_const_mul]
+  calc
+    (∫ t : ℝ, bumpPsiScaleMomentIntegrand a r t) =
+        |a| • ∫ u : ℝ, g u := hchange
+    _ = a ^ (2 * r) * bumpEvenMoment r := by
+      rw [smul_eq_mul, abs_of_pos ha, hg]
+      field_simp [ha.ne']
+
+
+/-! ### Concrete properties of the fourth-order kernel -/
+
+/-- The actual fourth-order kernel is even. -/
+theorem g4_bump_even (t : ℝ) :
+    g4Kernel bumpPsi (-t) = g4Kernel bumpPsi t := by
+  simp [g4Kernel, psiScale, bumpPsi_even, neg_div]
+
+/-- The actual kernel has the plateau stated in Research Note 0001. -/
+theorem g4_bump_core_plateau {t : ℝ} (ht : |t| ≤ 1) :
+    g4Kernel bumpPsi t = (37 / 42) * bumpPhiIntegral⁻¹ := by
+  apply g4_core_plateau bumpPsi bumpPhiIntegral⁻¹ t
+  · intro x hx
+    exact bumpPsi_eq_inv_integral_of_abs_le hx
+  · exact ht
+
+/-- The actual kernel is strictly positive on its core interval. -/
+theorem g4_bump_core_positive {t : ℝ} (ht : |t| ≤ 1) :
+    0 < g4Kernel bumpPsi t := by
+  rw [g4_bump_core_plateau ht]
+  positivity
+
+/-- The actual kernel vanishes outside the support interval. -/
+theorem g4_bump_support {t : ℝ} (ht : 7 / 4 < |t|) :
+    g4Kernel bumpPsi t = 0 := by
+  apply g4_support bumpPsi (fun x hx => bumpPsi_zero_of_abs_ge (le_of_lt hx))
+  exact ht
+
+/-- On the outer annulus only the second dilate survives, with the
+negative coefficient asserted in Research Note 0001. -/
+theorem g4_bump_outer_formula {t : ℝ}
+    (htLo : 3 / 2 < |t|) (htHi : |t| < 7 / 4) :
+    g4Kernel bumpPsi t = -(9 / 14) * bumpPsi (t / 2) := by
+  have hs₁ : 0 < scale₁ := by norm_num [scale₁]
+  have hs₂ : 0 < scale₂ := by norm_num [scale₂]
+  have hratio₁ : 1 < |t| / scale₁ := by
+    apply (lt_div_iff₀ hs₁).2
+    simpa [scale₁] using htLo
+  have harg₁ : (7 / 8 : ℝ) ≤ |t / scale₁| := by
+    rw [abs_div, abs_of_pos hs₁]
+    linarith
+  have hratio₂ : |t| / scale₂ < 7 / 8 := by
+    apply (div_lt_iff₀ hs₂).2
+    simpa [scale₂] using htHi
+  have harg₂ : |t / scale₂| < (7 / 8 : ℝ) := by
+    simpa only [abs_div, abs_of_pos hs₂] using hratio₂
+  have hzero : bumpPsi (t / scale₁) = 0 :=
+    bumpPsi_zero_of_abs_ge harg₁
+  unfold g4Kernel psiScale coeff₁ coeff₂
+  rw [hzero]
+  norm_num [scale₁, scale₂]
+  ring
+
+/-- The actual fourth-order kernel is strictly negative on its outer
+support annulus. -/
+theorem g4_bump_outer_negative {t : ℝ}
+    (htLo : 3 / 2 < |t|) (htHi : |t| < 7 / 4) :
+    g4Kernel bumpPsi t < 0 := by
+  rw [g4_bump_outer_formula htLo htHi]
+  have ht2 : |t / 2| < (7 / 8 : ℝ) := by
+    have hpos : 0 < scale₂ := by norm_num [scale₂]
+    simpa [scale₂, abs_div] using
+      (show |t| / scale₂ < (7 / 8 : ℝ) from by
+        apply (div_lt_iff₀ hpos).2
+        simpa [scale₂] using htHi)
+  exact mul_neg_of_neg_of_pos (by norm_num) (bumpPsi_pos ht2)
+
 end Goldbach.Notes.Note0001
