@@ -680,4 +680,140 @@ theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
       field_simp [ha.ne']
 
 
+/-! ### Smooth compactly supported finite Lagrange kernel -/
+
+/-- The dilated bump is infinitely differentiable at every nonzero scale. -/
+theorem bumpPsiScale_contDiff (a : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpPsiScale a) := by
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / a) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).div_const a
+  have hcomp : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => bumpPsi (t / a)) :=
+    bumpPsi_contDiff.comp harg
+  have hconst : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => a⁻¹) :=
+    contDiff_const
+  change ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => a⁻¹ * bumpPsi (t / a))
+  exact hconst.mul hcomp
+
+/-- The normalized bump vanishes outside its defining support interval. -/
+theorem bumpPsi_zero_of_abs_ge {t : ℝ}
+    (ht : (7 / 8 : ℝ) ≤ |t|) : bumpPsi t = 0 := by
+  simp [bumpPsi, bumpPhi_zero_of_abs_ge ht]
+
+/-- Every dilation with scale at most two is supported in [-7/4,7/4]. -/
+theorem bumpPsiScale_support_subset (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
+    Function.support (bumpPsiScale a) ⊆
+      Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t ht
+  by_contra htIcc
+  have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hlt : t < -(7 / 4 : ℝ) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_neg (by linarith : t < 0)]
+      linarith
+    have hscaled : (7 / 8 : ℝ) ≤ |t / a| := by
+      rw [abs_div, abs_of_pos ha]
+      apply (le_div_iff₀ ha).2
+      calc
+        (7 / 8 : ℝ) * a ≤ (7 / 8 : ℝ) * 2 :=
+          mul_le_mul_of_nonneg_left ha2 (by norm_num)
+        _ = 7 / 4 := by norm_num
+        _ ≤ |t| := hlarge
+    exact ht (by simp [bumpPsiScale, bumpPsi_zero_of_abs_ge hscaled])
+  · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_pos (by linarith : 0 < t)]
+      linarith
+    have hscaled : (7 / 8 : ℝ) ≤ |t / a| := by
+      rw [abs_div, abs_of_pos ha]
+      apply (le_div_iff₀ ha).2
+      calc
+        (7 / 8 : ℝ) * a ≤ (7 / 8 : ℝ) * 2 :=
+          mul_le_mul_of_nonneg_left ha2 (by norm_num)
+        _ = 7 / 4 := by norm_num
+        _ ≤ |t| := hlarge
+    exact ht (by simp [bumpPsiScale, bumpPsi_zero_of_abs_ge hscaled])
+
+/-- Every admissible dilated bump has compact support. -/
+theorem bumpPsiScale_hasCompactSupport (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
+    HasCompactSupport (bumpPsiScale a) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc : IsCompact (Set.Icc (-(7 / 4 : ℝ)) (7 / 4)))
+    (bumpPsiScale_support_subset a ha ha2)
+
+/-- The finite signed Lagrange kernel from Research Note 0002. -/
+noncomputable def bumpFiniteKernel (m : ℕ) (t : ℝ) : ℝ :=
+  ∑ j : Fin m, lagrangeWeight m j * bumpPsiScale (gridNodeA m j) t
+
+/-- The finite kernel is infinitely differentiable. -/
+theorem bumpFiniteKernel_contDiff (m : ℕ) (hm : 2 ≤ m) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpFiniteKernel m) := by
+  classical
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ =>
+      ∑ j ∈ (Finset.univ : Finset (Fin m)),
+        lagrangeWeight m j * bumpPsiScale (gridNodeA m j) t)
+  apply ContDiff.sum
+  intro j hj
+  have ha := gridNodeA_bounds m hm j
+  have hweight :
+      ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => lagrangeWeight m j) :=
+    contDiff_const
+  exact hweight.mul (bumpPsiScale_contDiff (gridNodeA m j))
+
+/-- The finite Lagrange kernel is even. -/
+theorem bumpFiniteKernel_even (m : ℕ) (t : ℝ) :
+    bumpFiniteKernel m (-t) = bumpFiniteKernel m t := by
+  simp [bumpFiniteKernel, bumpPsiScale_even]
+
+/-- The finite kernel vanishes outside [-7/4,7/4]. -/
+theorem bumpFiniteKernel_zero_of_abs_ge (m : ℕ) (hm : 2 ≤ m)
+    {t : ℝ} (ht : (7 / 4 : ℝ) ≤ |t|) :
+    bumpFiniteKernel m t = 0 := by
+  have hz (j : Fin m) :
+      bumpPsiScale (gridNodeA m j) t = 0 := by
+    apply bumpPsiScale_zero_of_abs_ge
+    · exact (gridNodeA_bounds m hm j).1
+    · exact (gridNodeA_bounds m hm j).2
+    · exact ht
+  simp [bumpFiniteKernel, hz]
+
+/-- The support of the finite kernel is contained in [-7/4,7/4]. -/
+theorem bumpFiniteKernel_support_subset (m : ℕ) (hm : 2 ≤ m) :
+    Function.support (bumpFiniteKernel m) ⊆
+      Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t ht
+  by_contra htIcc
+  have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hlt : t < -(7 / 4 : ℝ) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_neg (by linarith : t < 0)]
+      linarith
+    exact ht (bumpFiniteKernel_zero_of_abs_ge m hm hlarge)
+  · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_pos (by linarith : 0 < t)]
+      linarith
+    exact ht (bumpFiniteKernel_zero_of_abs_ge m hm hlarge)
+
+/-- The finite kernel has compact support. -/
+theorem bumpFiniteKernel_hasCompactSupport (m : ℕ) (hm : 2 ≤ m) :
+    HasCompactSupport (bumpFiniteKernel m) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc : IsCompact (Set.Icc (-(7 / 4 : ℝ)) (7 / 4)))
+    (bumpFiniteKernel_support_subset m hm)
+
+/-- The finite kernel is Lebesgue integrable. -/
+theorem bumpFiniteKernel_integrable (m : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable (bumpFiniteKernel m) :=
+  (bumpFiniteKernel_contDiff m hm).continuous.integrable_of_hasCompactSupport
+    (bumpFiniteKernel_hasCompactSupport m hm)
+
+
 end Goldbach.Notes.Note0002
