@@ -1604,4 +1604,51 @@ theorem g4BumpFourier_quartic_bound :
               |ξ| ^ 4 := by ring
 
 
+/-! ### Exact frequency shift for the modulated Poisson input -/
+
+/-- Modulation by the additive character shifts the Fourier variable by
+\(\beta\), with the sign fixed by the note's Fourier convention. -/
+theorem g4BumpPoissonInput_fourier_shift (T β ξ : ℝ) :
+    𝓕 (g4BumpPoissonInput T β) ξ =
+      𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) (ξ - β) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with t
+  simp only [g4BumpPoissonInput, g4BumpCharacter, smul_eq_mul]
+  rw [← mul_assoc, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+/-- The Fourier transform of the modulated Schwartz input is exactly
+\(\widehat G_4(T(k-\beta))\). -/
+theorem g4BumpPoissonSchwartz_fourier (T β : ℝ) (hT : 0 < T) (k : ℤ) :
+    (𝓕 (g4BumpPoissonSchwartz T β hT) : 𝓢(ℝ, ℂ)) k =
+      g4BumpFourier (T * ((k : ℝ) - β)) := by
+  have hcoe :
+      (𝓕 (g4BumpPoissonSchwartz T β hT) : 𝓢(ℝ, ℂ)) (k : ℝ) =
+        𝓕 (g4BumpPoissonInput T β) (k : ℝ) := by
+    rw [g4BumpPoissonSchwartz, SchwartzMap.fourier_coe]
+    rfl
+  calc
+    (𝓕 (g4BumpPoissonSchwartz T β hT) : 𝓢(ℝ, ℂ)) k =
+        𝓕 (g4BumpPoissonInput T β) (k : ℝ) := hcoe
+    _ = 𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t))
+          ((k : ℝ) - β) :=
+      g4BumpPoissonInput_fourier_shift T β (k : ℝ)
+    _ = g4BumpFourier (T * ((k : ℝ) - β)) :=
+      g4BumpScale_fourier T ((k : ℝ) - β) hT
+
+/-- Exact Poisson summation in the frequency-shifted form stated in
+Research Note 0001. -/
+theorem g4_bump_poisson_exact (T β : ℝ) (hT : 0 < T) :
+    ∑' n : ℤ, g4BumpPoissonInput T β n =
+      ∑' k : ℤ, g4BumpFourier (T * ((k : ℝ) - β)) := by
+  rw [g4_bump_poisson_sum T β hT]
+  apply tsum_congr
+  intro k
+  exact g4BumpPoissonSchwartz_fourier T β hT k
+
+
 end Goldbach.Notes.Note0001
