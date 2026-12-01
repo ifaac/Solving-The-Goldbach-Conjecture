@@ -1,0 +1,401 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries The full continuous real pole by two-variable dispersion}\\[3pt]
+Research note 0082 \hfill 1 December 2026
+\end{center}
+
+\section*{1. Statement}
+
+Retain
+\[
+U=\lfloor n^{1/16}\rfloor,\quad
+B_1=\lfloor n^{1/4}\rfloor,\quad
+B_2=\lfloor n^{1/3}\rfloor,\quad
+A=B_1+1,
+\]
+and
+\[
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\]
+Let $\mathfrak C^\sin_{a,b}$ be the full two-variable continuous
+real-pole kernel from Note 0080:
+\[
+\mathfrak C^\sin_{a,b}
+=\int_{n/A}^n\int_{\sqrt n}^{q}
+\frac{\sin(2\pi(n-bp)/q)}
+{aq-n+bp}\,dp\,dq.
+\]
+We prove, under RH, that
+\[
+\boxed{
+\sum_{A\leq a,b\leq B_2}
+c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+\ll_\epsilon n^{15/16+\epsilon}(\log n)^2=o(n).
+}
+\tag{1.1}
+\]
+This is a result for the continuous main term only. It does not
+yet bound the discrete prime-pair sum or its prime-sum replacement
+errors.
+
+\section*{2. The exact three-region decomposition}
+
+For fixed $b$, put $u=(n-bp)/q$ and
+\[
+W_b(u)=\operatorname{meas}
+\left\{q\in[n/A,n]:
+\frac nq-b\leq u\leq\frac{n-b\sqrt n}{q}\right\}.
+\]
+As derived in Note 0079, the support splits into three intervals:
+\[
+\begin{array}{ll}
+\mathrm{I}:&1-b\leq u\leq A-b,\\
+\mathrm{II}:&A-b\leq u\leq1-b/\sqrt n,\\
+\mathrm{III}:&1-b/\sqrt n\leq u\leq A(1-b/\sqrt n),
+\end{array}
+\]
+and on them
+\[
+W_b(u)=
+\begin{cases}
+n-\dfrac n{b+u},&\mathrm{I},\\[5pt]
+n-\dfrac nA,&\mathrm{II},\\[5pt]
+\dfrac{n-b\sqrt n}{u}-\dfrac nA,&\mathrm{III}.
+\end{cases}
+\]
+For each region define
+\[
+K_j(a,b)=\int_{\mathrm{region}\ j}
+\frac{\sin(2\pi u)}{a-u}\frac{W_b(u)}b\,du
+\qquad (j=1,2,3).
+\]
+Then
+\[
+\mathfrak C^\sin_{a,b}=K_1(a,b)+K_2(a,b)+K_3(a,b).
+\tag{2.1}
+\]
+
+\section*{3. A two-variable discrete Abel lemma}
+
+Assume RH. The complementary-divisor identity and the RH
+Mertens estimate give, uniformly for $A\leq x\leq B_2$,
+\[
+C_U(x):=\sum_{A\leq m\leq x}c_U(m)
+\ll_\epsilon (x-B_1)U^{-1/2+\epsilon}+U.
+\tag{3.1}
+\]
+Put
+\[
+E_U=U^{-1/2+\epsilon}\log(2B_2/B_1)+\frac U{B_1}.
+\tag{3.2}
+\]
+
+We use the following elementary consequence of two successive
+discrete summations by parts. If a kernel $K(a,b)$ on the
+integer square $A\leq a,b\leq B_2$ satisfies
+\[
+\boxed{
+\begin{aligned}
+|K(a,b)|&\ll \frac n{ab},\\
+|\Delta_aK(a,b)|&\ll\frac n{a^2b},\\
+|\Delta_bK(a,b)|&\ll\frac n{ab^2},\\
+|\Delta_a\Delta_bK(a,b)|&\ll\frac n{a^2b^2},
+\end{aligned}
+}
+\tag{3.3}
+\]
+then
+\[
+\boxed{
+\left|\sum_{A\leq a,b\leq B_2}
+c_U(a)c_U(b)K(a,b)\right|
+\ll_\epsilon nE_U^2.
+}
+\tag{3.4}
+\]
+Indeed, for fixed $b$, summation by parts in $a$ and (3.1)
+give
+\[
+S(b):=\sum_a c_U(a)K(a,b)\ll_\epsilon nE_U/b.
+\]
+Applying the same argument to the first $b$-difference, using
+the mixed-difference bound in (3.3), gives
+\[
+S(b+1)-S(b)\ll_\epsilon nE_U/b^2.
+\]
+A second summation by parts in $b$, again with (3.1), proves
+(3.4). This is precisely the two-step estimate written out in
+Note 0081.
+
+We now verify (3.3) separately for all three geometric regions.
+
+\section*{4. Region I: the integer shift}
+
+Set $v=b+u$. Since $b$ is an integer, the sine phase is unchanged:
+\[
+\sin(2\pi u)=\sin(2\pi v).
+\]
+The exact kernel is
+\[
+K_1(a,b)=n\frac{J(a+b)}b,
+\qquad
+J(s)=\int_1^A
+\frac{\sin(2\pi v)(1-1/v)}{s-v}\,dv.
+\]
+The integrations by parts proved in Note 0081 give
+\[
+J^{(r)}(s)\ll_r s^{-1-r}\qquad(r=0,1,2;\ s\geq2A).
+\]
+Therefore
+\[
+|K_1|\ll\frac n{ab},\quad
+|\Delta_aK_1|\ll\frac n{a^2b},\quad
+|\Delta_bK_1|\ll\frac n{ab^2},\quad
+|\Delta_a\Delta_bK_1|\ll\frac n{a^2b^2}.
+\tag{4.1}
+\]
+
+\section*{5. Region II: one endpoint advances by a full period}
+
+Put $\delta=b/\sqrt n$ and
+\[
+L=a-1+\delta,\qquad R=a+b-A.
+\]
+The substitution $v=b+u$, followed by $w=a+b-v$, gives
+\[
+\boxed{
+K_2(a,b)
+=-\frac{n-n/A}{b}
+\int_L^R\frac{\sin(2\pi w)}w\,dw.
+}
+\tag{5.1}
+\]
+Here $R$ is an integer, $R\geq\max(a,b)$, $L\asymp a$,
+and $\delta\leq B_2/\sqrt n=o(1)$.
+
+The elementary Dirichlet bound for the sine integral gives
+\[
+\left|\int_L^R\frac{\sin(2\pi w)}w\,dw\right|
+\ll\frac1a.
+\tag{5.2}
+\]
+If $a$ increases by one, both endpoints increase by one.
+Using the periodicity of the sine,
+\[
+\Delta_a\int_L^R\frac{\sin(2\pi w)}w\,dw
+=
+\int_L^R\frac{\sin(2\pi w)}{w(w+1)}\,dw
+\ll\frac1{a^2}.
+\tag{5.3}
+\]
+If $b$ increases by one, the upper endpoint advances by one
+full period and the lower endpoint advances by
+$\varepsilon_n=1/\sqrt n$. Thus
+\[
+\Delta_b I
+=-\int_R^{R+1}\frac{\sin(2\pi w)}w\,dw
++\int_L^{L+\varepsilon_n}\frac{\sin(2\pi w)}w\,dw,
+\]
+where $I$ denotes the integral in (5.2). Since $R$ is integral
+and $L=a-1+\delta$,
+\[
+|\Delta_b I|
+\ll \frac1{R^2}+\frac{b}{na}.
+\tag{5.4}
+\]
+Applying the same endpoint-shift argument to (5.3) gives
+\[
+|\Delta_a\Delta_b I|
+\ll\frac1{R^3}+\frac{b}{na^2}.
+\tag{5.5}
+\]
+Because $R\geq\max(a,b)$ and $b^2\leq n$, (5.1)--(5.5)
+imply all four bounds (3.3) for $K_2$. In particular,
+\[
+\frac n{bR^3}+\frac1{a^2}
+\ll\frac n{a^2b^2},
+\]
+which is the mixed-difference estimate.
+
+\section*{6. Region III: a slowly varying frequency}
+
+Put
+\[
+\rho=1-\frac b{\sqrt n},\qquad
+\delta=A(1-\rho)=\frac{Ab}{\sqrt n},\qquad
+r=a-A.
+\]
+For all sufficiently large $n$, $\rho\geq1/2$ and
+$\delta\geq1/2$. The substitution $u=\rho y$ gives
+\[
+\boxed{
+K_3(a,b)=\frac{n\rho}{Ab}J(a,\rho),
+\quad
+J(a,\rho)=\int_1^A
+\sin(2\pi\rho y)\frac{A-y}{y(a-\rho y)}\,dy.
+}
+\tag{6.1}
+\]
+We need four bounds:
+\[
+\boxed{
+J\ll\frac Aa,\qquad
+J_a\ll\frac A{a^2},\qquad
+J_\rho\ll\frac Aa,\qquad
+J_{a\rho}\ll\frac1{r+\delta}.
+}
+\tag{6.2}
+\]
+
+For the first, the weight
+\[
+G(y)=\frac{A-y}{y(a-\rho y)}
+\]
+is nonnegative and decreasing on $[1,A]$: its derivative has
+the sign of $-aA+2\rho Ay-\rho y^2$, which is nonpositive
+because this expression increases up to $y=A$, where it equals
+$-aA+\rho A^2\leq0$. Also
+$G(1)\ll A/a$. Dirichlet's estimate for a monotone weight and
+frequency $\rho\geq1/2$ proves $J\ll A/a$.
+
+For $J_a$, the positive weight
+\[
+H(y)=\frac{A-y}{y(a-\rho y)^2}
+\]
+has at most two stationary points, since the numerator of its
+derivative after clearing positive denominators is a quadratic.
+Writing $t=A-y$, one has
+\[
+H(y)=\frac{t}{(A-t)(r+\delta+\rho t)^2}.
+\]
+Splitting at $t=A/2$ and using $\delta\geq1/2$,
+$r\leq B_2\leq A^2$, gives
+$\sup H\ll A/a^2$. Its total variation is therefore
+$O(A/a^2)$, and Dirichlet's estimate yields $J_a\ll A/a^2$.
+
+For $J_\rho$, differentiation gives two integrals with weights
+\[
+\frac{A-y}{a-\rho y},
+\qquad
+\frac{A-y}{(a-\rho y)^2}.
+\]
+The first is decreasing and has supremum $O(A/a)$.
+The second, after $t=A-y$, is
+$t/(r+\delta+\rho t)^2$, a unimodal function with supremum
+$O((r+\delta)^{-1})=O(A/a)$; the last comparison follows from
+$a=A+r\ll A(r+\delta)$. Dirichlet's estimate proves
+$J_\rho\ll A/a$.
+
+Finally, differentiating $J_a$ with respect to $\rho$ gives
+oscillatory integrals with weights
+\[
+\frac{A-y}{(a-\rho y)^2},
+\qquad
+\frac{A-y}{(a-\rho y)^3}.
+\]
+In the variable $t=A-y$ these are, respectively,
+$t/(r+\delta+\rho t)^2$ and
+$t/(r+\delta+\rho t)^3$. Each is unimodal, with supremum
+$O((r+\delta)^{-1})$ and $O((r+\delta)^{-2})$.
+Since $r+\delta\geq1/2$, Dirichlet's estimate proves the last
+bound in (6.2).
+
+We now take unit differences in the integer variable $b$.
+Since $\rho_{b+1}=\rho_b-1/\sqrt n$, (6.1)--(6.2) give
+\[
+|K_3|\ll\frac n{ab},\qquad
+|\Delta_aK_3|\ll\frac n{a^2b},\qquad
+|\Delta_bK_3|\ll\frac n{ab^2}.
+\tag{6.3}
+\]
+For the mixed difference, the only additional term is
+\[
+\frac{\sqrt n}{Ab(r+\delta)}.
+\]
+It is $O(n/(a^2b^2))$, because
+\[
+a^2b=(A+r)^2b
+\ll A^2b+A\sqrt n\,r
+=A\sqrt n(r+\delta).
+\tag{6.4}
+\]
+Indeed, $b(2A+r)\ll A\sqrt n$ follows from
+$a,b\leq B_2\asymp n^{1/3}$ and $A\asymp n^{1/4}$.
+Thus the mixed-difference bound in (3.3) holds for $K_3$ too.
+
+\section*{7. The continuous real-pole aggregate is sublinear}
+
+By Sections 4--6, each $K_j$ satisfies (3.3). The two-variable
+Abel estimate (3.4) therefore gives
+\[
+\left|
+\sum_{A\leq a,b\leq B_2}c_U(a)c_U(b)K_j(a,b)
+\right|
+\ll_\epsilon nE_U^2
+\qquad(j=1,2,3).
+\]
+Summing the three regions and recalling (2.1),
+\[
+\boxed{
+\left|
+\sum_{A\leq a,b\leq B_2}
+c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+\right|
+\ll_\epsilon nE_U^2.
+}
+\tag{7.1}
+\]
+For the chosen cutoffs,
+\[
+E_U\ll_\epsilon n^{-1/32+\epsilon}\log n,
+\]
+so
+\[
+\boxed{
+\left|
+\sum_{A\leq a,b\leq B_2}
+c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+\right|
+\ll_\epsilon
+n^{15/16+\epsilon}(\log n)^2=o(n).
+}
+\tag{7.2}
+\]
+
+\section*{8. What remains open}
+
+Equation (7.2) closes the full continuous main term of the
+upper-tail real pole. It does not yet close the discrete
+prime-pair sum. In particular, when the prime sums over $p$ and
+$q$ are replaced by the continuous integrals, their RH explicit-
+formula errors must still be aggregated over both signed
+cofactor variables and the remaining prime variable before
+absolute values are taken. Note 0080 gives a uniform one-kernel
+replacement error, not the required aggregate estimate.
+
+Thus the continuous real-pole contribution is now $o(n)$,
+and the purely imaginary zero-frequency pole has already been
+removed by the real projection. The outstanding task is the
+joint control of the discrete prime-sampling errors. This note
+does not prove that those errors are $o(n)$ and does not prove
+Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0079, \emph{The reciprocal-prime kernel
+after continuous averaging}.
+\item Repository Note 0080, \emph{The real projection of the
+upper-tail pole}.
+\item Repository Note 0081, \emph{Integer-shift cancellation in
+the first continuous region}.
+\end{enumerate}
+\end{document}
