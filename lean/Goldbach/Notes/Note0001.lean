@@ -223,6 +223,11 @@ theorem bumpPsi_eq_inv_integral_of_abs_le {t : ℝ}
     bumpPsi t = bumpPhiIntegral⁻¹ := by
   simp [bumpPsi, bumpPhi_eq_one_of_abs_le ht]
 
+/-- The normalized bump vanishes outside its defining support interval. -/
+theorem bumpPsi_zero_of_abs_ge {t : ℝ}
+    (ht : (7 / 8 : ℝ) ≤ |t|) : bumpPsi t = 0 := by
+  simp [bumpPsi, bumpPhi_zero_of_abs_ge ht]
+
 /-- Normalization does not change the support. -/
 theorem bumpPsi_support :
     Function.support bumpPsi = Function.support bumpPhi := by
@@ -556,7 +561,7 @@ theorem g4_bump_core_plateau {t : ℝ} (ht : |t| ≤ 1) :
 theorem g4_bump_core_positive {t : ℝ} (ht : |t| ≤ 1) :
     0 < g4Kernel bumpPsi t := by
   rw [g4_bump_core_plateau ht]
-  positivity
+  exact mul_pos (by norm_num) (inv_pos.mpr bumpPhiIntegral_pos)
 
 /-- The actual kernel vanishes outside the support interval. -/
 theorem g4_bump_support {t : ℝ} (ht : 7 / 4 < |t|) :
@@ -579,7 +584,9 @@ theorem g4_bump_outer_formula {t : ℝ}
     linarith
   have hratio₂ : |t| / scale₂ < 7 / 8 := by
     apply (div_lt_iff₀ hs₂).2
-    simpa [scale₂] using htHi
+    calc
+      |t| < (7 / 4 : ℝ) := htHi
+      _ = (7 / 8 : ℝ) * scale₂ := by norm_num [scale₂]
   have harg₂ : |t / scale₂| < (7 / 8 : ℝ) := by
     simpa only [abs_div, abs_of_pos hs₂] using hratio₂
   have hzero : bumpPsi (t / scale₁) = 0 :=
@@ -600,7 +607,9 @@ theorem g4_bump_outer_negative {t : ℝ}
     simpa [scale₂, abs_div] using
       (show |t| / scale₂ < (7 / 8 : ℝ) from by
         apply (div_lt_iff₀ hpos).2
-        simpa [scale₂] using htHi)
+        calc
+          |t| < (7 / 4 : ℝ) := htHi
+          _ = (7 / 8 : ℝ) * scale₂ := by norm_num [scale₂])
   exact mul_neg_of_neg_of_pos (by norm_num) (bumpPsi_pos ht2)
 
 
@@ -617,11 +626,6 @@ theorem bumpPsiScale_contDiff (a : ℝ) :
     contDiff_const
   change ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => a⁻¹ * bumpPsi (t / a))
   exact hconst.mul hcomp
-
-/-- The normalized bump vanishes outside its defining support interval. -/
-theorem bumpPsi_zero_of_abs_ge {t : ℝ}
-    (ht : (7 / 8 : ℝ) ≤ |t|) : bumpPsi t = 0 := by
-  simp [bumpPsi, bumpPhi_zero_of_abs_ge ht]
 
 /-- A dilated bump vanishes once its argument is outside the scaled support. -/
 theorem bumpPsiScale_zero_of_abs_ge (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2)
@@ -977,7 +981,9 @@ theorem g4_bump_zero_of_abs_ge {t : ℝ}
   have harg₂ : (7 / 8 : ℝ) ≤ |t / scale₂| := by
     rw [abs_div, abs_of_pos hs₂]
     apply (le_div_iff₀ hs₂).2
-    simpa [scale₂] using ht
+    calc
+      (7 / 8 : ℝ) * scale₂ = 7 / 4 := by norm_num [scale₂]
+      _ ≤ |t| := ht
   have hz₁ := bumpPsi_zero_of_abs_ge harg₁
   have hz₂ := bumpPsi_zero_of_abs_ge harg₂
   unfold g4Kernel psiScale
@@ -1094,9 +1100,9 @@ theorem g4_bump_poisson_sum (T β : ℝ) (hT : 0 < T) :
 
 /-! ### Fourier scaling, modulation, and the exact Poisson identity -/
 
+set_option maxHeartbeats 5000000 in
 /-- The Fourier transform of the scaled fourth-order kernel is the
 unscaled transform evaluated at the dilated frequency. -/
-set_option maxHeartbeats 1000000 in
 theorem g4BumpScale_fourier (T : ℝ) (hT : 0 < T) (ξ : ℝ) :
     𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) ξ =
       𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) (T * ξ) := by
@@ -1269,7 +1275,8 @@ theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
   have hsupp :
       HasCompactSupport
         (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) :=
-    g4_bump_hasCompactSupport.comp_left rfl
+    g4_bump_hasCompactSupport.comp_left
+      (g := Complex.ofReal) (by simp)
   have hcompact' :
       HasCompactSupport
         (fun t : ℝ =>
@@ -1291,12 +1298,13 @@ theorem g4BumpFourier_iteratedDeriv (n : ℕ) :
       𝓕 (fun t : ℝ =>
         (-2 * Real.pi * Complex.I * t) ^ n •
           Complex.ofReal (g4Kernel bumpPsi t)) := by
-  simpa only [g4BumpFourier] using
-    (Real.iteratedDeriv_fourier
-      (f := fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
-      (N := ⊤)
-      (fun m hm => g4BumpComplexMomentIntegrand_integrable m)
-      le_top)
+  change iteratedDeriv n
+      (𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))) = _
+  exact Real.iteratedDeriv_fourier
+    (f := fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
+    (N := ⊤)
+    (fun m hm => g4BumpComplexMomentIntegrand_integrable m)
+    le_top
 
 
 
@@ -1331,7 +1339,8 @@ theorem g4_bump_odd_moment (r : ℕ) :
       (-t) ^ (2 * r + 1) = (-t) ^ (2 * r) * (-t) := by
         rw [pow_succ]
       _ = t ^ (2 * r) * (-t) := by
-        rw [pow_mul, show (-t) ^ 2 = t ^ 2 by ring]
+        congr 1
+        rw [pow_mul, show (-t) ^ 2 = t ^ 2 by ring, ← pow_mul]
       _ = -(t ^ (2 * r + 1)) := by
         rw [pow_succ]
         ring
@@ -1429,16 +1438,16 @@ theorem g4BumpFourier_iteratedDeriv_zero_formula (n : ℕ) :
             rw [MeasureTheory.integral_const_mul]
     _ = (-2 * Real.pi * Complex.I) ^ n *
           Complex.ofReal (g4BumpRealMoment n) := by
-            rw [ContinuousLinearMap.integral_comp_comm
-              Complex.ofRealCLM (g4BumpRealMomentIntegrand_integrable n)]
-            rfl
+            rw [integral_ofReal, g4BumpRealMoment]
 
 /-- The Fourier transform takes the value one at zero. -/
 theorem g4BumpFourier_at_zero :
     g4BumpFourier 0 = 1 := by
-  simpa [g4BumpFourier, g4BumpRealMoment, g4BumpRealMomentIntegrand,
-    g4BumpEvenMoment, g4BumpMomentIntegrand, g4_bump_mass] using
-    (g4BumpFourier_iteratedDeriv_zero_formula 0)
+  have hm : g4BumpRealMoment 0 = 1 := by
+    rw [show (0 : ℕ) = 2 * 0 by norm_num,
+      g4BumpRealMoment_even, g4_bump_mass]
+  have h := g4BumpFourier_iteratedDeriv_zero_formula 0
+  simpa only [iteratedDeriv_zero, pow_zero, one_mul, hm, Complex.ofReal_one] using h
 
 /-- The first and third Fourier derivatives vanish at zero. -/
 theorem g4BumpFourier_odd_jets_zero (r : ℕ) :
@@ -1460,8 +1469,9 @@ theorem g4BumpFourier_second_jet_zero :
 theorem g4BumpFourier_fourth_jet :
     iteratedDeriv 4 g4BumpFourier 0 =
       Complex.ofReal (-(144 * Real.pi ^ 4) * bumpEvenMoment 2) := by
-  rw [g4BumpFourier_iteratedDeriv_zero_formula,
-    g4BumpRealMoment_even, g4_bump_fourth_moment]
+  have hm : g4BumpRealMoment 4 = g4BumpEvenMoment 2 := by
+    simpa using (g4BumpRealMoment_even 2)
+  rw [g4BumpFourier_iteratedDeriv_zero_formula, hm, g4_bump_fourth_moment]
   norm_num [Complex.I_sq]
   ring
 
@@ -1472,24 +1482,27 @@ theorem g4BumpFourier_fourth_jet :
 /-- The raw Fourier transform agrees with the Fourier transform in
 Schwartz space. -/
 theorem g4BumpFourier_eq_schwartz (ξ : ℝ) :
-    g4BumpFourier ξ = 𝓕 g4BumpSchwartz ξ := by
+    g4BumpFourier ξ = (𝓕 g4BumpSchwartz : 𝓢(ℝ, ℂ)) ξ := by
   rw [g4BumpFourier, SchwartzMap.fourier_coe]
   rfl
 
 /-- The Fourier transform of G₄ is infinitely differentiable. -/
 theorem g4BumpFourier_contDiff :
     ContDiff ℝ (⊤ : ℕ∞) g4BumpFourier := by
-  have heq :
-      g4BumpFourier = (𝓕 g4BumpSchwartz : ℝ → ℂ) := by
+  let F : 𝓢(ℝ, ℂ) := 𝓕 g4BumpSchwartz
+  have heq : g4BumpFourier = fun ξ : ℝ => F ξ := by
     funext ξ
     exact g4BumpFourier_eq_schwartz ξ
   rw [heq]
-  exact (𝓕 g4BumpSchwartz).smooth ⊤
+  exact F.smooth ⊤
 
 /-- The Fourier transform of a real even kernel is even. -/
 theorem g4BumpFourier_even (ξ : ℝ) :
     g4BumpFourier (-ξ) = g4BumpFourier ξ := by
-  rw [g4BumpFourier, Real.fourier_real_eq_integral_exp_smul,
+  change
+    𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) (-ξ) =
+      𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) ξ
+  rw [Real.fourier_real_eq_integral_exp_smul,
     Real.fourier_real_eq_integral_exp_smul]
   let f : ℝ → ℂ := fun t =>
     Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
@@ -1536,8 +1549,9 @@ theorem g4BumpFourier_taylorPolynomial (x : ℝ) :
       (by simp)
   rw [taylor_within_apply]
   simp_rw [hwithin]
-  simp [g4BumpFourier_at_zero, g4BumpFourier_odd_jets_zero,
-    g4BumpFourier_second_jet_zero, g4BumpFourier_fourth_jet]
+  simp [Finset.sum_range_succ, g4BumpFourier_at_zero,
+    g4BumpFourier_odd_jets_zero, g4BumpFourier_second_jet_zero,
+    g4BumpFourier_fourth_jet]
   push_cast
   ring
 
@@ -1553,7 +1567,7 @@ theorem g4BumpFourier_taylor_remainder_bound :
     (g4BumpFourier_contDiff.of_le (by simp)).contDiffOn
   obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound (n := 5) hcont
   refine ⟨C, fun x hx => ?_⟩
-  simpa [g4BumpFourier_taylorPolynomial] using hC x hx
+  simpa only [g4BumpFourier_taylorPolynomial] using hC x hx
 
 /-- Since G₄ is even, its Fourier expansion holds for both signs of
 the frequency. -/
@@ -1607,25 +1621,37 @@ theorem g4BumpFourier_quartic_bound :
       _ = |ξ| ^ 4 := by ring
   have hC₀' : C₀ ≤ max C₀ 0 := le_max_left _ _
   have hxi6 : 0 ≤ |ξ| ^ 6 := by positivity
+  have hTaylorAbs :
+      ‖g4BumpFourier |ξ| -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * |ξ| ^ 4)‖
+        ≤ max C₀ 0 * |ξ| ^ 6 := by
+    calc
+      _ ≤ C₀ * |ξ| ^ 6 := hC₀ |ξ| ⟨abs_nonneg ξ, hξ⟩
+      _ ≤ max C₀ 0 * |ξ| ^ 6 :=
+        mul_le_mul_of_nonneg_right hC₀' hxi6
   have hTaylor :
       ‖g4BumpFourier ξ -
         Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖
         ≤ max C₀ 0 * |ξ| ^ 6 := by
-    calc
-      _ ≤ C₀ * |ξ| ^ 6 := hC₀ ξ ⟨abs_nonneg ξ, hξ⟩
-      _ ≤ max C₀ 0 * |ξ| ^ 6 :=
-        mul_le_mul_of_nonneg_right hC₀' hxi6
+    simpa only [hF, hpow] using hTaylorAbs
   have hlead :
       ‖Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1‖
         ≤ |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4 := by
-    rw [← Complex.ofReal_sub, Complex.norm_real]
-    rw [show
-      (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1 =
-        -(6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) by ring]
-    rw [abs_neg, abs_mul, abs_mul, abs_pow]
-    exact le_of_eq rfl
+    have hcast :
+        Complex.ofReal
+            (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - (1 : ℂ) =
+          Complex.ofReal
+            ((1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1) := by
+      simp
+    rw [hcast, Complex.norm_real]
+    have hsub :
+        (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1 =
+          -(6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) := by ring
+    rw [hsub, abs_neg, abs_mul, abs_mul, abs_pow]
+    rfl
   calc
     ‖g4BumpFourier ξ - 1‖ ≤
         ‖g4BumpFourier ξ -
@@ -1633,18 +1659,30 @@ theorem g4BumpFourier_quartic_bound :
             (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ +
         ‖Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1‖ := by
-            simpa using norm_sub_le
-              (g4BumpFourier ξ)
-              (Complex.ofReal
-                (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4))
-              (1 : ℂ)
+            calc
+              _ = ‖(g4BumpFourier ξ -
+                  Complex.ofReal
+                    (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)) +
+                  (Complex.ofReal
+                    (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1)‖ := by
+                      congr 1
+                      ring
+              _ ≤ _ := norm_add_le _ _
     _ ≤ max C₀ 0 * |ξ| ^ 6 +
           |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4 :=
       add_le_add hTaylor hlead
     _ ≤ C * |ξ| ^ 4 := by
       dsimp [C]
-      rw [← add_mul]
-      gcongr
+      calc
+        max C₀ 0 * |ξ| ^ 6 +
+            |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4
+            ≤ max C₀ 0 * |ξ| ^ 4 +
+                |6 * Real.pi ^ 4 * bumpEvenMoment 2| * |ξ| ^ 4 := by
+                  exact add_le_add
+                    (mul_le_mul_of_nonneg_left hxi6le (le_max_right _ _))
+                    le_rfl
+        _ = (max C₀ 0 + |6 * Real.pi ^ 4 * bumpEvenMoment 2|) *
+              |ξ| ^ 4 := by ring
 
 
 end Goldbach.Notes.Note0001
