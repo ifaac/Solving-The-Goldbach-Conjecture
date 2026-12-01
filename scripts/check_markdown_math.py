@@ -78,6 +78,13 @@ def check_unprotected_math(line: str, line_number: int, errors: list[str]) -> No
         lambda match: " " * (match.end() - match.start()), line
     )
     visible = INLINE_CODE.sub("", visible)
+    # Ignore Markdown link destinations (they contain snake_case file paths),
+    # while still checking the visible link label for mathematical notation.
+    visible = re.sub(
+        r"\\]\\([^)]*\\)",
+        lambda match: " " * (match.end() - match.start()),
+        visible,
+    )
 
     patterns = (
         # Asymptotic notation and norm/error expressions.
