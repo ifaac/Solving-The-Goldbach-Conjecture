@@ -342,21 +342,31 @@ theorem bumpDenominator_pos (t : ℝ) : 0 < bumpDenominator t := by
 /-- The explicit cutoff is infinitely differentiable.  This uses
 Mathlib's independently proved flat transition expNegInvGlue. -/
 theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
+  have hsq : ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2) := by
+    exact (contDiff_id : ContDiff ℝ ⊤ (fun t : ℝ => t)).pow 2
+  have hconstLeft :
+      ContDiff ℝ ⊤ (fun _ : ℝ => (7 / 8 : ℝ) ^ 2) :=
+    contDiff_const
+  have hconstRight :
+      ContDiff ℝ ⊤ (fun _ : ℝ => (3 / 4 : ℝ) ^ 2) :=
+    contDiff_const
   have hleft :
-      ContDiff ℝ ⊤ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) := by
-    exact contDiff_const.sub (contDiff_id.mul contDiff_id)
+      ContDiff ℝ ⊤ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) :=
+    hconstLeft.sub hsq
   have hright :
-      ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) := by
-    exact (contDiff_id.mul contDiff_id).sub contDiff_const
+      ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) :=
+    hsq.sub hconstRight
+  have hexp : ContDiff ℝ ⊤ expNegInvGlue :=
+    (expNegInvGlue.contDiff : ContDiff ℝ ⊤ expNegInvGlue)
   have hnum :
       ContDiff ℝ ⊤ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2)) :=
-    expNegInvGlue.contDiff.comp hleft
+    hexp.comp hleft
   have hden :
       ContDiff ℝ ⊤ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
           expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2)) :=
-    hnum.add (expNegInvGlue.contDiff.comp hright)
+    hnum.add (hexp.comp hright)
   simpa [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator] using
     hnum.div hden (fun t => (bumpDenominator_pos t).ne')
 
@@ -448,7 +458,7 @@ theorem bumpPhi_integral_pos : 0 < ∫ t : ℝ, bumpPhi t := by
     rw [Function.mem_support, bumpPhi_eq_one_of_abs_le (le_of_lt habs)]
     norm_num
   exact lt_of_lt_of_le
-    (MeasureTheory.measure_ball_pos MeasureTheory.volume (0 : ℝ) (by norm_num))
+    (MeasureTheory.Measure.measure_ball_pos MeasureTheory.volume (0 : ℝ) (by norm_num))
     (MeasureTheory.measure_mono hball)
 
 
