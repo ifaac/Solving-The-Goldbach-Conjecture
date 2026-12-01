@@ -1761,7 +1761,10 @@ theorem bumpFiniteKernelScale_fourier
     simp only [smul_eq_mul, bumpFiniteKernelScale, Complex.ofReal_mul,
       div_eq_mul_inv, g]
     have harg : T * (T⁻¹ * t) = t := by
-      field_simp [hT.ne']
+      calc
+        T * (T⁻¹ * t) = (T * T⁻¹) * t := by ring
+        _ = 1 * t := by rw [mul_inv_cancel₀ hT.ne']
+        _ = t := one_mul t
     have harg_comm : t * T⁻¹ = T⁻¹ * t := by ring
     have hphase :
         Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) =
@@ -1781,7 +1784,20 @@ theorem bumpFiniteKernelScale_fourier
             Complex.I) *
             Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t))) := by
               rw [hphase]
-              ring
+              calc
+                _ = (Complex.ofReal T⁻¹ *
+                    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I)) *
+                    Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t)) := by
+                      rw [mul_assoc]
+                _ = (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+                    Complex.ofReal T⁻¹) *
+                    Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t)) := by
+                      rw [mul_comm (Complex.ofReal T⁻¹)
+                        (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I))]
+                _ = Complex.ofReal T⁻¹ *
+                    (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+                      Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t))) := by
+                      rw [mul_assoc]
   have hright :
       (∫ u : ℝ, g u) =
         ∫ u : ℝ,
@@ -1790,9 +1806,13 @@ theorem bumpFiniteKernelScale_fourier
     apply MeasureTheory.integral_congr_ae
     filter_upwards with u
     simp only [smul_eq_mul, g]
-    congr 1
-    push_cast
-    ring
+    have hphaseReal :
+        -2 * Real.pi * (T * u) * ξ =
+          -2 * Real.pi * u * (T * ξ) := by ring
+    have hphase := congrArg
+      (fun x : ℝ => Complex.exp (Complex.ofReal x * Complex.I))
+      hphaseReal
+    rw [hphase]
   calc
     (∫ t : ℝ,
       Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
@@ -1822,19 +1842,37 @@ theorem bumpFiniteKernelPoissonInput_fourier
   filter_upwards with t
   simp only [smul_eq_mul, bumpFiniteKernelPoissonInput,
     bumpFiniteKernelCharacter]
+  have hphaseReal :
+      (-2 * Real.pi * t * ξ) + (2 * Real.pi * β * t) =
+        -2 * Real.pi * t * (ξ - β) := by ring
+  have hphase :
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) =
+        Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) := by
+    calc
+      _ = Complex.exp
+          (↑(-2 * Real.pi * t * ξ) * Complex.I +
+            ↑(2 * Real.pi * β * t) * Complex.I) := by
+              rw [← Complex.exp_add]
+      _ = Complex.exp
+          (↑((-2 * Real.pi * t * ξ) + (2 * Real.pi * β * t)) *
+            Complex.I) := by
+              congr 1
+              rw [← add_mul, ← Complex.ofReal_add]
+      _ = Complex.exp
+          (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) := by
+              rw [hphaseReal]
   calc
     Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
         (Complex.exp (↑(2 * Real.pi * β * t) * Complex.I) *
           Complex.ofReal (bumpFiniteKernelScale m T t)) =
         (Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
           Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)) *
-          Complex.ofReal (bumpFiniteKernelScale m T t) := by ring
+          Complex.ofReal (bumpFiniteKernelScale m T t) := by
+            rw [mul_assoc]
     _ = Complex.exp (↑(-2 * Real.pi * t * (ξ - β)) * Complex.I) *
           Complex.ofReal (bumpFiniteKernelScale m T t) := by
-          rw [← Complex.exp_add]
-          congr 1
-          push_cast
-          ring
+            rw [hphase]
 
 /-- The Fourier transform of the Schwartz Poisson input is the
 unscaled kernel transform at T(k-β). -/
