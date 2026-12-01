@@ -19,7 +19,7 @@ open Goldbach.UpperTail
 theorem e_one : e 1 = 1 := by
   unfold e
   have harg : (2 * Real.pi * (1 : ℝ)) * Complex.I =
-      (2 * Real.pi) * Complex.I := by ring
+      (2 * Real.pi) * Complex.I := by ring_nf
   rw [harg, Complex.exp_two_pi_mul_I]
 
 /-- The additive character is one at every nonnegative integer. -/
