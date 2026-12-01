@@ -21,7 +21,30 @@ conditional theorems retain explicit assumptions.
 
 ## STOP PRESS — New partial theorem discovered 30 November 2026
 
-**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final $o(n)$ bound have not yet been formalized in Lean or certified by the Lean CI build.
+**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final # Solving the Goldbach Conjecture
+
+**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
+
+**Lean formal verification (1 December 2026):** the [`lean/` project](lean/README.md) is pinned to Lean 4.36.0 and Mathlib v4.36.0. It kernel-checks the rigid-diagonal product-collision lemmas, positivity of the real upper-tail denominator, and the exact phase, Laplace-exponent, denominator-substitution, and sine real-projection identities. The upper-tail algebra now also includes integer dilation of the additive character, the finite geometric-sum identity, the exact finite upper-tail kernel identity, and the pole-sign conversion. The successful [Lean CI run](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673) at commit [`c86a370`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/c86a37072d41fdd18ab84b82d07ea2c8d2f24b80) completed `lake build` from `./lean/` with all 18,256 Lake jobs successful. This certifies the Lean source in that commit, not the analytic research notes: the RH cofactor estimates, analytic pole expansion, three-region estimates, two-variable Abel argument, prime-sampling errors, and final `o(n)` discrepancy are **not yet fully formalized in Lean**. In particular, the low-prime-pair estimate in Note 0072 and the upper-tail arguments in Notes 0075–0082 remain research arguments rather than kernel-checked theorem proofs. No unproved analytic input is assumed as an axiom. The Dirichlet-GRH premise used by Li–Liu is discharged by the formally verified theorem for all Dirichlet $`L`$-functions; Note 0045 records the implication to their $`\mathrm{GRH}(N)`$. The verified Riemann hypothesis also gives the published at-most-four-primes consequence (Note 0046), not the two-prime conclusion. An unrefereed external preprint claims that the stronger spectral hypothesis $`R`$ fails asymptotically (Note 0047; not independently verified); the weaker Li–Liu hypothesis $`S`$ remains unresolved and is the one needed for their Goldbach theorem.
+
+Notes 0036–0041 analyze a stronger full-operator-norm route. Notes 0042–0043 isolate the Goldbach-vector target and show that its exact support removes all difference lines and higher sum lines. Note 0044 rules out a generic rank/Hilbert–Schmidt shortcut to directional non-concentration. Notes 0048–0051 isolate the dyadic second moment: Note 0049 independently derives both deterministic counterterm coefficients; Note 0050 proves an exact recurrence and an $`O_c((\log N)^{-2})`$ low-conductor tail under GRH; Note 0051 checks the geometric averaging algebra conditional on the ratios recipe.
+
+Note 0052 gives an exact primitive-character orthogonality kernel modulo $`2^j`$: short polynomials diagonalize below $`2^{j-2}`$, while extending support past that threshold exposes an explicit Goldbach sum line $`n+m=2^{j-1}`$. Note 0053 proves that this weighted line is only $`O(1)`$ on dyadic targets by a short-interval Selberg sieve, so it cannot supply the missing $`L^2`$ term. Note 0054 identifies the missing coefficient with the saturated high-mode tail of an exact Haar-unitary trace model; this is a structural analogy only, not a result about Dirichlet characters.
+
+Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-moment bound is of size $`X^{5/2}`$ up to logarithmic factors and, by Parseval, yields an exceptional-set bound of size $`X^{1/2}`$ up to logarithmic factors. Improving the exponent $`1/2`$ through this same transfer requires a power saving in the fourth moment; forcing zero exceptions by this direct Parseval route would require a fourth moment of size $`o(X^2)`$. Our dyadic scalar-moment work has not established either gain. The primitive-family second-moment estimate and the full pointwise Goldbach-directional spectral bound both remain open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
+
+
+
+
+**Repository-wide formalization policy:** all 82 research notes are tracked in the
+[Lean formalization ledger](lean/FORMALIZATION_STATUS.md). Each note remains explicitly
+unformalized at the complete-note level until all its established claims and proof
+dependencies are represented in Lean and pass the project build. Open targets remain open;
+conditional theorems retain explicit assumptions.
+
+## STOP PRESS — New partial theorem discovered 30 November 2026
+
+**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and o(n)`$ bound have not yet been formalized in Lean or certified by the Lean CI build.
 
 For every fixed $`\eta>0`$, set
 
