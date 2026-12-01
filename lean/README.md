@@ -38,7 +38,7 @@ verify the separate PDF/TeX research-note arguments.
   - proves the rigid-diagonal conclusion
     `product_collision_is_diagonal`;
   - proves positivity of the real upper-tail denominator from
-    (n \leq A q), (A \leq a), (q \geq 0), and (0 < bp).
+    $n \leq A q$, $A \leq a$, $q \geq 0$, and $0 < bp$.
 
 - `Goldbach/UpperTail/KernelAlgebra.lean`:
   - defines the additive character and proves its addition law;
@@ -54,17 +54,17 @@ verify the separate PDF/TeX research-note arguments.
     (`geometric_sum_mul_one_sub`);
   - proves the exact finite upper-tail kernel identity
     (`upper_tail_geometric_sum`):
-    [
-      \left(\sum_{h=0}^{p-1}
-      e\!\left(\frac{hL}{pq}\right)\right)
-      \left(1-e\!\left(\frac{L}{pq}\right)\right)
-      =1-e\!\left(\frac{L}{q}\right);
-    ]
+    $$
+    \left(\sum_{h=0}^{p-1}
+    e\!\left(\frac{hL}{pq}\right)\right)
+    \left(1-e\!\left(\frac{L}{pq}\right)\right)
+    =1-e\!\left(\frac{L}{q}\right).
+    $$
   - proves the algebraic pole-sign conversion
     (`upper_tail_pole_sign_conversion`):
-    [
-      \frac{z-1}{-d}=\frac{1-z}{d}.
-    ]
+    $$
+    \frac{z-1}{-d}=\frac{1-z}{d}.
+    $$
 
 The finite-kernel theorem is an exact algebraic identity. It does not,
 by itself, prove the analytic expansion of that kernel into a pole plus
@@ -77,7 +77,7 @@ The RH cofactor/Mertens estimates, prime-sum replacement errors,
 analytic pole expansion, the three continuous-region estimates, the
 two-variable Abel summation argument, and the discrete prime-sampling
 errors are not yet formalized as complete Lean derivations. In
-particular, the continuous (o(n)) estimate claimed in Note 0082 is
+particular, the continuous $o(n)$ estimate claimed in Note 0082 is
 not currently a Lean theorem, and the discrete upper-tail contribution
 remains unresolved. Consequently, the current Lean build is a verified
 algebraic foundation, **not** a formal proof of the full upper-tail
