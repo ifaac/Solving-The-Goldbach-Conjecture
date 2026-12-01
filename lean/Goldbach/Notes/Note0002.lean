@@ -161,7 +161,8 @@ theorem lagrange_reproduces_polynomials
     (hP : P.degree < (m : WithBot ℕ)) :
     P.eval 0 =
       ∑ j : Fin m, lagrangeWeight m j * P.eval (gridNodeX m j) := by
-  have hInj : Set.InjOn (gridNodeX m) Set.univ := by
+  have hInj : Set.InjOn (gridNodeX m)
+      (↑(Finset.univ : Finset (Fin m)) : Set (Fin m)) := by
     intro i hi j hj hij
     exact gridNodeX_injective m hm hij
   have hdeg : P.degree < (Finset.univ : Finset (Fin m)).card := by
@@ -171,7 +172,7 @@ theorem lagrange_reproduces_polynomials
         (fun j : Fin m => P.eval (gridNodeX m j)) := by
     exact Lagrange.eq_interpolate hInj hdeg
   have hEval := congrArg (fun Q : Polynomial ℝ => Q.eval 0) hinterp
-  simpa [lagrangeWeight, Lagrange.interpolate] using hEval
+  simpa [lagrangeWeight, Lagrange.interpolate, mul_comm] using hEval
 
 /-- The product formula for the Lagrange weights is exactly the one
 displayed in Note 0002. -/
@@ -281,8 +282,23 @@ theorem lagrangeWeight_moment_m
               rw [momentRemainderPolynomial_eval_node]
       _ = (momentRemainderPolynomial m).eval 0 := hRepro.symm
   rw [hsum]
-  simp [momentRemainderPolynomial, gridNodalPolynomial,
-    Lagrange.eval_nodal, Finset.prod_neg_distrib]
+  have hprod :
+      (∏ j : Fin m, -gridNodeX m j) =
+        (-1 : ℝ) ^ m * ∏ j : Fin m, gridNodeX m j := by
+    calc
+      (∏ j : Fin m, -gridNodeX m j) =
+          ∏ j : Fin m, (-1 : ℝ) * gridNodeX m j := by
+            apply Finset.prod_congr rfl
+            intro j hj
+            ring
+      _ = (∏ j : Fin m, (-1 : ℝ)) * ∏ j : Fin m, gridNodeX m j := by
+            rw [Finset.prod_mul_distrib]
+      _ = (-1 : ℝ) ^ m * ∏ j : Fin m, gridNodeX m j := by
+            simp
+  have hmpos : 0 < m := by omega
+  have hzero : (0 : ℝ) ^ m = 0 := zero_pow (Nat.ne_of_gt hmpos)
+  simp [momentRemainderPolynomial, gridNodalPolynomial, Lagrange.eval_nodal]
+  rw [hprod, hzero]
   ring
 
 
