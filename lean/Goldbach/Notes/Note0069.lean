@@ -64,6 +64,7 @@ theorem resonant_additive_character_is_one
       push_cast
       ring
     rw [hcast, hm]
+    push_cast
     field_simp [hqR]
   rw [harg, e_nat]
 
