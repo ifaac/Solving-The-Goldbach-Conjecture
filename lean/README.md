@@ -17,6 +17,17 @@ The GitHub Actions workflow uses `lake-package-directory: ./lean` and
 runs the same `lake build` command with `./lean/` as its working
 directory.
 
+
+
+## Repository-wide note formalization
+
+The complete note-by-note acceptance rules, 82-note inventory, status vocabulary, and
+dependency-driven execution order are maintained in
+[FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md). A successful build validates only the
+Lean declarations it compiles; it does not certify a research note unless that note's
+complete proof obligations are formalized and included in the build. No complete PDF note
+is currently certified as fully formalized.
+
 ## Latest verified build
 
 The [Lean CI run on 1 December 2026](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673)
