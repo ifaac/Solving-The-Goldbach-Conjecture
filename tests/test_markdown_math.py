@@ -26,6 +26,20 @@ class GitHubMarkdownMathTests(unittest.TestCase):
         text = "$$\nx=1\n$$\n\n$$\ny=2\n$$"
         self.assertEqual(validate_markdown_math(text), [])
 
+    def test_github_unsafe_brace_delimiters_are_rejected(self):
+        text = "$$\n\\left\\{x\\right\\}\n$$"
+        errors = validate_markdown_math(text)
+        self.assertTrue(any("GitHub Markdown strips backslashes before braces" in error for error in errors))
+
+    def test_raw_less_than_sign_is_rejected(self):
+        text = "$$\nx < y\n$$"
+        errors = validate_markdown_math(text)
+        self.assertTrue(any("raw less-than sign" in error for error in errors))
+
+    def test_github_safe_braces_and_less_than_are_accepted(self):
+        text = "$$\n\\left\\lbrace x \\lt y\\right\\rbrace\n$$"
+        self.assertEqual(validate_markdown_math(text), [])
+
     def test_math_fence_is_rejected(self):
         fence = chr(96) * 3
         text = fence + "math\n\\sum_{i=1}^{n}i\n" + fence
