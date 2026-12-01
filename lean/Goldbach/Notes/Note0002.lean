@@ -649,7 +649,17 @@ theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
     simp only [div_eq_mul_inv]
     rw [mul_comm t a⁻¹, mul_pow]
     field_simp [ha.ne']
-    ring_nf
+    have hpow :
+        a ^ (r * 2) * (a⁻¹) ^ (r * 2) = 1 := by
+      rw [← mul_pow, mul_inv_cancel₀ ha.ne', one_pow]
+    calc
+      t ^ (r * 2) * bumpPsi (t * a⁻¹) =
+          t ^ (r * 2) * (a ^ (r * 2) * (a⁻¹) ^ (r * 2)) *
+            bumpPsi (t * a⁻¹) := by
+        rw [hpow]
+        ring
+      _ = t ^ (r * 2) * a ^ (r * 2) * (a⁻¹) ^ (r * 2) *
+            bumpPsi (t * a⁻¹) := by ring
   have hfun :
       (fun t : ℝ => bumpPsiScaleMomentIntegrand a r t) =
         (fun t : ℝ => g (a⁻¹ * t)) :=
