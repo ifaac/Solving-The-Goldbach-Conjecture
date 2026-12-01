@@ -601,4 +601,152 @@ theorem g4_bump_outer_negative {t : ℝ}
         simpa [scale₂] using htHi)
   exact mul_neg_of_neg_of_pos (by norm_num) (bumpPsi_pos ht2)
 
+
+/-! ### Smoothness and support of the two dilates -/
+
+theorem bumpPsiScale_contDiff (a : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpPsiScale a) := by
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / a) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).div_const a
+  have hcomp : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => bumpPsi (t / a)) :=
+    bumpPsi_contDiff.comp harg
+  have hconst : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => a⁻¹) :=
+    contDiff_const
+  change ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => a⁻¹ * bumpPsi (t / a))
+  exact hconst.mul hcomp
+
+/-- The normalized bump vanishes outside its defining support interval. -/
+theorem bumpPsi_zero_of_abs_ge {t : ℝ}
+    (ht : (7 / 8 : ℝ) ≤ |t|) : bumpPsi t = 0 := by
+  simp [bumpPsi, bumpPhi_zero_of_abs_ge ht]
+
+/-- A dilated bump vanishes once its argument is outside the scaled support. -/
+theorem bumpPsiScale_zero_of_abs_ge (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2)
+    {t : ℝ} (ht : (7 / 4 : ℝ) ≤ |t|) :
+    bumpPsiScale a t = 0 := by
+  have hscaled : (7 / 8 : ℝ) ≤ |t / a| := by
+    rw [abs_div, abs_of_pos ha]
+    apply (le_div_iff₀ ha).2
+    calc
+      (7 / 8 : ℝ) * a ≤ (7 / 8 : ℝ) * 2 :=
+        mul_le_mul_of_nonneg_left ha2 (by norm_num)
+      _ = 7 / 4 := by norm_num
+      _ ≤ |t| := ht
+  simp [bumpPsiScale, bumpPsi_zero_of_abs_ge hscaled]
+
+/-- Every dilation with scale at most two is supported in [-7/4,7/4]. -/
+theorem bumpPsiScale_support_subset (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
+    Function.support (bumpPsiScale a) ⊆
+      Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t htIcc
+  have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hlt : t < -(7 / 4 : ℝ) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_neg (by linarith : t < 0)]
+      linarith
+    exact bumpPsiScale_zero_of_abs_ge a ha ha2 hlarge
+  · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_pos (by linarith : 0 < t)]
+      linarith
+    exact bumpPsiScale_zero_of_abs_ge a ha ha2 hlarge
+
+/-- Every admissible dilated bump has compact support. -/
+theorem bumpPsiScale_hasCompactSupport (a : ℝ) (ha : 0 < a) (ha2 : a ≤ 2) :
+    HasCompactSupport (bumpPsiScale a) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc : IsCompact (Set.Icc (-(7 / 4 : ℝ)) (7 / 4)))
+    (bumpPsiScale_support_subset a ha ha2)
+
+
+/-- The note's division-based dilation agrees with the inverse-scale
+form used for the normalized bump. -/
+theorem psiScale_bumpPsi_eq (a : ℝ) :
+    psiScale bumpPsi a = bumpPsiScale a := by
+  funext t
+  simp [psiScale, bumpPsiScale, div_eq_mul_inv, mul_comm]
+
+/-- Each of the two dilates appearing in G₄ is infinitely differentiable. -/
+theorem psiScale_bumpPsi_contDiff (a : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (psiScale bumpPsi a) := by
+  rw [psiScale_bumpPsi_eq]
+  exact bumpPsiScale_contDiff a
+
+/-- Each dilate in G₄ is supported in the common compact interval. -/
+theorem psiScale_bumpPsi_hasCompactSupport (a : ℝ)
+    (ha : 0 < a) (ha₂ : a ≤ 2) :
+    HasCompactSupport (psiScale bumpPsi a) := by
+  rw [psiScale_bumpPsi_eq]
+  exact bumpPsiScale_hasCompactSupport a ha ha₂
+
+/-- The actual fourth-order kernel is infinitely differentiable. -/
+theorem g4_bump_contDiff :
+    ContDiff ℝ (⊤ : ℕ∞) (g4Kernel bumpPsi) := by
+  have h₁ := psiScale_bumpPsi_contDiff scale₁
+  have h₂ := psiScale_bumpPsi_contDiff scale₂
+  have hc₁ : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => coeff₁) := contDiff_const
+  have hc₂ : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => coeff₂) := contDiff_const
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ =>
+      coeff₁ * psiScale bumpPsi scale₁ t +
+        coeff₂ * psiScale bumpPsi scale₂ t)
+  exact (hc₁.mul h₁).add (hc₂.mul h₂)
+
+/-- The support of G₄ is contained in the interval asserted in the note. -/
+theorem g4_bump_support_subset :
+    Function.support (g4Kernel bumpPsi) ⊆
+      Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t htIcc
+  have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hlt : t < -(7 / 4 : ℝ) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) < |t| := by
+      rw [abs_of_neg (by linarith : t < 0)]
+      linarith
+    exact g4_bump_support hlarge
+  · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) < |t| := by
+      rw [abs_of_pos (by linarith : 0 < t)]
+      exact hgt
+    exact g4_bump_support hlarge
+
+/-- The actual fourth-order kernel has compact support. -/
+theorem g4_bump_hasCompactSupport :
+    HasCompactSupport (g4Kernel bumpPsi) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc : IsCompact (Set.Icc (-(7 / 4 : ℝ)) (7 / 4)))
+    g4_bump_support_subset
+
+/-- The actual fourth-order kernel is Lebesgue integrable. -/
+theorem g4_bump_integrable :
+    MeasureTheory.Integrable (g4Kernel bumpPsi) :=
+  g4_bump_contDiff.continuous.integrable_of_hasCompactSupport
+    g4_bump_hasCompactSupport
+
+/-- Every even-moment integrand of G₄ is smooth. -/
+noncomputable def g4BumpMomentIntegrand (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * g4Kernel bumpPsi t
+
+theorem g4BumpMomentIntegrand_contDiff (r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (g4BumpMomentIntegrand r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * g4Kernel bumpPsi t)
+  exact hpow.mul g4_bump_contDiff
+
+/-- Every even-moment integrand of G₄ is integrable. -/
+theorem g4BumpMomentIntegrand_integrable (r : ℕ) :
+    MeasureTheory.Integrable (g4BumpMomentIntegrand r) :=
+  (g4BumpMomentIntegrand_contDiff r).continuous.integrable_of_hasCompactSupport
+    g4_bump_hasCompactSupport.mul_left
+
+
 end Goldbach.Notes.Note0001
