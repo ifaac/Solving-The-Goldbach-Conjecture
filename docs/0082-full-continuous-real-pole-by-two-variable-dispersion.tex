@@ -26,10 +26,10 @@ and
 \[
 c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
 \]
-Let $\mathfrak C^\sin_{a,b}$ be the full two-variable continuous
+Let $\mathfrak C^{\sin}_{a,b}$ be the full two-variable continuous
 real-pole kernel from Note 0080:
 \[
-\mathfrak C^\sin_{a,b}
+\mathfrak C^{\sin}_{a,b}
 =\int_{n/A}^n\int_{\sqrt n}^{q}
 \frac{\sin(2\pi(n-bp)/q)}
 {aq-n+bp}\,dp\,dq.
@@ -38,7 +38,7 @@ We prove, under RH, that
 \[
 \boxed{
 \sum_{A\leq a,b\leq B_2}
-c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+c_U(a)c_U(b)\mathfrak C^{\sin}_{a,b}
 \ll_\epsilon n^{15/16+\epsilon}(\log n)^2=o(n).
 }
 \tag{1.1}
@@ -80,7 +80,7 @@ K_j(a,b)=\int_{\mathrm{region}\ j}
 \]
 Then
 \[
-\mathfrak C^\sin_{a,b}=K_1(a,b)+K_2(a,b)+K_3(a,b).
+\mathfrak C^{\sin}_{a,b}=K_1(a,b)+K_2(a,b)+K_3(a,b).
 \tag{2.1}
 \]
 
@@ -202,8 +202,8 @@ full period and the lower endpoint advances by
 $\varepsilon_n=1/\sqrt n$. Thus
 \[
 \Delta_b I
-=-\int_R^{R+1}\frac{\sin(2\pi w)}w\,dw
-+\int_L^{L+\varepsilon_n}\frac{\sin(2\pi w)}w\,dw,
+=\int_R^{R+1}\frac{\sin(2\pi w)}w\,dw
+-\int_L^{L+\varepsilon_n}\frac{\sin(2\pi w)}w\,dw,
 \]
 where $I$ denotes the integral in (5.2). Since $R$ is integral
 and $L=a-1+\delta$,
@@ -348,7 +348,7 @@ Summing the three regions and recalling (2.1),
 \boxed{
 \left|
 \sum_{A\leq a,b\leq B_2}
-c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+c_U(a)c_U(b)\mathfrak C^{\sin}_{a,b}
 \right|
 \ll_\epsilon nE_U^2.
 }
@@ -363,7 +363,7 @@ so
 \boxed{
 \left|
 \sum_{A\leq a,b\leq B_2}
-c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+c_U(a)c_U(b)\mathfrak C^{\sin}_{a,b}
 \right|
 \ll_\epsilon
 n^{15/16+\epsilon}(\log n)^2=o(n).
