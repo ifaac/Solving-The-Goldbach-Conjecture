@@ -58,8 +58,7 @@ theorem farey_neighbour_fraction_gap
       (s : ℝ) / (p : ℝ) - (r : ℝ) / (q : ℝ) =
         ((q : ℝ) * (s : ℝ) - (p : ℝ) * (r : ℝ)) /
           ((p : ℝ) * (q : ℝ)) := by
-    field_simp [hpR, hqR]
-    ring
+    field_simp [hpR, hqR] <;> ring
   rw [hdetR] at hfrac
   exact hfrac
 
@@ -93,8 +92,7 @@ theorem farey_neighbour_phase_identity
           ((n : ℝ) * (h : ℝ) * (x : ℝ) / (q : ℝ) +
             (n : ℝ) * (k : ℝ) * (y : ℝ) / (p : ℝ)) := by
     rw [hrR, hsR]
-    field_simp [hpR, hqR]
-    ring
+    field_simp [hpR, hqR] <;> ring
   have hinteger :
       e (-((n : ℝ) * (h : ℝ))) = 1 := by
     have hcast :
