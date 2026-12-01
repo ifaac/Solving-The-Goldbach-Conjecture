@@ -161,7 +161,7 @@ theorem lagrange_reproduces_polynomials
     (hP : P.degree < (m : WithBot ℕ)) :
     P.eval 0 =
       ∑ j : Fin m, lagrangeWeight m j * P.eval (gridNodeX m j) := by
-  have hInj : Set.InjOn (gridNodeX m) Finset.univ := by
+  have hInj : Set.InjOn (gridNodeX m) Set.univ := by
     intro i hi j hj hij
     exact gridNodeX_injective m hm hij
   have hdeg : P.degree < (Finset.univ : Finset (Fin m)).card := by
@@ -171,7 +171,7 @@ theorem lagrange_reproduces_polynomials
         (fun j : Fin m => P.eval (gridNodeX m j)) := by
     exact Lagrange.eq_interpolate hInj hdeg
   have hEval := congrArg (fun Q : Polynomial ℝ => Q.eval 0) hinterp
-  simpa [lagrangeWeight, Lagrange.interpolate] using hEval.symm
+  simpa [lagrangeWeight, Lagrange.interpolate] using hEval
 
 /-- The product formula for the Lagrange weights is exactly the one
 displayed in Note 0002. -/
@@ -180,8 +180,13 @@ theorem lagrangeWeight_eq_product
     lagrangeWeight m j =
       ∏ i ∈ Finset.univ.erase j,
         ((-gridNodeX m i) / (gridNodeX m j - gridNodeX m i)) := by
-  simp [lagrangeWeight, Lagrange.basis, Lagrange.basisDivisor,
-    div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+  classical
+  simp only [lagrangeWeight, Lagrange.basis, Lagrange.basisDivisor,
+    Polynomial.eval_prod, Polynomial.eval_mul, Polynomial.eval_C,
+    Polynomial.eval_sub, Polynomial.eval_X]
+  apply Finset.prod_congr rfl
+  intro i hi
+  ring
 
 /-- The true Lagrange weights have the mass and vanishing-moment
 identities stated in Note 0002. -/
@@ -192,7 +197,10 @@ theorem lagrangeWeight_moment_identity
   have hdeg : (Polynomial.X ^ r : Polynomial ℝ).degree < (m : WithBot ℕ) := by
     simpa using (show (r : WithBot ℕ) < m by exact_mod_cast hr)
   have h := lagrange_reproduces_polynomials m hm (Polynomial.X ^ r) hdeg
-  simpa using h.symm
+  by_cases hr0 : r = 0
+  · subst r
+    simpa using h.symm
+  · simpa [hr0] using h.symm
 
 /-- The mass of the actual Lagrange weights is one. -/
 theorem lagrangeWeight_sum_one (m : ℕ) (hm : 2 ≤ m) :
@@ -227,8 +235,17 @@ theorem momentRemainderPolynomial_degree_lt
     simp
   have hLCN : (gridNodalPolynomial m).leadingCoeff = 1 := by
     exact (Lagrange.nodal_monic (s := Finset.univ) (v := gridNodeX m)).leadingCoeff
+  have hdegEq :
+      (Polynomial.X ^ m : Polynomial ℝ).degree =
+        (gridNodalPolynomial m).degree := hdegX.trans hdegN.symm
+  have hLC :
+      (Polynomial.X ^ m : Polynomial ℝ).leadingCoeff =
+        (gridNodalPolynomial m).leadingCoeff := by
+    calc
+      (Polynomial.X ^ m : Polynomial ℝ).leadingCoeff = 1 := hLCX
+      _ = (gridNodalPolynomial m).leadingCoeff := hLCN.symm
   have hsub :=
-    Polynomial.degree_sub_lt_left hdegX hnonzero (by rw [hLCX, hLCN])
+    Polynomial.degree_sub_lt_left hdegEq hnonzero hLC
   simpa [momentRemainderPolynomial, hdegX] using hsub
 
 /-- At each interpolation node the auxiliary polynomial agrees
