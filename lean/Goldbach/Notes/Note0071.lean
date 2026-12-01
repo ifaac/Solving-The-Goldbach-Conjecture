@@ -58,7 +58,7 @@ theorem farey_neighbour_fraction_gap
       (s : ℝ) / (p : ℝ) - (r : ℝ) / (q : ℝ) =
         ((q : ℝ) * (s : ℝ) - (p : ℝ) * (r : ℝ)) /
           ((p : ℝ) * (q : ℝ)) := by
-    field_simp [hpR, hqR] <;> ring
+    field_simp [hpR, hqR]
   rw [hdetR] at hfrac
   exact hfrac
 
@@ -93,6 +93,8 @@ theorem farey_neighbour_phase_identity
             (n : ℝ) * (k : ℝ) * (y : ℝ) / (p : ℝ)) := by
     rw [hrR, hsR]
     field_simp [hpR, hqR] <;> ring
+  have htwo := Goldbach.Notes.Note0067.two_inverse_phase_transfer
+    hp hq hrecip n h k
   have hinteger :
       e (-((n : ℝ) * (h : ℝ))) = 1 := by
     have hcast :
@@ -116,7 +118,6 @@ theorem farey_neighbour_phase_identity
     _ = e ((n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
           (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ)) := by
             rw [hinteger]
-            simp [Goldbach.Notes.Note0067.two_inverse_phase_transfer
-              hp hq hrecip n h k]
+            simpa using htwo
 
 end Goldbach.Notes.Note0071
