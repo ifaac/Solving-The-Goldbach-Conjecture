@@ -93,7 +93,7 @@ Combining the scale inequality with the exponent-halving
 inequality gives the normalized kernel cutoff bound.
 -/
 theorem normalized_cutoff_power_bound
-    (m : ℕ) (N q R eta : ℝ)
+    (m : ℕ) (hm : 2 ≤ m) (N q R eta : ℝ)
     (hN : 0 < N)
     (hR : 0 < R)
     (heta : 0 ≤ eta)
