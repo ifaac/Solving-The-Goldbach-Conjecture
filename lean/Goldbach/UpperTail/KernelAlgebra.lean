@@ -105,4 +105,79 @@ theorem real_part_phase_term (x : ℝ) :
   field_simp [hpi]
   <;> ring
 
+/-- Integer dilation of the additive character. -/
+theorem e_nat_mul (x : ℝ) (m : ℕ) :
+    e ((m : ℝ) * x) = (e x) ^ m := by
+  induction m with
+  | zero =>
+      simp [e]
+  | succ m ih =>
+      have harg : ((m.succ : ℝ) * x) = (m : ℝ) * x + x := by
+        push_cast
+        ring
+      rw [harg, e_add, ih]
+      simp [pow_succ]
+
+/-- The finite geometric-sum identity, with no division by a possibly
+    vanishing denominator. -/
+theorem geometric_sum_mul_one_sub (z : ℂ) (m : ℕ) :
+    (∑ h ∈ Finset.range m, z ^ h) * (1 - z) = 1 - z ^ m := by
+  induction m with
+  | zero =>
+      simp
+  | succ m ih =>
+      rw [Finset.sum_range_succ, add_mul, ih]
+      ring
+
+/--
+Exact finite geometric identity for the upper-tail reciprocal phase.
+This is the algebraic numerator identity behind the finite Fourier
+kernel; it does not yet invoke the analytic pole expansion.
+-/
+theorem upper_tail_geometric_sum
+    {L : ℝ} {p q : ℕ} (hp : 0 < p) (hq : 0 < q) :
+    (∑ h ∈ Finset.range p,
+      e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))) *
+      (1 - e (L / ((p : ℝ) * (q : ℝ)))) =
+      1 - e (L / (q : ℝ)) := by
+  let z : ℝ := L / ((p : ℝ) * (q : ℝ))
+  have hcastp : (p : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt hp)
+  have hcastq : (q : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt hq)
+  have hpq : (p : ℝ) * z = L / (q : ℝ) := by
+    dsimp [z]
+    field_simp
+  have hphase : e (L / (q : ℝ)) = (e z) ^ p := by
+    rw [← hpq, e_nat_mul]
+  have hsum :
+      (∑ h ∈ Finset.range p,
+        e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))) =
+      ∑ h ∈ Finset.range p, (e z) ^ h := by
+    apply Finset.sum_congr rfl
+    intro h hh
+    have harg :
+        ((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)) = (h : ℝ) * z := by
+      dsimp [z]
+      ring
+    rw [harg, e_nat_mul]
+  calc
+    (∑ h ∈ Finset.range p,
+      e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))) *
+        (1 - e (L / ((p : ℝ) * (q : ℝ))))
+      = (∑ h ∈ Finset.range p, (e z) ^ h) * (1 - e z) := by
+          rw [hsum]
+          rfl
+    _ = 1 - (e z) ^ p := geometric_sum_mul_one_sub (e z) p
+    _ = 1 - e (L / (q : ℝ)) := by rw [hphase]
+
+/-- Reversing the sign of a real denominator reverses the numerator
+    in the pole quotient. This fixes the upper-tail sign convention. -/
+theorem upper_tail_pole_sign_conversion (z d : ℂ) :
+    (z - 1) / (-d) = (1 - z) / d := by
+  by_cases hd : d = 0
+  · simp [hd]
+  · field_simp [hd]
+    ring
+
 end Goldbach.UpperTail
