@@ -27,34 +27,23 @@ def is_escaped(text: str, position: int) -> bool:
     return count % 2 == 1
 
 
-def check_expression(
-    expression: str,
-    where: str,
-    errors: list[str],
-    *,
-    protect_markdown: bool = True,
-) -> None:
+def check_expression(expression: str, where: str, errors: list[str]) -> None:
     if not expression.strip():
         errors.append(f"{where}: empty mathematical expression")
-    if protect_markdown and re.search(r"\\[{}]", expression):
+    if "<" in expression:
         errors.append(
-            f"{where}: GitHub Markdown strips backslashes before braces; "
-            "use \\lbrace and \\rbrace instead of \\{ and \\}"
-        )
-    if protect_markdown and "<" in expression:
-        errors.append(
-            f"{where}: a raw less-than sign can be parsed as HTML by GitHub; "
-            "write \\lt instead"
+            f"{where}: use \\lt for a less-than relation inside Markdown math"
         )
     if re.search(r"\\exp!(?=\\left|\\[({])", expression):
         errors.append(f"{where}: malformed \\exp!; write \\exp\\!")
 
 
 def remove_code_fences(text: str, errors: list[str]) -> str:
-    """Ignore normal code; reject math-labelled fences (which display raw code)."""
+    """Preserve GitHub math fences as display blocks and ignore ordinary code."""
     output: list[str] = []
     fence_char = ""
     fence_width = 0
+    fence_is_math = False
 
     for line_number, line in enumerate(text.splitlines(), 1):
         opener = re.match(
@@ -64,12 +53,8 @@ def remove_code_fences(text: str, errors: list[str]) -> str:
         if not fence_char and opener:
             marker, info = opener.group(1), opener.group(2).strip()
             fence_char, fence_width = marker[0], len(marker)
-            if info == "math":
-                errors.append(
-                    f"line {line_number}: do not use fenced math code; "
-                    "use protected inline math or a $$ display block"
-                )
-            output.append("")
+            fence_is_math = info == "math"
+            output.append("$$" if fence_is_math else "")
             continue
 
         if fence_char:
@@ -78,7 +63,12 @@ def remove_code_fences(text: str, errors: list[str]) -> str:
                 line,
             )
             if closer:
+                if fence_is_math:
+                    output.append("$$")
                 fence_char, fence_width = "", 0
+                fence_is_math = False
+            elif fence_is_math:
+                output.append(line)
             continue
 
         output.append(line)
@@ -135,7 +125,6 @@ def check_inline_math(line: str, line_number: int, errors: list[str]) -> None:
             match.group(1),
             f"protected inline math on line {line_number}",
             errors,
-            protect_markdown=False,
         )
         remainder = (
             remainder[:match.start()]
