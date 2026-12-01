@@ -44,6 +44,15 @@ jobs:
         run: lake exe cache get
         working-directory: ./lean
 
+      - name: Reject proof placeholders and user axioms
+        shell: bash
+        run: |
+          if grep -RInE '(^|[[:space:]])(sorry|admit)([[:space:]]|$)|^[[:space:]]*axiom([[:space:]]|$)' --include='*.lean' .; then
+            echo "Forbidden proof placeholder or user-defined axiom found." >&2
+            exit 1
+          fi
+        working-directory: ./lean
+
       - name: Build every formal proof
         run: lake build
         working-directory: ./lean
