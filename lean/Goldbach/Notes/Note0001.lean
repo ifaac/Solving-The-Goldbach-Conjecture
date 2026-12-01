@@ -1466,4 +1466,55 @@ theorem g4BumpFourier_fourth_jet :
   ring
 
 
+
+/-! ### Smoothness and evenness of the Fourier transform -/
+
+/-- The raw Fourier transform agrees with the Fourier transform in
+Schwartz space. -/
+theorem g4BumpFourier_eq_schwartz (ξ : ℝ) :
+    g4BumpFourier ξ = 𝓕 g4BumpSchwartz ξ := by
+  rw [g4BumpFourier, SchwartzMap.fourier_coe]
+  rfl
+
+/-- The Fourier transform of G₄ is infinitely differentiable. -/
+theorem g4BumpFourier_contDiff :
+    ContDiff ℝ (⊤ : ℕ∞) g4BumpFourier := by
+  have heq :
+      g4BumpFourier = (𝓕 g4BumpSchwartz : ℝ → ℂ) := by
+    funext ξ
+    exact g4BumpFourier_eq_schwartz ξ
+  rw [heq]
+  exact (𝓕 g4BumpSchwartz).smooth ⊤
+
+/-- The Fourier transform of a real even kernel is even. -/
+theorem g4BumpFourier_even (ξ : ℝ) :
+    g4BumpFourier (-ξ) = g4BumpFourier ξ := by
+  rw [g4BumpFourier, Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  let f : ℝ → ℂ := fun t =>
+    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+      Complex.ofReal (g4Kernel bumpPsi t)
+  have hchange :
+      (∫ t : ℝ, f (-t)) = ∫ t : ℝ, f t := by
+    simpa [f] using
+      (MeasureTheory.Measure.integral_comp_inv_mul_left f (-1 : ℝ))
+  calc
+    (∫ t : ℝ,
+      Complex.exp (↑(-2 * Real.pi * t * (-ξ)) * Complex.I) •
+        Complex.ofReal (g4Kernel bumpPsi t)) =
+      ∫ t : ℝ, f (-t) := by
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards with t
+        simp [f, smul_eq_mul, g4_bump_even]
+        congr 1
+        ring
+    _ = ∫ t : ℝ, f t := hchange
+    _ = ∫ t : ℝ,
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+          Complex.ofReal (g4Kernel bumpPsi t) := by
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards with t
+        simp [f, smul_eq_mul]
+
+
 end Goldbach.Notes.Note0001
