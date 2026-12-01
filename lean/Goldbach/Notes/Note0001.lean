@@ -1571,7 +1571,7 @@ theorem g4BumpFourier_taylor_small_frequency :
     by_cases h : 0 ≤ ξ
     · rw [abs_of_nonneg h]
     · rw [abs_of_neg (lt_of_not_ge h)]
-      exact (g4BumpFourier_even (-ξ)).symm
+      exact g4BumpFourier_even (-ξ)
   have hpow : |ξ| ^ 4 = ξ ^ 4 := by
     by_cases h : 0 ≤ ξ
     · rw [abs_of_nonneg h]
