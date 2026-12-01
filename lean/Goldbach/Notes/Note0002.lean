@@ -107,7 +107,10 @@ theorem lagrange_moment_identity
     simp [P]
     omega
   have h := hreproduce P hdeg
-  simpa [P] using h
+  by_cases hr0 : r = 0
+  · subst r
+    simpa [P] using h
+  · simpa [P, hr0] using h
 
 /-- The mass identity follows from polynomial reproduction. -/
 theorem lagrange_weights_sum_one
