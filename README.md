@@ -38,7 +38,7 @@ where
 $$
 \mathcal D_n(X_n)
 =
-\left\{(p,q)\in\mathcal D_n:\sqrt{n}<p<q\le X_n\right\}.
+\left\lbrace(p,q)\in\mathcal D_n:\sqrt{n}\lt p\lt q\le X_n\right\rbrace.
 $$
 
 This does not control the remaining large-modulus range. The full estimate $`V_n-W_n=o(n)`$ remains open.
