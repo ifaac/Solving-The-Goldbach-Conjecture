@@ -305,4 +305,151 @@ theorem lagrangeWeight_moment_m
   ring
 
 
+/-! ### The explicit smooth cutoff -/
+
+/-- The left transition argument in the bump from the note. -/
+noncomputable def bumpLeftArg (t : ℝ) : ℝ :=
+  (7 / 8 : ℝ) ^ 2 - t ^ 2
+
+/-- The right transition argument in the bump from the note. -/
+noncomputable def bumpRightArg (t : ℝ) : ℝ :=
+  t ^ 2 - (3 / 4 : ℝ) ^ 2
+
+/-- The denominator in the explicit bump construction. -/
+noncomputable def bumpDenominator (t : ℝ) : ℝ :=
+  expNegInvGlue (bumpLeftArg t) + expNegInvGlue (bumpRightArg t)
+
+/-- The cutoff function \(\varphi\) in Research Note 0002. -/
+noncomputable def bumpPhi (t : ℝ) : ℝ :=
+  expNegInvGlue (bumpLeftArg t) / bumpDenominator t
+
+/-- The two transition terms cannot vanish simultaneously, so the
+cutoff denominator is strictly positive everywhere. -/
+theorem bumpDenominator_pos (t : ℝ) : 0 < bumpDenominator t := by
+  by_cases ht : t ^ 2 < (7 / 8 : ℝ) ^ 2
+  · have hu : 0 < bumpLeftArg t := by
+      exact sub_pos.mpr ht
+    exact add_pos_of_pos_of_nonneg
+      (expNegInvGlue.pos_of_pos hu)
+      (expNegInvGlue.nonneg _)
+  · have hv : 0 < bumpRightArg t := by
+      unfold bumpRightArg
+      nlinarith [ht]
+    exact add_pos_of_nonneg_of_pos
+      (expNegInvGlue.nonneg _)
+      (expNegInvGlue.pos_of_pos hv)
+
+/-- The explicit cutoff is infinitely differentiable.  This uses
+Mathlib's independently proved flat transition expNegInvGlue. -/
+theorem bumpPhi_contDiff : ContDiff ℝ ∞ bumpPhi := by
+  have hleft :
+      ContDiff ℝ ∞ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) := by
+    exact contDiff_const.sub (contDiff_id.mul contDiff_id)
+  have hright :
+      ContDiff ℝ ∞ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) := by
+    exact (contDiff_id.mul contDiff_id).sub contDiff_const
+  have hnum :
+      ContDiff ℝ ∞ (fun t : ℝ =>
+        expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2)) :=
+    expNegInvGlue.contDiff.comp hleft
+  have hden :
+      ContDiff ℝ ∞ (fun t : ℝ =>
+        expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
+          expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2)) :=
+    hnum.add (expNegInvGlue.contDiff.comp hright)
+  simpa [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator] using
+    hnum.div hden (fun t => (bumpDenominator_pos t).ne')
+
+/-- The cutoff is even. -/
+theorem bumpPhi_even (t : ℝ) : bumpPhi (-t) = bumpPhi t := by
+  simp [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator]
+
+/-- The cutoff is strictly positive in the open interval
+\((-7/8,7/8)\). -/
+theorem bumpPhi_pos {t : ℝ} (ht : |t| < (7 / 8 : ℝ)) :
+    0 < bumpPhi t := by
+  rcases abs_lt.mp ht with ⟨hlo, hhi⟩
+  have ht2 : t ^ 2 < (7 / 8 : ℝ) ^ 2 := by
+    nlinarith
+  have hu : 0 < bumpLeftArg t := by
+    exact sub_pos.mpr ht2
+  exact div_pos (expNegInvGlue.pos_of_pos hu) (bumpDenominator_pos t)
+
+/-- The cutoff is identically one on the prescribed plateau
+\([-3/4,3/4]\). -/
+theorem bumpPhi_eq_one_of_abs_le {t : ℝ}
+    (ht : |t| ≤ (3 / 4 : ℝ)) : bumpPhi t = 1 := by
+  have ht2 : t ^ 2 ≤ (3 / 4 : ℝ) ^ 2 := by
+    nlinarith [sq_abs t]
+  have hu : 0 < bumpLeftArg t := by
+    unfold bumpLeftArg
+    nlinarith
+  have hv : bumpRightArg t ≤ 0 := by
+    unfold bumpRightArg
+    linarith
+  have hnum : 0 < expNegInvGlue (bumpLeftArg t) :=
+    expNegInvGlue.pos_of_pos hu
+  rw [bumpPhi, bumpDenominator,
+    expNegInvGlue.zero_of_nonpos hv, add_zero]
+  exact (div_eq_one_iff_eq hnum.ne').2 (by ring)
+
+/-- The cutoff vanishes outside the closed interval
+\([-7/8,7/8]\). -/
+theorem bumpPhi_zero_of_abs_ge {t : ℝ}
+    (ht : (7 / 8 : ℝ) ≤ |t|) : bumpPhi t = 0 := by
+  have ht2 : (7 / 8 : ℝ) ^ 2 ≤ t ^ 2 := by
+    nlinarith [sq_abs t]
+  have hu : bumpLeftArg t ≤ 0 := by
+    unfold bumpLeftArg
+    linarith
+  rw [bumpPhi, expNegInvGlue.zero_of_nonpos hu, zero_div]
+
+/-- The support of the cutoff is exactly the open interval
+\((-7/8,7/8)\). -/
+theorem bumpPhi_support :
+    Function.support bumpPhi = Set.Ioo (-(7 / 8 : ℝ)) (7 / 8 : ℝ) := by
+  ext t
+  simp only [Function.mem_support, Set.mem_Ioo]
+  constructor
+  · intro h hnot
+    have habs : ¬ |t| < (7 / 8 : ℝ) := by
+      simpa [abs_lt] using hnot
+    exact h (bumpPhi_zero_of_abs_ge (le_of_not_gt habs))
+  · intro ht
+    exact (bumpPhi_pos (abs_lt.mpr ht)).ne'
+
+/-- The cutoff has compact support. -/
+theorem bumpPhi_hasCompactSupport : HasCompactSupport bumpPhi := by
+  change IsCompact (closure (Function.support bumpPhi))
+  rw [bumpPhi_support]
+  simpa using
+    (isCompact_Icc :
+      IsCompact (Set.Icc (-(7 / 8 : ℝ)) (7 / 8 : ℝ)))
+
+/-- The cutoff is nonnegative everywhere. -/
+theorem bumpPhi_nonneg (t : ℝ) : 0 ≤ bumpPhi t := by
+  exact div_nonneg (expNegInvGlue.nonneg _) (le_of_lt (bumpDenominator_pos t))
+
+/-- The cutoff is Lebesgue integrable. -/
+theorem bumpPhi_integrable : MeasureTheory.Integrable bumpPhi := by
+  exact bumpPhi_contDiff.continuous.integrable_of_hasCompactSupport
+    bumpPhi_hasCompactSupport
+
+/-- The integral used to normalize the bump is strictly positive. -/
+theorem bumpPhi_integral_pos : 0 < ∫ t : ℝ, bumpPhi t := by
+  apply
+    (MeasureTheory.integral_pos_iff_support_of_nonneg
+      bumpPhi_nonneg bumpPhi_integrable).2
+  have hball :
+      Metric.ball (0 : ℝ) (3 / 4 : ℝ) ⊆ Function.support bumpPhi := by
+    intro t ht
+    have habs : |t| < (3 / 4 : ℝ) := by
+      simpa [Real.dist_eq] using ht
+    rw [Function.mem_support, bumpPhi_eq_one_of_abs_le (le_of_lt habs)]
+    norm_num
+  exact lt_of_lt_of_le
+    (measure_ball_pos volume (0 : ℝ) (by norm_num))
+    (measure_mono hball)
+
+
 end Goldbach.Notes.Note0002
