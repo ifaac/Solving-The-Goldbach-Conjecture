@@ -943,4 +943,134 @@ theorem g4_bump_fourier_rapid_decay (k : ℕ) :
   simpa only [norm_iteratedFDeriv_zero, Real.norm_eq_abs] using hbound ξ
 
 
+
+/-! ### Scaled and modulated Schwartz input for Poisson summation -/
+
+/-- The scaled kernel G₄,T(t) = T⁻¹ G₄(t/T). -/
+noncomputable def g4BumpScale (T t : ℝ) : ℝ :=
+  T⁻¹ * g4Kernel bumpPsi (t / T)
+
+/-- Scaling preserves smoothness. -/
+theorem g4BumpScale_contDiff (T : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (g4BumpScale T) := by
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / T) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).div_const T
+  have hcomp :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => g4Kernel bumpPsi (t / T)) :=
+    g4_bump_contDiff.comp harg
+  have hconst : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => T⁻¹) :=
+    contDiff_const
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => T⁻¹ * g4Kernel bumpPsi (t / T))
+  exact hconst.mul hcomp
+
+/-- The scaled kernel vanishes beyond its scaled support. -/
+theorem g4BumpScale_zero_of_abs_ge (T : ℝ) (hT : 0 < T)
+    {t : ℝ} (ht : (7 / 4 : ℝ) * T ≤ |t|) :
+    g4BumpScale T t = 0 := by
+  have hscaled : (7 / 4 : ℝ) ≤ |t / T| := by
+    rw [abs_div, abs_of_pos hT]
+    exact (le_div_iff₀ hT).2 ht
+  simp [g4BumpScale, g4_bump_support
+    (by simpa using hscaled.lt_or_eq.resolve_left ?_)]
+ 
+/-- The support of the scaled kernel lies in its compact scaled interval. -/
+theorem g4BumpScale_support_subset (T : ℝ) (hT : 0 < T) :
+    Function.support (g4BumpScale T) ⊆
+      Set.Icc (-((7 / 4 : ℝ) * T)) ((7 / 4 : ℝ) * T) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t htIcc
+  have hnot :
+      ¬ (-((7 / 4 : ℝ) * T) ≤ t ∧
+        t ≤ (7 / 4 : ℝ) * T) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hneg : t < -((7 / 4 : ℝ) * T) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) * T ≤ |t| := by
+      rw [abs_of_neg (by nlinarith [hneg, hT])]
+      linarith
+    exact g4BumpScale_zero_of_abs_ge T hT hlarge
+  · have hpos : (7 / 4 : ℝ) * T < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) * T ≤ |t| := by
+      rw [abs_of_pos (by nlinarith [hpos, hT])]
+      linarith
+    exact g4BumpScale_zero_of_abs_ge T hT hlarge
+
+/-- The scaled kernel has compact support. -/
+theorem g4BumpScale_hasCompactSupport (T : ℝ) (hT : 0 < T) :
+    HasCompactSupport (g4BumpScale T) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc :
+      IsCompact (Set.Icc (-((7 / 4 : ℝ) * T)) ((7 / 4 : ℝ) * T)))
+    (g4BumpScale_support_subset T hT)
+
+/-- The additive character e(βt) used in the Poisson formula. -/
+noncomputable def g4BumpCharacter (β t : ℝ) : ℂ :=
+  Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)
+
+/-- The modulated scaled kernel appearing on the left of Poisson summation. -/
+noncomputable def g4BumpPoissonInput (T β t : ℝ) : ℂ :=
+  g4BumpCharacter β t * Complex.ofReal (g4BumpScale T t)
+
+/-- The modulated input is infinitely differentiable. -/
+theorem g4BumpPoissonInput_contDiff (T β : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (g4BumpPoissonInput T β) := by
+  have hreal :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => 2 * Real.pi * β * t) := by
+    fun_prop
+  have hcast :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (2 * Real.pi * β * t)) :=
+    Complex.ofRealCLM.contDiff.comp hreal
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (2 * Real.pi * β * t) * Complex.I) :=
+    hcast.mul contDiff_const
+  have hchar :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ =>
+          Complex.exp (Complex.ofReal (2 * Real.pi * β * t) * Complex.I)) :=
+    Complex.contDiff_exp.comp harg
+  have hscale :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) :=
+    Complex.ofRealCLM.contDiff.comp (g4BumpScale_contDiff T)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ =>
+      g4BumpCharacter β t * Complex.ofReal (g4BumpScale T t))
+  exact hchar.mul hscale
+
+/-- Multiplication by the oscillatory character does not enlarge support. -/
+theorem g4BumpPoissonInput_hasCompactSupport (T β : ℝ) (hT : 0 < T) :
+    HasCompactSupport (g4BumpPoissonInput T β) := by
+  have hscale :
+      HasCompactSupport
+        (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) := by
+    change HasCompactSupport (Complex.ofReal ∘ g4BumpScale T)
+    exact (g4BumpScale_hasCompactSupport T hT).comp_left
+      (g := Complex.ofReal) (by simp)
+  change HasCompactSupport
+    (fun t : ℝ =>
+      g4BumpCharacter β t * Complex.ofReal (g4BumpScale T t))
+  exact hscale.mul_left
+
+/-- The modulated scaled kernel as an actual Schwartz function. -/
+noncomputable def g4BumpPoissonSchwartz (T β : ℝ) (hT : 0 < T) :
+    𝓢(ℝ, ℂ) :=
+  (g4BumpPoissonInput_hasCompactSupport T β hT).toSchwartzMap
+    (g4BumpPoissonInput_contDiff T β)
+
+/-- Poisson summation for the modulated, scaled fourth-order kernel.
+This is the exact sum identity; the frequency-shift identity is a
+separate Fourier calculation. -/
+theorem g4_bump_poisson_sum (T β : ℝ) (hT : 0 < T) :
+    ∑' n : ℤ, g4BumpPoissonInput T β n =
+      ∑' k : ℤ, 𝓕 (g4BumpPoissonSchwartz T β hT) k := by
+  simpa [g4BumpPoissonSchwartz, g4BumpPoissonInput,
+    g4BumpPoissonCharacter, g4BumpScale] using
+      (SchwartzMap.tsum_eq_tsum_fourier
+        (g4BumpPoissonSchwartz T β hT) 0)
+
+
 end Goldbach.Notes.Note0001
