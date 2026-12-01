@@ -53,8 +53,8 @@ Lean lemmas is not a substitute for a Lean proof.
   `Goldbach/UpperTail/KernelAlgebra.lean`, and
   `Goldbach/Notes/Note0072.lean`, imported by `Goldbach.lean`.
 - The latest completed Lean CI record is
-  [run 46562333735](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46562333735),
-  commit [ddd263c](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/ddd263c0afcea4c8b41351322d37b83f2abe2a93).
+  [run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
+  commit [ddd263c](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f).
   Its forbidden-placeholder/user-axiom scan and **Build every formal proof** step succeeded;
   `lake build` completed all 18,258 Lake jobs.
 - This certifies the Lean source at that commit only. **No complete PDF note is currently
