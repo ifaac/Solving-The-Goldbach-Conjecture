@@ -52,6 +52,7 @@ theorem farey_neighbour_fraction_gap
   have hdetR :
       (q : ℝ) * (s : ℝ) - (p : ℝ) * (r : ℝ) = 1 := by
     exact_mod_cast hdet
+  subst s
   have hpR : (p : ℝ) ≠ 0 := by exact_mod_cast hp
   have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
   have hfrac :
@@ -62,6 +63,7 @@ theorem farey_neighbour_fraction_gap
   rw [hdetR] at hfrac
   exact hfrac
 
+set_option maxHeartbeats 1000000 in
 /--
 The two-sided reciprocal Fourier phase in Note 0071 is exactly
 the transferred phase from Note 0067, after replacing the inverse
@@ -84,7 +86,6 @@ theorem farey_neighbour_phase_identity
   have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
   have hrR : (r : ℝ) = (q : ℝ) - (x : ℝ) := by
     rw [hr, Nat.cast_sub hqx]
-  have hsR : (s : ℝ) = (y : ℝ) := by exact_mod_cast hs
   have hshift :
       -((n : ℝ) * (h : ℝ) * (r : ℝ) / (q : ℝ)) +
           (n : ℝ) * (k : ℝ) * (s : ℝ) / (p : ℝ) =
