@@ -1169,6 +1169,7 @@ theorem g4BumpScale_fourier (T ξ : ℝ) (hT : 0 < T) :
         Complex.ofReal (T⁻¹) * H (T⁻¹ * t) := by
     simp only [g4BumpScale, smul_eq_mul, Complex.ofReal_mul, H]
     rw [hdiv t, hmulComplex t]
+    ring
   have hchange :
       (∫ t : ℝ, H (T⁻¹ * t)) =
         |T| • ∫ u : ℝ, H u := by
