@@ -34,6 +34,35 @@ A note can carry several labels. For example, an exact finite identity inside a 
 8. The rational-certificate replay workflow has now been enabled to trigger on certificate changes as well as script changes. Its first run is [46563837126](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46563837126); its result must be recorded separately when the run finishes.
 9. A sign error has been identified in the signed upper-tail pole chain in Notes 0075–0080. See [specific mathematical defect](#specific-mathematical-defect-found).
 
+## Exact in-repository Lean declarations
+
+The successful Lean build currently compiles only these source declarations:
+
+- `Arithmetic.lean`: `not_dvd_of_pos_lt`,
+  `product_collision_forces_left_divides_right`,
+  `product_collision_forces_right_divides_left`,
+  `product_collision_is_diagonal`,
+  and `upper_tail_denominator_positive`.
+- `KernelAlgebra.lean`: `e_add`,
+  `reciprocal_phase_factorization`,
+  `laplace_exponent_separation`,
+  `denominator_substitution`,
+  `reciprocal_substitution_iff`,
+  `real_part_real_over_imaginary`,
+  `e_im`,
+  `real_part_phase_term`,
+  `e_nat_mul`,
+  `geometric_sum_mul_one_sub`,
+  `upper_tail_geometric_sum`,
+  and `upper_tail_pole_sign_conversion`. It also defines the additive character `e`.
+- `Notes/Note0072.lean`: `no_short_cofactor_representation`.
+
+These declarations are genuinely Lean-checked. They are helpers and algebraic identities, not the complete claims of any research note.
+
+The latest successful PDF typesetting workflow is
+[run 46555206021](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46555206021).
+Its “Compile every mathematical note” step succeeded; this verifies that the TeX files compile, and nothing about their mathematical validity.
+
 ## Numbered note inventory
 
 The status below is at the **complete-note level**. A note may contain valid exact identities or plausible calculations; that does not make its whole result proved.
