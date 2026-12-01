@@ -536,7 +536,8 @@ theorem bumpPsi_integrable : MeasureTheory.Integrable bumpPsi := by
 theorem bumpPsi_integral : ∫ t : ℝ, bumpPsi t = 1 := by
   change (∫ t : ℝ, bumpPhi t / bumpPhiIntegral) = 1
   rw [MeasureTheory.integral_div]
-  simp [bumpPhiIntegral]
+  change bumpPhiIntegral / bumpPhiIntegral = 1
+  exact div_self bumpPhiIntegral_pos.ne'
 
 
 end Goldbach.Notes.Note0002
