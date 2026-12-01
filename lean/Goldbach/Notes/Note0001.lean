@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped FourierTransform SchwartzMap
+
 /-!
 # Research Note 0001: exact algebraic core of the fourth-order kernel
 
@@ -915,6 +917,30 @@ theorem g4_bump_fourth_moment :
   rw [g4_bumpEvenMoment_formula]
   norm_num [coeff₁, coeff₂, scale₁, scale₂]
   ring
+
+
+
+/-! ### Schwartz regularity and rapid Fourier decay -/
+
+/-- The complex-valued Schwartz representative of the real kernel G₄. -/
+noncomputable def g4BumpSchwartz : 𝓢(ℝ, ℂ) :=
+  ((g4_bump_hasCompactSupport).comp_left rfl).toSchwartzMap
+    (Complex.ofRealCLM.contDiff.comp g4_bump_contDiff)
+
+/-- The Fourier transform of the actual kernel is itself a Schwartz
+function, by the Fourier invariance of the Schwartz space. -/
+theorem g4_bump_fourier_schwartz :
+    𝓕 g4BumpSchwartz ∈ 𝓢(ℝ, ℂ) := by
+  exact SetLike.coe_mem _
+
+/-- Every polynomially weighted Fourier transform of G₄ is bounded.
+This is the rapid-decay estimate required in Research Note 0001. -/
+theorem g4_bump_fourier_rapid_decay (k : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ ξ : ℝ, |ξ| ^ k * ‖(𝓕 g4BumpSchwartz) ξ‖ ≤ C := by
+  obtain ⟨C, hC, hbound⟩ := (𝓕 g4BumpSchwartz).decay k 0
+  refine ⟨C, hC, fun ξ => ?_⟩
+  simpa only [norm_iteratedFDeriv_zero, Real.norm_eq_abs] using hbound ξ
 
 
 end Goldbach.Notes.Note0001
