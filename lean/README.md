@@ -17,24 +17,74 @@ The GitHub Actions workflow uses `lake-package-directory: ./lean` and
 runs the same `lake build` command with `./lean/` as its working
 directory.
 
+## Latest verified build
+
+The [Lean CI run on 1 December 2026](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673)
+built the project successfully at commit
+[`c86a370`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/c86a37072d41fdd18ab84b82d07ea2c8d2f24b80).
+The `Build every formal proof` step completed successfully:
+`Build completed successfully (18256 jobs).`
+
+This confirms that the Lean declarations present in that commit compile
+under the pinned Lean 4.36.0 / Mathlib v4.36.0 toolchain. It does not
+verify the separate PDF/TeX research-note arguments.
+
 ## Current formal coverage
 
-- `Goldbach/UpperTail/Arithmetic.lean`: proves the rigid-diagonal
-  product-collision lemma. Under the prime and short-cofactor
-  hypotheses, `b₁p₁=b₂p₂` forces `b₁=b₂` and `p₁=p₂`. It also
-  proves positivity of the actual real upper-tail denominator from
-  `n ≤ A*q`, `A ≤ a`, `q ≥ 0`, and `0 < b*p`.
-- `Goldbach/UpperTail/KernelAlgebra.lean`: proves the exact
-  additive-phase factorization, Laplace exponent separation,
-  reciprocal substitution, denominator identity, the real-part
-  vanishing of the zero-frequency pole, and the sine formula for the
-  real projection of the oscillatory phase.
+- `Goldbach/UpperTail/Arithmetic.lean`:
+  - proves `not_dvd_of_pos_lt`;
+  - proves that a product collision forces each relevant prime factor
+    to divide the opposite factor;
+  - proves the rigid-diagonal conclusion
+    `product_collision_is_diagonal`;
+  - proves positivity of the real upper-tail denominator from
+    (n \leq A q), (A \leq a), (q \geq 0), and (0 < bp).
 
-These are kernel-checked theorems, not numerical tests. The RH
-Mertens estimate, prime number theorem error terms, bounded-variation
-estimates, and the resulting (o(n)) Goldbach discrepancy are not
-assumed as axioms and are not yet formalized. They must be added as
-proved theorems or explicitly stated conditional hypotheses; they
-must never be smuggled into the environment as unproved axioms.
+- `Goldbach/UpperTail/KernelAlgebra.lean`:
+  - defines the additive character and proves its addition law;
+  - proves the reciprocal-phase factorization, Laplace-exponent
+    separation, denominator substitution, and reciprocal-substitution
+    equivalence;
+  - proves the zero-frequency pole has vanishing real part and
+    establishes the sine formula for the real projection of the
+    oscillatory phase;
+  - proves integer dilation of the additive character
+    (`e_nat_mul`);
+  - proves the finite geometric-sum identity
+    (`geometric_sum_mul_one_sub`);
+  - proves the exact finite upper-tail kernel identity
+    (`upper_tail_geometric_sum`):
+    [
+      \left(\sum_{h=0}^{p-1}
+      e\!\left(\frac{hL}{pq}\right)\right)
+      \left(1-e\!\left(\frac{L}{pq}\right)\right)
+      =1-e\!\left(\frac{L}{q}\right);
+    ]
+  - proves the algebraic pole-sign conversion
+    (`upper_tail_pole_sign_conversion`):
+    [
+      \frac{z-1}{-d}=\frac{1-z}{d}.
+    ]
+
+The finite-kernel theorem is an exact algebraic identity. It does not,
+by itself, prove the analytic expansion of that kernel into a pole plus
+a remainder, nor does the generic sign-conversion identity establish
+the full analytic estimates in the corresponding research notes.
+
+## Not yet formalized
+
+The RH cofactor/Mertens estimates, prime-sum replacement errors,
+analytic pole expansion, the three continuous-region estimates, the
+two-variable Abel summation argument, and the discrete prime-sampling
+errors are not yet formalized as complete Lean derivations. In
+particular, the continuous (o(n)) estimate claimed in Note 0082 is
+not currently a Lean theorem, and the discrete upper-tail contribution
+remains unresolved. Consequently, the current Lean build is a verified
+algebraic foundation, **not** a formal proof of the full upper-tail
+estimate or of Goldbach.
+
+No RH/GRH or ratios hypothesis is to be hidden in an axiom. Any such
+input must either be imported from a compatible, formally verified
+development or kept explicit as a theorem hypothesis until proved.
 
 No `sorry`, `admit`, or user-defined axiom is permitted.
