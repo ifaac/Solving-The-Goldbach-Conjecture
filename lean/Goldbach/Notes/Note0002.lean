@@ -830,4 +830,141 @@ theorem bumpFiniteKernel_integrable (m : ℕ) (hm : 2 ≤ m) :
     (bumpFiniteKernel_hasCompactSupport m hm)
 
 
+/-! ### Even moments of the finite Lagrange kernel -/
+
+/-- The even-moment integrand for one dilated bump. -/
+noncomputable def bumpPsiScaleMomentIntegrand (a : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * bumpPsiScale a t
+
+/-- Each dilated-bump moment integrand is infinitely differentiable. -/
+theorem bumpPsiScaleMomentIntegrand_contDiff (a : ℝ) (r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpPsiScaleMomentIntegrand a r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * bumpPsiScale a t)
+  exact hpow.mul (bumpPsiScale_contDiff a)
+
+/-- Each dilated-bump moment integrand is integrable. -/
+theorem bumpPsiScaleMomentIntegrand_integrable (a : ℝ) (ha : 0 < a)
+    (ha2 : a ≤ 2) (r : ℕ) :
+    MeasureTheory.Integrable (bumpPsiScaleMomentIntegrand a r) :=
+  (bumpPsiScaleMomentIntegrand_contDiff a r).continuous.integrable_of_hasCompactSupport
+    (bumpPsiScale_hasCompactSupport a ha ha2).mul_left
+
+/-- The moment integrand for the finite signed Lagrange kernel. -/
+noncomputable def bumpKernelMomentIntegrand (m r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * bumpFiniteKernel m t
+
+/-- The kernel moment integrand is infinitely differentiable. -/
+theorem bumpKernelMomentIntegrand_contDiff (m r : ℕ) (hm : 2 ≤ m) :
+    ContDiff ℝ (⊤ : ℕ∞) (bumpKernelMomentIntegrand m r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * bumpFiniteKernel m t)
+  exact hpow.mul (bumpFiniteKernel_contDiff m hm)
+
+/-- Every even-moment integrand of the finite kernel is integrable. -/
+theorem bumpKernelMomentIntegrand_integrable (m r : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable (bumpKernelMomentIntegrand m r) :=
+  (bumpKernelMomentIntegrand_contDiff m r hm).continuous.integrable_of_hasCompactSupport
+    (bumpFiniteKernel_hasCompactSupport m hm).mul_left
+
+/-- The even moments of the finite kernel are the corresponding
+Lagrange moments multiplied by the even moment of the base bump. -/
+theorem bumpFiniteKernel_evenMoment (m r : ℕ) (hm : 2 ≤ m) :
+    (∫ t : ℝ, bumpKernelMomentIntegrand m r t) =
+      bumpEvenMoment r *
+        (∑ j : Fin m, lagrangeWeight m j * (gridNodeX m j) ^ r) := by
+  classical
+  have hfun (t : ℝ) :
+      bumpKernelMomentIntegrand m r t =
+        ∑ j ∈ (Finset.univ : Finset (Fin m)),
+          lagrangeWeight m j *
+            bumpPsiScaleMomentIntegrand (gridNodeA m j) r t := by
+    simp [bumpKernelMomentIntegrand, bumpFiniteKernel,
+      bumpPsiScaleMomentIntegrand, Finset.mul_sum]
+  rw [show (fun t : ℝ => bumpKernelMomentIntegrand m r t) =
+      (fun t : ℝ =>
+        ∑ j ∈ (Finset.univ : Finset (Fin m)),
+          lagrangeWeight m j *
+            bumpPsiScaleMomentIntegrand (gridNodeA m j) r t) from funext hfun]
+  rw [MeasureTheory.integral_finsetSum]
+  · calc
+      (∑ j ∈ (Finset.univ : Finset (Fin m)),
+          ∫ t : ℝ,
+            lagrangeWeight m j *
+              bumpPsiScaleMomentIntegrand (gridNodeA m j) r t) =
+        ∑ j ∈ (Finset.univ : Finset (Fin m)),
+          lagrangeWeight m j *
+            ((gridNodeA m j) ^ (2 * r) * bumpEvenMoment r) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              have ha := gridNodeA_bounds m hm j
+              rw [MeasureTheory.integral_const_mul,
+                bumpPsiScale_evenMoment (gridNodeA m j) ha.1 r]
+      _ =
+        ∑ j ∈ (Finset.univ : Finset (Fin m)),
+          (lagrangeWeight m j * (gridNodeA m j) ^ (2 * r)) *
+            bumpEvenMoment r := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+      _ =
+        (∑ j : Fin m,
+          lagrangeWeight m j * (gridNodeA m j) ^ (2 * r)) *
+            bumpEvenMoment r := by
+              rw [← Finset.sum_mul]
+      _ =
+        (∑ j : Fin m,
+          lagrangeWeight m j * (gridNodeX m j) ^ r) *
+            bumpEvenMoment r := by
+              congr 1
+              apply Finset.sum_congr rfl
+              intro j hj
+              have hx : 0 ≤ gridNodeX m j := by
+                have h := gridNodeX_bounds m hm j
+                linarith
+              calc
+                (gridNodeA m j) ^ (2 * r) =
+                    ((gridNodeA m j) ^ 2) ^ r := by rw [← pow_mul]
+                _ = (gridNodeX m j) ^ r := by
+                    simp [gridNodeA, Real.sq_sqrt hx]
+      _ =
+        bumpEvenMoment r *
+          (∑ j : Fin m,
+            lagrangeWeight m j * (gridNodeX m j) ^ r) := by ring
+  · intro j hj
+    have ha := gridNodeA_bounds m hm j
+    exact (bumpPsiScaleMomentIntegrand_integrable
+      (gridNodeA m j) ha.1 ha.2 r).const_mul (lagrangeWeight m j)
+
+/-- The finite kernel has mass one. -/
+theorem bumpFiniteKernel_mass (m : ℕ) (hm : 2 ≤ m) :
+    ∫ t : ℝ, bumpFiniteKernel m t = 1 := by
+  have h := bumpFiniteKernel_evenMoment m 0 hm
+  simpa [bumpKernelMomentIntegrand, bumpEvenMoment_zero,
+    lagrangeWeight_sum_one m hm] using h
+
+/-- The even moments of orders 2 through 2m-2 vanish. -/
+theorem bumpFiniteKernel_cancel_evenMoments (m r : ℕ)
+    (hm : 2 ≤ m) (hrpos : 0 < r) (hrlt : r < m) :
+    ∫ t : ℝ, bumpKernelMomentIntegrand m r t = 0 := by
+  rw [bumpFiniteKernel_evenMoment m r hm,
+    lagrangeWeight_cancel_moments m r hm hrpos hrlt]
+  simp
+
+/-- The first surviving even moment of the finite kernel is the
+explicit m-th Lagrange moment times the positive base moment. -/
+theorem bumpFiniteKernel_moment_m (m : ℕ) (hm : 2 ≤ m) :
+    ∫ t : ℝ, bumpKernelMomentIntegrand m m t =
+      (-1 : ℝ) ^ (m + 1) * bumpEvenMoment m *
+        ∏ j : Fin m, gridNodeX m j := by
+  rw [bumpFiniteKernel_evenMoment m m hm, lagrangeWeight_moment_m m hm]
+  ring
+
+
 end Goldbach.Notes.Note0002
