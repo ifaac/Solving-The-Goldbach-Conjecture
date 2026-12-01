@@ -270,54 +270,81 @@ frequency $\rho\geq1/2$ proves $J\ll A/a$.
 For $J_a$, the positive weight
 \[
 H(y)=\frac{A-y}{y(a-\rho y)^2}
+=\frac{t}{(A-t)(r+\delta+\rho t)^2},
+\qquad t=A-y,
 \]
-has at most two stationary points, since the numerator of its
-derivative after clearing positive denominators is a quadratic.
-Writing $t=A-y$, one has
+has at most two stationary points: after clearing its positive
+denominator, the derivative numerator is
 \[
-H(y)=\frac{t}{(A-t)(r+\delta+\rho t)^2}.
+-Aa+3\rho Ay-2\rho y^2,
 \]
-Splitting at $t=A/2$ and using $\delta\geq1/2$,
-$r\leq B_2\leq A^2$, gives
-$\sup H\ll A/a^2$. Its total variation is therefore
-$O(A/a^2)$, and Dirichlet's estimate yields $J_a\ll A/a^2$.
+a quadratic. We bound its supremum explicitly. If $t\leq A/2$,
+then
+\[
+H(y)\ll \frac1A\frac{t}{(r+\delta+\rho t)^2}
+\ll\frac1{A(r+\delta)}
+\ll\frac A{a^2},
+\]
+where the last inequality follows from
+$(A+r)^2\ll A^2(r+\delta)$, using $r\leq A^2$ and
+$\delta\geq1/2$. If $t\geq A/2$, then
+$r+\delta+\rho t\geq r+A/4\geq a/4$, so
+\[
+H(y)\ll\frac{A}{y a^2}\ll\frac A{a^2}.
+\]
+Thus $\sup H\ll A/a^2$. Since it has at most two stationary
+points, its total variation is $O(\sup H)$; Dirichlet's
+estimate gives $J_a\ll A/a^2$.
 
-For $J_\rho$, differentiation gives two integrals with weights
+For $J_\rho$, differentiation gives two oscillatory integrals
+with weights
 \[
-\frac{A-y}{a-\rho y},
+P(y)=\frac{A-y}{a-\rho y}
+=\frac{t}{r+\delta+\rho t},
 \qquad
-\frac{A-y}{(a-\rho y)^2}.
+M(y)=\frac{A-y}{(a-\rho y)^2}
+=\frac{t}{(r+\delta+\rho t)^2}.
 \]
-The first is decreasing and has supremum $O(A/a)$.
-The second, after $t=A-y$, is
-$t/(r+\delta+\rho t)^2$, a unimodal function with supremum
-$O((r+\delta)^{-1})=O(A/a)$; the last comparison follows from
-$a=A+r\ll A(r+\delta)$. Dirichlet's estimate proves
-$J_\rho\ll A/a$.
+The first is monotone and has supremum $O(A/a)$, since
+$a=A+r\ll A(r+\delta)$. The second is unimodal and has
+supremum $O((r+\delta)^{-1})=O(A/a)$ by the same comparison.
+Their total variations are bounded by their suprema, so
+Dirichlet's estimate proves $J_\rho\ll A/a$.
 
 Finally, differentiating $J_a$ with respect to $\rho$ gives
-oscillatory integrals with weights
+oscillatory integrals with weights $M(y)$ and
 \[
-\frac{A-y}{(a-\rho y)^2},
-\qquad
-\frac{A-y}{(a-\rho y)^3}.
+N(y)=\frac{A-y}{(a-\rho y)^3}
+=\frac{t}{(r+\delta+\rho t)^3}.
 \]
-In the variable $t=A-y$ these are, respectively,
-$t/(r+\delta+\rho t)^2$ and
-$t/(r+\delta+\rho t)^3$. Each is unimodal, with supremum
+Both are unimodal. Their suprema are respectively
 $O((r+\delta)^{-1})$ and $O((r+\delta)^{-2})$.
-Since $r+\delta\geq1/2$, Dirichlet's estimate proves the last
-bound in (6.2).
+Since $r+\delta\geq1/2$, both are
+$O((r+\delta)^{-1})$. Their total variations are bounded by
+their suprema. Dirichlet's estimate therefore gives
+$J_{a\rho}\ll(r+\delta)^{-1}$, completing (6.2).
 
 We now take unit differences in the integer variable $b$.
-Since $\rho_{b+1}=\rho_b-1/\sqrt n$, (6.1)--(6.2) give
+Since $\rho_{b+1}=\rho_b-1/\sqrt n$ and
+\[
+\left|\Delta_b\left(\frac{\rho_b}{b}\right)\right|
+\ll\frac1{b^2}+\frac1{\sqrt n\,b}
+\ll\frac1{b^2}
+\]
+(the last inequality uses $b\leq\sqrt n$), equations
+(6.1)--(6.2) give
 \[
 |K_3|\ll\frac n{ab},\qquad
 |\Delta_aK_3|\ll\frac n{a^2b},\qquad
-|\Delta_bK_3|\ll\frac n{ab^2}.
+|\Delta_bK_3|
+\ll\frac n{ab^2}+\frac{\sqrt n}{ab}
+\ll\frac n{ab^2}.
 \tag{6.3}
 \]
-For the mixed difference, the only additional term is
+For the mixed difference, separate the difference of the
+coefficient $\rho_b/b$ from the difference of $J_a(a,\rho_b)$.
+The coefficient-difference term is $O(n/(a^2b^2))$ by
+$J_a\ll A/a^2$. The only additional term is
 \[
 \frac{\sqrt n}{Ab(r+\delta)}.
 \]
