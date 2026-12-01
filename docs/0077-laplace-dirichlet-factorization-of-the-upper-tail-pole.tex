@@ -526,7 +526,15 @@ but the $29/96$ power loss has not yet been recovered. A genuinely
 stronger mean estimate, or cancellation across the outer prime
 $q$ as well, is still necessary.
 
-\section*{7. The new analytic target and the limitation}
+The estimate (6.10) concerns only the oscillatory contribution
+$\e(n/q)E_{a,p,q}$ in the decomposition (1.3). The zero-frequency
+term $N_{a,p,q}$ is not included in $G_q(a)$; although its
+one-variable bound is given in (2.4) of Note 0076, its signed
+outer-cofactor and prime-pair aggregation must also be controlled.
+Thus neither component of the full pole has yet been shown to
+contribute $o(n)$ over the entire upper tail.
+
+\section*{8. The new analytic target and the limitation}
 
 Formula (3.4) changes the order in which the problem is viewed.
 Instead of first bounding the modular resonance factor for each pair,
@@ -553,11 +561,12 @@ identification of the resulting damped additive prime-sum target.
 It does not prove that the upper-tail pole is $o(n)$, does not close
 the reciprocal discrepancy, and does not prove Goldbach.
 
-\section*{7. The quantitative loss in a termwise prime-pair sum}
+\section*{9. The quantitative loss in the remaining prime-pair sum}
 
 The pointwise estimate (4.4) improves the earlier resolvent bound,
-but it is important to quantify exactly what it yields after the
-prime-pair sum is taken absolutely. Since
+but it is important to quantify what remains after the
+prime-pair sum is taken absolutely. The stronger averaged estimate
+(6.10) still has the same decisive power loss for the oscillatory part. Since
 \[
 B_2U^{-1/2+\varepsilon}
 \ll_\varepsilon n^{29/96+\varepsilon},
@@ -600,11 +609,11 @@ improvement in the local pole analysis, but it does not put the
 global pole estimate within a negligible error by itself.
 
 The missing input must act before absolute values are taken: it
-must average the reciprocal phase and the signed cofactor weights
-over the prime pairs, with enough cancellation to recover at least
-the power lost in (7.2). The exact rearrangement (3.5) is the
-current interface for that task. No such aggregate saving is
-claimed in this note.
+must average the reciprocal phase and both signed cofactor weights
+over the prime pairs, and must also control the zero-frequency
+component identified above. The exact rearrangement (3.5) and the
+weighted resonance estimate (6.1) are current interfaces for that
+task. No aggregate $o(n)$ saving is claimed in this note.
 
 \section*{References}
 \begin{enumerate}
