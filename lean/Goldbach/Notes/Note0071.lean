@@ -119,6 +119,7 @@ theorem farey_neighbour_phase_identity
     _ = e ((n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
           (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ)) := by
             rw [hinteger]
-            simpa [hsR] using htwo
+            rw [hsR]
+            exact htwo
 
 end Goldbach.Notes.Note0071
