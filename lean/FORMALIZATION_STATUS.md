@@ -200,12 +200,26 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
   interval. Consequently every even moment is strictly positive, and the
   zeroth moment is exactly one.
   
-  The change-of-variables identity for the dilated bump `psi_a`, the
-  complete finite kernel `G_{2m}` and its moment/support properties, the
-  positivity/integral representation for the reciprocal square-root sum,
-  the smooth-kernel Fourier estimates, Poisson summation, rational
-  separation estimates, and the major/minor-arc Fourier bounds remain
-  unformalized.
+  The change-of-variables identity for the dilated bump `psi_a` is proved
+  by `bumpPsiScale_evenMoment`. The finite kernel `G_{2m}` is proved
+  smooth, even, compactly supported, and integrable; its mass, cancelled
+  moments, and first surviving moment are proved by
+  `bumpFiniteKernel_mass`, `bumpFiniteKernel_cancel_evenMoments`, and
+  `bumpFiniteKernel_moment_m`. The rational resolvent identity and its
+  strict positivity are proved by `lagrangeWeight_resolvent_identity`
+  and `lagrangeWeight_resolvent_positive`. The Cauchy-kernel integral
+  argument proves `lagrangeWeight_inverseSqrt_sum_positive`; this yields
+  the exact positive central plateau
+  `bumpFiniteKernel_eq_constant_on_core`,
+  `bumpFiniteKernel_pos_of_abs_le_one`, and the sign-change theorem
+  `bumpFiniteKernel_changes_sign`.
+
+  These declarations pass the pinned full `lake build` and the
+  placeholder/user-axiom scan in
+  [CI run 46631812159](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46631812159).
+  Note 0002 remains **PARTIAL**: its smooth-kernel Fourier estimates,
+  Poisson summation, rational separation estimates, and major/minor-arc
+  Fourier bounds have not yet been formalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
