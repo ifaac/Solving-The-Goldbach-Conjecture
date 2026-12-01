@@ -79,19 +79,18 @@ theorem product_collision_is_diagonal
   exact ⟨Nat.mul_right_cancel hp₁.pos hb, hp⟩
 
 /--
-Positivity of the pole denominator in the upper-tail range.
-The hypotheses encode A = B₁+1, n ≤ A*q, and a ≥ A; positive
-b and p then give a*q - n + b*p > 0.
+Positivity of the actual real upper-tail denominator.
+If n ≤ A*q and A ≤ a with q ≥ 0, then a*q - n ≥ 0;
+the positive term b*p makes the full denominator strictly positive.
 -/
 theorem upper_tail_denominator_positive
-    {n A a b p q : ℕ}
+    {n A a b p q : ℝ}
     (hn : n ≤ A * q)
     (ha : A ≤ a)
-    (hb : 0 < b)
-    (hp : 0 < p) :
+    (hq : 0 ≤ q)
+    (hbp : 0 < b * p) :
     0 < a * q - n + b * p := by
-  have hAq : A * q ≤ a * q := Nat.mul_le_mul_right q ha
-  have hbp : 0 < b * p := Nat.mul_pos hb hp
-  omega
+  have hAq : A * q ≤ a * q := mul_le_mul_of_nonneg_right ha hq
+  linarith
 
 end Goldbach.UpperTail
