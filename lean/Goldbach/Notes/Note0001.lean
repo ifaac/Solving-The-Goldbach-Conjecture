@@ -965,6 +965,31 @@ theorem g4BumpScale_contDiff (T : ℝ) :
     (fun t : ℝ => T⁻¹ * g4Kernel bumpPsi (t / T))
   exact hconst.mul hcomp
 
+/-- The actual fourth-order kernel vanishes on and outside the
+closed support boundary. -/
+theorem g4_bump_zero_of_abs_ge {t : ℝ}
+    (ht : (7 / 4 : ℝ) ≤ |t|) :
+    g4Kernel bumpPsi t = 0 := by
+  have hs₁ : 0 < scale₁ := by norm_num [scale₁]
+  have hs₂ : 0 < scale₂ := by norm_num [scale₂]
+  have harg₁ : (7 / 8 : ℝ) ≤ |t / scale₁| := by
+    rw [abs_div, abs_of_pos hs₁]
+    apply (le_div_iff₀ hs₁).2
+    calc
+      (7 / 8 : ℝ) * scale₁ ≤ (7 / 8 : ℝ) * 2 := by
+        gcongr <;> norm_num [scale₁]
+      _ = 7 / 4 := by norm_num
+      _ ≤ |t| := ht
+  have harg₂ : (7 / 8 : ℝ) ≤ |t / scale₂| := by
+    rw [abs_div, abs_of_pos hs₂]
+    apply (le_div_iff₀ hs₂).2
+    simpa [scale₂] using ht
+  have hz₁ := bumpPsi_zero_of_abs_ge harg₁
+  have hz₂ := bumpPsi_zero_of_abs_ge harg₂
+  unfold g4Kernel psiScale
+  rw [hz₁, hz₂]
+  norm_num
+
 /-- The scaled kernel vanishes beyond its scaled support. -/
 theorem g4BumpScale_zero_of_abs_ge (T : ℝ) (hT : 0 < T)
     {t : ℝ} (ht : (7 / 4 : ℝ) * T ≤ |t|) :
@@ -972,8 +997,7 @@ theorem g4BumpScale_zero_of_abs_ge (T : ℝ) (hT : 0 < T)
   have hscaled : (7 / 4 : ℝ) ≤ |t / T| := by
     rw [abs_div, abs_of_pos hT]
     exact (le_div_iff₀ hT).2 ht
-  simp [g4BumpScale, g4_bump_support
-    (by simpa using hscaled.lt_or_eq.resolve_left ?_)]
+  simp [g4BumpScale, g4_bump_zero_of_abs_ge hscaled]
  
 /-- The support of the scaled kernel lies in its compact scaled interval. -/
 theorem g4BumpScale_support_subset (T : ℝ) (hT : 0 < T) :
