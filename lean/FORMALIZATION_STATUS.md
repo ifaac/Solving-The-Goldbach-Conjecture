@@ -54,7 +54,7 @@ Lean lemmas is not a substitute for a Lean proof.
   `Goldbach/Notes/Note0072.lean`, imported by `Goldbach.lean`.
 - The latest completed Lean CI record is
   [run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
-  commit [ddd263c](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f).
+  commit [`311ccfe`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f).
   Its forbidden-placeholder/user-axiom scan and **Build every formal proof** step succeeded;
   `lake build` completed all 18,258 Lake jobs.
 - This certifies the Lean source at that commit only. **No complete PDF note is currently
@@ -92,7 +92,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0019 | Zhao packet and aligned-majorization improvement | NOT FORMALIZED |
 | 0020 | Position-preserving zero-measure packet model | NOT FORMALIZED |
 | 0021 | Interval-safe common-measure relaxation | NOT FORMALIZED |
-| 0022 | Zhao positional R/T cap inputs | NOT FORMALIZED |
+| 0022 | Zhao positional $`R/T`$ cap inputs | NOT FORMALIZED |
 | 0023 | Countable aligned cap-mass lemma | NOT FORMALIZED |
 | 0024 | Zhao zero-location case tree | NOT FORMALIZED |
 | 0025 | Shifted high-suffix T budget | NOT FORMALIZED |
@@ -162,7 +162,7 @@ Formalization is dependency-driven, not merely a sequence of copying equations f
    normalization, reciprocal-residue identity, Fourier convention, support implication,
    and asymptotic bound. Formalize the exact finite identities first, then the geometric
    kernel estimates, divisor-sum estimates, prime-pair summations, and finally the full
-   Note 0072 (o(n)) statement.
+   Note 0072 ($`o(n)`$) statement.
 2. **Formalize the upstream analytic foundations.** Build reusable modules for finite
    Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
    weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
