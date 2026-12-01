@@ -73,7 +73,7 @@ theorem reciprocal_modulus_identity
     omega
   have hAlt : A < 2 * (p * q) := by
     dsimp [A]
-    rw [hfactor]
+    rw [← hfactor]
     omega
   have hAeq : A = p * q :=
     positive_multiple_below_twice hApos hpqdiv hAlt
