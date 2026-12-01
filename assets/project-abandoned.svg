@@ -27,7 +27,7 @@
   <text x="768" y="164" text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-size="42" font-style="italic" fill="#080808">
-    A formal proof in Lean — 82 research notes, a complete program.
+    A Lean formalization effort — 82 research notes, an unfinished program.
   </text>
   <line x1="30" y1="185" x2="1508" y2="185" stroke="#9aabc4" stroke-width="1.5"/>
 
