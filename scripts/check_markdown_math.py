@@ -92,8 +92,8 @@ def check_unprotected_math(line: str, line_number: int, errors: list[str]) -> No
         # Greek symbols and raw TeX commands must be inside math delimiters.
         r"[\u0370-\u03FF]",
         r"\\(?:frac|sum|int|sqrt|log|exp|cdot|leq|geq|ll|mathfrak|mathcal|"
-        r"operatorname|mathrm|overline|widehat|varphi|vartheta|pi|mu|chi|rho|"
-        r"theta|epsilon|Lambda|Delta|sin|cos|bar|mathbf|infty|partial)\b",
+        r"operatorname|mathrm|overline|widehat|varphi|vartheta|pi|mu|chi|rho|eta|"
+        r"theta|epsilon|Lambda|Delta|sin|cos|bar|mathbf|infty|partial)(?![A-Za-z])",
     )
 
     if any(re.search(pattern, visible) for pattern in patterns):
