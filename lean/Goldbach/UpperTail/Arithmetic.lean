@@ -76,6 +76,6 @@ theorem product_collision_is_diagonal
   have hp : p₁ = p₂ := Nat.dvd_antisymm h₁₂ h₂₁
   have hb : b₁ * p₁ = b₂ * p₁ := by
     simpa [hp] using hcollision
-  exact ⟨Nat.mul_right_cancel hb, hp⟩
+  exact ⟨Nat.mul_right_cancel hp₁.pos hb, hp⟩
 
 end Goldbach.UpperTail
