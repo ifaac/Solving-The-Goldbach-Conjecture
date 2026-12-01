@@ -203,7 +203,7 @@ The following new modules provide supporting results only; their notes remain
   `induced_moduli_product_ge` formalize the arithmetic induced-modulus
   parametrization and the key product lower bound from Section 3. The
   classification of all rational centres, the uniform GRH additive-twist
-  estimate, and the aggregate low-induced-modulus (o(n)) contribution
+  estimate, and the aggregate low-induced-modulus sublinear contribution
   remain unformalized.
 
 - `Goldbach/Notes/Note0074.lean`:
