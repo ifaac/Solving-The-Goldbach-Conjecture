@@ -72,6 +72,37 @@ def remove_code_fences(text: str, errors: list[str]) -> str:
     return "\n".join(output)
 
 
+def check_unprotected_math(line: str, line_number: int, errors: list[str]) -> None:
+    """Reject common mathematical notation left as ordinary prose."""
+    visible = PROTECTED_INLINE.sub(
+        lambda match: " " * (match.end() - match.start()), line
+    )
+    visible = INLINE_CODE.sub("", visible)
+
+    patterns = (
+        # Asymptotic notation and norm/error expressions.
+        r"(?<![A-Za-z0-9])(?:O|o|Theta|Omega)\\s*(?:_\\{[^}]+\\}|_[A-Za-z0-9]+)?\\s*\\(",
+        # Powers and subscripts such as n^2, 10^14, and A_b.
+        r"(?<![A-Za-z0-9])(?:10|[A-Za-z])\\s*\\^\\s*(?:\\{[^}]+\\}|[0-9]+)",
+        r"(?<![A-Za-z0-9])(?:[A-Za-z])_\\{?[A-Za-z0-9,]+(?:\\})?",
+        # Short algebraic expressions commonly used in this repository.
+        r"(?<![A-Za-z0-9])(?:[A-Z])\\s*[+/=]\\s*(?:[A-Z]|[0-9])",
+        r"(?<![A-Za-z0-9])(?:n|N|X|p|q|k)\\s*/\\s*(?:[A-Za-z0-9(])",
+        r"(?<![A-Za-z0-9])[A-Z]'\\s*/\\s*[A-Z](?![A-Za-z0-9])",
+        # Greek symbols and raw TeX commands must be inside math delimiters.
+        r"[\\u0370-\\u03FF]",
+        r"\\\\(?:frac|sum|int|sqrt|log|exp|cdot|leq|geq|ll|mathfrak|mathcal|"
+        r"operatorname|mathrm|overline|widehat|varphi|vartheta|pi|mu|chi|rho|"
+        r"theta|epsilon|Lambda|Delta|sin|cos|bar|mathbf|infty|partial)\\b",
+    )
+
+    if any(re.search(pattern, visible) for pattern in patterns):
+        errors.append(
+            f"line {line_number}: unprotected mathematical notation; use "
+            "the repository's protected inline form or a $ display block"
+        )
+
+
 def check_inline_math(line: str, line_number: int, errors: list[str]) -> None:
     remainder = line
     protected = list(PROTECTED_INLINE.finditer(line))
@@ -167,6 +198,7 @@ def check_math(text: str, errors: list[str]) -> None:
             )
 
         check_inline_math(line, line_number, errors)
+        check_unprotected_math(line, line_number, errors)
 
     if in_display:
         errors.append(f"unclosed display-math block opened at line {display_start}")
