@@ -23,12 +23,14 @@ Farey-neighbour identity after replacing x by q-r.
 -/
 theorem farey_neighbour_determinant
     {p q x y r s : ℕ}
+    (hqx : x ≤ q)
     (hrecip : p * x + q * y = p * q + 1)
     (hr : r = q - x)
     (hs : s = y) :
     (q : ℤ) * (s : ℤ) - (p : ℤ) * (r : ℤ) = 1 := by
   subst r
   subst s
+  rw [Nat.cast_sub hqx]
   exact Goldbach.Notes.Note0066.farey_neighbour_determinant hrecip
 
 /--
@@ -40,19 +42,26 @@ theorem farey_neighbour_fraction_gap
     {p q x y r s : ℕ}
     (hp : p ≠ 0)
     (hq : q ≠ 0)
+    (hqx : x ≤ q)
     (hrecip : p * x + q * y = p * q + 1)
     (hr : r = q - x)
     (hs : s = y) :
     (s : ℝ) / (p : ℝ) - (r : ℝ) / (q : ℝ) =
       1 / ((p : ℝ) * (q : ℝ)) := by
-  have hdet := farey_neighbour_determinant hrecip hr hs
+  have hdet := farey_neighbour_determinant hqx hrecip hr hs
   have hdetR :
       (q : ℝ) * (s : ℝ) - (p : ℝ) * (r : ℝ) = 1 := by
     exact_mod_cast hdet
   have hpR : (p : ℝ) ≠ 0 := by exact_mod_cast hp
   have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
-  field_simp [hpR, hqR]
-  nlinarith [hdetR]
+  have hfrac :
+      (s : ℝ) / (p : ℝ) - (r : ℝ) / (q : ℝ) =
+        ((q : ℝ) * (s : ℝ) - (p : ℝ) * (r : ℝ)) /
+          ((p : ℝ) * (q : ℝ)) := by
+    field_simp [hpR, hqR]
+    ring
+  rw [hdetR] at hfrac
+  exact hfrac
 
 /--
 The two-sided reciprocal Fourier phase in Note 0071 is exactly
@@ -84,6 +93,7 @@ theorem farey_neighbour_phase_identity
           ((n : ℝ) * (h : ℝ) * (x : ℝ) / (q : ℝ) +
             (n : ℝ) * (k : ℝ) * (y : ℝ) / (p : ℝ)) := by
     rw [hrR, hsR]
+    field_simp [hpR, hqR]
     ring
   have hinteger :
       e (-((n : ℝ) * (h : ℝ))) = 1 := by
