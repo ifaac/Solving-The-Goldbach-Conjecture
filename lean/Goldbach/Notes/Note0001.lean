@@ -1142,6 +1142,62 @@ theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
 noncomputable def g4BumpFourier (ξ : ℝ) : ℂ :=
   𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) ξ
 
+
+/-- Exact Fourier scaling for the normalized dilation
+\(G_{4,T}(t)=T^{-1}G_4(t/T)\), with the Fourier convention of the note. -/
+theorem g4BumpScale_fourier (T ξ : ℝ) (hT : 0 < T) :
+    𝓕 (fun t : ℝ => Complex.ofReal (g4BumpScale T t)) ξ =
+      g4BumpFourier (T * ξ) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    g4BumpFourier, Real.fourier_real_eq_integral_exp_smul]
+  let H : ℝ → ℂ := fun u =>
+    Complex.exp (↑(-2 * Real.pi * (T * u) * ξ) * Complex.I) *
+      Complex.ofReal (g4Kernel bumpPsi u)
+  have hdiv (t : ℝ) : t / T = T⁻¹ * t := by
+    rw [div_eq_mul_inv]
+    ring
+  have hmul (t : ℝ) : T * (T⁻¹ * t) = t := by
+    calc
+      T * (T⁻¹ * t) = (T * T⁻¹) * t := by ring
+      _ = t := by rw [mul_inv_cancel₀ hT.ne', one_mul]
+  have hpoint (t : ℝ) :
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+          Complex.ofReal (g4BumpScale T t) =
+        Complex.ofReal (T⁻¹) * H (T⁻¹ * t) := by
+    simp only [g4BumpScale, smul_eq_mul, Complex.ofReal_mul, H]
+    rw [hdiv, hmul]
+    ring
+  have hchange :
+      (∫ t : ℝ, H (T⁻¹ * t)) =
+        |T| • ∫ u : ℝ, H u := by
+    simpa using
+      (MeasureTheory.Measure.integral_comp_inv_mul_left H T)
+  calc
+    (∫ t : ℝ,
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+        Complex.ofReal (g4BumpScale T t)) =
+      ∫ t : ℝ, Complex.ofReal (T⁻¹) * H (T⁻¹ * t) := by
+        apply MeasureTheory.integral_congr_ae
+        exact Filter.Eventually.of_forall hpoint
+    _ = Complex.ofReal (T⁻¹) * ∫ t : ℝ, H (T⁻¹ * t) := by
+      rw [MeasureTheory.integral_const_mul]
+    _ = Complex.ofReal (T⁻¹) * (|T| • ∫ u : ℝ, H u) := by
+      rw [hchange]
+    _ = ∫ u : ℝ, H u := by
+      rw [abs_of_pos hT, smul_eq_mul, ← Complex.ofReal_mul]
+      rw [inv_mul_cancel₀ hT.ne']
+      simp
+    _ = ∫ u : ℝ,
+        Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
+          Complex.ofReal (g4Kernel bumpPsi u) := by
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards with u
+        simp only [H, smul_eq_mul]
+        congr 1
+        congr 1
+        ring
+
+
 /-- Every iterated derivative of the Fourier transform is the Fourier
 transform of the corresponding polynomially weighted kernel. -/
 theorem g4BumpFourier_iteratedDeriv (n : ℕ) :
