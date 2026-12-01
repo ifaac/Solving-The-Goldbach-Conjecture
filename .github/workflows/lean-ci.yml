@@ -1,0 +1,49 @@
+name: Lean formal verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-{{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build formal proofs (./lean)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          lake-package-directory: ./lean
+
+      - name: Resolve pinned Mathlib dependency
+        run: lake update
+        working-directory: ./lean
+
+      - name: Restore Mathlib build cache
+        run: lake exe cache get
+        working-directory: ./lean
+
+      - name: Build every formal proof
+        run: lake build
+        working-directory: ./lean
