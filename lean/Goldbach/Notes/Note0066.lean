@@ -23,7 +23,7 @@ theorem positive_multiple_below_twice
     (hdiv : P ∣ A)
     (hlt : A < 2 * P) :
     A = P :=
-  Nat.eq_of_dvd_of_lt_two_mul hA hdiv hlt
+  Nat.eq_of_dvd_of_lt_two_mul (Nat.ne_of_gt hA) hdiv hlt
 
 /--
 Reciprocity for least positive inverse representatives.
