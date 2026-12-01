@@ -357,7 +357,7 @@ theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
       ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) :=
     hsq.sub hconstRight
   have hexp : ContDiff ℝ ⊤ expNegInvGlue :=
-    (expNegInvGlue.contDiff : ContDiff ℝ ⊤ expNegInvGlue)
+    expNegInvGlue.contDiff (n := ⊤)
   have hnum :
       ContDiff ℝ ⊤ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2)) :=
@@ -367,8 +367,19 @@ theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
           expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2)) :=
     hnum.add (hexp.comp hright)
-  simpa [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator] using
-    hnum.div hden (fun t => (bumpDenominator_pos t).ne')
+  have hinv :
+      ContDiff ℝ ⊤ (fun t : ℝ =>
+        (expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
+          expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2))⁻¹) :=
+    hden.inv (fun t => (bumpDenominator_pos t).ne')
+  have hquot :
+      ContDiff ℝ ⊤ (fun t : ℝ =>
+        expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) *
+          (expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
+            expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2))⁻¹) :=
+    hnum.mul hinv
+  simpa [bumpPhi, bumpLeftArg, bumpRightArg, bumpDenominator, div_eq_mul_inv]
+    using hquot
 
 /-- The cutoff is even. -/
 theorem bumpPhi_even (t : ℝ) : bumpPhi (-t) = bumpPhi t := by
@@ -457,9 +468,9 @@ theorem bumpPhi_integral_pos : 0 < ∫ t : ℝ, bumpPhi t := by
       simpa [Real.dist_eq] using ht
     rw [Function.mem_support, bumpPhi_eq_one_of_abs_le (le_of_lt habs)]
     norm_num
-  exact lt_of_lt_of_le
-    (MeasureTheory.Measure.measure_ball_pos MeasureTheory.volume (0 : ℝ) (by norm_num))
-    (MeasureTheory.measure_mono hball)
+  rw [bumpPhi_support]
+  exact isOpen_Ioo.measure_pos MeasureTheory.volume
+    ⟨0, by norm_num⟩
 
 
 end Goldbach.Notes.Note0002
