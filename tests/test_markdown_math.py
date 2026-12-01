@@ -116,8 +116,17 @@ class GitHubMarkdownMathTests(unittest.TestCase):
     def test_readme_editing_policy_is_present(self):
         policy = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("Mandatory gate before editing", policy)
+        self.assertIn(".github/README_MATH_RULES.yml", policy)
         self.assertIn("python scripts/check_markdown_math.py README.md", policy)
         self.assertIn("inspect the rendered repository home page", policy)
+
+    def test_versioned_readme_math_rules_cover_required_checks(self):
+        rules = (ROOT / ".github" / "README_MATH_RULES.yml").read_text(encoding="utf-8")
+        self.assertIn("inline_math: protected_dollar_backtick", rules)
+        self.assertIn("reject_math_in_headings: true", rules)
+        self.assertIn("reject_raw_less_than_inside_tex: true", rules)
+        self.assertIn("prefer_semantic_html_unicode_for_unambiguous_front_page_math: true", rules)
+        self.assertIn("python scripts/check_markdown_math.py README.md", rules)
 
     def test_repository_readme_obeys_global_rule(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
