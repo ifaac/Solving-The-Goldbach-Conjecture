@@ -651,7 +651,7 @@ theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
     field_simp [ha.ne']
     have hpow :
         a ^ (2 * r) * (1 / a) ^ (2 * r) = 1 := by
-      rw [← mul_pow, div_eq_mul_inv, mul_inv_cancel₀ ha.ne', one_pow]
+      rw [← mul_pow, div_eq_mul_inv, one_mul, mul_inv_cancel₀ ha.ne', one_pow]
     calc
       t ^ (2 * r) * bumpPsi (t / a) =
           t ^ (2 * r) * bumpPsi (t / a) * 1 := by ring
@@ -813,10 +813,6 @@ theorem bumpFiniteKernel_integrable (m : ℕ) (hm : 2 ≤ m) :
 
 /-! ### Even moments of the finite Lagrange kernel -/
 
-/-- The even-moment integrand for one dilated bump. -/
-noncomputable def bumpPsiScaleMomentIntegrand (a : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
-  t ^ (2 * r) * bumpPsiScale a t
-
 /-- Each dilated-bump moment integrand is infinitely differentiable. -/
 theorem bumpPsiScaleMomentIntegrand_contDiff (a : ℝ) (r : ℕ) :
     ContDiff ℝ (⊤ : ℕ∞) (bumpPsiScaleMomentIntegrand a r) := by
@@ -866,8 +862,11 @@ theorem bumpFiniteKernel_evenMoment (m r : ℕ) (hm : 2 ≤ m) :
         ∑ j ∈ (Finset.univ : Finset (Fin m)),
           lagrangeWeight m j *
             bumpPsiScaleMomentIntegrand (gridNodeA m j) r t := by
-    simp [bumpKernelMomentIntegrand, bumpFiniteKernel,
-      bumpPsiScaleMomentIntegrand, Finset.mul_sum]
+    simp only [bumpKernelMomentIntegrand, bumpFiniteKernel,
+      bumpPsiScaleMomentIntegrand]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
   rw [show (fun t : ℝ => bumpKernelMomentIntegrand m r t) =
       (fun t : ℝ =>
         ∑ j ∈ (Finset.univ : Finset (Fin m)),
@@ -911,6 +910,7 @@ theorem bumpFiniteKernel_evenMoment (m r : ℕ) (hm : 2 ≤ m) :
               have hx : 0 ≤ gridNodeX m j := by
                 have h := gridNodeX_bounds m hm j
                 linarith
+              apply congrArg (fun x : ℝ => lagrangeWeight m j * x)
               calc
                 (gridNodeA m j) ^ (2 * r) =
                     ((gridNodeA m j) ^ 2) ^ r := by rw [← pow_mul]
