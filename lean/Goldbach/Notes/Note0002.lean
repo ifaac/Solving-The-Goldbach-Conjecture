@@ -618,4 +618,56 @@ theorem bumpEvenMoment_pos (r : ℕ) : 0 < bumpEvenMoment r := by
     (MeasureTheory.measure_mono hball)
 
 
+/-! ### Dilating the normalized bump -/
+
+/-- The dilation of the normalized bump by a positive scale a. -/
+noncomputable def bumpPsiScale (a t : ℝ) : ℝ :=
+  a⁻¹ * bumpPsi (t / a)
+
+/-- Dilation preserves evenness. -/
+theorem bumpPsiScale_even (a t : ℝ) :
+    bumpPsiScale a (-t) = bumpPsiScale a t := by
+  simp [bumpPsiScale, bumpPsi_even]
+
+/-- The moment integrand of the bump dilated by a. -/
+noncomputable def bumpPsiScaleMomentIntegrand (a : ℝ) (r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * bumpPsiScale a t
+
+/-- The change-of-variables identity for every even moment of the
+dilated normalized bump. -/
+theorem bumpPsiScale_evenMoment (a : ℝ) (ha : 0 < a) (r : ℕ) :
+    (∫ t : ℝ, bumpPsiScaleMomentIntegrand a r t) =
+      a ^ (2 * r) * bumpEvenMoment r := by
+  let g : ℝ → ℝ :=
+    fun u => (a ^ (2 * r) / a) * bumpMomentIntegrand r u
+  have hpoint (t : ℝ) :
+      bumpPsiScaleMomentIntegrand a r t = g (a⁻¹ * t) := by
+    change t ^ (2 * r) * (a⁻¹ * bumpPsi (t / a)) =
+      (a ^ (2 * r) / a) *
+        ((a⁻¹ * t) ^ (2 * r) * bumpPsi (a⁻¹ * t))
+    simp only [div_eq_mul_inv]
+    rw [mul_comm t a⁻¹, mul_pow]
+    field_simp [ha.ne']
+    ring
+  have hfun :
+      (fun t : ℝ => bumpPsiScaleMomentIntegrand a r t) =
+        (fun t : ℝ => g (a⁻¹ * t)) :=
+    funext hpoint
+  have hchange :
+      (∫ t : ℝ, bumpPsiScaleMomentIntegrand a r t) =
+        |a| • ∫ u : ℝ, g u := by
+    rw [hfun, MeasureTheory.Measure.integral_comp_inv_mul_left]
+  have hg :
+      (∫ u : ℝ, g u) = (a ^ (2 * r) / a) * bumpEvenMoment r := by
+    simp [g, bumpEvenMoment, bumpMomentIntegrand,
+      MeasureTheory.integral_const_mul]
+  calc
+    (∫ t : ℝ, bumpPsiScaleMomentIntegrand a r t) =
+        |a| • ∫ u : ℝ, g u := hchange
+    _ = a ^ (2 * r) * bumpEvenMoment r := by
+      rw [smul_eq_mul, abs_of_pos ha, hg]
+      field_simp [ha.ne']
+      ring
+
+
 end Goldbach.Notes.Note0002
