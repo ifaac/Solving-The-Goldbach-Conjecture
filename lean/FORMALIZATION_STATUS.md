@@ -48,10 +48,10 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean library root `Goldbach.lean` imports **17 note-support modules**
+- The Lean library root `Goldbach.lean` imports **18 note-support modules**
   and two shared foundations: `Goldbach/UpperTail/Arithmetic.lean` and
-  `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
-  `Note0001`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
+  `Goldbach/UpperTail/KernelAlgebra.lean`. The 18 note modules are
+  `Note0001`–`Note0003`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
   Note 0071 is being formalized separately and is not yet merged into `main`.
 - The latest completed full Lean verification on `main` is
   [run 46574647483](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46574647483).
@@ -72,7 +72,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | Note | Research note | Overall Lean status |
 |---:|---|---|
 | 0001 | Fourth-order smoothing kernel | PARTIAL |
-| 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
+| 0002 | Higher-order moment-cancelling kernels | PARTIAL |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
 | 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
@@ -173,6 +173,21 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
   the integral change-of-variables theorem for scaled moments, Fourier
   Taylor remainder, Schwartz decay, Poisson summation, and major/minor-arc
   estimates remain unformalized.
+
+
+- `Goldbach/Notes/Note0002.lean`:
+  `lagrangeWeight` is defined from Mathlib's Lagrange basis at the actual
+  dilation nodes. `lagrangeWeight_eq_product` identifies it with the
+  product formula in the note; `lagrange_reproduces_polynomials` proves
+  polynomial reproduction from the verified interpolation theorem;
+  `lagrangeWeight_sum_one` and `lagrangeWeight_cancel_moments` derive
+  the mass and moments of orders 1 through m-1 for these actual weights.
+  `lagrangeWeight_moment_m` derives the explicit m-th moment using the
+  degree-(m-1) remainder polynomial. The explicit bump construction and its
+  smoothness, the positivity/integral representation for the reciprocal
+  square-root sum, the smooth-kernel bounds, Poisson summation, rational
+  separation estimates, and the major/minor-arc Fourier bounds remain
+  unformalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
