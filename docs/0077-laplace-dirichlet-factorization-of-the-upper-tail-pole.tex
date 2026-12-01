@@ -352,8 +352,8 @@ Put
 =\sum_{d\leq U}
 \min\left(\frac{B_2}{d},\frac1{\|dm/q\|}\right).
 \]
-For all sufficiently large $n$, uniformly for prime
-$q\geq n/(B_1+1)$,
+For all sufficiently large $n$, uniformly for primes
+$n/(B_1+1)\leq q\leq n$,
 \[
 \boxed{
 \sum_{\lceil\sqrt n\rceil\leq m<q}
@@ -367,35 +367,39 @@ $q\geq n/(B_1+1)$,
 Here the sum is over integers, so it also majorizes the
 corresponding sum over prime $p$.
 
-To prove (6.1), fix $d\leq U$. Since $d<q$ and $q$ is prime,
-multiplication by $d$ permutes the nonzero residues modulo $q$.
-Split the $m$-sum at $q/(2d)$. If $m\leq q/(2d)$, then
-$\|dm/q\|=dm/q$, and hence
+To prove (6.1), fix $d\leq U$ and put $M=\lceil\sqrt n\rceil$.
+Since $d<q$ and $q$ is prime, multiplication by $d$ permutes
+the nonzero residues modulo $q$. Split the $m$-sum at $q/(2d)$.
+If $M\leq m\leq q/(2d)$, then $\|dm/q\|=dm/q$, and hence
 \[
 \begin{aligned}
-\sum_{\sqrt n\leq m\leq q/(2d)}
+\sum_{M\leq m\leq q/(2d)}
 \frac{\min(B_2/d,\|dm/q\|^{-1})}{\lambda+B_1m}
 &\leq
-\frac qd\sum_{m\geq\lceil\sqrt n\rceil}
+\frac qd\sum_{m\geq M}
 \frac1{m(\lambda+B_1m)}\\
-&\ll
-\frac q{d\lambda}
-\log\left(1+\frac{\lambda}{B_1\sqrt n}\right),
+&\ll \frac qd\left[
+\frac1{M(\lambda+B_1M)}
++\frac1\lambda\log\left(1+\frac{\lambda}{B_1M}\right)
+\right],
 \end{aligned}
 \tag{6.2}
 \]
-with the continuous limiting interpretation when $\lambda=0$.
-The right side is $O(1/d)$ uniformly in $q$: indeed
-$q=(n+\lambda)/(B_1+1)$ and $B_1^2\asymp\sqrt n$, so, on
-putting $z=\lambda/(B_1\sqrt n)$,
+where the logarithmic term is interpreted by continuity at $\lambda=0$.
+The endpoint term, after multiplication by $q/d$, is $O(1/d)$,
+since $q\leq n$ and $B_1M^2\gg n$. For the integral term put
+$z=\lambda/(B_1M)$. Since $q=(n+\lambda)/(B_1+1)$,
+$B_1^2\asymp\sqrt n$, and $q\leq n$, we have
+$0\leq z\ll\sqrt n$ and
 \[
+\begin{aligned}
 \frac q\lambda\log(1+z)
-=
-\frac q{B_1\sqrt n}\frac{\log(1+z)}z
-\ll
-\left(1+\frac z{B_1}\right)\frac{\log(1+z)}z
-\ll1.
+&=\frac{n}{(B_1+1)B_1M}\frac{\log(1+z)}z
++\frac{\log(1+z)}{B_1+1}\\
+&\ll 1+\frac{\log(2n)}{B_1}\ll1.
+\end{aligned}
 \]
+Thus the low part of the $m$-sum is $O(1/d)$.
 For $m>q/(2d)$, the denominator is at least $B_1q/(2d)$.
 The permutation of nonzero residues and the harmonic-series bound
 give
@@ -435,15 +439,92 @@ Consequently (6.1) gives the uniform prime-sampling estimate
 \]
 uniformly in $a$ and in the upper-tail prime $q$.
 
-This resolves the denominator correlation in the residue average
-for each fixed outer cofactor. It does not by itself close the
-signed sum over $a$: applying the RH partial-sum bound for
-$c_U(a)$ after (6.4) still leaves the aggregate scale
-$nB_2U^{-1/2+o(1)}$, which is not $o(n)$. The missing step is
-therefore now more sharply located: one must retain cancellation
-in the $a$-cofactor while carrying out the weighted prime-residue
-average, rather than taking either absolute values in $a$ or a
-pointwise supremum in $p$ first.
+The fixed-$a$ estimate (6.4) does not alone permit an RH
+partial-summation argument in $a$: a uniform bound for a function
+does not control its variation. We can, however, bound that
+variation explicitly.
+
+For real $a\in[B_1+1,B_2]$, define
+\[
+G_q(a)=
+\sum_{\substack{\sqrt n<p<q\\p\ {\rm prime}}}
+(\log p)E_{a,p,q}.
+\]
+Opening $c_U(b)$ by the complementary divisor identity and applying
+the same geometric-sum partial summation as in (3.2) of Note 0076,
+now to the decreasing weight $q(A_a+dp\ell)^{-2}$, gives
+\[
+\boxed{
+\left|\frac{d}{da}E_{a,p,q}\right|
+\ll
+\frac{q\,\mathcal R_U(p,q)}{(A_a+B_1p)^2}.
+}
+\tag{6.5}
+\]
+Since
+\[
+(A_a+B_1p)^2
+\geq(\lambda+B_1\sqrt n)(\lambda+B_1p),
+\]
+the weighted residue estimate (6.1) implies
+\[
+\boxed{
+|G_q'(a)|
+\ll
+\frac{q(\log(2n))^2}{\lambda+B_1\sqrt n}.
+}
+\tag{6.6}
+\]
+Together with (6.4), this yields
+\[
+|G_q(B_2)|+\int_{B_1+1}^{B_2}|G_q'(a)|\,da
+\ll(\log(2n))^3,
+\tag{6.7}
+\]
+because
+\[
+\int_{B_1+1}^{B_2}
+\frac{q\,da}{\lambda+B_1\sqrt n+(a-B_1-1)q}
+\ll\log(2n).
+\]
+
+On the other hand, the complementary divisor identity gives,
+uniformly for $B_1\leq y\leq B_2$,
+\[
+\sum_{B_1<a\leq y}c_U(a)
+=-(y-B_1)\sum_{d\leq U}\frac{\mu(d)}d+O(U)
+\ll_\epsilon B_2U^{-1/2+\epsilon}+U
+\tag{6.8}
+\]
+under RH. Discrete partial summation in $a$, using (6.7), therefore
+gives
+\[
+\boxed{
+\left|\sum_{B_1<a\leq B_2}c_U(a)G_q(a)\right|
+\ll_\epsilon
+(B_2U^{-1/2+\epsilon}+U)(\log(2n))^3.
+}
+\tag{6.9}
+\]
+Finally, summing over $q\leq n$ with weight $\log q$ and using
+Chebyshev's bound $\sum_{q\leq n,\ q\ {\rm prime}}\log q\ll n$,
+we obtain for the oscillatory part
+\[
+\boxed{
+\sum_{\substack{n/(B_1+1)\leq q\leq n\\q\ {\rm prime}}}
+(\log q)
+\left|\sum_{B_1<a\leq B_2}c_U(a)G_q(a)\right|
+\ll_\epsilon
+n(B_2U^{-1/2+\epsilon}+U)(\log(2n))^3.
+}
+\tag{6.10}
+\]
+With $U=n^{1/16}$ and $B_2=n^{1/3}$, the leading power is
+$n^{1+29/96+o(1)}$, not $o(n)$. Thus the weighted resonance
+average and its $a$-variation give a fully averaged reduction,
+but the $29/96$ power loss has not yet been recovered. A genuinely
+stronger mean estimate, or cancellation across the outer prime
+$q$ as well, is still necessary.
 
 \section*{7. The new analytic target and the limitation}
 
