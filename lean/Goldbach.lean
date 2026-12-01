@@ -18,3 +18,4 @@ import Goldbach.Notes.Note0067
 import Goldbach.Notes.Note0070
 import Goldbach.Notes.Note0068
 import Goldbach.Notes.Note0069
+import Goldbach.Notes.Note0002

@@ -48,11 +48,11 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean library root `Goldbach.lean` imports **16 note-support modules**
+- The Lean library root `Goldbach.lean` imports **17 note-support modules**
   and two shared foundations: `Goldbach/UpperTail/Arithmetic.lean` and
-  `Goldbach/UpperTail/KernelAlgebra.lean`. The 16 note modules are
-  `Note0066`–`Note0070` and `Note0072`–`Note0082`. Note 0071 is being
-  formalized separately and is not yet merged into `main`.
+  `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
+  `Note0002`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
+  Note 0071 is being formalized separately and is not yet merged into `main`.
 - The latest completed full Lean verification on `main` is
   [run 46574647483](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46574647483).
   Its placeholder/user-axiom scan and `lake build` succeeded for the merged
@@ -72,7 +72,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | Note | Research note | Overall Lean status |
 |---:|---|---|
 | 0001 | Fourth-order smoothing kernel | NOT FORMALIZED |
-| 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
+| 0002 | Higher-order moment-cancelling kernels | PARTIAL |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
 | 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
@@ -160,6 +160,18 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 The modules below provide supporting declarations only. Every listed note
 remains **PARTIAL**; none is being represented as a complete formal proof.
+
+
+- `Goldbach/Notes/Note0002.lean`:
+  `gridNodeX_bounds`, `gridNodeX_strict_mono`,
+  `gridNodeA_bounds), and `gridNodeA_strict_mono` formalize the spacing
+  and scale range of the dilation grid. `lagrange_moment_identity`,
+  `lagrange_weights_sum_one), and `lagrange_weights_cancel_moments`
+  prove the exact mass and lower-moment consequences under an explicit
+  polynomial-reproduction hypothesis. The product formula for the
+  Lagrange weights, the interpolation theorem establishing that hypothesis,
+  the explicit m-th moment, and analytic kernel/Fourier bounds remain
+  unformalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
