@@ -14,10 +14,10 @@ obligations.
 namespace Goldbach.Notes.Note0001
 
 /-- The two dilation parameters and the coefficients used in G₄. -/
-def scale₁ : ℝ := 3 / 2
-def scale₂ : ℝ := 2
-def coeff₁ : ℝ := 16 / 7
-def coeff₂ : ℝ := -(9 / 7)
+noncomputable def scale₁ : ℝ := 3 / 2
+noncomputable def scale₂ : ℝ := 2
+noncomputable def coeff₁ : ℝ := 16 / 7
+noncomputable def coeff₂ : ℝ := -(9 / 7)
 
 /--
 The scale law for the 2j-th moment of a dilated normalized kernel:
@@ -25,11 +25,11 @@ the moment is multiplied by a^(2j).
 This is kept as a symbolic algebraic definition; the integral
 change-of-variables theorem for the actual bump is a separate task.
 -/
-def scaledMoment (μ : ℕ → ℝ) (a : ℝ) (j : ℕ) : ℝ :=
+noncomputable def scaledMoment (μ : ℕ → ℝ) (a : ℝ) (j : ℕ) : ℝ :=
   a ^ (2 * j) * μ j
 
 /-- The fourth-order linear combination of scaled moments. -/
-def g4MomentCombination (μ : ℕ → ℝ) (j : ℕ) : ℝ :=
+noncomputable def g4MomentCombination (μ : ℕ → ℝ) (j : ℕ) : ℝ :=
   coeff₁ * scaledMoment μ scale₁ j +
     coeff₂ * scaledMoment μ scale₂ j
 
@@ -82,11 +82,11 @@ theorem g4_fourth_moment
   ring_nf
 
 /-- A dilated copy of a base kernel. -/
-def psiScale (ψ : ℝ → ℝ) (a t : ℝ) : ℝ :=
+noncomputable def psiScale (ψ : ℝ → ℝ) (a t : ℝ) : ℝ :=
   ψ (t / a) / a
 
 /-- The fourth-order signed kernel assembled from the two dilations. -/
-def g4Kernel (ψ : ℝ → ℝ) (t : ℝ) : ℝ :=
+noncomputable def g4Kernel (ψ : ℝ → ℝ) (t : ℝ) : ℝ :=
   coeff₁ * psiScale ψ scale₁ t +
     coeff₂ * psiScale ψ scale₂ t
 
@@ -100,13 +100,13 @@ theorem g4_core_plateau
     (ht : |t| ≤ 1) :
     g4Kernel ψ t = (37 / 42) * c := by
   have ha₁ : |t / scale₁| ≤ 3 / 4 := by
-    rw [abs_div]
+    rw [abs_div, abs_of_pos (by norm_num [scale₁])]
     calc
       |t| / scale₁ ≤ 1 / scale₁ :=
         div_le_div_of_nonneg_right ht (by norm_num [scale₁])
       _ ≤ 3 / 4 := by norm_num [scale₁]
   have ha₂ : |t / scale₂| ≤ 3 / 4 := by
-    rw [abs_div]
+    rw [abs_div, abs_of_pos (by norm_num [scale₂])]
     calc
       |t| / scale₂ ≤ 1 / scale₂ :=
         div_le_div_of_nonneg_right ht (by norm_num [scale₂])
@@ -139,11 +139,11 @@ theorem g4_support
     (ht : 7 / 4 < |t|) :
     g4Kernel ψ t = 0 := by
   have ha₁ : 7 / 8 < |t / scale₁| := by
-    rw [abs_div]
+    rw [abs_div, abs_of_pos (by norm_num [scale₁])]
     apply (lt_div_iff₀ (by norm_num [scale₁] : (0 : ℝ) < scale₁)).2
     nlinarith [abs_nonneg t]
   have ha₂ : 7 / 8 < |t / scale₂| := by
-    rw [abs_div]
+    rw [abs_div, abs_of_pos (by norm_num [scale₂])]
     apply (lt_div_iff₀ (by norm_num [scale₂] : (0 : ℝ) < scale₂)).2
     nlinarith [abs_nonneg t]
   have hψ₁ := hsupp (t / scale₁) ha₁
