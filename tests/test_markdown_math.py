@@ -46,6 +46,23 @@ class GitHubMarkdownMathTests(unittest.TestCase):
         errors = validate_markdown_math(text)
         self.assertTrue(any("malformed \\exp!" in error for error in errors))
 
+    def test_unprotected_asymptotic_notation_is_rejected(self):
+        errors = validate_markdown_math("The remainder is o(n).")
+        self.assertTrue(any("unprotected mathematical notation" in error for error in errors))
+
+    def test_unprotected_powers_and_subscripts_are_rejected(self):
+        errors = validate_markdown_math("The bound is n^2 and A_b.")
+        self.assertTrue(any("unprotected mathematical notation" in error for error in errors))
+
+    def test_unprotected_tex_commands_and_greek_are_rejected(self):
+        errors = validate_markdown_math(r"The term is \\sum_n \\eta_n.")
+        self.assertTrue(any("unprotected mathematical notation" in error for error in errors))
+
+    def test_protected_math_not_flagged_by_unprotected_scan(self):
+        tick = chr(96)
+        text = "The remainder is $" + tick + r"o(n)" + tick + "$."
+        self.assertEqual(validate_markdown_math(text), [])
+
     def test_inline_code_is_not_treated_as_math(self):
         tick = chr(96)
         text = tick + "$not_math$" + tick + " and " + "$" + tick + "x+y" + tick + "$"
