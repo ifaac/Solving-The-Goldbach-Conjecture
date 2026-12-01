@@ -122,7 +122,6 @@ theorem g4_core_plateau
   unfold g4Kernel psiScale coeff₁ coeff₂
   rw [hψ₁, hψ₂]
   norm_num [scale₁, scale₂]
-  <;> ring
 
 /-- The core plateau is strictly positive when the base plateau is. -/
 theorem g4_core_positive
@@ -148,10 +147,12 @@ theorem g4_support
   have hs₂ : 0 < scale₂ := by norm_num [scale₂]
   have harg₁_div : 7 / 8 < |t| / scale₁ := by
     apply (lt_div_iff₀ hs₁).2
-    nlinarith [ht, abs_nonneg t]
+    change (7 / 8 : ℝ) * (3 / 2) < |t|
+    nlinarith [ht]
   have harg₂_div : 7 / 8 < |t| / scale₂ := by
     apply (lt_div_iff₀ hs₂).2
-    nlinarith [ht, abs_nonneg t]
+    change (7 / 8 : ℝ) * 2 < |t|
+    nlinarith [ht]
   have harg₁ : 7 / 8 < |t / scale₁| := by
     simpa only [abs_div, abs_of_pos hs₁] using harg₁_div
   have harg₂ : 7 / 8 < |t / scale₂| := by
