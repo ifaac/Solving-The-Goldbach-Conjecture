@@ -73,13 +73,15 @@ the full analytic estimates in the corresponding research notes.
 
 ## Not yet formalized
 
-The RH cofactor/Mertens estimates, prime-sum replacement errors,
-analytic pole expansion, the three continuous-region estimates, the
-two-variable Abel summation argument, and the discrete prime-sampling
-errors are not yet formalized as complete Lean derivations. In
-particular, the continuous $o(n)$ estimate claimed in Note 0082 is
-not currently a Lean theorem, and the discrete upper-tail contribution
-remains unresolved. Consequently, the current Lean build is a verified
+The low-prime-pair estimate claimed in Note 0072—including its prime-pair
+bounds and final $o(n)$ summation—is not yet formalized as a complete Lean
+derivation. Also not formalized are the RH cofactor/Mertens estimates,
+prime-sum replacement errors, analytic pole expansion, the three
+continuous-region estimates, the two-variable Abel summation argument,
+and the discrete prime-sampling errors in Notes 0075–0082. In particular,
+neither the Note 0072 low-prime-pair $o(n)$ estimate nor the continuous
+$o(n)$ estimate claimed in Note 0082 is currently a Lean theorem, and
+the discrete upper-tail contribution remains unresolved. Consequently, the current Lean build is a verified
 algebraic foundation, **not** a formal proof of the full upper-tail
 estimate or of Goldbach.
 
