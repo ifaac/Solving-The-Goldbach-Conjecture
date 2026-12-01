@@ -52,7 +52,7 @@ theorem gridNodeX_strict_mono
     gridNodeX m i < gridNodeX m j := by
   have hmpos : 0 < m - 1 := by omega
   have hden : 0 < ((m - 1 : ℕ) : ℝ) := by exact_mod_cast hmpos
-  have hval : i.val < j.val := Fin.lt_iff_val_lt_val.mp hij
+  have hval : i.val < j.val := Fin.lt_def.mp hij
   have hvalR : (i.val : ℝ) < (j.val : ℝ) := by exact_mod_cast hval
   have hratio :
       (i.val : ℝ) / ((m - 1 : ℕ) : ℝ) <
@@ -94,13 +94,13 @@ This theorem isolates the exact logical step that turns Lagrange
 interpolation into the vanishing moments of the kernel.
 -/
 theorem lagrange_moment_identity
-    (m : ℕ) (λ x : Fin m → ℝ)
+    (m : ℕ) (weights x : Fin m → ℝ)
     (hreproduce :
       ∀ P : Polynomial ℝ,
         P.natDegree < m →
-          (∑ j : Fin m, λ j * P.eval (x j)) = P.eval 0)
+          (∑ j : Fin m, weights j * P.eval (x j)) = P.eval 0)
     (r : ℕ) (hr : r < m) :
-    (∑ j : Fin m, λ j * (x j) ^ r) =
+    (∑ j : Fin m, weights j * (x j) ^ r) =
       if r = 0 then 1 else 0 := by
   have hdeg : (Polynomial.X ^ r).natDegree < m := by
     simp
@@ -110,13 +110,13 @@ theorem lagrange_moment_identity
 
 /-- The mass identity follows from polynomial reproduction. -/
 theorem lagrange_weights_sum_one
-    (m : ℕ) (hm : 0 < m) (λ x : Fin m → ℝ)
+    (m : ℕ) (hm : 0 < m) (weights x : Fin m → ℝ)
     (hreproduce :
       ∀ P : Polynomial ℝ,
         P.natDegree < m →
-          (∑ j : Fin m, λ j * P.eval (x j)) = P.eval 0) :
-    (∑ j : Fin m, λ j) = 1 := by
-  have h := lagrange_moment_identity m λ x hreproduce 0 hm
+          (∑ j : Fin m, weights j * P.eval (x j)) = P.eval 0) :
+    (∑ j : Fin m, weights j) = 1 := by
+  have h := lagrange_moment_identity m weights x hreproduce 0 hm
   simpa using h
 
 /--
@@ -124,14 +124,14 @@ All moments of orders 1,...,m-1 vanish for any weights that
 reproduce polynomials of degree less than m at zero.
 -/
 theorem lagrange_weights_cancel_moments
-    (m : ℕ) (λ x : Fin m → ℝ)
+    (m : ℕ) (weights x : Fin m → ℝ)
     (hreproduce :
       ∀ P : Polynomial ℝ,
         P.natDegree < m →
-          (∑ j : Fin m, λ j * P.eval (x j)) = P.eval 0)
+          (∑ j : Fin m, weights j * P.eval (x j)) = P.eval 0)
     (r : ℕ) (hrpos : 0 < r) (hrlt : r < m) :
-    (∑ j : Fin m, λ j * (x j) ^ r) = 0 := by
-  have h := lagrange_moment_identity m λ x hreproduce r hrlt
+    (∑ j : Fin m, weights j * (x j) ^ r) = 0 := by
+  have h := lagrange_moment_identity m weights x hreproduce r hrlt
   simp [ne_of_gt hrpos] at h
   exact h
 
