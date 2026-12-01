@@ -21,12 +21,14 @@ directory.
 
 - `Goldbach/UpperTail/Arithmetic.lean`: proves the rigid-diagonal
   product-collision lemma. Under the prime and short-cofactor
-  hypotheses, `b₁p₁=b₂p₂` forces `b₁=b₂` and `p₁=p₂`.
+  hypotheses, `b₁p₁=b₂p₂` forces `b₁=b₂` and `p₁=p₂`. It also
+  proves positivity of the actual real upper-tail denominator from
+  `n ≤ A*q`, `A ≤ a`, `q ≥ 0`, and `0 < b*p`.
 - `Goldbach/UpperTail/KernelAlgebra.lean`: proves the exact
   additive-phase factorization, Laplace exponent separation,
-  reciprocal substitution, denominator identity, and the elementary
-  real-part fact for a real numerator divided by a purely imaginary
-  denominator.
+  reciprocal substitution, denominator identity, the real-part
+  vanishing of the zero-frequency pole, and the sine formula for the
+  real projection of the oscillatory phase.
 
 These are kernel-checked theorems, not numerical tests. The RH
 Mertens estimate, prime number theorem error terms, bounded-variation
