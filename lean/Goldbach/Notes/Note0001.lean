@@ -1363,4 +1363,105 @@ theorem g4BumpFourier_iteratedDeriv_zero (n : ℕ) :
   simp
 
 
+
+/-! ### Real moments in all integer orders and Fourier jets -/
+
+/-- The general real moment integrand of G₄. -/
+noncomputable def g4BumpRealMomentIntegrand (n : ℕ) (t : ℝ) : ℝ :=
+  t ^ n * g4Kernel bumpPsi t
+
+/-- The general real moment integrand is smooth and compactly supported. -/
+theorem g4BumpRealMomentIntegrand_contDiff (n : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (g4BumpRealMomentIntegrand n) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ n) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow n
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ n * g4Kernel bumpPsi t)
+  exact hpow.mul g4_bump_contDiff
+
+theorem g4BumpRealMomentIntegrand_integrable (n : ℕ) :
+    MeasureTheory.Integrable (g4BumpRealMomentIntegrand n) :=
+  (g4BumpRealMomentIntegrand_contDiff n).continuous
+    .integrable_of_hasCompactSupport g4_bump_hasCompactSupport.mul_left
+
+/-- The n-th real moment of the actual kernel. -/
+noncomputable def g4BumpRealMoment (n : ℕ) : ℝ :=
+  ∫ t : ℝ, g4BumpRealMomentIntegrand n t
+
+/-- Even real moments are exactly the moments already computed. -/
+theorem g4BumpRealMoment_even (r : ℕ) :
+    g4BumpRealMoment (2 * r) = g4BumpEvenMoment r := by
+  rfl
+
+/-- Odd real moments vanish because G₄ is even. -/
+theorem g4BumpRealMoment_odd (r : ℕ) :
+    g4BumpRealMoment (2 * r + 1) = 0 := by
+  simpa [g4BumpRealMoment, g4BumpRealMomentIntegrand,
+    g4BumpOddMomentIntegrand] using g4_bump_odd_moment r
+
+/-- The n-th Fourier derivative at zero is the scalar Fourier
+constant times the n-th real moment. -/
+theorem g4BumpFourier_iteratedDeriv_zero_formula (n : ℕ) :
+    iteratedDeriv n g4BumpFourier 0 =
+      (-2 * Real.pi * Complex.I) ^ n *
+        Complex.ofReal (g4BumpRealMoment n) := by
+  rw [g4BumpFourier_iteratedDeriv_zero]
+  have hpoint (t : ℝ) :
+      (-2 * Real.pi * Complex.I * t) ^ n •
+          Complex.ofReal (g4Kernel bumpPsi t) =
+        (-2 * Real.pi * Complex.I) ^ n *
+          Complex.ofReal (g4BumpRealMomentIntegrand n t) := by
+    simp only [g4BumpRealMomentIntegrand, smul_eq_mul,
+      Complex.ofReal_mul, mul_pow, Complex.ofReal_pow]
+    ring
+  calc
+    (∫ t : ℝ,
+      (-2 * Real.pi * Complex.I * t) ^ n •
+        Complex.ofReal (g4Kernel bumpPsi t)) =
+      ∫ t : ℝ,
+        (-2 * Real.pi * Complex.I) ^ n *
+          Complex.ofReal (g4BumpRealMomentIntegrand n t) := by
+            apply MeasureTheory.integral_congr_ae
+            exact Filter.Eventually.of_forall hpoint
+    _ = (-2 * Real.pi * Complex.I) ^ n *
+          ∫ t : ℝ, Complex.ofReal (g4BumpRealMomentIntegrand n t) := by
+            rw [MeasureTheory.integral_const_mul]
+    _ = (-2 * Real.pi * Complex.I) ^ n *
+          Complex.ofReal (g4BumpRealMoment n) := by
+            rw [ContinuousLinearMap.integral_comp_comm
+              Complex.ofRealCLM (g4BumpRealMomentIntegrand_integrable n)]
+            rfl
+
+/-- The Fourier transform takes the value one at zero. -/
+theorem g4BumpFourier_at_zero :
+    g4BumpFourier 0 = 1 := by
+  simpa [g4BumpFourier, g4BumpRealMoment, g4BumpRealMomentIntegrand,
+    g4BumpEvenMoment, g4BumpMomentIntegrand, g4_bump_mass] using
+    (g4BumpFourier_iteratedDeriv_zero_formula 0)
+
+/-- The first and third Fourier derivatives vanish at zero. -/
+theorem g4BumpFourier_odd_jets_zero (r : ℕ) :
+    iteratedDeriv (2 * r + 1) g4BumpFourier 0 = 0 := by
+  rw [g4BumpFourier_iteratedDeriv_zero_formula,
+    g4BumpRealMoment_odd]
+  simp
+
+/-- The second Fourier derivative vanishes at zero. -/
+theorem g4BumpFourier_second_jet_zero :
+    iteratedDeriv 2 g4BumpFourier 0 = 0 := by
+  simpa [g4BumpRealMoment_even] using
+    (g4BumpFourier_iteratedDeriv_zero_formula 2)
+
+/-- The fourth Fourier derivative at zero is exactly
+(-144π^4 μ_4), where μ₄ is the normalized bump's fourth moment. -/
+theorem g4BumpFourier_fourth_jet :
+    iteratedDeriv 4 g4BumpFourier 0 =
+      Complex.ofReal (-(144 * Real.pi ^ 4) * bumpEvenMoment 2) := by
+  rw [g4BumpFourier_iteratedDeriv_zero_formula,
+    g4BumpRealMoment_even, g4_bump_fourth_moment]
+  norm_num [Complex.I_sq]
+  ring
+
+
 end Goldbach.Notes.Note0001
