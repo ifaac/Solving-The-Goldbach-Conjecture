@@ -36,9 +36,10 @@ theorem no_representation_below_reciprocal_threshold
         Nat.add_le_add hap hbq
       _ < B * q + B * q := Nat.add_lt_add_right hBp _
   have hlt : a * p + b * q < n := by
-    have hdouble : B * q + B * q = 2 * B * q := by omega
-    rw [hdouble] at hsum
-    exact lt_of_lt_of_le hsum hthreshold
+    calc
+      a * p + b * q < B * q + B * q := hsum
+      _ = 2 * B * q := by ring
+      _ ≤ n := hthreshold
   omega
 
 end Goldbach.Notes.Note0074
