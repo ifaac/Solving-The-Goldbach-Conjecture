@@ -48,12 +48,12 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has ten note/support proof modules:
+- The Lean project currently has twelve note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
-  and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0077.lean`,
-  `Note0078.lean`, `Note0079.lean`, `Note0080.lean`, `Note0081.lean`, and
-  `Note0082.lean`, imported by
+  and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0075.lean`,
+  `Note0076.lean`, `Note0077.lean`, `Note0078.lean`, `Note0079.lean`,
+  `Note0080.lean`, `Note0081.lean`, and `Note0082.lean`, imported by
   `Goldbach.lean`.
 - The latest completed Lean CI record is
   [run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
@@ -417,6 +417,24 @@ The following new modules provide supporting results only; their notes remain
   product collision when the cofactor variables are smaller than the prime
   variables. The second-moment kernel estimates, RH reciprocal-prime estimate,
   and averaged off-diagonal bound remain unformalized.
+
+
+
+- `Goldbach/Notes/Note0075.lean`:
+  `upper_tail_outer_denominator_nonnegative`,
+  `supported_cofactor_distance`, and
+  `upper_tail_full_denominator_positive` formalize the denominator geometry
+  and nonresonance separation used in the upper tail. The RH Mertens input,
+  the one-variable resolvent estimate, and the remaining additive-twist
+  average are not formalized.
+
+- `Goldbach/Notes/Note0076.lean`:
+  `finite_complementary_divisor_split` and
+  `complementary_mobius_divisor_split` formalize the finite partition
+  underlying the complementary-divisor identity, with the full Möbius
+  divisor-sum identity stated as an explicit premise. That Möbius input,
+  the RH zero-frequency estimate, and the modular-resonance estimates
+  remain unformalized.
 
 These declarations are intended to be compiled with the whole project; they do
 not replace the missing analytic estimates.
