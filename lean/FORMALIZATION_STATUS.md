@@ -183,11 +183,23 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
   `lagrangeWeight_sum_one` and `lagrangeWeight_cancel_moments` derive
   the mass and moments of orders 1 through m-1 for these actual weights.
   `lagrangeWeight_moment_m` derives the explicit m-th moment using the
-  degree-(m-1) remainder polynomial. The explicit bump construction and its
-  smoothness, the positivity/integral representation for the reciprocal
-  square-root sum, the smooth-kernel bounds, Poisson summation, rational
-  separation estimates, and the major/minor-arc Fourier bounds remain
-  unformalized.
+  degree-(m-1) remainder polynomial.
+  
+  The explicit cutoff `bumpPhi` is defined using Mathlib's flat exponential
+  `expNegInvGlue`. The module proves its C-infinity smoothness, evenness,
+  strict positivity on (-7/8,7/8), unit plateau on [-3/4,3/4], exact support,
+  compact support, nonnegativity, integrability, and strictly positive
+  integral. The normalization `bumpPsi = bumpPhi / bumpPhiIntegral` is also
+  formalized: it is C-infinity, even, nonnegative, positive on the open
+  support, has the same compact support, is integrable, has total integral
+  one, and has the claimed constant core plateau.
+  
+  The even-moment integrals and their positivity, the scaling identity for
+  `psi_a`, the complete finite kernel `G_{2m}` and its moment/support
+  properties, the positivity/integral representation for the reciprocal
+  square-root sum, the smooth-kernel Fourier estimates, Poisson summation,
+  rational separation estimates, and the major/minor-arc Fourier bounds
+  remain unformalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
