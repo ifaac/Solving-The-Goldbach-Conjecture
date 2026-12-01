@@ -48,19 +48,23 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has four proof modules:
+- The Lean project currently has six note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
-  `Goldbach/UpperTail/KernelAlgebra.lean`, and
-  `Goldbach/Notes/Note0072.lean`, imported by `Goldbach.lean`.
+  `Goldbach/UpperTail/KernelAlgebra.lean`,
+  `Goldbach/Notes/Note0072.lean`,
+  `Goldbach/Notes/Note0074.lean`,
+  `Goldbach/Notes/Note0081.lean`, and
+  `Goldbach/Notes/Note0082.lean`, imported by `Goldbach.lean`.
 - The latest completed Lean CI record is
   [run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
   commit [`311ccfe`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f).
   Its forbidden-placeholder/user-axiom scan and **Build every formal proof** step succeeded;
   `lake build` completed all 18,258 Lake jobs.
-- This certifies the Lean source at that commit only. **No complete PDF note is currently
-  certified as fully formalized.** The current modules verify selected arithmetic and
-  algebraic foundations plus one supporting lemma for Note 0072; none of those modules
-  establishes a complete research-note conclusion.
+- The earlier run above certifies only its own commit. The newer formalization work is being
+  built on a separate branch/PR; its exact CI result is recorded in the PR and must pass before
+  merging. **No complete PDF note is currently certified as fully formalized.** The current
+  modules verify selected arithmetic, exact identities, a support cutoff, and a finite Abel
+  identity; none establishes a complete research-note conclusion.
 
 ## Note-by-note inventory
 
@@ -144,15 +148,46 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
 | 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
 | 0073 | RH cofactor-moment extension | NOT FORMALIZED |
-| 0074 | Full diagonal-only range to reciprocal threshold | NOT FORMALIZED |
+| 0074 | Full diagonal-only range to reciprocal threshold | PARTIAL |
 | 0075 | Upper-tail resolvent: RH bound and remaining twist | NOT FORMALIZED |
 | 0076 | Small-divisor reduction of upper-tail pole | NOT FORMALIZED |
 | 0077 | Laplace–Dirichlet factorization of upper-tail pole | PARTIAL |
 | 0078 | Second-moment dispersion and rigid diagonal | PARTIAL |
 | 0079 | Reciprocal-prime kernel after continuous averaging | PARTIAL |
 | 0080 | Real projection of the upper-tail pole | PARTIAL |
-| 0081 | Integer-shift cancellation in first continuous region | NOT FORMALIZED |
-| 0082 | Full continuous real pole by two-variable dispersion | NOT FORMALIZED |
+| 0081 | Integer-shift cancellation in first continuous region | PARTIAL |
+| 0082 | Full continuous real pole by two-variable dispersion | PARTIAL |
+
+
+
+## Additional exact Lean declarations
+
+The following new modules provide supporting results only; their notes remain
+**PARTIAL**, not **FORMALIZED**:
+
+- `Goldbach/Notes/Note0074.lean`:
+  `no_representation_below_reciprocal_threshold` proves that
+  (ap+bq\ne n) when (a,b\le B), (p<q), and (2Bq\le n).
+  The RH moment estimate, pair-dependent pole bound, and weighted prime-pair
+  summation in Note 0074 remain unformalized.
+
+- `Goldbach/Notes/Note0081.lean`:
+  `sine_integer_shift`, `first_region_denominator_shift`,
+  `first_region_cofactor_shift`, `first_region_integrand_shift), and
+  `first_region_weighted_integrand_shift` formalize the exact integer-shift
+  identities in the first-region change of variables. The RH cofactor partial
+  sums, smooth-kernel derivative bounds, and two discrete summations by parts
+  remain unformalized.
+
+- `Goldbach/Notes/Note0082.lean`:
+  `prefixSum` and `finite_abel_summation` formalize the exact one-dimensional
+  finite Abel identity used in the two-variable argument. The RH partial-sum
+  bound, the two-variable kernel application, all three region-specific
+  derivative estimates, and the discrete prime-sampling errors remain
+  unformalized.
+
+These declarations are intended to be compiled with the whole project; they do
+not replace the missing analytic estimates.
 
 ## Execution order
 
