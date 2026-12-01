@@ -78,4 +78,20 @@ theorem product_collision_is_diagonal
     simpa [hp] using hcollision
   exact ⟨Nat.mul_right_cancel hp₁.pos hb, hp⟩
 
+/--
+Positivity of the pole denominator in the upper-tail range.
+The hypotheses encode A = B₁+1, n ≤ A*q, and a ≥ A; positive
+b and p then give a*q - n + b*p > 0.
+-/
+theorem upper_tail_denominator_positive
+    {n A a b p q : ℕ}
+    (hn : n ≤ A * q)
+    (ha : A ≤ a)
+    (hb : 0 < b)
+    (hp : 0 < p) :
+    0 < a * q - n + b * p := by
+  have hAq : A * q ≤ a * q := Nat.mul_le_mul_right q ha
+  have hbp : 0 < b * p := Nat.mul_pos hb hp
+  omega
+
 end Goldbach.UpperTail
