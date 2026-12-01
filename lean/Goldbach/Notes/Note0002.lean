@@ -864,6 +864,7 @@ theorem bumpFiniteKernel_evenMoment (m r : ℕ) (hm : 2 ≤ m) :
             bumpPsiScaleMomentIntegrand (gridNodeA m j) r t := by
     simp only [bumpKernelMomentIntegrand, bumpFiniteKernel,
       bumpPsiScaleMomentIntegrand]
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
     ring
