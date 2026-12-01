@@ -1262,4 +1262,221 @@ theorem lagrangeWeight_resolvent_positive
   exact sub_pos.mpr (gridNodeX_resolvent_product_lt_one m hm s hs)
 
 
+/-! ### Reciprocal-square-root positivity from the resolvent integral -/
+
+/-- The scaled Cauchy kernel associated with a positive real number. -/
+theorem gridResolventTerm_eq_scaledCauchy
+    (x : ℝ) (hx : 0 < x) :
+    (fun t : ℝ => (x + t ^ 2)⁻¹) =
+      fun t => x⁻¹ *
+        (1 + ((Real.sqrt x)⁻¹ * t) ^ 2)⁻¹ := by
+  funext t
+  have hsqrt_pos : 0 < Real.sqrt x := Real.sqrt_pos.2 hx
+  have hsquare : (Real.sqrt x) ^ 2 = x := Real.sq_sqrt hx.le
+  field_simp [hx.ne', hsqrt_pos.ne']
+  nlinarith [hsquare]
+
+/-- Every Cauchy kernel (x+t^2)^-1 with x>0 is integrable on the
+whole real line. -/
+theorem gridResolventTerm_integrable
+    (x : ℝ) (hx : 0 < x) :
+    MeasureTheory.Integrable (fun t : ℝ => (x + t ^ 2)⁻¹) := by
+  rw [gridResolventTerm_eq_scaledCauchy x hx]
+  have hsqrt_pos : 0 < Real.sqrt x := Real.sqrt_pos.2 hx
+  have hb : (Real.sqrt x)⁻¹ ≠ 0 :=
+    inv_ne_zero hsqrt_pos.ne'
+  exact (integrable_inv_one_add_mul_sq (Real.sqrt x)⁻¹ hb).const_mul x⁻¹
+
+/-- The whole-line Cauchy integral evaluates to pi divided by sqrt x. -/
+theorem gridResolventTerm_integral
+    (x : ℝ) (hx : 0 < x) :
+    (∫ t : ℝ, (x + t ^ 2)⁻¹) = Real.pi / Real.sqrt x := by
+  have hsqrt_pos : 0 < Real.sqrt x := Real.sqrt_pos.2 hx
+  calc
+    (∫ t : ℝ, (x + t ^ 2)⁻¹) =
+        x⁻¹ * ∫ t : ℝ,
+          (1 + ((Real.sqrt x)⁻¹ * t) ^ 2)⁻¹ := by
+            rw [gridResolventTerm_eq_scaledCauchy x hx,
+              MeasureTheory.integral_const_mul]
+    _ = x⁻¹ * (Real.pi / |(Real.sqrt x)⁻¹|) := by
+          rw [integral_univ_inv_one_add_mul_sq]
+    _ = Real.pi / Real.sqrt x := by
+          rw [abs_of_pos (inv_pos.mpr hsqrt_pos)]
+          field_simp [hx.ne', hsqrt_pos.ne']
+          nlinarith [Real.sq_sqrt hx.le]
+
+/-- The signed finite sum of Cauchy kernels. -/
+noncomputable def lagrangeResolventRaw (m : ℕ) (t : ℝ) : ℝ :=
+  ∑ j : Fin m,
+    lagrangeWeight m j * (gridNodeX m j + t ^ 2)⁻¹
+
+/-- Set the value at the single point zero to zero. This changes no
+Lebesgue integral and makes pointwise nonnegativity immediate from
+the positive-shift resolvent identity. -/
+noncomputable def lagrangeResolventDensity (m : ℕ) (t : ℝ) : ℝ :=
+  if t = 0 then 0 else lagrangeResolventRaw m t
+
+/-- The raw finite Cauchy sum is integrable. -/
+theorem lagrangeResolventRaw_integrable
+    (m : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable (lagrangeResolventRaw m) := by
+  classical
+  change MeasureTheory.Integrable
+    (fun t : ℝ =>
+      ∑ j ∈ (Finset.univ : Finset (Fin m)),
+        lagrangeWeight m j * (gridNodeX m j + t ^ 2)⁻¹)
+  apply MeasureTheory.integrable_finset_sum
+  intro j hj
+  have hx := gridNodeX_bounds m hm j
+  have hx_pos : 0 < gridNodeX m j := by
+    linarith [hx.1]
+  exact (gridResolventTerm_integrable (gridNodeX m j) hx_pos).const_mul
+    (lagrangeWeight m j)
+
+/-- The modified density is integrable, since it agrees almost
+everywhere with the raw Cauchy sum. -/
+theorem lagrangeResolventDensity_integrable
+    (m : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable (lagrangeResolventDensity m) := by
+  have hne0 : ∀ᵐ t : ℝ ∂MeasureTheory.volume, t ≠ 0 := by
+    rw [ae_iff]
+    simpa using (MeasureTheory.volume_singleton (a := (0 : ℝ)))
+  have heq :
+      lagrangeResolventRaw m =ᵐ[MeasureTheory.volume]
+        lagrangeResolventDensity m := by
+    filter_upwards [hne0] with t ht
+    simp [lagrangeResolventDensity, ht]
+  exact (lagrangeResolventRaw_integrable m hm).congr heq
+
+/-- The modified density is pointwise nonnegative. -/
+theorem lagrangeResolventDensity_nonneg
+    (m : ℕ) (hm : 2 ≤ m) (t : ℝ) :
+    0 ≤ lagrangeResolventDensity m t := by
+  by_cases ht : t = 0
+  · simp [lagrangeResolventDensity, ht]
+  · have hs : 0 < t ^ 2 := sq_pos_of_ne_zero ht
+    have hpos :=
+      lagrangeWeight_resolvent_positive m hm (t ^ 2) hs
+    simpa [lagrangeResolventDensity, ht, lagrangeResolventRaw,
+      div_eq_mul_inv] using hpos.le
+
+/-- The modified density is strictly positive away from zero. -/
+theorem lagrangeResolventDensity_pos
+    (m : ℕ) (hm : 2 ≤ m) {t : ℝ} (ht : t ≠ 0) :
+    0 < lagrangeResolventDensity m t := by
+  have hs : 0 < t ^ 2 := sq_pos_of_ne_zero ht
+  have hpos := lagrangeWeight_resolvent_positive m hm (t ^ 2) hs
+  simpa [lagrangeResolventDensity, ht, lagrangeResolventRaw,
+    div_eq_mul_inv] using hpos
+
+/-- The raw Cauchy sum integrates to pi times the Lagrange-weighted
+reciprocal-square-root sum. -/
+theorem lagrangeResolventRaw_integral
+    (m : ℕ) (hm : 2 ≤ m) :
+    (∫ t : ℝ, lagrangeResolventRaw m t) =
+      Real.pi * ∑ j : Fin m,
+        lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
+  classical
+  change
+    (∫ t : ℝ,
+      ∑ j ∈ (Finset.univ : Finset (Fin m)),
+        lagrangeWeight m j * (gridNodeX m j + t ^ 2)⁻¹) =
+      Real.pi * ∑ j : Fin m,
+        lagrangeWeight m j / Real.sqrt (gridNodeX m j)
+  rw [MeasureTheory.integral_finsetSum]
+  · calc
+      (∑ j ∈ (Finset.univ : Finset (Fin m)),
+          ∫ t : ℝ,
+            lagrangeWeight m j * (gridNodeX m j + t ^ 2)⁻¹) =
+        ∑ j ∈ (Finset.univ : Finset (Fin m)),
+          Real.pi *
+            (lagrangeWeight m j / Real.sqrt (gridNodeX m j)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              have hx := gridNodeX_bounds m hm j
+              have hx_pos : 0 < gridNodeX m j := by
+                linarith [hx.1]
+              rw [MeasureTheory.integral_const_mul,
+                gridResolventTerm_integral (gridNodeX m j) hx_pos]
+              ring
+      _ = Real.pi * ∑ j : Fin m,
+            lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
+              rw [Finset.mul_sum]
+  · intro j hj
+    have hx := gridNodeX_bounds m hm j
+    have hx_pos : 0 < gridNodeX m j := by
+      linarith [hx.1]
+    exact (gridResolventTerm_integrable (gridNodeX m j) hx_pos).const_mul
+      (lagrangeWeight m j)
+
+/-- Changing the value at zero does not change the full-line integral. -/
+theorem lagrangeResolventDensity_integral
+    (m : ℕ) (hm : 2 ≤ m) :
+    (∫ t : ℝ, lagrangeResolventDensity m t) =
+      Real.pi * ∑ j : Fin m,
+        lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
+  have hne0 : ∀ᵐ t : ℝ ∂MeasureTheory.volume, t ≠ 0 := by
+    rw [ae_iff]
+    simpa using (MeasureTheory.volume_singleton (a := (0 : ℝ)))
+  have heq :
+      lagrangeResolventDensity m =ᵐ[MeasureTheory.volume]
+        lagrangeResolventRaw m := by
+    filter_upwards [hne0] with t ht
+    simp [lagrangeResolventDensity, ht]
+  calc
+    (∫ t : ℝ, lagrangeResolventDensity m t) =
+        ∫ t : ℝ, lagrangeResolventRaw m t :=
+      MeasureTheory.integral_congr_ae heq
+    _ = Real.pi * ∑ j : Fin m,
+        lagrangeWeight m j / Real.sqrt (gridNodeX m j) :=
+      lagrangeResolventRaw_integral m hm
+
+/-- The full-line Cauchy density has strictly positive integral. -/
+theorem lagrangeResolventDensity_integral_pos
+    (m : ℕ) (hm : 2 ≤ m) :
+    0 < ∫ t : ℝ, lagrangeResolventDensity m t := by
+  have hnonneg : ∀ t : ℝ, 0 ≤ lagrangeResolventDensity m t :=
+    fun t => lagrangeResolventDensity_nonneg m hm t
+  have hint : MeasureTheory.Integrable (lagrangeResolventDensity m) :=
+    lagrangeResolventDensity_integrable m hm
+  have hball :
+      Metric.ball (1 : ℝ) (1 / 2 : ℝ) ⊆
+        Function.support (lagrangeResolventDensity m) := by
+    intro t ht
+    have hdist : |t - (1 : ℝ)| < (1 / 2 : ℝ) := by
+      simpa [Real.dist_eq] using ht
+    have htne : t ≠ 0 := by
+      intro hzero
+      subst t
+      norm_num at hdist
+    exact (Function.mem_support).2
+      (lagrangeResolventDensity_pos m hm htne).ne'
+  have hmeasure :
+      0 < MeasureTheory.volume (Metric.ball (1 : ℝ) (1 / 2 : ℝ)) :=
+    Metric.measure_ball_pos MeasureTheory.volume (1 : ℝ) (by norm_num)
+  have hsupport :
+      0 < MeasureTheory.volume (Function.support (lagrangeResolventDensity m)) :=
+    lt_of_lt_of_le hmeasure (MeasureTheory.measure_mono hball)
+  exact
+    (MeasureTheory.integral_pos_iff_support_of_nonneg hnonneg hint).2
+      hsupport
+
+/-- The Lagrange-weighted reciprocal-square-root sum is strictly
+positive. This is the coefficient that makes the finite signed
+kernel positive on its central plateau. -/
+theorem lagrangeWeight_inverseSqrt_sum_positive
+    (m : ℕ) (hm : 2 ≤ m) :
+    0 < ∑ j : Fin m,
+      lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
+  have hpos := lagrangeResolventDensity_integral_pos m hm
+  rw [lagrangeResolventDensity_integral m hm] at hpos
+  by_contra hsum
+  have hsum_nonpos :
+      (∑ j : Fin m,
+        lagrangeWeight m j / Real.sqrt (gridNodeX m j)) ≤ 0 :=
+    le_of_not_gt hsum
+  exact (not_lt_of_ge
+    (mul_nonpos_of_nonneg_of_nonpos Real.pi_pos.le hsum_nonpos)) hpos
+
+
 end Goldbach.Notes.Note0002
