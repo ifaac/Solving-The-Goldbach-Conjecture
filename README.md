@@ -4,46 +4,19 @@
 
 ## Verification status
 
-The repository-wide [mathematical claim audit](REPOSITORY_AUDIT.md) classifies all 82 numbered notes, README-only claims, finite verifiers, rational certificates, external results, and CI evidence. Its central finding is that **no complete research note is currently certified as fully formalized in Lean**.
+The [repository-wide mathematical claim audit](REPOSITORY_AUDIT.md) classifies all 82 numbered notes, the README claims, finite verifiers, rational certificates, external results, and CI evidence. Its central finding is that **no complete research note is currently certified as fully formalized in Lean**.
 
-The [Lean project](lean/README.md) is pinned to Lean 4.36.0 and Mathlib v4.36.0. The successful [Lean CI run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194) built 18,258 Lake jobs at commit `311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f`. It checks only the declarations imported by `lean/Goldbach.lean`: the arithmetic helper lemmas, kernel-algebra identities, and one supporting Note 0072 cofactor bound. It does **not** formalize the claimed analytic results in the PDFs. The new Note 0072 declaration is not the final low-prime-pair estimate.
+The [Lean project](lean/README.md) is pinned to Lean 4.36.0 and Mathlib 4.36.0. The successful [Lean CI run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194) completed `lake build` from `./lean/` with 18,258 Lake jobs. That number is the build system's job count, not the number of mathematical theorems. The build checks only the declarations imported by `lean/Goldbach.lean`: selected arithmetic lemmas, kernel-algebra identities, and one supporting Note 0072 cofactor bound. It does **not** formalize the claimed analytic results in the PDFs.
 
-The Dirichlet-GRH theorem cited in Notes 0045–0046 is **externally** Lean-verified in the separate [leanprover-community/riemann-hypothesis project](https://github.com/leanprover-community/riemann-hypothesis); this repository has not imported that project or checked compatibility with its own pinned toolchain. The [CWI finite verification](https://ir.cwi.nl/pub/4680/) extends binary Goldbach verification to (10^{14}), and the cited Kaniecki RH criterion gives an at-most-four-primes consequence. Neither is a proof of binary Goldbach in this repository.
+The Dirichlet-GRH theorem cited in Notes 0045–0046 is **externally** Lean-verified in the separate [leanprover-community/riemann-hypothesis project](https://github.com/leanprover-community/riemann-hypothesis). This repository has not imported that project or checked compatibility with its pinned toolchain. The [CWI finite verification](https://ir.cwi.nl/pub/4680/) covers even integers through $`10^{14}`$; with Kaniecki's published RH criterion, the cited result gives an at-most-four-primes consequence, not binary Goldbach.
 
-The [rational certificate replay workflow](.github/workflows/verify-rational-certificates.yml) now runs on script and certificate changes. Its first full replay is [run 46563837126](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46563837126); until its logs report success, the full verifier suite is not marked CI-replayed. Even a successful replay validates finite calculations only, not the analytic lemmas feeding them. The PDF workflow checks typesetting only.
+The [rational certificate replay workflow](.github/workflows/verify-rational-certificates.yml) has been configured to run on script and certificate changes. Its first full replay is [run 46563837126](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46563837126). Until that run finishes successfully, the verifier suite is not marked CI-replayed. Even a successful replay validates finite calculations only, not the analytic lemmas feeding them. The PDF workflow checks typesetting only.
 
-## Known mathematical correction
+## Current research front: Note 0072
 
-The signed upper-tail pole in Notes 0075–0080 has a sign inconsistency with the exact geometric-kernel expansion in Note 0073. With the positive upper-tail denominator, the numerator should be (1-e((n-bp)/q)), not (e((n-bp)/q)-1). The real sine projection in Note 0080 consequently has the opposite sign. Absolute-value bounds are unaffected by a global sign, but all signed identities must be corrected and rechecked before the chain is used. See the [audit](REPOSITORY_AUDIT.md#specific-mathematical-defect-found).
+Note 0072 presents a proposed unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. It is a partial research argument, **not** a proof of the full Goldbach conjecture. In Lean, only the supporting lemma `no_short_cofactor_representation` is currently formalized. The Fourier decomposition, geometric-kernel estimates, divisor-sum estimate, Chebyshev prime sums, two prime-pair summations, and final sublinear estimate are not yet a complete Lean theorem.
 
-## STOP PRESS — New partial theorem discovered 30 November 2026
-
-**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** the argument currently exists in the research note's TeX/PDF only; its prime-pair estimates and final # Solving the Goldbach Conjecture
-
-**Status (30 November 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
-
-**Lean formal verification (1 December 2026):** the [`lean/` project](lean/README.md) is pinned to Lean 4.36.0 and Mathlib v4.36.0. It kernel-checks the rigid-diagonal product-collision lemmas, positivity of the real upper-tail denominator, and the exact phase, Laplace-exponent, denominator-substitution, and sine real-projection identities. The upper-tail algebra now also includes integer dilation of the additive character, the finite geometric-sum identity, the exact finite upper-tail kernel identity, and the pole-sign conversion. The successful [Lean CI run](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46560031673) at commit [`c86a370`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/c86a37072d41fdd18ab84b82d07ea2c8d2f24b80) completed `lake build` from `./lean/` with all 18,256 Lake jobs successful. This certifies the Lean source in that commit, not the analytic research notes: the RH cofactor estimates, analytic pole expansion, three-region estimates, two-variable Abel argument, prime-sampling errors, and final `o(n)` discrepancy are **not yet fully formalized in Lean**. In particular, the low-prime-pair estimate in Note 0072 and the upper-tail arguments in Notes 0075–0082 remain research arguments rather than kernel-checked theorem proofs. No unproved analytic input is assumed as an axiom. The Dirichlet-GRH premise used by Li–Liu is discharged by the formally verified theorem for all Dirichlet $`L`$-functions; Note 0045 records the implication to their $`\mathrm{GRH}(N)`$. The verified Riemann hypothesis also gives the published at-most-four-primes consequence (Note 0046), not the two-prime conclusion. An unrefereed external preprint claims that the stronger spectral hypothesis $`R`$ fails asymptotically (Note 0047; not independently verified); the weaker Li–Liu hypothesis $`S`$ remains unresolved and is the one needed for their Goldbach theorem.
-
-Notes 0036–0041 analyze a stronger full-operator-norm route. Notes 0042–0043 isolate the Goldbach-vector target and show that its exact support removes all difference lines and higher sum lines. Note 0044 rules out a generic rank/Hilbert–Schmidt shortcut to directional non-concentration. Notes 0048–0051 isolate the dyadic second moment: Note 0049 independently derives both deterministic counterterm coefficients; Note 0050 proves an exact recurrence and an $`O_c((\log N)^{-2})`$ low-conductor tail under GRH; Note 0051 checks the geometric averaging algebra conditional on the ratios recipe.
-
-Note 0052 gives an exact primitive-character orthogonality kernel modulo $`2^j`$: short polynomials diagonalize below $`2^{j-2}`$, while extending support past that threshold exposes an explicit Goldbach sum line $`n+m=2^{j-1}`$. Note 0053 proves that this weighted line is only $`O(1)`$ on dyadic targets by a short-interval Selberg sieve, so it cannot supply the missing $`L^2`$ term. Note 0054 identifies the missing coefficient with the saturated high-mode tail of an exact Haar-unitary trace model; this is a structural analogy only, not a result about Dirichlet characters.
-
-Note 0055 audits the exceptional-set exponent. Li–Liu's minor-arc fourth-moment bound is of size $`X^{5/2}`$ up to logarithmic factors and, by Parseval, yields an exceptional-set bound of size $`X^{1/2}`$ up to logarithmic factors. Improving the exponent $`1/2`$ through this same transfer requires a power saving in the fourth moment; forcing zero exceptions by this direct Parseval route would require a fourth moment of size $`o(X^2)`$. Our dyadic scalar-moment work has not established either gain. The primitive-family second-moment estimate and the full pointwise Goldbach-directional spectral bound both remain open. Verified certificates are evidence for their stated finite inequalities only, not for the conjecture itself.
-
-
-
-
-**Repository-wide formalization policy:** all 82 research notes are tracked in the
-[Lean formalization ledger](lean/FORMALIZATION_STATUS.md). Each note remains explicitly
-unformalized at the complete-note level until all its established claims and proof
-dependencies are represented in Lean and pass the project build. Open targets remain open;
-conditional theorems retain explicit assumptions.
-
-## STOP PRESS — New partial theorem discovered 30 November 2026
-
-**Discovery date: 30 November 2026.** Research Note 0072 presents an argument for the following unconditional sublinear estimate for the low-prime-pair part of the reciprocal Type-II off-diagonal. This is a proposed unconditional partial theorem in the binary Goldbach approach; it is **not** a proof of the full Goldbach conjecture. **Formalization status:** Lean contains only the supporting lemma `no_short_cofactor_representation` for the elementary support contradiction. The Fourier decomposition, geometric-kernel magnitude bounds, divisor-sum estimate, Chebyshev prime sums, two prime-pair summations, and final sublinear estimate are not yet formalized as a complete Lean theorem.
-
-For every fixed $`\eta>0`$, set
+For each fixed $`\eta>0`$, the note sets
 
 $$
 X_n=\frac{n^{2/3}}{(\log n)^{1+\eta}},
@@ -53,57 +26,56 @@ B_1=\lfloor n^{1/4}\rfloor,
 B_2=\lfloor n^{1/3}\rfloor.
 $$
 
-Define the restricted pair set
+Its proposed low-pair conclusion is
 
 $$
-(p,q)\in\mathcal D_n(X_n)
-\iff
-(p,q)\in\mathcal D_n,\qquad \sqrt n<p<q\le X_n.
-$$
-
-Then
-
-$$
-\boxed{
 \sum_{(p,q)\in\mathcal D_n(X_n)}
-(\log p)(\log q)\,O_{p,q}
-=o(n).
-}
+(\log p)(\log q)\,O_{p,q}=o(n),
 $$
 
-Throughout this range, the exact pairwise reduction is
+where
 
 $$
-F_{p,q}=0,\qquad O_{p,q}=-D_{p,q}
-\quad\bigl((p,q)\in\mathcal D_n(X_n)\bigr).
+\mathcal D_n(X_n)
+=
+\{(p,q)\in\mathcal D_n:\sqrt n<p<q\le X_n\}.
 $$
 
-The diagonal estimate in the first range is
+This does not control the remaining large-$q$ range. The full estimate $`V_n-W_n=o(n)`$ remains open.
+
+## Known mathematical correction
+
+The signed upper-tail pole in Notes 0075–0080 has a sign inconsistency with the exact geometric-kernel expansion in Note 0073. Write
 
 $$
-|D_{p,q}|\ll \frac{n^{5/12}(\log n)^2}{q}
+L_{a,b}=n-aq-bp,
 \qquad
-(\sqrt n<q\le\sqrt n\log n).
-$$
-
-In the second range it is
-
-$$
-|D_{p,q}|\ll n^{-1/3}(\log n)^2
+A_b=n-bp,
 \qquad
-(\sqrt n\log n\le q\le X_n).
+\Delta_{a,b}=aq-n+bp=-L_{a,b}.
 $$
 
-The support of the complementary reciprocal term is confined to
+With the positive upper-tail denominator, the pole numerator must be
 
 $$
-F_{p,q}\ne0
-\quad\Longrightarrow\quad
-\frac{n}{2B_2}<q<\frac{n}{B_1+1}.
+1-e\!\left(\frac{n-bp}{q}\right),
 $$
 
-**Remaining gap:** the range $`q>X_n`$ is not controlled by this theorem; the full estimate $`V_n^{\mathrm{off}}=o(n)`$ remains unproved.
+not
 
+$$
+e\!\left(\frac{n-bp}{q}\right)-1.
+$$
+
+The real sine projection in Note 0080 consequently has the opposite sign. A global sign change does not affect a bound using only the absolute value, but it does affect the signed identities and real projection. The affected TeX notes must be corrected and regenerated only after the corrected derivation is checked. See the [full audit](REPOSITORY_AUDIT.md#specific-mathematical-defect-found).
+
+## Formalization rule
+
+A note is called **Lean-proved** only when its complete derivation—including all supporting estimates and limiting steps—is in `./lean/` and the full `lake build` succeeds from that directory. A PDF build, Python finite replay, external theorem, or related helper lemma does not certify the complete note. RH, GRH, and ratios assumptions must remain explicit unless discharged by a compatible, pinned, formally verified dependency.
+
+The [Lean formalization ledger](lean/FORMALIZATION_STATUS.md) tracks complete-note status. The [repository-wide audit](REPOSITORY_AUDIT.md) records the current evidence and the remaining proof obligations.
+
+---
 ## Mathematical notes
 
 - [0001 — Fourth-order smoothing kernel (PDF)](docs/0001-fourth-order-smoothing-kernel.pdf)
