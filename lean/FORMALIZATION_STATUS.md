@@ -48,10 +48,10 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has fourteen note/support proof modules:
+- The Lean project currently has fifteen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
-  and `Goldbach/Notes/Note0066.lean`, `Note0072.lean`, `Note0073.lean`,
+  and `Goldbach/Notes/Note0066.lean`, `Note0067.lean`, `Note0072.lean`, `Note0073.lean`,
   `Note0074.lean`, `Note0075.lean`,
   `Note0076.lean`, `Note0077.lean`, `Note0078.lean`, `Note0079.lean`,
   `Note0080.lean`, `Note0081.lean`, and `Note0082.lean`, imported by
@@ -144,7 +144,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0064 | Finite character projection and the long tail | NOT FORMALIZED |
 | 0065 | One-sided aggregate bound sufficient for Goldbach | NOT FORMALIZED |
 | 0066 | Type-II reciprocal projection and remaining discrepancy | PARTIAL |
-| 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | NOT FORMALIZED |
+| 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | PARTIAL |
 | 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
 | 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
 | 0070 | Prime-residue variance from exact collision counting | NOT FORMALIZED |
@@ -186,6 +186,16 @@ The following new modules provide supporting results only; their notes remain
   and decomposition identities. The geometric-progression magnitude estimate,
   divisor-sum estimate, Chebyshev prime sums, and final sublinear aggregation
   are not formalized.
+
+
+- `Goldbach/Notes/Note0067.lean`:
+  `reciprocal_phase_transfer` and `two_inverse_phase_transfer` formalize
+  the exact movement of reciprocal phases under the determinant-one
+  modular-inverse identity. They prove the phase algebra for arbitrary signed
+  frequency difference, with the integer-frequency term discharged by the
+  additive-character periodicity theorem. Finite Fourier inversion, Parseval,
+  the full diagonal/off-diagonal decomposition, and the averaged cancellation
+  estimate remain unformalized.
 
 - `Goldbach/Notes/Note0074.lean`:
   `no_representation_below_reciprocal_threshold` proves that
