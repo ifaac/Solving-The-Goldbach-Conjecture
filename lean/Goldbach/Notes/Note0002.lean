@@ -13,11 +13,11 @@ m-th moment, or formalize the smooth-kernel/Fourier estimates.
 namespace Goldbach.Notes.Note0002
 
 /-- The squared dilation nodes, indexed from zero through m-1. -/
-def gridNodeX (m : ℕ) (j : Fin m) : ℝ :=
+noncomputable def gridNodeX (m : ℕ) (j : Fin m) : ℝ :=
   (9 / 4 : ℝ) + (7 / 4) * ((j.val : ℝ) / ((m - 1 : ℕ) : ℝ))
 
 /-- The dilation nodes a_j = sqrt(x_j). -/
-def gridNodeA (m : ℕ) (j : Fin m) : ℝ :=
+noncomputable def gridNodeA (m : ℕ) (j : Fin m) : ℝ :=
   Real.sqrt (gridNodeX m j)
 
 /--
