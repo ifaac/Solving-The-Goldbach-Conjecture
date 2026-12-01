@@ -48,7 +48,7 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has sixteen note/support proof modules:
+- The Lean project currently has eighteen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
   and `Goldbach/Notes/Note0066.lean`, `Note0072.lean`, `Note0073.lean`,
@@ -145,8 +145,8 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | 0065 | One-sided aggregate bound sufficient for Goldbach | NOT FORMALIZED |
 | 0066 | Type-II reciprocal projection and remaining discrepancy | PARTIAL |
 | 0067 | Reciprocal Fourier diagonal/off-diagonal decomposition | PARTIAL |
-| 0068 | Low induced-modulus resonances in the Type-II square | NOT FORMALIZED |
-| 0069 | Reciprocity transfer and prime-modulus dispersion | NOT FORMALIZED |
+| 0068 | Low induced-modulus resonances in the Type-II square | PARTIAL |
+| 0069 | Reciprocity transfer and prime-modulus dispersion | PARTIAL |
 | 0070 | Prime-residue variance from exact collision counting | PARTIAL |
 | 0071 | Kloosterman-fraction structure in reciprocal Type-II sum | NOT FORMALIZED |
 | 0072 | Low-prime-pair bound for reciprocal Type-II off-diagonal | PARTIAL |
@@ -208,6 +208,24 @@ The following new modules provide supporting results only; their notes remain
   representatives in an interval shorter than the modulus. The full
   complex-weight collision identity, Fourier Parseval transfer, and
   the final prime-pair variance aggregation remain unformalized.
+
+
+- `Goldbach/Notes/Note0068.lean`:
+  `inducedModulus`, `gcd_product_divides_modulus`, and
+  `induced_moduli_product_ge` formalize the arithmetic induced-modulus
+  parametrization and the key product lower bound from Section 3. The
+  classification of all rational centres, the uniform GRH additive-twist
+  estimate, and the aggregate low-induced-modulus sublinear contribution
+  remain unformalized.
+
+- `Goldbach/Notes/Note0069.lean`:
+  `inverse_phase_modulus_switch` reuses the exact phase transfer from
+  Note 0067; `prime_resonance_divisibility_split` isolates the two prime
+  divisibility cases; `resonant_additive_character_is_one` proves the
+  resonant phase is exactly one; and `resonant_complete_residue_sum` proves
+  the complete additive character sum in that resonant case. The nonresonant
+  reduced-residue main-term cancellation and the averaged progression-error
+  estimate remain unformalized.
 
 - `Goldbach/Notes/Note0074.lean`:
   `no_representation_below_reciprocal_threshold` proves that
