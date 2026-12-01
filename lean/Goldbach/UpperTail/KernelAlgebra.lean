@@ -88,7 +88,8 @@ The imaginary component of the additive character is the real sine.
 -/
 theorem e_im (x : ℝ) :
     (e x).im = Real.sin (2 * Real.pi * x) := by
-  simp [e, Complex.exp_mul_I]
+  simpa [e] using
+    (Complex.exp_ofReal_mul_I_im (2 * Real.pi * x))
 
 /--
 Exact real projection of the oscillatory pole factor:
