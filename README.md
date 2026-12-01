@@ -41,7 +41,7 @@ $$
 \{(p,q)\in\mathcal D_n:\sqrt n<p<q\le X_n\}.
 $$
 
-This does not control the remaining large-$q$ range. The full estimate $`V_n-W_n=o(n)`$ remains open.
+This does not control the remaining large-modulus range. The full estimate $`V_n-W_n=o(n)`$ remains open.
 
 ## Known mathematical correction
 
