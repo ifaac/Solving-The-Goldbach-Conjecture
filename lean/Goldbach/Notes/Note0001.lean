@@ -1425,10 +1425,12 @@ theorem g4BumpFourier_off_center_decay
   have hdistance : |(k : ℝ)| / 2 ≤ |(k : ℝ) - β| := by
     nlinarith
   let x : ℝ := T * ((k : ℝ) - β)
+  have hscaledDistance :=
+    mul_le_mul_of_nonneg_left hdistance (le_of_lt hTpos)
   have hxlower : T * |(k : ℝ)| / 2 ≤ |x| := by
     dsimp [x]
     rw [abs_mul, abs_of_pos hTpos]
-    nlinarith
+    nlinarith [hscaledDistance]
   have hdenpos : 0 < T * |(k : ℝ)| / 2 := by positivity
   have hxpos : 0 < |x| := lt_of_lt_of_le hdenpos hxlower
   have hpow : (T * |(k : ℝ)| / 2) ^ m ≤ |x| ^ m := by
