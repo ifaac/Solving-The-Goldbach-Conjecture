@@ -1285,7 +1285,7 @@ theorem gridResolventTerm_integrable
   have hsqrt_pos : 0 < Real.sqrt x := Real.sqrt_pos.2 hx
   have hb : (Real.sqrt x)⁻¹ ≠ 0 :=
     inv_ne_zero hsqrt_pos.ne'
-  exact (integrable_inv_one_add_mul_sq (Real.sqrt x)⁻¹ hb).const_mul x⁻¹
+  exact (integrable_inv_one_add_mul_sq hb).const_mul x⁻¹
 
 /-- The whole-line Cauchy integral evaluates to pi divided by sqrt x. -/
 theorem gridResolventTerm_integral
@@ -1325,7 +1325,7 @@ theorem lagrangeResolventRaw_integrable
     (fun t : ℝ =>
       ∑ j ∈ (Finset.univ : Finset (Fin m)),
         lagrangeWeight m j * (gridNodeX m j + t ^ 2)⁻¹)
-  apply MeasureTheory.integrable_finset_sum
+  apply integrable_finset_sum
   intro j hj
   have hx := gridNodeX_bounds m hm j
   have hx_pos : 0 < gridNodeX m j := by
@@ -1339,7 +1339,7 @@ theorem lagrangeResolventDensity_integrable
     (m : ℕ) (hm : 2 ≤ m) :
     MeasureTheory.Integrable (lagrangeResolventDensity m) := by
   have hne0 : ∀ᵐ t : ℝ ∂MeasureTheory.volume, t ≠ 0 := by
-    rw [ae_iff]
+    rw [MeasureTheory.ae_iff]
     simpa using (MeasureTheory.volume_singleton (a := (0 : ℝ)))
   have heq :
       lagrangeResolventRaw m =ᵐ[MeasureTheory.volume]
@@ -1416,7 +1416,7 @@ theorem lagrangeResolventDensity_integral
       Real.pi * ∑ j : Fin m,
         lagrangeWeight m j / Real.sqrt (gridNodeX m j) := by
   have hne0 : ∀ᵐ t : ℝ ∂MeasureTheory.volume, t ≠ 0 := by
-    rw [ae_iff]
+    rw [MeasureTheory.ae_iff]
     simpa using (MeasureTheory.volume_singleton (a := (0 : ℝ)))
   have heq :
       lagrangeResolventDensity m =ᵐ[MeasureTheory.volume]
