@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries Integer-shift cancellation in the first continuous region}\\[3pt]
+Research note 0081 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The first region of the real continuous pole}
+
+Retain the notation of Notes 0079--0080:
+\[
+U=\lfloor n^{1/16}\rfloor,\quad
+B_1=\lfloor n^{1/4}\rfloor,\quad
+B_2=\lfloor n^{1/3}\rfloor,\quad
+A=B_1+1,
+\]
+\[
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d),
+\qquad B_1<m\leq B_2.
+\]
+The continuous real-pole contribution in Note 0080 is
+\[
+\mathfrak C^{\sin}_{a,b}
+=\frac1b\int_{1-b}^{A(1-b/\sqrt n)}
+\frac{\sin(2\pi u)}{a-u}W_b(u)\,du,
+\]
+where the length function $W_b$ has three pieces. We isolate its
+first piece, on $1-b\leq u\leq A-b$:
+\[
+W_b(u)=n-\frac{n}{b+u}.
+\]
+Define
+\[
+\mathfrak C^{(1)}_n
+=\sum_{B_1<a,b\leq B_2}
+c_U(a)c_U(b)\frac1b
+\int_{1-b}^{A-b}
+\frac{\sin(2\pi u)}{a-u}
+\left(n-\frac{n}{b+u}\right)\,du.
+\tag{1.1}
+\]
+
+The interval endpoints are integers. Since $b$ is an integer,
+the change of variables $v=b+u$ preserves the sine:
+\[
+\sin(2\pi u)=\sin(2\pi(v-b))=\sin(2\pi v).
+\]
+Also $a-u=a+b-v$. Hence
+\[
+\boxed{
+\mathfrak C^{(1)}_n
+=n\sum_{B_1<a,b\leq B_2}
+c_U(a)c_U(b)\frac{J(a+b)}b,
+}
+\tag{1.2}
+\]
+where
+\[
+J(s)=\int_1^A
+\frac{\sin(2\pi v)(1-1/v)}{s-v}\,dv,
+\qquad s\geq2A.
+\tag{1.3}
+\]
+The key point is that the phase is now independent of both
+cofactor variables. The first region is reduced to a smooth
+two-variable kernel with the single parameter $s=a+b$.
+
+\section*{2. Bounds for the smooth kernel}
+
+For every fixed integer $0\leq r\leq2$,
+\[
+\boxed{
+J^{(r)}(s)\ll_r s^{-1-r}
+\qquad(s\geq2A).
+}
+\tag{2.1}
+\]
+To prove this, put
+\[
+g_{r,s}(v)=\frac{1-1/v}{(s-v)^{r+1}}.
+\]
+Differentiation under the integral gives
+\[
+J^{(r)}(s)=(-1)^r r!
+\int_1^A\sin(2\pi v)g_{r,s}(v)\,dv.
+\]
+Since $g_{r,s}(1)=0$ and $\sin(2\pi v)$ vanishes at both
+integer endpoints $1,A$, two integrations by parts yield
+\[
+|J^{(r)}(s)|
+\ll_r\int_1^A|g_{r,s}''(v)|\,dv.
+\]
+Now
+\[
+\begin{aligned}
+g_{r,s}''(v)
+={}&-\frac{2}{v^3(s-v)^{r+1}}
++\frac{2(r+1)}{v^2(s-v)^{r+2}}\\
+&+\frac{(r+1)(r+2)(1-1/v)}{(s-v)^{r+3}}.
+\end{aligned}
+\]
+Because $s\geq2A$ and $1\leq v\leq A$, we have
+$s-v\geq s/2$. Integrating the three displayed terms gives,
+respectively,
+\[
+O_r(s^{-r-1}),\qquad
+O_r(s^{-r-2}),\qquad
+O_r(A s^{-r-3})=O_r(s^{-r-2}).
+\]
+This proves (2.1).
+
+Put
+\[
+K(a,b)=n\frac{J(a+b)}b.
+\]
+The estimates (2.1), and the mean-value theorem for unit
+finite differences, imply
+\[
+\boxed{
+\begin{aligned}
+|K(a,b)|&\ll \frac n{ab},\\
+|K(a+1,b)-K(a,b)|&\ll\frac n{a^2b},\\
+|K(a,b+1)-K(a,b)|&\ll\frac n{ab^2},\\
+|\Delta_a\Delta_bK(a,b)|&\ll\frac n{a^2b^2}.
+\end{aligned}
+}
+\tag{2.2}
+\]
+For the last estimate, write
+\[
+\Delta_bK(a,b)
+=n\left(\frac{J(a+b+1)-J(a+b)}{b+1}
++\frac{J(a+b)}{b+1}-\frac{J(a+b)}b\right)
+\]
+and take one further difference in $a$. The resulting terms
+are bounded by $n/(b(a+b)^3)$ and $n/(b^2(a+b)^2)$; both are
+$O(n/(a^2b^2))$.
+
+\section*{3. RH control of the signed cofactor partial sums}
+
+Assume RH. The complementary-divisor identity gives
+\[
+c_U(m)=-\sum_{\substack{d\mid m\\d\leq U}}\mu(d).
+\]
+For real $x\in[B_1,B_2]$, define
+\[
+C_U(x)=\sum_{B_1<m\leq x}c_U(m).
+\]
+Opening the divisor sum and estimating the floor-function
+errors gives
+\[
+C_U(x)=-(x-B_1)\sum_{d\leq U}\frac{\mu(d)}d+O(U).
+\]
+The RH Mertens estimate and partial summation imply
+\[
+\sum_{d\leq U}\frac{\mu(d)}d
+\ll_\epsilon U^{-1/2+\epsilon}.
+\]
+Therefore, uniformly on the full cofactor interval,
+\[
+\boxed{
+C_U(x)\ll_\epsilon
+(x-B_1)U^{-1/2+\epsilon}+U.
+}
+\tag{3.1}
+\]
+Set
+\[
+\mathcal E_U=
+U^{-1/2+\epsilon}\log(2B_2/B_1)+\frac U{B_1}.
+\tag{3.2}
+\]
+
+\section*{4. Two discrete summations by parts}
+
+We prove
+\[
+\boxed{
+\left|
+\sum_{B_1<a,b\leq B_2}c_U(a)c_U(b)K(a,b)
+\right|
+\ll_\epsilon n\mathcal E_U^2.
+}
+\tag{4.1}
+\]
+For fixed $b$, let
+\[
+S(b)=\sum_{B_1<a\leq B_2}c_U(a)K(a,b).
+\]
+Discrete summation by parts in $a$, using (2.2) and (3.1),
+gives
+\[
+\begin{aligned}
+|S(b)|
+&\ll |C_U(B_2)|\frac n{B_2b}
++\sum_{B_1<a<B_2}|C_U(a)|\frac n{a^2b}\\
+&\ll \frac n b\left(
+U^{-1/2+\epsilon}\log(2B_2/B_1)+\frac U{B_1}
+\right)\\
+&=\frac{n\mathcal E_U}{b}.
+\end{aligned}
+\tag{4.2}
+\]
+Apply the same argument to the first difference
+\[
+\Delta_b S(b)=
+\sum_{B_1<a\leq B_2}
+c_U(a)\bigl(K(a,b+1)-K(a,b)\bigr).
+\]
+The last two bounds in (2.2) give
+\[
+\boxed{
+|\Delta_bS(b)|\ll\frac{n\mathcal E_U}{b^2}.
+}
+\tag{4.3}
+\]
+A second discrete summation by parts, now in $b$, yields
+\[
+\begin{aligned}
+\left|\sum_{B_1<b\leq B_2}c_U(b)S(b)\right|
+&\ll |C_U(B_2)|\,|S(B_2)|
++\sum_{B_1<b<B_2}|C_U(b)|\,|\Delta_bS(b)|\\
+&\ll n\mathcal E_U
+\left(
+U^{-1/2+\epsilon}\log(2B_2/B_1)+\frac U{B_1}
+\right)\\
+&\ll n\mathcal E_U^2.
+\end{aligned}
+\]
+This proves (4.1).
+
+Combining (1.2) and (4.1), we obtain the sublinear bound
+\[
+\boxed{
+|\mathfrak C^{(1)}_n|
+\ll_\epsilon
+n\left(
+U^{-1/2+\epsilon}\log(2B_2/B_1)+\frac U{B_1}
+\right)^2.
+}
+\tag{4.4}
+\]
+For $U=\lfloor n^{1/16}\rfloor$ and the stated $B_1,B_2$,
+\[
+\boxed{
+\mathfrak C^{(1)}_n
+=O_\epsilon\left(n^{15/16+\epsilon}(\log n)^2\right)
+=o(n).
+}
+\tag{4.5}
+\]
+
+\section*{5. Scope and remaining work}
+
+The integer shift $v=b+u$ is essential: it uses the integrality
+of $b$ to remove the cofactor from the sine phase exactly.
+The two discrete summations by parts then exploit the signed
+cofactor partial sums in both variables. Taking absolute values
+before this step would lose the saving in (4.5).
+
+This note closes only the first geometric region
+$1-b\leq u\leq A-b$ of the continuous real-pole integral in
+Note 0080. The second and third regions of $W_b(u)$ have
+different endpoint geometry and are not covered by (4.5).
+Moreover, the aggregate errors in replacing the discrete prime
+sums by their continuous main terms are still open. Therefore
+this note does not prove that the full upper-tail real pole is
+$o(n)$ and does not prove Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0077, \emph{A Laplace--Dirichlet
+factorization of the upper-tail pole}.
+\item Repository Note 0079, \emph{The reciprocal-prime kernel
+after continuous averaging}.
+\item Repository Note 0080, \emph{The real projection of the
+upper-tail pole}.
+\end{enumerate}
+\end{document}
