@@ -556,6 +556,128 @@ but the $29/96$ power loss has not yet been recovered. A genuinely
 stronger mean estimate, or cancellation across the outer prime
 $q$ as well, is still necessary.
 
+\subsection*{6.1. Keeping the full growth of the outer denominator}
+
+The bound (6.10) replaces $aq-n$ by its lower endpoint before
+summing over $a$. We can do better for the oscillatory term by
+retaining its dependence on $a$. Write
+\[
+t_a=a-B_1-1\geq0,\qquad A_a=aq-n,
+\]
+and set
+\[
+W_U(a,q)=
+\sum_{\lceil\sqrt n\rceil\leq m<q}
+\frac{\mathcal R_U(m,q)}{A_a+B_1m}.
+\]
+Repeating the low-range part of the proof of (6.2), but retaining
+$A_a$, gives for each $d\leq U$
+\[
+\begin{aligned}
+W_{d,\mathrm{low}}(a,q)
+&\ll\frac qd\left[
+\frac1{M(A_a+B_1M)}
++\frac1{A_a}\log\left(1+\frac{A_a}{B_1M}\right)
+\right],
+\end{aligned}
+\tag{6.11}
+\]
+where $M=\lceil\sqrt n\rceil$, with the limiting interpretation
+when $A_a=0$. If $t_a=0$, the same relation
+$q=(n+\lambda)/(B_1+1)$ used in (6.2) bounds the logarithmic
+term by $O(1/d)$. If $t_a\geq1$, then $A_a\geq t_aq$ and
+$A_a\leq B_2n$, so that term is
+$O(\log(2n)/(dt_a))$. The endpoint term is
+$O(1/(dB_1))$ when $t_a=0$ and $O(1/(dMt_a))$ otherwise.
+Summing over $d$ yields
+\[
+W_{U,\mathrm{low}}(a,q)
+\ll
+\frac{\log(2U)\log(2n)}{t_a+1}.
+\tag{6.12}
+\]
+
+For the high range, use the same groups indexed by the nearest
+integer $k$ to $dm/q$ as in (6.3)--(6.4). Since
+\[
+\frac{A_a}{q}=a-\frac nq\geq a-(B_1+1)=t_a,
+\]
+the denominator in the $k$-th group is at least
+\[
+\frac qd\left(dt_a+B_1(k-\tfrac12)\right).
+\]
+The group sum from (6.3) is therefore bounded by
+\[
+\frac{C\log(2B_2)}
+{dt_a+B_1(k-\tfrac12)}.
+\]
+Summing first over $k\leq d$ and then over $d\leq U$ gives
+\[
+W_{U,\mathrm{high}}(a,q)
+\ll
+\frac{U\log(2B_2)}{B_1}
+\log\left(1+\frac{B_1}{t_a+1}\right).
+\tag{6.13}
+\]
+Combining (6.12)--(6.13),
+\[
+\boxed{
+W_U(a,q)\ll
+\frac{\log(2U)\log(2n)}{t_a+1}
++\frac{U\log(2B_2)}{B_1}
+\log\left(1+\frac{B_1}{t_a+1}\right).
+}
+\tag{6.14}
+\]
+
+Now use $|c_U(a)|\leq\tau(a)\ll_\epsilon a^\epsilon$.
+The elementary sums
+\[
+\sum_{1\leq t\leq B_2}\frac1t\ll\log(2B_2),
+\qquad
+\sum_{1\leq t\leq B_2}
+\log\left(1+\frac{B_1}{t}\right)
+\ll B_1\log(2B_2)
+\]
+show that
+\[
+\sum_{B_1<a\leq B_2}|c_U(a)|W_U(a,q)
+\ll_\epsilon
+B_2^\epsilon\left((\log(2n))^2
++U(\log(2n))^2\right).
+\tag{6.15}
+\]
+By the pointwise estimate for $E_{a,p,q}$ from Note 0076 and
+$\log p\leq\log n$,
+\[
+\sum_{B_1<a\leq B_2}|c_U(a)|
+\sum_{\substack{\sqrt n<p<q\\p\ {\rm prime}}}
+(\log p)|E_{a,p,q}|
+\ll_\epsilon
+B_2^\epsilon U(\log(2n))^3.
+\]
+Finally, summing over upper-tail primes $q\leq n$ gives the
+unconditional absolute bound
+\[
+\boxed{
+\sum_{\substack{n/(B_1+1)\leq q\leq n\\q\ {\rm prime}}}
+(\log q)
+\sum_{B_1<a\leq B_2}|c_U(a)|
+\sum_{\substack{\sqrt n<p<q\\p\ {\rm prime}}}
+(\log p)|E_{a,p,q}|
+\ll_\epsilon n^{17/16+\epsilon}(\log(2n))^3.
+}
+\tag{6.16}
+\]
+This improves the $n^{125/96+\epsilon}$ bound obtained by
+using the signed-variation estimate (6.10), and it does not
+require RH cancellation in the outer $a$-cofactor. It still
+falls short of $o(n)$ by the factor $n^{1/16-o(1)}$.
+It bounds only the oscillatory $E_{a,p,q}$ contribution; the
+zero-frequency $N_{a,p,q}$ contribution in (1.3) remains a
+separate unresolved aggregate.
+
+
 The estimate (6.10) concerns only the oscillatory contribution
 $\e(n/q)E_{a,p,q}$ in the decomposition (1.3). The zero-frequency
 term $N_{a,p,q}$ is not included in $G_q(a)$; although its
