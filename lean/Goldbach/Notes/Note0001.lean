@@ -1240,4 +1240,62 @@ theorem g4_bump_poisson_formula (T β : ℝ) (hT : 0 < T) :
   exact g4BumpPoissonSchwartz_fourier T β hT k
 
 
+
+/-! ### Differentiating the Fourier transform through the integral -/
+
+/-- Complex moment integrands needed for differentiating the Fourier
+transform under the integral sign. -/
+noncomputable def g4BumpComplexMomentIntegrand (n : ℕ) (t : ℝ) : ℂ :=
+  t ^ n • Complex.ofReal (g4Kernel bumpPsi t)
+
+/-- Every complex moment integrand is smooth. -/
+theorem g4BumpComplexMomentIntegrand_contDiff (n : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (g4BumpComplexMomentIntegrand n) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ n) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow n
+  have hreal :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) :=
+    Complex.ofRealCLM.contDiff.comp g4_bump_contDiff
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ n • Complex.ofReal (g4Kernel bumpPsi t))
+  exact hpow.smul hreal
+
+/-- Every complex moment integrand is integrable because it has
+compact support. -/
+theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
+    MeasureTheory.Integrable (g4BumpComplexMomentIntegrand n) := by
+  have hsupp :
+      HasCompactSupport
+        (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) :=
+    g4_bump_hasCompactSupport.comp_left rfl
+  have hcompact :
+      HasCompactSupport (g4BumpComplexMomentIntegrand n) := by
+    change HasCompactSupport
+      (fun t : ℝ =>
+        t ^ n * Complex.ofReal (g4Kernel bumpPsi t))
+    exact hsupp.mul_left
+  exact (g4BumpComplexMomentIntegrand_contDiff n).continuous
+    |>.integrable_of_hasCompactSupport hcompact
+
+/-- The Fourier transform of the actual fourth-order kernel. -/
+noncomputable def g4BumpFourier (ξ : ℝ) : ℂ :=
+  𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) ξ
+
+/-- Every iterated derivative of the Fourier transform is the Fourier
+transform of the corresponding polynomially weighted kernel. -/
+theorem g4BumpFourier_iteratedDeriv (n : ℕ) :
+    iteratedDeriv n g4BumpFourier =
+      𝓕 (fun t : ℝ =>
+        (-2 * Real.pi * Complex.I * t) ^ n •
+          Complex.ofReal (g4Kernel bumpPsi t)) := by
+  simpa only [g4BumpFourier] using
+    (Real.iteratedDeriv_fourier
+      (f := fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
+      (N := ⊤)
+      (fun m hm => g4BumpComplexMomentIntegrand_integrable m)
+      le_top)
+
+
 end Goldbach.Notes.Note0001
