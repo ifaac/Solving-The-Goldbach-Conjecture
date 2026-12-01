@@ -1105,24 +1105,21 @@ theorem g4_bump_poisson_sum (T β : ℝ) (hT : 0 < T) :
 /-- Complex moment integrands needed for differentiating the Fourier
 transform under the integral sign. -/
 noncomputable def g4BumpComplexMomentIntegrand (n : ℕ) (t : ℝ) : ℂ :=
-  (Complex.ofReal t) ^ n * Complex.ofReal (g4Kernel bumpPsi t)
+  t ^ n • Complex.ofReal (g4Kernel bumpPsi t)
 
 /-- Every complex moment integrand is smooth. -/
 theorem g4BumpComplexMomentIntegrand_contDiff (n : ℕ) :
     ContDiff ℝ (⊤ : ℕ∞) (g4BumpComplexMomentIntegrand n) := by
   have hpow :
-      ContDiff ℝ (⊤ : ℕ∞)
-        (fun t : ℝ => (Complex.ofReal t) ^ n) :=
-    (Complex.ofRealCLM.contDiff.comp
-      (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t))).pow n
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ n) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow n
   have hreal :
       ContDiff ℝ (⊤ : ℕ∞)
         (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) :=
     Complex.ofRealCLM.contDiff.comp g4_bump_contDiff
   change ContDiff ℝ (⊤ : ℕ∞)
-    (fun t : ℝ => (Complex.ofReal t) ^ n *
-      Complex.ofReal (g4Kernel bumpPsi t))
-  exact hpow.mul hreal
+    (fun t : ℝ => t ^ n • Complex.ofReal (g4Kernel bumpPsi t))
+  exact hpow.smul hreal
 
 /-- Every complex moment integrand is integrable because it has
 compact support. -/
@@ -1134,10 +1131,13 @@ theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
     g4_bump_hasCompactSupport.comp_left
       (g := Complex.ofReal) (by simp)
   have hcompact : HasCompactSupport (g4BumpComplexMomentIntegrand n) := by
-    change HasCompactSupport
-      (fun t : ℝ => (Complex.ofReal t) ^ n *
-        Complex.ofReal (g4Kernel bumpPsi t))
-    exact hsupp.mul_left
+    simpa [g4BumpComplexMomentIntegrand, Complex.real_smul,
+      Complex.ofReal_pow] using
+      (hsupp.mul_left :
+        HasCompactSupport
+          (fun t : ℝ =>
+            (Complex.ofReal t) ^ n *
+              Complex.ofReal (g4Kernel bumpPsi t)))
   exact (g4BumpComplexMomentIntegrand_contDiff n).continuous.integrable_of_hasCompactSupport
     hcompact
 
@@ -1157,11 +1157,7 @@ theorem g4BumpFourier_iteratedDeriv (n : ℕ) :
   exact Real.iteratedDeriv_fourier
     (f := fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
     (N := ⊤)
-    (fun m hm => by
-      change MeasureTheory.Integrable
-        (fun x : ℝ => (Complex.ofReal x) ^ m *
-          Complex.ofReal (g4Kernel bumpPsi x))
-      exact g4BumpComplexMomentIntegrand_integrable m)
+    (fun m hm => g4BumpComplexMomentIntegrand_integrable m)
     le_top
 
 
@@ -1433,8 +1429,13 @@ theorem g4BumpFourier_taylor_remainder_bound :
     (g4BumpFourier_contDiff.of_le (by simp)).contDiffOn
   obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound (n := 5) hcont
   refine ⟨C, fun x hx => ?_⟩
-  have hTaylor := g4BumpFourier_taylorPolynomial x
-  simpa [hTaylor, sub_zero] using hC x hx
+  have hBound :
+      ‖g4BumpFourier x -
+        taylorWithinEval g4BumpFourier 5
+          (Set.Icc (0 : ℝ) 1) 0 x‖ ≤ C * x ^ 6 := by
+    simpa [sub_zero] using hC x hx
+  rw [g4BumpFourier_taylorPolynomial] at hBound
+  simpa using hBound
 
 /-- Since G₄ is even, its Fourier expansion holds for both signs of
 the frequency. -/
