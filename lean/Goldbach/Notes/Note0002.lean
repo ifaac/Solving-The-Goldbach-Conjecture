@@ -1,13 +1,14 @@
 import Mathlib
+import Mathlib.LinearAlgebra.Lagrange
 
 /-!
 # Research Note 0002: higher-order Lagrange-kernel foundations
 
-This module formalizes the real node geometry for the Lagrange
-dilation grid and the implication from polynomial reproduction to
-moment cancellation. It does not yet construct the Lagrange weights
-from the product formula, prove the rational identity for the
-m-th moment, or formalize the smooth-kernel/Fourier estimates.
+This module formalizes the real node geometry, the actual Lagrange
+basis weights, polynomial reproduction, and the resulting moment
+identities through the m-th moment. The smooth-bump construction,
+analytic kernel/Fourier estimates, and major/minor-arc estimates
+remain separate obligations.
 -/
 
 namespace Goldbach.Notes.Note0002
@@ -138,5 +139,134 @@ theorem lagrange_weights_cancel_moments
   have h := lagrange_moment_identity m weights x hreproduce r hrlt
   simp [ne_of_gt hrpos] at h
   exact h
+
+
+/-- The actual Lagrange weight appearing in Note 0002, namely L_j(0). -/
+noncomputable def lagrangeWeight (m : ℕ) (j : Fin m) : ℝ :=
+  (Lagrange.basis Finset.univ (gridNodeX m) j).eval 0
+
+/-- The grid nodes are pairwise distinct. -/
+theorem gridNodeX_injective (m : ℕ) (hm : 2 ≤ m) :
+    Function.Injective (gridNodeX m) := by
+  intro i j hij
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · exact (ne_of_lt (gridNodeX_strict_mono m hm hlt)) hij
+  · exact (ne_of_gt (gridNodeX_strict_mono m hm hgt)) hij
+
+/-- Polynomial interpolation at the grid nodes reproduces every
+polynomial of degree less than m at zero. -/
+theorem lagrange_reproduces_polynomials
+    (m : ℕ) (hm : 2 ≤ m) (P : Polynomial ℝ)
+    (hP : P.degree < (m : WithBot ℕ)) :
+    P.eval 0 =
+      ∑ j : Fin m, lagrangeWeight m j * P.eval (gridNodeX m j) := by
+  have hInj : Set.InjOn (gridNodeX m) Finset.univ := by
+    intro i hi j hj hij
+    exact gridNodeX_injective m hm hij
+  have hdeg : P.degree < (Finset.univ : Finset (Fin m)).card := by
+    simpa using hP
+  have hinterp :
+      P = Lagrange.interpolate Finset.univ (gridNodeX m)
+        (fun j : Fin m => P.eval (gridNodeX m j)) := by
+    exact Lagrange.eq_interpolate hInj hdeg
+  have hEval := congrArg (fun Q : Polynomial ℝ => Q.eval 0) hinterp
+  simpa [lagrangeWeight, Lagrange.interpolate] using hEval.symm
+
+/-- The product formula for the Lagrange weights is exactly the one
+displayed in Note 0002. -/
+theorem lagrangeWeight_eq_product
+    (m : ℕ) (j : Fin m) :
+    lagrangeWeight m j =
+      ∏ i ∈ Finset.univ.erase j,
+        ((-gridNodeX m i) / (gridNodeX m j - gridNodeX m i)) := by
+  simp [lagrangeWeight, Lagrange.basis, Lagrange.basisDivisor,
+    div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+
+/-- The true Lagrange weights have the mass and vanishing-moment
+identities stated in Note 0002. -/
+theorem lagrangeWeight_moment_identity
+    (m r : ℕ) (hm : 2 ≤ m) (hr : r < m) :
+    (∑ j : Fin m, lagrangeWeight m j * (gridNodeX m j) ^ r) =
+      if r = 0 then 1 else 0 := by
+  have hdeg : (Polynomial.X ^ r : Polynomial ℝ).degree < (m : WithBot ℕ) := by
+    simpa using (show (r : WithBot ℕ) < m by exact_mod_cast hr)
+  have h := lagrange_reproduces_polynomials m hm (Polynomial.X ^ r) hdeg
+  simpa using h.symm
+
+/-- The mass of the actual Lagrange weights is one. -/
+theorem lagrangeWeight_sum_one (m : ℕ) (hm : 2 ≤ m) :
+    (∑ j : Fin m, lagrangeWeight m j) = 1 := by
+  simpa using lagrangeWeight_moment_identity m 0 hm (by omega)
+
+/-- Every moment of order 1 through m-1 vanishes for the actual
+Lagrange weights. -/
+theorem lagrangeWeight_cancel_moments
+    (m r : ℕ) (hm : 2 ≤ m) (hrpos : 0 < r) (hrlt : r < m) :
+    (∑ j : Fin m, lagrangeWeight m j * (gridNodeX m j) ^ r) = 0 := by
+  simpa [ne_of_gt hrpos] using lagrangeWeight_moment_identity m r hm hrlt
+
+/-- The degree-m nodal polynomial whose roots are the dilation nodes. -/
+noncomputable def gridNodalPolynomial (m : ℕ) : Polynomial ℝ :=
+  Lagrange.nodal Finset.univ (gridNodeX m)
+
+/-- The auxiliary polynomial Π_{m-1}(x)=x^m-∏(x-x_j) has degree
+strictly less than m. -/
+noncomputable def momentRemainderPolynomial (m : ℕ) : Polynomial ℝ :=
+  Polynomial.X ^ m - gridNodalPolynomial m
+
+theorem momentRemainderPolynomial_degree_lt
+    (m : ℕ) (hm : 2 ≤ m) :
+    (momentRemainderPolynomial m).degree < (m : WithBot ℕ) := by
+  have hdegX : (Polynomial.X ^ m : Polynomial ℝ).degree = (m : WithBot ℕ) := by
+    simp
+  have hdegN : (gridNodalPolynomial m).degree = (m : WithBot ℕ) := by
+    simp [gridNodalPolynomial, Lagrange.degree_nodal]
+  have hnonzero : (Polynomial.X ^ m : Polynomial ℝ) ≠ 0 := by simp
+  have hLCX : (Polynomial.X ^ m : Polynomial ℝ).leadingCoeff = 1 := by
+    simp
+  have hLCN : (gridNodalPolynomial m).leadingCoeff = 1 := by
+    exact (Lagrange.nodal_monic (s := Finset.univ) (v := gridNodeX m)).leadingCoeff
+  have hsub :=
+    Polynomial.degree_sub_lt_left hdegX hnonzero (by rw [hLCX, hLCN])
+  simpa [momentRemainderPolynomial, hdegX] using hsub
+
+/-- At each interpolation node the auxiliary polynomial agrees
+with x^m. -/
+theorem momentRemainderPolynomial_eval_node
+    (m : ℕ) (j : Fin m) :
+    (momentRemainderPolynomial m).eval (gridNodeX m j) =
+      (gridNodeX m j) ^ m := by
+  simp [momentRemainderPolynomial, gridNodalPolynomial,
+    Lagrange.eval_nodal_at_node]
+
+/-- The explicit m-th moment identity from Note 0002:
+Σ λ_j x_j^m = (-1)^(m+1) ∏ x_j. -/
+theorem lagrangeWeight_moment_m
+    (m : ℕ) (hm : 2 ≤ m) :
+    (∑ j : Fin m, lagrangeWeight m j * (gridNodeX m j) ^ m) =
+      (-1 : ℝ) ^ (m + 1) * ∏ j : Fin m, gridNodeX m j := by
+  have hΠdeg := momentRemainderPolynomial_degree_lt m hm
+  have hRepro := lagrange_reproduces_polynomials
+    m hm (momentRemainderPolynomial m) hΠdeg
+  have hsum :
+      (∑ j : Fin m,
+        lagrangeWeight m j * (gridNodeX m j) ^ m) =
+          (momentRemainderPolynomial m).eval 0 := by
+    calc
+      (∑ j : Fin m,
+          lagrangeWeight m j * (gridNodeX m j) ^ m) =
+        ∑ j : Fin m,
+          lagrangeWeight m j *
+            (momentRemainderPolynomial m).eval (gridNodeX m j) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [momentRemainderPolynomial_eval_node]
+      _ = (momentRemainderPolynomial m).eval 0 := hRepro.symm
+  rw [hsum]
+  simp [momentRemainderPolynomial, gridNodalPolynomial,
+    Lagrange.eval_nodal, Finset.prod_neg_distrib]
+  ring
+
 
 end Goldbach.Notes.Note0002
