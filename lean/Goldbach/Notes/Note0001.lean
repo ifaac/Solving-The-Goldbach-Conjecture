@@ -1138,8 +1138,8 @@ theorem g4BumpComplexMomentIntegrand_integrable (n : ℕ) :
       (fun t : ℝ => (Complex.ofReal t) ^ n *
         Complex.ofReal (g4Kernel bumpPsi t))
     exact hsupp.mul_left
-  exact (g4BumpComplexMomentIntegrand_contDiff n).continuous
-    .integrable_of_hasCompactSupport hcompact
+  exact (g4BumpComplexMomentIntegrand_contDiff n).continuous.integrable_of_hasCompactSupport
+    hcompact
 
 /-- The Fourier transform of the actual fourth-order kernel. -/
 noncomputable def g4BumpFourier (ξ : ℝ) : ℂ :=
@@ -1158,8 +1158,10 @@ theorem g4BumpFourier_iteratedDeriv (n : ℕ) :
     (f := fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t))
     (N := ⊤)
     (fun m hm => by
-      simpa [g4BumpComplexMomentIntegrand, smul_eq_mul,
-        Complex.ofReal_pow] using g4BumpComplexMomentIntegrand_integrable m)
+      change MeasureTheory.Integrable
+        (fun x : ℝ => (Complex.ofReal x) ^ m *
+          Complex.ofReal (g4Kernel bumpPsi x))
+      exact g4BumpComplexMomentIntegrand_integrable m)
     le_top
 
 
@@ -1329,14 +1331,10 @@ theorem g4BumpFourier_fourth_jet :
     simpa using (g4BumpRealMoment_even 2)
   rw [g4BumpFourier_iteratedDeriv_zero_formula, hm, g4_bump_fourth_moment]
   have hcoef : (-2 * Real.pi * Complex.I) ^ 4 =
-      Complex.ofReal (16 * Real.pi ^ 4) := by
-    calc
-      (-2 * Real.pi * Complex.I) ^ 4 =
-          (-2 * Real.pi) ^ 4 * Complex.I ^ 4 := by rw [mul_pow]
-      _ = (-2) ^ 4 * Real.pi ^ 4 * 1 := by
-        rw [mul_pow]
-        norm_num [Complex.I_sq]
-      _ = Complex.ofReal (16 * Real.pi ^ 4) := by norm_num
+      (16 : ℂ) * (Real.pi : ℂ) ^ 4 := by
+    simp only [mul_pow]
+    rw [show Complex.I ^ 4 = (1 : ℂ) by norm_num [Complex.I_sq]]
+    norm_num
   rw [hcoef]
   push_cast
   ring_nf
@@ -1435,7 +1433,8 @@ theorem g4BumpFourier_taylor_remainder_bound :
     (g4BumpFourier_contDiff.of_le (by simp)).contDiffOn
   obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound (n := 5) hcont
   refine ⟨C, fun x hx => ?_⟩
-  simpa [g4BumpFourier_taylorPolynomial, sub_zero] using hC x hx
+  have hTaylor := g4BumpFourier_taylorPolynomial x
+  simpa [hTaylor, sub_zero] using hC x hx
 
 /-- Since G₄ is even, its Fourier expansion holds for both signs of
 the frequency. -/
@@ -1477,7 +1476,7 @@ bound for the Fourier transform. -/
 theorem g4BumpFourier_quartic_bound :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ξ : ℝ, |ξ| ≤ 1 →
       ‖g4BumpFourier ξ - 1‖ ≤ C * |ξ| ^ 4 := by
-  obtain ⟨C₀, hC₀⟩ := g4BumpFourier_taylor_remainder_bound
+  obtain ⟨C₀, hC₀⟩ := g4BumpFourier_taylor_small_frequency
   let C := max C₀ 0 + |6 * Real.pi ^ 4 * bumpEvenMoment 2|
   refine ⟨C, by positivity, fun ξ hξ => ?_⟩
   have hxi4 : 0 ≤ |ξ| ^ 4 := by positivity
@@ -1490,26 +1489,15 @@ theorem g4BumpFourier_quartic_bound :
       _ = |ξ| ^ 4 := by ring
   have hC₀' : C₀ ≤ max C₀ 0 := le_max_left _ _
   have hxi6 : 0 ≤ |ξ| ^ 6 := by positivity
-  have hTaylorAbs :
-      ‖g4BumpFourier |ξ| -
-        Complex.ofReal
-          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * |ξ| ^ 4)‖
-        ≤ max C₀ 0 * |ξ| ^ 6 := by
-    calc
-      _ ≤ C₀ * |ξ| ^ 6 := hC₀ |ξ| ⟨abs_nonneg ξ, hξ⟩
-      _ ≤ max C₀ 0 * |ξ| ^ 6 :=
-        mul_le_mul_of_nonneg_right hC₀' hxi6
   have hTaylor :
       ‖g4BumpFourier ξ -
         Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖
         ≤ max C₀ 0 * |ξ| ^ 6 := by
     calc
-      _ = ‖g4BumpFourier |ξ| -
-          Complex.ofReal
-            (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * |ξ| ^ 4)‖ := by
-              rw [hF, hpow]
-      _ ≤ _ := hTaylorAbs
+      _ ≤ C₀ * |ξ| ^ 6 := hC₀ ξ hξ
+      _ ≤ max C₀ 0 * |ξ| ^ 6 :=
+        mul_le_mul_of_nonneg_right hC₀' hxi6
   have hlead :
       ‖Complex.ofReal
           (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4) - 1‖
