@@ -1582,7 +1582,7 @@ theorem bumpFiniteKernel_changes_sign
     exact (ne_of_gt hpositive_integral) hzero
   push_neg at hnot_nonneg
   rcases hnot_nonneg with ⟨t₁, ht₁⟩
-  refine ⟨t₁, 0, lt_of_not_ge ht₁, ?_⟩
+  refine ⟨t₁, 0, ht₁, ?_⟩
   exact bumpFiniteKernel_pos_of_abs_le_one m hm (by simp)
 
 
