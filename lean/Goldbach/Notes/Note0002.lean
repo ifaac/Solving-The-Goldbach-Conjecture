@@ -102,11 +102,12 @@ theorem lagrange_moment_identity
     (r : ℕ) (hr : r < m) :
     (∑ j : Fin m, weights j * (x j) ^ r) =
       if r = 0 then 1 else 0 := by
-  have hdeg : (Polynomial.X ^ r).natDegree < m := by
-    simp
+  let P : Polynomial ℝ := Polynomial.X ^ r
+  have hdeg : P.natDegree < m := by
+    simp [P]
     omega
-  have h := hreproduce (Polynomial.X ^ r) hdeg
-  simpa using h
+  have h := hreproduce P hdeg
+  simpa [P] using h
 
 /-- The mass identity follows from polynomial reproduction. -/
 theorem lagrange_weights_sum_one
