@@ -33,7 +33,7 @@ class GitHubMarkdownMathTests(unittest.TestCase):
     def test_raw_less_than_sign_is_rejected(self):
         text = "$$\nx < y\n$$"
         errors = validate_markdown_math(text)
-        self.assertTrue(any("raw less-than sign" in error for error in errors))
+        self.assertTrue(any("less-than relation inside Markdown math" in error for error in errors))
 
     def test_tex_braces_and_less_than_command_are_accepted(self):
         text = "$$\n\\left\\{x \\lt y\\right\\}\n$$"
