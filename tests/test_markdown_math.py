@@ -100,6 +100,25 @@ class GitHubMarkdownMathTests(unittest.TestCase):
         errors = validate_markdown_math(r"\[x+y\]")
         self.assertTrue(any("backslash-bracket delimiters" in error for error in errors))
 
+    def test_math_in_heading_is_rejected(self):
+        errors = validate_markdown_math("# $x+y$")
+        self.assertTrue(any("headings must be plain prose" in error for error in errors))
+
+    def test_readme_domain_uses_verified_html_math_presentation(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        rendered_domain = (
+            '<p align="center"><strong>𝒟<sub>n</sub>(X<sub>n</sub>) = '
+            '{ (<i>p</i>, <i>q</i>) ∈ 𝒟<sub>n</sub> : √<i>n</i> &lt; '
+            '<i>p</i> &lt; <i>q</i> ≤ <i>X</i><sub>n</sub> }</strong></p>'
+        )
+        self.assertIn(rendered_domain, readme)
+
+    def test_readme_editing_policy_is_present(self):
+        policy = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Mandatory gate before editing", policy)
+        self.assertIn("python scripts/check_markdown_math.py README.md", policy)
+        self.assertIn("inspect the rendered repository home page", policy)
+
     def test_repository_readme_obeys_global_rule(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertEqual(validate_markdown_math(readme), [])
