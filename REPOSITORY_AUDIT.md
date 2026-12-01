@@ -27,7 +27,7 @@ A note can carry several labels. For example, an exact finite identity inside a 
    - `lean/Goldbach/UpperTail/KernelAlgebra.lean`
    - `lean/Goldbach/Notes/Note0072.lean`
    - imported by `lean/Goldbach.lean`.
-4. The successful [Lean CI run 46562333735](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46562333735) built 18,258 Lake jobs at commit `ddd263c0afcea4c8b41351322d37b83f2abe2a93`. The no-`sorry`/`admit`/user-axiom scan also passed. **18,258 is the Lake job count, not the number of mathematical theorems.**
+4. The successful [Lean CI run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194) built 18,258 Lake jobs at commit `311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f`. The no-`sorry`/`admit`/user-axiom scan also passed. **18,258 is the Lake job count, not the number of mathematical theorems.**
 5. The Note 0072 Lean file contains one supporting arithmetic lemma, `no_short_cofactor_representation`. It does not formalize the Fourier decomposition, geometric magnitude bounds, Chebyshev prime sums, or the final low-prime-pair (o(n)) estimate.
 6. The root README's claim that the external Dirichlet-GRH theorem is formally verified is supportable as an **external** fact, but the external proof is not imported into this repository's Lean project. The external readable GRH Lean development is based on `lsernau/grh-lean` commit `72fead102f663d5c7a407964a13dc0cf9d977207`, and the repository's stated Lean/Mathlib versions differ from this project's pinned Lean 4.36.0 / Mathlib 4.36.0. See the [external theorem inventory](#external-results-and-bibliography).
 7. The PDF workflow checks TeX compilation only. Markdown validation checks markup only. Neither verifies mathematics.
