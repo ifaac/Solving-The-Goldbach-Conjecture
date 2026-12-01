@@ -1760,8 +1760,28 @@ theorem bumpFiniteKernelScale_fourier
     filter_upwards with t
     simp only [smul_eq_mul, bumpFiniteKernelScale, Complex.ofReal_mul,
       div_eq_mul_inv, g]
-    rw [show T * (T⁻¹ * t) = t by field_simp [hT.ne']]
-    ring
+    have harg : T * (T⁻¹ * t) = t := by
+      field_simp [hT.ne']
+    have harg_comm : t * T⁻¹ = T⁻¹ * t := by ring
+    have hphase :
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) =
+          Complex.exp (↑(-2 * Real.pi * (T * (T⁻¹ * t)) * ξ) *
+            Complex.I) := by
+      rw [harg]
+    calc
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          (Complex.ofReal T⁻¹ *
+            Complex.ofReal (bumpFiniteKernel m (t * T⁻¹))) =
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+          (Complex.ofReal T⁻¹ *
+            Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t))) := by
+              rw [harg_comm]
+      _ = Complex.ofReal T⁻¹ *
+          (Complex.exp (↑(-2 * Real.pi * (T * (T⁻¹ * t)) * ξ) *
+            Complex.I) *
+            Complex.ofReal (bumpFiniteKernel m (T⁻¹ * t))) := by
+              rw [hphase]
+              ring
   have hright :
       (∫ u : ℝ, g u) =
         ∫ u : ℝ,
@@ -1780,10 +1800,10 @@ theorem bumpFiniteKernelScale_fourier
         Complex.ofReal T⁻¹ * ∫ t : ℝ, g (T⁻¹ * t) := hleft
     _ = Complex.ofReal T⁻¹ * (|T| • ∫ u : ℝ, g u) := by rw [hchange]
     _ = ∫ u : ℝ, g u := by
-      rw [abs_of_pos hT, smul_eq_mul]
+      rw [abs_of_pos hT, Complex.real_smul]
       change Complex.ofReal T⁻¹ *
         (Complex.ofReal T * (∫ u : ℝ, g u)) = _
-      rw [← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
+      rw [← mul_assoc, ← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
       simp
     _ = ∫ u : ℝ,
         Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
