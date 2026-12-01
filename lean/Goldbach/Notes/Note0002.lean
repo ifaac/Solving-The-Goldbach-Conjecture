@@ -263,9 +263,9 @@ theorem lagrangeWeight_moment_m
     (m : ℕ) (hm : 2 ≤ m) :
     (∑ j : Fin m, lagrangeWeight m j * (gridNodeX m j) ^ m) =
       (-1 : ℝ) ^ (m + 1) * ∏ j : Fin m, gridNodeX m j := by
-  have hΠdeg := momentRemainderPolynomial_degree_lt m hm
+  have hPiDeg := momentRemainderPolynomial_degree_lt m hm
   have hRepro := lagrange_reproduces_polynomials
-    m hm (momentRemainderPolynomial m) hΠdeg
+    m hm (momentRemainderPolynomial m) hPiDeg
   have hsum :
       (∑ j : Fin m,
         lagrangeWeight m j * (gridNodeX m j) ^ m) =
