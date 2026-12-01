@@ -1,0 +1,28 @@
+version: 1
+target: README.md
+
+# Inline mathematics
+inline_math: protected_dollar_backtick
+reject_bare_single_dollar_math: true
+
+# Display mathematics
+display_math: double_dollar_delimiters_on_separate_lines
+reject_math_in_headings: true
+reject_raw_less_than_inside_tex: true
+require_complete_balanced_expressions: true
+
+# GitHub home-page presentation
+prefer_semantic_html_unicode_for_unambiguous_front_page_math: true
+html_subscripts: sub
+html_superscripts: sup
+escape_less_than_as: "&lt;"
+escape_greater_than_as: "&gt;"
+never_put_raw_tex_inside_html_math_presentation: true
+
+# Required verification, run from the repository root
+verification:
+  - "python scripts/check_markdown_math.py README.md"
+  - "python -m unittest discover -s tests -p \"test_*.py\" -v"
+  - "python scripts/check_markdown_math.py --all-markdown"
+  - "GitHub Actions: Check GitHub Markdown mathematics must pass"
+  - "Inspect the rendered repository home page; do not claim visual verification unless inspected"
