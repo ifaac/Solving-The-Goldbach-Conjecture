@@ -749,4 +749,85 @@ theorem g4BumpMomentIntegrand_integrable (r : ℕ) :
     g4_bump_hasCompactSupport.mul_left
 
 
+
+/-! ### Mass and integrability of the dilated bump -/
+
+/-- A positive dilation of the normalized bump is nonnegative. -/
+theorem bumpPsiScale_nonneg (a : ℝ) (ha : 0 < a) (t : ℝ) :
+    0 ≤ bumpPsiScale a t := by
+  exact mul_nonneg (inv_nonneg.mpr (le_of_lt ha)) (bumpPsi_nonneg _)
+
+/-- Every dilation used in G₄ is integrable. -/
+theorem bumpPsiScale_integrable (a : ℝ) (ha : 0 < a) (ha₂ : a ≤ 2) :
+    MeasureTheory.Integrable (bumpPsiScale a) :=
+  (bumpPsiScale_contDiff a).continuous.integrable_of_hasCompactSupport
+    (bumpPsiScale_hasCompactSupport a ha ha₂)
+
+/-- Every positive dilation has the same total mass as the normalized bump. -/
+theorem bumpPsiScale_integral (a : ℝ) (ha : 0 < a) :
+    ∫ t : ℝ, bumpPsiScale a t = 1 := by
+  simpa [bumpPsiScaleMomentIntegrand, bumpEvenMoment_zero] using
+    (bumpPsiScale_evenMoment a ha 0)
+
+/-- The division-based dilates in G₄ also have mass one. -/
+theorem psiScale_bumpPsi_integral (a : ℝ) (ha : 0 < a) :
+    ∫ t : ℝ, psiScale bumpPsi a t = 1 := by
+  rw [psiScale_bumpPsi_eq]
+  exact bumpPsiScale_integral a ha
+
+/-- The L¹ bound in Research Note 0001 follows from the triangle
+inequality and the unit mass of each positive dilate. -/
+theorem g4_bump_L1_bound :
+    ∫ t : ℝ, |g4Kernel bumpPsi t| ≤ 25 / 7 := by
+  have ha₁ : 0 < scale₁ := by norm_num [scale₁]
+  have ha₂ : 0 < scale₂ := by norm_num [scale₂]
+  have hb₁ : scale₁ ≤ 2 := by norm_num [scale₁]
+  have hb₂ : scale₂ ≤ 2 := by norm_num [scale₂]
+  have hf : MeasureTheory.Integrable (bumpPsiScale scale₁) :=
+    bumpPsiScale_integrable scale₁ ha₁ hb₁
+  have hg : MeasureTheory.Integrable (bumpPsiScale scale₂) :=
+    bumpPsiScale_integrable scale₂ ha₂ hb₂
+  have hsum : MeasureTheory.Integrable
+      (fun t : ℝ =>
+        (16 / 7 : ℝ) * bumpPsiScale scale₁ t +
+          (9 / 7 : ℝ) * bumpPsiScale scale₂ t) :=
+    (hf.const_mul (16 / 7 : ℝ)).add (hg.const_mul (9 / 7 : ℝ))
+  have hpoint (t : ℝ) :
+      |g4Kernel bumpPsi t| ≤
+        (16 / 7 : ℝ) * bumpPsiScale scale₁ t +
+          (9 / 7 : ℝ) * bumpPsiScale scale₂ t := by
+    rw [show g4Kernel bumpPsi t =
+      (16 / 7 : ℝ) * bumpPsiScale scale₁ t -
+        (9 / 7 : ℝ) * bumpPsiScale scale₂ t by
+        simp [g4Kernel, coeff₁, coeff₂, psiScale_bumpPsi_eq,
+          sub_eq_add_neg, neg_mul]]
+    have hf0 := bumpPsiScale_nonneg scale₁ ha₁ t
+    have hg0 := bumpPsiScale_nonneg scale₂ ha₂ t
+    calc
+      |(16 / 7 : ℝ) * bumpPsiScale scale₁ t -
+          (9 / 7 : ℝ) * bumpPsiScale scale₂ t|
+          ≤ |(16 / 7 : ℝ) * bumpPsiScale scale₁ t| +
+            |(9 / 7 : ℝ) * bumpPsiScale scale₂ t| := abs_add_le _ _
+      _ = (16 / 7 : ℝ) * bumpPsiScale scale₁ t +
+            (9 / 7 : ℝ) * bumpPsiScale scale₂ t := by
+        rw [abs_of_nonneg (mul_nonneg (by norm_num) hf0),
+          abs_of_nonneg (mul_nonneg (by norm_num) hg0)]
+  have hmono := MeasureTheory.integral_mono_ae
+    g4_bump_integrable.abs hsum (Filter.Eventually.of_forall hpoint)
+  calc
+    (∫ t : ℝ, |g4Kernel bumpPsi t|) ≤
+        ∫ t : ℝ,
+          ((16 / 7 : ℝ) * bumpPsiScale scale₁ t +
+            (9 / 7 : ℝ) * bumpPsiScale scale₂ t) := hmono
+    _ = (16 / 7 : ℝ) * (∫ t : ℝ, bumpPsiScale scale₁ t) +
+          (9 / 7 : ℝ) * (∫ t : ℝ, bumpPsiScale scale₂ t) := by
+      rw [MeasureTheory.integral_add
+        (hf.const_mul (16 / 7 : ℝ)) (hg.const_mul (9 / 7 : ℝ))]
+      simp [MeasureTheory.integral_const_mul]
+    _ = 25 / 7 := by
+      rw [bumpPsiScale_integral scale₁ ha₁,
+        bumpPsiScale_integral scale₂ ha₂]
+      norm_num
+
+
 end Goldbach.Notes.Note0001
