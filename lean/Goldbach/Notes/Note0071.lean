@@ -52,6 +52,7 @@ theorem farey_neighbour_fraction_gap
   have hdetR :
       (q : ℝ) * (s : ℝ) - (p : ℝ) * (r : ℝ) = 1 := by
     exact_mod_cast hdet
+  subst s
   have hpR : (p : ℝ) ≠ 0 := by exact_mod_cast hp
   have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
   have hfrac :
@@ -85,7 +86,6 @@ theorem farey_neighbour_phase_identity
   have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
   have hrR : (r : ℝ) = (q : ℝ) - (x : ℝ) := by
     rw [hr, Nat.cast_sub hqx]
-  have hsR : (s : ℝ) = (y : ℝ) := by exact_mod_cast hs
   have hshift :
       -((n : ℝ) * (h : ℝ) * (r : ℝ) / (q : ℝ)) +
           (n : ℝ) * (k : ℝ) * (s : ℝ) / (p : ℝ) =
@@ -119,7 +119,6 @@ theorem farey_neighbour_phase_identity
     _ = e ((n : ℝ) * (h : ℝ) / ((p : ℝ) * (q : ℝ)) +
           (n : ℝ) * ((k - h : ℤ) : ℝ) * (y : ℝ) / (p : ℝ)) := by
             rw [hinteger]
-            rw [hsR]
-            exact htwo
+            simpa using htwo
 
 end Goldbach.Notes.Note0071
