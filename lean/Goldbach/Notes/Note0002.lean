@@ -341,19 +341,19 @@ theorem bumpDenominator_pos (t : ℝ) : 0 < bumpDenominator t := by
 
 /-- The explicit cutoff is infinitely differentiable.  This uses
 Mathlib's independently proved flat transition expNegInvGlue. -/
-theorem bumpPhi_contDiff : ContDiff ℝ ∞ bumpPhi := by
+theorem bumpPhi_contDiff : ContDiff ℝ ⊤ bumpPhi := by
   have hleft :
-      ContDiff ℝ ∞ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) := by
+      ContDiff ℝ ⊤ (fun t : ℝ => (7 / 8 : ℝ) ^ 2 - t ^ 2) := by
     exact contDiff_const.sub (contDiff_id.mul contDiff_id)
   have hright :
-      ContDiff ℝ ∞ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) := by
+      ContDiff ℝ ⊤ (fun t : ℝ => t ^ 2 - (3 / 4 : ℝ) ^ 2) := by
     exact (contDiff_id.mul contDiff_id).sub contDiff_const
   have hnum :
-      ContDiff ℝ ∞ (fun t : ℝ =>
+      ContDiff ℝ ⊤ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2)) :=
     expNegInvGlue.contDiff.comp hleft
   have hden :
-      ContDiff ℝ ∞ (fun t : ℝ =>
+      ContDiff ℝ ⊤ (fun t : ℝ =>
         expNegInvGlue ((7 / 8 : ℝ) ^ 2 - t ^ 2) +
           expNegInvGlue (t ^ 2 - (3 / 4 : ℝ) ^ 2)) :=
     hnum.add (expNegInvGlue.contDiff.comp hright)
@@ -379,8 +379,9 @@ theorem bumpPhi_pos {t : ℝ} (ht : |t| < (7 / 8 : ℝ)) :
 \([-3/4,3/4]\). -/
 theorem bumpPhi_eq_one_of_abs_le {t : ℝ}
     (ht : |t| ≤ (3 / 4 : ℝ)) : bumpPhi t = 1 := by
+  rcases abs_le.mp ht with ⟨hlo, hhi⟩
   have ht2 : t ^ 2 ≤ (3 / 4 : ℝ) ^ 2 := by
-    nlinarith [sq_abs t]
+    nlinarith
   have hu : 0 < bumpLeftArg t := by
     unfold bumpLeftArg
     nlinarith
@@ -411,7 +412,8 @@ theorem bumpPhi_support :
   ext t
   simp only [Function.mem_support, Set.mem_Ioo]
   constructor
-  · intro h hnot
+  · intro h
+    by_contra hnot
     have habs : ¬ |t| < (7 / 8 : ℝ) := by
       simpa [abs_lt] using hnot
     exact h (bumpPhi_zero_of_abs_ge (le_of_not_gt habs))
@@ -422,9 +424,7 @@ theorem bumpPhi_support :
 theorem bumpPhi_hasCompactSupport : HasCompactSupport bumpPhi := by
   change IsCompact (closure (Function.support bumpPhi))
   rw [bumpPhi_support]
-  simpa using
-    (isCompact_Icc :
-      IsCompact (Set.Icc (-(7 / 8 : ℝ)) (7 / 8 : ℝ)))
+  exact isCompact_closure_Ioo
 
 /-- The cutoff is nonnegative everywhere. -/
 theorem bumpPhi_nonneg (t : ℝ) : 0 ≤ bumpPhi t := by
@@ -448,8 +448,8 @@ theorem bumpPhi_integral_pos : 0 < ∫ t : ℝ, bumpPhi t := by
     rw [Function.mem_support, bumpPhi_eq_one_of_abs_le (le_of_lt habs)]
     norm_num
   exact lt_of_lt_of_le
-    (measure_ball_pos volume (0 : ℝ) (by norm_num))
-    (measure_mono hball)
+    (MeasureTheory.measure_ball_pos MeasureTheory.volume (0 : ℝ) (by norm_num))
+    (MeasureTheory.measure_mono hball)
 
 
 end Goldbach.Notes.Note0002
