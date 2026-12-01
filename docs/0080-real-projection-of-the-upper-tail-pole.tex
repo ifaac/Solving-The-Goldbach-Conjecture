@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\bfseries The real projection of the upper-tail pole}\\[3pt]
+Research note 0080 \hfill 1 December 2026
+\end{center}
+
+\section*{1. The final discrepancy is real}
+
+Retain the prime rows and major-arc set $\mathfrak M_n$ of
+Note 0066. Their coefficients are real, so
+\[
+R_{n,p}(1-\alpha)=\overline{R_{n,p}(\alpha)}.
+\]
+Since $n$ is an integer,
+\[
+R_{n,p}(1-\alpha)R_{n,q}(1-\alpha)
+\e(-n(1-\alpha))
+=
+\overline{R_{n,p}(\alpha)R_{n,q}(\alpha)\e(-n\alpha)}.
+\]
+The rational-arc union $\mathfrak M_n$ is invariant under
+$\alpha\mapsto1-\alpha$, because every reduced fraction $a/q$
+is paired with $(q-a)/q$. Its complement is invariant as well.
+Consequently the exact minor-arc discrepancy
+\[
+V_n-W_n=
+\int_{[0,1]\setminus\mathfrak M_n}
+\sum_{(p,q)\in\mathcal D_n}
+R_{n,p}(\alpha)R_{n,q}(\alpha)\e(-n\alpha)\,d\alpha
+\]
+is real.
+
+Thus the final target is its real part. The individual terms in
+the Fourier diagonal/off-diagonal decomposition need not be real;
+we may nevertheless take real parts throughout the decomposition
+and need not estimate components that are purely imaginary.
+
+\section*{2. The zero-frequency pole is purely imaginary}
+
+Use the upper-tail notation of Notes 0075--0077:
+\[
+U=\lfloor n^{1/16}\rfloor,\quad
+B_1=\lfloor n^{1/4}\rfloor,\quad
+B_2=\lfloor n^{1/3}\rfloor,\quad
+c_U(m)=\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\]
+For $p<q$, $p,q>\sqrt n$, $q\geq n/(B_1+1)$, the exact pole is
+\[
+D_{p,q}^{\rm pole}
+=\frac1{2\pi i}
+\sum_{B_1<a,b\leq B_2}
+\frac{c_U(a)c_U(b)
+\bigl(\e((n-bp)/q)-1\bigr)}
+{aq-n+bp}.
+\tag{2.1}
+\]
+Every coefficient and denominator in this sum is real. Since
+\[
+\frac{\e(x)-1}{2\pi i}
+=\frac{\sin(2\pi x)}{2\pi}
++i\,\frac{1-\cos(2\pi x)}{2\pi},
+\]
+we have the exact identity
+\[
+\boxed{
+\operatorname{Re}D_{p,q}^{\rm pole}
+=\frac1{2\pi}
+\sum_{B_1<a,b\leq B_2}
+\frac{c_U(a)c_U(b)\sin(2\pi(n-bp)/q)}
+{aq-n+bp}.
+}
+\tag{2.2}
+\]
+In particular, the term
+\[
+-\frac1{2\pi i}
+\sum_{a,b}\frac{c_U(a)c_U(b)}{aq-n+bp}
+\]
+is purely imaginary. In the notation of Note 0076, this is
+the entire zero-frequency term $-N_{a,p,q}/(2\pi i)$.
+It contributes exactly zero to the real upper-tail pole.
+
+This does not say that the imaginary part of the pole vanishes
+pairwise. It says only that the zero-frequency aggregate need
+not be estimated when proving the real discrepancy $V_n-W_n$.
+
+\section*{3. The real reciprocal-prime kernel}
+
+Fix $a,b,p$ in the indicated ranges and put
+\[
+N=n-bp,\qquad Q=\max\left(p,\frac{n}{B_1+1}\right).
+\]
+The continuous $q$-kernel for the real pole is
+\[
+I^\sin_{a,b,p}
+=\int_Q^n\frac{\sin(2\pi N/x)}{ax-N}\,dx.
+\]
+For $N\ne0$, substitute $u=N/x$. Since
+\[
+dx=-\frac{N}{u^2}\,du,\qquad
+ax-N=\frac{N(a-u)}u,
+\]
+we obtain the exact transformation
+\[
+\boxed{
+I^\sin_{a,b,p}
+=\int_{N/n}^{N/Q}
+\frac{\sin(2\pi u)}{u(a-u)}\,du.
+}
+\tag{3.1}
+\]
+For $N=0$ both sides are zero.
+
+The upper-tail nonresonance from Note 0075 gives $N/Q\leq B_1$
+when $N>0$. If $N<0$, then $|N|/Q\leq B_1+1+B_2\leq2B_2$.
+Since $a\geq B_1+1$, the sine factor removes the apparent
+singularity at $u=0$ and oscillation gives the uniform bound
+\[
+\boxed{
+I^\sin_{a,b,p}\ll\frac1a.
+}
+\tag{3.2}
+\]
+
+For completeness, if $N>0$, the part $0\leq u\leq1$ is
+$O(1/a)$ because $|\sin(2\pi u)|\leq2\pi u$. On $1\leq u\leq B_1$,
+the function $f(u)=1/(u(a-u))$ decreases and then increases,
+so its total variation is at most $f(1)+f(B_1)\ll1/a$;
+one integration by parts proves the same bound. If $N<0$, put
+$v=-u$. The function $1/(v(a+v))$ is decreasing, and the same
+split at $v=1$ gives $O(1/a)$.
+
+\section*{4. A sharper RH replacement of the outer prime sum}
+
+Assume RH in the standard form
+\[
+\vartheta(x)=\sum_{q\leq x\atop q\ {\rm prime}}\log q
+=x+O_\epsilon(x^{1/2+\epsilon}).
+\]
+Set
+\[
+F(x)=\frac{\sin(2\pi N/x)}{ax-N},\qquad x\geq Q.
+\]
+Write $D(x)=ax-N$. Throughout this range,
+\[
+D(x)\geq bp,\qquad Q\geq Q_0:=\frac{n}{B_1+1}.
+\]
+Differentiation gives
+\[
+|F'(x)|
+\ll \frac{|N|}{x^2D(x)}+\frac a{D(x)^2}.
+\]
+If $N>0$, then $N\leq n$ and
+\[
+\int_Q^n\frac{|N|}{x^2D(x)}\,dx
+\leq\frac{n}{bpQ_0}
+\leq\frac{B_1+1}{bp}
+\ll n^{-1/2}.
+\]
+If $N<0$, then $|N|\leq bp$, and the same integral is at
+most $1/Q_0\ll n^{-3/4}$. In both cases,
+\[
+\int_Q^n\frac a{D(x)^2}\,dx
+\leq\frac1{D(Q)}
+\leq\frac1{bp}\ll n^{-3/4}.
+\]
+Also $|F(Q)|+|F(n)|\ll1/(bp)\ll n^{-3/4}$.
+Partial summation against $\vartheta(x)-x$ therefore yields
+\[
+\boxed{
+\sum_{\substack{Q<q\leq n\\q\ {\rm prime}}}
+(\log q)\frac{\sin(2\pi N/q)}{aq-N}
+=
+I^\sin_{a,b,p}+O_\epsilon(n^\epsilon).
+}
+\tag{4.1}
+\]
+An included endpoint $q=Q$ contributes only
+$O(\log(2n)/(bp))$.
+
+The error in (4.1) is uniform in $a,b,p$. It is a sharper
+single-kernel comparison than the complex estimate in Note 0079,
+but summing it absolutely over all cofactor and prime variables
+is still not sufficient. A joint average of these errors is
+required.
+
+\section*{5. The two-cofactor continuous transform}
+
+The continuous $p,q$ main term for fixed $a,b$ is
+\[
+\mathfrak C^\sin_{a,b}
+=\int_{Q_0}^n\int_{\sqrt n}^{q}
+\frac{\sin(2\pi(n-bp)/q)}
+{aq-n+bp}\,dp\,dq.
+\]
+The substitution $u=(n-bp)/q$ gives, exactly as in Note 0079,
+\[
+\mathfrak C^\sin_{a,b}
+=\frac1b\int_{1-b}^{A_0(1-b/\sqrt n)}
+\frac{\sin(2\pi u)}{a-u}W_b(u)\,du,
+\tag{5.1}
+\]
+where $A_0=B_1+1$ and $W_b(u)$ is the piecewise function in
+equation (6.2) of Note 0079.
+
+Define
+\[
+S_U(u)=\sum_{B_1<a\leq B_2}\frac{c_U(a)}{a-u},
+\qquad
+T_U(u)=\sum_{B_1<b\leq B_2}c_U(b)\frac{W_b(u)}b.
+\]
+Interchanging finite sums and the integral gives
+\[
+\boxed{
+\sum_{a,b}c_U(a)c_U(b)\mathfrak C^\sin_{a,b}
+=
+\int_{1-B_2}^{A_0(1-A_0/\sqrt n)}
+\sin(2\pi u)S_U(u)T_U(u)\,du.
+}
+\tag{5.2}
+\]
+The signed transform $T_U(u)$ satisfies the RH bound established
+in Note 0079:
+\[
+T_U(u)\ll_\epsilon
+n\left(U^{-1/2+\epsilon}\log(2n)+\frac U{B_1}\right).
+\tag{5.3}
+\]
+The sharper resolvent estimate retaining the distance to the
+outer cofactor pole is also available:
+\[
+S_U(u)\ll_\epsilon
+\frac{B_2U^{-1/2+\epsilon}}{B_1+1-u}.
+\tag{5.4}
+\]
+
+Equations (5.2)--(5.4) are the current continuous real-pole
+interface. Taking absolute values in (5.2) still gives a
+superlinear estimate. The next task is to exploit the
+oscillation of $\sin(2\pi u)$ together with the variation of
+the product $S_U(u)T_U(u)$, rather than estimating the two
+cofactor transforms separately in supremum norm.
+
+\section*{6. Scope}
+
+The real projection eliminates the zero-frequency pole term
+from the actual real Goldbach discrepancy. It does not by itself
+control the oscillatory pole. Nor does it control the errors in
+replacing the prime sums by continuous integrals after the
+cofactor sums are aggregated. The required upper-tail real
+contribution has not yet been shown to be $o(n)$, and this note
+does not prove Goldbach.
+
+\section*{References}
+\begin{enumerate}
+\item Repository Note 0066, \emph{Type-II reciprocal projection
+and the remaining fixed-target discrepancy}.
+\item Repository Note 0075, \emph{The upper-tail resolvent: an
+RH bound and the remaining twist}.
+\item Repository Note 0076, \emph{A small-divisor reduction of
+the upper-tail pole}.
+\item Repository Note 0079, \emph{The reciprocal-prime kernel
+after continuous averaging}.
+\end{enumerate}
+\end{document}
