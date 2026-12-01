@@ -48,7 +48,7 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has twelve note/support proof modules:
+- The Lean project currently has thirteen note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
   and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0075.lean`,
@@ -435,6 +435,18 @@ The following new modules provide supporting results only; their notes remain
   divisor-sum identity stated as an explicit premise. That Möbius input,
   the RH zero-frequency estimate, and the modular-resonance estimates
   remain unformalized.
+
+
+
+- `Goldbach/Notes/Note0073.lean`:
+  `e_one`, `e_nat`, `e_neg_nat`, and `e_sub_nat` formalize integer
+  periodicity of the additive character; `low_range_geometric_numerator_positive`
+  proves positivity of the finite geometric numerator below the support cutoff;
+  `geometric_numerator_phase_independent_of_a` records the exact cofactor-independent
+  phase; and `pole_denominator_is_negative_geometric_numerator` fixes the signed
+  denominator conversion. The RH Mertens estimate, uniform signed moments, Taylor
+  remainder bounds, and weighted prime-pair summation in Note 0073 remain
+  unformalized.
 
 These declarations are intended to be compiled with the whole project; they do
 not replace the missing analytic estimates.
