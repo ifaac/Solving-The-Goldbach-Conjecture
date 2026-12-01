@@ -1402,6 +1402,52 @@ theorem g4BumpFourier_eq_schwartz (ξ : ℝ) :
   rw [g4BumpFourier, SchwartzMap.fourier_coe]
   rfl
 
+
+/-- Away from the central integer frequency, rapid Fourier decay gives
+a uniform pointwise bound with the expected distance factor.  This is
+the individual-frequency estimate used before summing the Poisson tail. -/
+theorem g4BumpFourier_off_center_decay
+    (m : ℕ) (hm : 0 < m)
+    (T β : ℝ) (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2)
+    (k : ℤ) (hk : k ≠ 0) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖g4BumpFourier (T * ((k : ℝ) - β))‖ ≤
+        C / (T * |(k : ℝ)| / 2) ^ m := by
+  obtain ⟨C, hC, hdecay⟩ := g4_bump_fourier_rapid_decay m
+  have hTpos : 0 < T := by linarith
+  have hkabs : (1 : ℤ) ≤ |k| := by omega
+  have hkabsR : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast hkabs
+  have htriangle :
+      |(k : ℝ)| ≤ |(k : ℝ) - β| + |β| := by
+    calc
+      |(k : ℝ)| = |((k : ℝ) - β) + β| := by congr 1 <;> ring
+      _ ≤ |(k : ℝ) - β| + |β| := abs_add _ _
+  have hdistance : |(k : ℝ)| / 2 ≤ |(k : ℝ) - β| := by
+    nlinarith
+  let x : ℝ := T * ((k : ℝ) - β)
+  have hxlower : T * |(k : ℝ)| / 2 ≤ |x| := by
+    dsimp [x]
+    rw [abs_mul, abs_of_pos hTpos]
+    nlinarith
+  have hdenpos : 0 < T * |(k : ℝ)| / 2 := by positivity
+  have hxpos : 0 < |x| := lt_of_lt_of_le hdenpos hxlower
+  have hpow : (T * |(k : ℝ)| / 2) ^ m ≤ |x| ^ m := by
+    exact pow_le_pow_left₀ (le_of_lt hdenpos) hxlower m
+  have hfourier :
+      ‖g4BumpFourier x‖ = ‖(𝓕 g4BumpSchwartz) x‖ := by
+    rw [g4BumpFourier_eq_schwartz]
+  have hraw : |x| ^ m * ‖g4BumpFourier x‖ ≤ C := by
+    simpa [hfourier] using hdecay x
+  have hbound :
+      ‖g4BumpFourier x‖ ≤ C / |x| ^ m := by
+    exact (le_div_iff₀ (pow_pos hxpos m)).2 (by simpa [mul_comm] using hraw)
+  have hcompare :
+      C / |x| ^ m ≤ C / (T * |(k : ℝ)| / 2) ^ m :=
+    div_le_div_of_nonneg_left (le_of_lt hC) (pow_pos hdenpos m) hpow
+  refine ⟨C, hC, ?_⟩
+  simpa [x] using le_trans hbound hcompare
+
+
 /-- The Fourier transform of G₄ is infinitely differentiable. -/
 theorem g4BumpFourier_contDiff :
     ContDiff ℝ (⊤ : ℕ∞) g4BumpFourier := by
