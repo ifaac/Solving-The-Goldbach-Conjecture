@@ -1,6 +1,8 @@
 import Mathlib
 import Mathlib.LinearAlgebra.Lagrange
 
+open scoped FourierTransform SchwartzMap
+
 /-!
 # Research Note 0002: higher-order Lagrange-kernel foundations
 
