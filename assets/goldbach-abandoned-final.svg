@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1536" height="934" viewBox="0 0 1536 934"
+     role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">The Goldbach Conjecture — Project Status: Abandoned</title>
+  <desc id="svg-desc">A README-style notice presenting the Goldbach conjecture and stating that the Lean formalization effort has been abandoned.</desc>
+
+  <defs>
+    <linearGradient id="blue-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf3ff"/>
+      <stop offset="1" stop-color="#dceaff"/>
+    </linearGradient>
+    <linearGradient id="red-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe2e6"/>
+      <stop offset="1" stop-color="#ffd9df"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1536" height="934" fill="#ffffff"/>
+
+  <!-- Title and subtitle -->
+  <text x="768" y="101" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="76" font-weight="700" fill="#102968">
+    The Goldbach Conjecture
+  </text>
+  <text x="768" y="164" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="39" font-style="italic" fill="#080808">
+    A Lean formalization effort — 82 research notes, an unfinished program.
+  </text>
+  <line x1="30" y1="185" x2="1508" y2="185"
+        stroke="#9aabc4" stroke-width="1.5"/>
+
+  <!-- Central statement -->
+  <rect x="32" y="215" width="1476" height="211" rx="17"
+        fill="url(#blue-panel)" stroke="#5791f5" stroke-width="2.5"/>
+  <text x="768" y="273" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" fill="#102968">
+    Central Statement
+  </text>
+  <text x="768" y="333" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="46" fill="#080808">
+    Every even integer <tspan font-style="italic">n</tspan> ≥ 4 is the sum of two primes:
+  </text>
+  <text x="768" y="397" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="47" fill="#080808">
+    <tspan font-style="italic">n</tspan> = <tspan font-style="italic">p</tspan> + <tspan font-style="italic">q</tspan>,     <tspan font-style="italic">p</tspan>, <tspan font-style="italic">q</tspan> prime.
+  </text>
+
+  <!-- Accurate repository context -->
+  <text x="31" y="490"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="32" fill="#111111">
+    This repository contains 82 research notes towards a rigorous proof of the Goldbach Conjecture,
+  </text>
+  <text x="31" y="532"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="32" fill="#111111">
+    with selected components verified in <tspan font-weight="700">Lean 4.36.0.</tspan>
+  </text>
+
+  <!-- Abandonment notice -->
+  <rect x="32" y="569" width="1476" height="322" rx="17"
+        fill="url(#red-panel)" stroke="#df1010" stroke-width="3.5"/>
+
+  <!-- Warning symbol -->
+  <path d="M 115 589 L 160 663 L 70 663 Z"
+        fill="none" stroke="#cf1111" stroke-width="8"
+        stroke-linejoin="round"/>
+  <path d="M 115 614 L 115 641"
+        fill="none" stroke="#cf1111" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="115" cy="652" r="4.5" fill="#cf1111"/>
+
+  <text x="192" y="653"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="64" font-weight="700" fill="#c81717">
+    Project Status: Abandoned
+  </text>
+  <line x1="69" y1="680" x2="1470" y2="680"
+        stroke="#d71919" stroke-width="3"/>
+
+  <text x="69" y="727"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="32" fill="#111111">
+    The full formalization of all 82 notes was estimated to require 4–8 years of sustained work.
+  </text>
+  <text x="69" y="769"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="32" fill="#111111">
+    This project is therefore abandoned.
+  </text>
+  <text x="69" y="825"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="32" fill="#111111">
+    The repository is preserved for historical and educational purposes. No further development,
+  </text>
+  <text x="69" y="867"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="32" fill="#111111">
+    formalization, or verification is planned.
+  </text>
+</svg>
