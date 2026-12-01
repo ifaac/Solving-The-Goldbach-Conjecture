@@ -48,11 +48,12 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean project currently has eight note/support proof modules:
+- The Lean project currently has ten note/support proof modules:
   `Goldbach/UpperTail/Arithmetic.lean`,
   `Goldbach/UpperTail/KernelAlgebra.lean`,
-  and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0079.lean`,
-  `Note0080.lean`, `Note0081.lean`, and `Note0082.lean`, imported by
+  and `Goldbach/Notes/Note0072.lean`, `Note0074.lean`, `Note0077.lean`,
+  `Note0078.lean`, `Note0079.lean`, `Note0080.lean`, `Note0081.lean`, and
+  `Note0082.lean`, imported by
   `Goldbach.lean`.
 - The latest completed Lean CI record is
   [run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
@@ -400,6 +401,22 @@ The following new modules provide supporting results only; their notes remain
   disappearance of the purely imaginary zero-frequency term. The major-arc
   symmetry integral, oscillatory-kernel bound, and aggregate prime-sampling
   errors remain unformalized.
+
+
+
+- `Goldbach/Notes/Note0077.lean`:
+  `laplace_exponential_factorization`,
+  `reciprocal_phase_factorization`, `pole_bracket_split`, and
+  `finite_double_sum_factorization` formalize the exact exponent separation,
+  phase combination, bracket identity, and finite cofactor-sum factorization
+  in Notes 0077. The improper Laplace integral representation and the RH
+  cofactor bounds remain unformalized.
+
+- `Goldbach/Notes/Note0078.lean`:
+  `rigid_product_diagonal` formalizes the uniqueness of the zero-frequency
+  product collision when the cofactor variables are smaller than the prime
+  variables. The second-moment kernel estimates, RH reciprocal-prime estimate,
+  and averaged off-diagonal bound remain unformalized.
 
 These declarations are intended to be compiled with the whole project; they do
 not replace the missing analytic estimates.
