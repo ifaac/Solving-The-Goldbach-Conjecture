@@ -1086,7 +1086,7 @@ theorem g4_bump_poisson_sum (T β : ℝ) (hT : 0 < T) :
     ∑' n : ℤ, g4BumpPoissonInput T β n =
       ∑' k : ℤ, 𝓕 (g4BumpPoissonSchwartz T β hT) k := by
   simpa [g4BumpPoissonSchwartz, g4BumpPoissonInput,
-    g4BumpPoissonCharacter, g4BumpScale] using
+    g4BumpCharacter, g4BumpScale] using
       (SchwartzMap.tsum_eq_tsum_fourier
         (g4BumpPoissonSchwartz T β hT) 0)
 
@@ -1551,7 +1551,7 @@ theorem g4BumpFourier_taylor_remainder_bound :
         C * x ^ 6 := by
   have hcont : ContDiffOn ℝ 6 g4BumpFourier (Set.Icc (0 : ℝ) 1) :=
     (g4BumpFourier_contDiff.of_le (by simp)).contDiffOn
-  obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound hcont
+  obtain ⟨C, hC⟩ := exists_taylor_mean_remainder_bound (n := 5) hcont
   refine ⟨C, fun x hx => ?_⟩
   simpa [g4BumpFourier_taylorPolynomial] using hC x hx
 
