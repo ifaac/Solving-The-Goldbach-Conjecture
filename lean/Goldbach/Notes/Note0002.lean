@@ -474,4 +474,69 @@ theorem bumpPhi_integral_pos : 0 < ∫ t : ℝ, bumpPhi t := by
     ⟨0, by norm_num⟩
 
 
+/-! ### Normalization of the smooth cutoff -/
+
+/-- The positive normalization integral for the explicit cutoff. -/
+noncomputable def bumpPhiIntegral : ℝ :=
+  ∫ t : ℝ, bumpPhi t
+
+theorem bumpPhiIntegral_pos : 0 < bumpPhiIntegral := by
+  simpa [bumpPhiIntegral] using bumpPhi_integral_pos
+
+/-- The normalized bump from Research Note 0002. -/
+noncomputable def bumpPsi (t : ℝ) : ℝ :=
+  bumpPhi t / bumpPhiIntegral
+
+/-- The normalized bump is infinitely differentiable. -/
+theorem bumpPsi_contDiff : ContDiff ℝ (⊤ : ℕ∞) bumpPsi := by
+  have hconst :
+      ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => bumpPhiIntegral⁻¹) :=
+    contDiff_const
+  have hmul := bumpPhi_contDiff.mul hconst
+  change ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => bumpPsi t)
+  simpa [bumpPsi, div_eq_mul_inv] using hmul
+
+/-- The normalized bump is even. -/
+theorem bumpPsi_even (t : ℝ) : bumpPsi (-t) = bumpPsi t := by
+  simp [bumpPsi, bumpPhi_even]
+
+/-- The normalized bump is nonnegative. -/
+theorem bumpPsi_nonneg (t : ℝ) : 0 ≤ bumpPsi t := by
+  exact div_nonneg (bumpPhi_nonneg t) (le_of_lt bumpPhiIntegral_pos)
+
+/-- The normalized bump is positive on the open support interval. -/
+theorem bumpPsi_pos {t : ℝ} (ht : |t| < (7 / 8 : ℝ)) :
+    0 < bumpPsi t := by
+  exact div_pos (bumpPhi_pos ht) bumpPhiIntegral_pos
+
+/-- The normalized bump is constant on the core plateau. -/
+theorem bumpPsi_eq_inv_integral_of_abs_le {t : ℝ}
+    (ht : |t| ≤ (3 / 4 : ℝ)) :
+    bumpPsi t = bumpPhiIntegral⁻¹ := by
+  simp [bumpPsi, bumpPhi_eq_one_of_abs_le ht]
+
+/-- Normalization does not change the support. -/
+theorem bumpPsi_support :
+    Function.support bumpPsi = Function.support bumpPhi := by
+  ext t
+  simp [Function.mem_support, bumpPsi, bumpPhiIntegral_pos.ne']
+
+/-- The normalized bump has compact support. -/
+theorem bumpPsi_hasCompactSupport : HasCompactSupport bumpPsi := by
+  change IsCompact (closure (Function.support bumpPsi))
+  rw [bumpPsi_support]
+  exact bumpPhi_hasCompactSupport
+
+/-- The normalized bump is integrable. -/
+theorem bumpPsi_integrable : MeasureTheory.Integrable bumpPsi := by
+  exact bumpPsi_contDiff.continuous.integrable_of_hasCompactSupport
+    bumpPsi_hasCompactSupport
+
+/-- The normalized bump has total mass one. -/
+theorem bumpPsi_integral : ∫ t : ℝ, bumpPsi t = 1 := by
+  change (∫ t : ℝ, bumpPhi t / bumpPhiIntegral) = 1
+  rw [MeasureTheory.integral_div]
+  simp [bumpPhiIntegral]
+
+
 end Goldbach.Notes.Note0002
