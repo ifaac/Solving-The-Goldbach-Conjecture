@@ -26,25 +26,34 @@ class GitHubMarkdownMathTests(unittest.TestCase):
         text = "$$\nx=1\n$$\n\n$$\ny=2\n$$"
         self.assertEqual(validate_markdown_math(text), [])
 
-    def test_github_unsafe_brace_delimiters_are_rejected(self):
+    def test_tex_brace_delimiters_are_accepted(self):
         text = "$$\n\\left\\{x\\right\\}\n$$"
-        errors = validate_markdown_math(text)
-        self.assertTrue(any("GitHub Markdown strips backslashes before braces" in error for error in errors))
+        self.assertEqual(validate_markdown_math(text), [])
 
     def test_raw_less_than_sign_is_rejected(self):
         text = "$$\nx < y\n$$"
         errors = validate_markdown_math(text)
         self.assertTrue(any("raw less-than sign" in error for error in errors))
 
-    def test_github_safe_braces_and_less_than_are_accepted(self):
-        text = "$$\n\\left\\lbrace x \\lt y\\right\\rbrace\n$$"
+    def test_tex_braces_and_less_than_command_are_accepted(self):
+        text = "$$\n\\left\\{x \\lt y\\right\\}\n$$"
         self.assertEqual(validate_markdown_math(text), [])
 
-    def test_math_fence_is_rejected(self):
+    def test_math_fence_is_accepted_and_validated(self):
         fence = chr(96) * 3
-        text = fence + "math\n\\sum_{i=1}^{n}i\n" + fence
+        text = (
+            fence + "math\n"
+            + "\\mathcal D_n(X_n)=\\left\\{(p,q)\\in\\mathcal D_n:"
+            + "\\sqrt{n}\\lt p\\lt q\\le X_n\\right\\}\n"
+            + fence
+        )
+        self.assertEqual(validate_markdown_math(text), [])
+
+    def test_invalid_relation_inside_math_fence_is_rejected(self):
+        fence = chr(96) * 3
+        text = fence + "math\nx < y\n" + fence
         errors = validate_markdown_math(text)
-        self.assertTrue(any("do not use fenced math code" in error for error in errors))
+        self.assertTrue(any("use \\\\lt" in error for error in errors))
 
     def test_unmatched_inline_delimiter_is_rejected(self):
         errors = validate_markdown_math("$x^2")
