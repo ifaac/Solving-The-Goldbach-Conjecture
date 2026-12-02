@@ -1281,6 +1281,53 @@ theorem g4_major_arc_noncentral_scaled_frequency_lower_bound
       mul_le_mul_of_nonneg_left hraw hscale_nonneg
 
 
+/-- On the central major arc, the central Fourier frequency is at
+distance at most η from zero, so the fourth-order cancellation gives
+an O(η⁴) error from its unit main term. -/
+theorem g4_major_arc_central_fourier_quartic_bound
+    (η N R q₀ β : ℝ)
+    (hη : 0 < η) (hηle : η ≤ 1)
+    (hR : 1 ≤ R) (hsize : 10 * R ^ 2 ≤ η * N)
+    (hq₀ : 0 < q₀) (hq₀R : q₀ ≤ R)
+    (hβ : |β| ≤ R / (q₀ * N)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ‖g4BumpFourier ((η * N * q₀ / R) * |β|) - 1‖ ≤ C * η ^ 4 := by
+  obtain ⟨C, hC, hquartic⟩ := g4BumpFourier_quartic_bound
+  have hRpos : 0 < R := by linarith
+  have hNpos : 0 < N := by nlinarith [hsize, hR]
+  have hq₀Npos : 0 < q₀ * N := mul_pos hq₀ hNpos
+  have hTpos : 0 < η * N * q₀ / R := by
+    exact div_pos (mul_pos (mul_pos hη hNpos) hq₀) hRpos
+  have hfreq_nonneg :
+      0 ≤ (η * N * q₀ / R) * |β| :=
+    mul_nonneg (le_of_lt hTpos) (abs_nonneg β)
+  have hfreq_le :
+      (η * N * q₀ / R) * |β| ≤ η := by
+    calc
+      (η * N * q₀ / R) * |β| ≤
+          (η * N * q₀ / R) * (R / (q₀ * N)) :=
+        mul_le_mul_of_nonneg_left hβ (le_of_lt hTpos)
+      _ = η := by
+        field_simp [ne_of_gt hRpos, ne_of_gt hq₀, ne_of_gt hNpos]
+        <;> ring
+  have hfreq_abs_le :
+      |(η * N * q₀ / R) * |β|| ≤ 1 := by
+    rw [abs_of_nonneg hfreq_nonneg]
+    linarith
+  have hpow :
+      ((η * N * q₀ / R) * |β|) ^ 4 ≤ η ^ 4 :=
+    pow_le_pow_left₀ hfreq_nonneg hfreq_le 4
+  refine ⟨C, hC, ?_⟩
+  calc
+    ‖g4BumpFourier ((η * N * q₀ / R) * |β|) - 1‖ ≤
+        C * |(η * N * q₀ / R) * |β|| ^ 4 :=
+      hquartic _ hfreq_abs_le
+    _ = C * ((η * N * q₀ / R) * |β|) ^ 4 := by
+      rw [abs_of_nonneg hfreq_nonneg]
+    _ ≤ C * η ^ 4 :=
+      mul_le_mul_of_nonneg_left hpow hC
+
+
 
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
