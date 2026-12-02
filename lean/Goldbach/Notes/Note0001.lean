@@ -1030,6 +1030,7 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
 /-- Distinct reduced representatives have a nonzero cross-difference. -/
 theorem g4_farey_cross_difference_ne_zero
     {a q a₀ q₀ : ℕ}
+    (hq : 0 < q)
     (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
     (hpair : (a, q) ≠ (a₀, q₀)) :
     (a : ℤ) * (q₀ : ℤ) - (a₀ : ℤ) * (q : ℤ) ≠ 0 := by
@@ -1051,7 +1052,7 @@ theorem g4_farey_cross_difference_ne_zero
   have hq : q = q₀ := Nat.dvd_antisymm hq_dvd_q₀ hq₀_dvd_q
   have ha_mul : a * q = a₀ * q := by
     simpa [hq] using hmul
-  have ha : a = a₀ := Nat.mul_right_cancel ha_mul
+  have ha : a = a₀ := Nat.mul_right_cancel hq ha_mul
   exact hpair (Prod.ext ha hq)
 
 /-- The circle distance of two different reduced fractions is at least
@@ -1125,7 +1126,7 @@ theorem g4_farey_circle_separation
     have hkhiZ : k < 1 := by exact_mod_cast hkhi
     have hk0 : k = 0 := by omega
     have hcross_ne :=
-      g4_farey_cross_difference_ne_zero hcop hcop₀ hpair
+      g4_farey_cross_difference_ne_zero hq hcop hcop₀ hpair
     have hD0R : (D : ℝ) = 0 := by
       rw [hk0] at hzeroR
       simpa using hzeroR
