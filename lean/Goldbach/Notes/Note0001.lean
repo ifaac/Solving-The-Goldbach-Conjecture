@@ -1024,6 +1024,126 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
 
 
 
+
+/-! ### Separation of distinct reduced rational points on the circle -/
+
+/-- Distinct reduced representatives have a nonzero cross-difference. -/
+theorem g4_farey_cross_difference_ne_zero
+    {a q a₀ q₀ : ℕ}
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀)) :
+    (a : ℤ) * (q₀ : ℤ) - (a₀ : ℤ) * (q : ℤ) ≠ 0 := by
+  intro hcross
+  have hmul_int : (a : ℤ) * (q₀ : ℤ) = (a₀ : ℤ) * (q : ℤ) :=
+    sub_eq_zero.mp hcross
+  have hmul : a * q₀ = a₀ * q := by
+    exact_mod_cast hmul_int
+  have hq_dvd_aq₀ : q ∣ a * q₀ := by
+    rw [hmul]
+    exact ⟨a₀, by ac_rfl⟩
+  have hq_dvd_q₀ : q ∣ q₀ :=
+    hcop.symm.dvd_of_dvd_mul_left hq_dvd_aq₀
+  have hq₀_dvd_a₀q : q₀ ∣ a₀ * q := by
+    rw [← hmul]
+    exact ⟨a, by ac_rfl⟩
+  have hq₀_dvd_q : q₀ ∣ q :=
+    hcop₀.symm.dvd_of_dvd_mul_left hq₀_dvd_a₀q
+  have hq : q = q₀ := Nat.dvd_antisymm hq_dvd_q₀ hq₀_dvd_q
+  have ha_mul : a * q = a₀ * q := by
+    simpa [hq] using hmul
+  have ha : a = a₀ := Nat.mul_right_cancel ha_mul
+  exact hpair (Prod.ext ha hq)
+
+/-- The circle distance of two different reduced fractions is at least
+the reciprocal of the product of their denominators. -/
+theorem g4_farey_circle_separation
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀)) :
+    (1 : ℝ) / (q * q₀) ≤
+      ‖((((a : ℝ) / (q : ℝ) - (a₀ : ℝ) / (q₀ : ℝ)) : ℝ) :
+          UnitAddCircle)‖ := by
+  let x : ℝ := (a : ℝ) / (q : ℝ) - (a₀ : ℝ) / (q₀ : ℝ)
+  let Q : ℕ := q * q₀
+  let D : ℤ := (a : ℤ) * (q₀ : ℤ) - (a₀ : ℤ) * (q : ℤ)
+  let k : ℤ := round x
+  let M : ℤ := D - k * (Q : ℤ)
+  have hqR : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hq₀R : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hqNe : (q : ℝ) ≠ 0 := ne_of_gt hqR
+  have hq₀Ne : (q₀ : ℝ) ≠ 0 := ne_of_gt hq₀R
+  have hQR : 0 < (Q : ℝ) := by
+    dsimp [Q]
+    positivity
+  have hQNe : (Q : ℝ) ≠ 0 := ne_of_gt hQR
+  have haR : (a : ℝ) < (q : ℝ) := by exact_mod_cast ha
+  have ha₀R : (a₀ : ℝ) < (q₀ : ℝ) := by exact_mod_cast ha₀
+  have hfrac : 0 ≤ (a : ℝ) / (q : ℝ) ∧
+      (a : ℝ) / (q : ℝ) < 1 ∧
+      0 ≤ (a₀ : ℝ) / (q₀ : ℝ) ∧
+      (a₀ : ℝ) / (q₀ : ℝ) < 1 := by
+    constructor
+    · exact div_nonneg (by positivity) (le_of_lt hqR)
+    constructor
+    · exact (div_lt_one₀ hqR).2 haR
+    constructor
+    · exact div_nonneg (by positivity) (le_of_lt hq₀R)
+    · exact (div_lt_one₀ hq₀R).2 ha₀R
+  have hx_abs : |x| < 1 := by
+    rw [abs_lt]
+    constructor
+    · dsimp [x]
+      linarith [hfrac.1, hfrac.2.1, hfrac.2.2.1]
+    · dsimp [x]
+      linarith [hfrac.1, hfrac.2.1, hfrac.2.2.1, hfrac.2.2.2]
+  have hx_repr : x = (D : ℝ) / (Q : ℝ) := by
+    dsimp [x, D, Q]
+    push_cast
+    field_simp [hqNe, hq₀Ne]
+    ring
+  have hM_ne : M ≠ 0 := by
+    intro hM
+    have hzeroR : (D : ℝ) - (k : ℝ) * (Q : ℝ) = 0 := by
+      have hcast : ((D - k * (Q : ℤ) : ℤ) : ℝ) = 0 := by
+        exact_mod_cast hM
+      simpa only [Int.cast_sub, Int.cast_mul, Int.cast_natCast] using hcast
+    have hD : (D : ℝ) = (k : ℝ) * (Q : ℝ) := sub_eq_zero.mp hzeroR
+    have hkx : x = (k : ℝ) := by
+      calc
+        x = (D : ℝ) / (Q : ℝ) := hx_repr
+        _ = ((k : ℝ) * (Q : ℝ)) / (Q : ℝ) := by rw [hD]
+        _ = (k : ℝ) := mul_div_cancel_right₀ _ hQNe
+    have hklo : (-1 : ℝ) < (k : ℝ) := by
+      rw [← hkx]
+      exact (abs_lt.mp hx_abs).1
+    have hkhi : (k : ℝ) < 1 := by
+      rw [← hkx]
+      exact (abs_lt.mp hx_abs).2
+    have hkloZ : (-1 : ℤ) < k := by exact_mod_cast hklo
+    have hkhiZ : k < 1 := by exact_mod_cast hkhi
+    have hk0 : k = 0 := by omega
+    apply g4_farey_cross_difference_ne_zero hcop hcop₀ hpair
+    have hD0R : (D : ℝ) = 0 := by
+      rw [hk0] at hzeroR
+      simpa using hzeroR
+    have hD0 : D = 0 := by exact_mod_cast hD0R
+    simpa [D] using hD0
+  have hM_abs : (1 : ℝ) ≤ |(M : ℝ)| := by
+    exact_mod_cast (Int.one_le_abs hM_ne)
+  have hdiff : x - (k : ℝ) = (M : ℝ) / (Q : ℝ) := by
+    rw [hx_repr]
+    dsimp [M]
+    push_cast
+    ring
+  have htarget : (1 : ℝ) / (Q : ℝ) ≤ |x - (k : ℝ)| := by
+    rw [hdiff, abs_div, abs_of_pos hQR]
+    exact (div_le_div_iff_of_pos_right hQR).2 hM_abs
+  simpa [Q, x, k, UnitAddCircle.norm_eq] using htarget
+
+
+
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
 /-- The moment integrand of a dilated normalized bump is smooth. -/
