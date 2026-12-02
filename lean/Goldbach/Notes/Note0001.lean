@@ -3544,7 +3544,7 @@ theorem g4_minor_arc_noncentral_poisson_term_bound_uniform
       _ = T * |δ - round δ| := by rw [UnitAddCircle.norm_eq]
   have hpoint := hrapid T δ L hT hL (by simpa [T] using hLT)
     (by simpa [T, δ] using hfreq)
-  simpa [Goldbach.Notes.Note0001.g4FareyPoissonTerm, T, δ] using hpoint
+  simpa [Goldbach.Notes.Note0001.g4FareyPoissonTerm, T, δ, L] using hpoint
 
 
 /-- The complete noncentral minor-arc Farey contribution is bounded
