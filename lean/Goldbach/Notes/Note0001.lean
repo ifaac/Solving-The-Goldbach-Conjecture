@@ -2237,4 +2237,78 @@ theorem g4_bump_poisson_central_frequency_bound
       ring
 
 
+/-- Adding an integer to the frequency does not change the additive
+character sampled at integer arguments. -/
+theorem g4BumpCharacter_int_periodic (β : ℝ) (z n : ℤ) :
+    g4BumpCharacter (β + (z : ℝ)) (n : ℝ) =
+      g4BumpCharacter β (n : ℝ) := by
+  unfold g4BumpCharacter
+  have harg :
+      (↑(2 * Real.pi * (β + (z : ℝ)) * (n : ℝ)) : ℂ) * Complex.I =
+        (↑(2 * Real.pi * β * (n : ℝ)) : ℂ) * Complex.I +
+          (z * n : ℂ) * (2 * Real.pi * Complex.I) := by
+    push_cast
+    ring
+  rw [harg, Complex.exp_add]
+  simp
+
+/-- The sampled, periodized Poisson input is one-periodic in its
+frequency parameter. -/
+theorem g4BumpPoissonInput_int_periodic (T β : ℝ) (z n : ℤ) :
+    g4BumpPoissonInput T (β + (z : ℝ)) n =
+      g4BumpPoissonInput T β n := by
+  simp [g4BumpPoissonInput, g4BumpCharacter_int_periodic]
+
+/-- The Poisson-side sum defining the periodized kernel. -/
+noncomputable def g4BumpPoissonSeries (T β : ℝ) : ℂ :=
+  ∑' n : ℤ, g4BumpPoissonInput T β n
+
+/-- The periodized Poisson sum is invariant under integer frequency
+translations. -/
+theorem g4BumpPoissonSeries_int_periodic (T β : ℝ) (z : ℤ) :
+    g4BumpPoissonSeries T (β + (z : ℝ)) =
+      g4BumpPoissonSeries T β := by
+  simp only [g4BumpPoissonSeries]
+  apply tsum_congr
+  intro n
+  exact g4BumpPoissonInput_int_periodic T β z n
+
+/-- The centered representative obtained by subtracting the nearest
+integer has absolute value at most one half. -/
+theorem g4_abs_sub_round_le_half (β : ℝ) :
+    |β - (round β : ℝ)| ≤ 1 / 2 := by
+  rw [abs_sub_round_eq_min, min_le_iff]
+  rcases le_total (fract β) (1 / 2 : ℝ) with h | h
+  · exact Or.inl h
+  · exact Or.inr (by linarith)
+
+/-- The central-frequency approximation holds for every real frequency,
+not just a preselected representative in the interval [-1/2,1/2]. -/
+theorem g4_bump_poisson_central_frequency_bound_periodic
+    (m : ℕ) (hm : 1 < m) (T β : ℝ) (hT : 1 ≤ T) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
+          g4BumpFourier (T * |β - (round β : ℝ)|)‖ ≤ C / T ^ m := by
+  let β₀ : ℝ := β - (round β : ℝ)
+  have hβ₀ : |β₀| ≤ 1 / 2 := by
+    simpa [β₀] using g4_abs_sub_round_le_half β
+  have hperiod :
+      g4BumpPoissonSeries T β = g4BumpPoissonSeries T β₀ := by
+    have h := g4BumpPoissonSeries_int_periodic T β₀ (round β)
+    have hβ : β₀ + (round β : ℝ) = β := by
+      dsimp [β₀]
+      ring
+    rw [← hβ]
+    exact h
+  obtain ⟨C, hC, hbound⟩ :=
+    g4_bump_poisson_central_frequency_bound m hm T β₀ hT hβ₀
+  refine ⟨C, hC, ?_⟩
+  have hsum :
+      (∑' n : ℤ, g4BumpPoissonInput T β n) =
+        ∑' n : ℤ, g4BumpPoissonInput T β₀ n := by
+    simpa [g4BumpPoissonSeries] using hperiod
+  rw [hsum]
+  simpa [β₀] using hbound
+
+
 end Goldbach.Notes.Note0001
