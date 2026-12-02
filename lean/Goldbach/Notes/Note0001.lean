@@ -1415,13 +1415,26 @@ theorem g4BumpFourier_off_center_decay
         C / (T * |(k : ℝ)| / 2) ^ m := by
   obtain ⟨C, hC, hdecay⟩ := g4_bump_fourier_rapid_decay m
   have hTpos : 0 < T := by linarith
-  have hkabs : (1 : ℤ) ≤ |k| := by omega
+  have hkabs : (1 : ℤ) ≤ |k| := by
+    by_cases hkpos : 0 < k
+    · rw [abs_of_pos hkpos]
+      omega
+    · have hkneg : k < 0 := by omega
+      rw [abs_of_neg hkneg]
+      omega
   have hkabsR : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast hkabs
   have htriangle :
       |(k : ℝ)| ≤ |(k : ℝ) - β| + |β| := by
-    calc
-      |(k : ℝ)| = |((k : ℝ) - β) + β| := by congr 1 <;> ring
-      _ ≤ |(k : ℝ) - β| + |β| := abs_add _ _
+    apply abs_le.mpr
+    constructor
+    · calc
+        -((k : ℝ)) = -((k : ℝ) - β) + (-β) := by ring
+        _ ≤ |(k : ℝ) - β| + |β| :=
+          add_le_add (neg_abs_le _) (neg_abs_le _)
+    · calc
+        (k : ℝ) = ((k : ℝ) - β) + β := by ring
+        _ ≤ |(k : ℝ) - β| + |β| :=
+          add_le_add (le_abs_self _) (le_abs_self _)
   have hdistance : |(k : ℝ)| / 2 ≤ |(k : ℝ) - β| := by
     nlinarith
   let x : ℝ := T * ((k : ℝ) - β)
