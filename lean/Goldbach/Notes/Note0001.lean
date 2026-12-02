@@ -1767,6 +1767,20 @@ noncomputable def g4BumpFourier (ξ : ℝ) : ℂ :=
   𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) ξ
 
 
+
+/-- The Fourier transform of G₄ is bounded by the L¹ norm of the
+kernel, which is at most 25/7. -/
+theorem g4BumpFourier_norm_le (ξ : ℝ) :
+    ‖g4BumpFourier ξ‖ ≤ 25 / 7 := by
+  rw [g4BumpFourier]
+  calc
+    ‖𝓕 (fun t : ℝ => Complex.ofReal (g4Kernel bumpPsi t)) ξ‖
+        ≤ ∫ t : ℝ, ‖Complex.ofReal (g4Kernel bumpPsi t)‖ :=
+      Real.norm_fourier_le_integral_norm _ _
+    _ = ∫ t : ℝ, |g4Kernel bumpPsi t| := by simp
+    _ ≤ 25 / 7 := g4_bump_L1_bound
+
+
 /-- Exact Fourier scaling for the normalized dilation
 \(G_{4,T}(t)=T^{-1}G_4(t/T)\), with the Fourier convention of the note. -/
 theorem g4BumpScale_fourier (T ξ : ℝ) (hT : 0 < T) :
@@ -3007,6 +3021,48 @@ theorem g4_bump_poisson_series_rapid_decay_uniform
       add_le_add htail' hfourier
     _ = (Ctail + Cdecay) / L ^ m := by
       rw [add_div]
+
+
+/-- The Poisson contribution attached to a reduced rational a/q,
+with the sign convention appearing in the Fourier expansion of b_R. -/
+noncomputable def g4FareyPoissonTerm
+    (η N R α : ℝ) (p : ℕ × ℕ) : ℂ :=
+  g4BumpPoissonSeries (η * N * (p.2 : ℝ) / R)
+    ((p.1 : ℝ) / (p.2 : ℝ) - α)
+
+/-- The finite Fourier-side sum over all reduced fractions with
+denominator at most R. This is the expression to be estimated on
+the major and minor arcs. -/
+noncomputable def g4FareyPoissonSum
+    (R : ℕ) (η N α : ℝ) : ℂ :=
+  ∑ p ∈ g4FareyPairs R, g4FareyPoissonTerm η N (R : ℝ) α p
+
+/-- The number of reduced Farey fractions with denominator at most R
+is bounded by the size of the enclosing integer rectangle. -/
+theorem g4FareyPairs_card_le (R : ℕ) :
+    (g4FareyPairs R).card ≤ (R + 1) ^ 2 := by
+  calc
+    (g4FareyPairs R).card ≤
+        ((Finset.range (R + 1)).product (Finset.range (R + 1))).card :=
+      Finset.card_le_card (by
+        intro p hp
+        exact (Finset.mem_filter.mp hp).1)
+    _ = (R + 1) ^ 2 := by
+      simp [Finset.card_product, Finset.card_range, pow_two]
+
+/-- A convenient real-valued version of the Farey-cardinality bound:
+for R ≥ 1 there are at most 4R² fractions in the finite sum. -/
+theorem g4FareyPairs_card_le_four_R_sq {R : ℕ} (hR : 1 ≤ R) :
+    ((g4FareyPairs R).card : ℝ) ≤ 4 * (R : ℝ) ^ 2 := by
+  have hcard := g4FareyPairs_card_le R
+  have hcard' :
+      ((g4FareyPairs R).card : ℝ) ≤ ((R : ℝ) + 1) ^ 2 := by
+    exact_mod_cast hcard
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  calc
+    ((g4FareyPairs R).card : ℝ) ≤ ((R : ℝ) + 1) ^ 2 := hcard'
+    _ ≤ (2 * (R : ℝ)) ^ 2 := by nlinarith
+    _ = 4 * (R : ℝ) ^ 2 := by ring
 
 
 end Goldbach.Notes.Note0001
