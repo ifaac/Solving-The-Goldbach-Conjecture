@@ -1000,7 +1000,8 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
       rw [MeasureTheory.integral_add
         (hscale₁.const_mul (16 / 7 : ℝ))
         (hscale₂.const_mul (9 / 7 : ℝ))]
-      simp [MeasureTheory.integral_const_mul]
+      simp only [MeasureTheory.integral_const_mul]
+      ring
     _ = ((16 / 7 : ℝ) * (2 / 3 : ℝ)^j +
           (9 / 7 : ℝ) * (1 / 2 : ℝ)^j) *
           ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
@@ -1015,9 +1016,7 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
               ((scale₁⁻¹)^j * (∫ t : ℝ, |iteratedDeriv j bumpPsi t|)) +
             (9 / 7 : ℝ) *
               ((scale₂⁻¹)^j * (∫ t : ℝ, |iteratedDeriv j bumpPsi t|)) := by
-          have hm₁ := congrArg (fun z : ℝ => (16 / 7 : ℝ) * z) h₁L1
-          have hm₂ := congrArg (fun z : ℝ => (9 / 7 : ℝ) * z) h₂L1
-          linarith
+          rw [h₁L1, h₂L1]
         _ = ((16 / 7 : ℝ) * (2 / 3 : ℝ)^j +
               (9 / 7 : ℝ) * (1 / 2 : ℝ)^j) *
               ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
