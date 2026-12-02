@@ -3805,6 +3805,61 @@ theorem g4ArithmeticResidue_mem_farey
     hq'.2
 
 
+/-- Reindex the complete finite collection of arithmetic
+denominator/residue Poisson contributions by the canonical Farey
+pair set. This is the finite combinatorial bridge between the
+Ramanujan expansion and the Farey-side expression. -/
+theorem g4ArithmeticFareyPoissonSum_eq
+    (η N α : ℝ) (R : ℕ) :
+    (∑ q ∈ Finset.Icc 1 R,
+      ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+        ∑' n : ℤ,
+          g4BumpCharacter
+            ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+          Complex.ofReal
+            (g4BumpScale
+              (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) =
+      Goldbach.Notes.Note0001.g4FareyPoissonSum R η N α := by
+  classical
+  rw [Finset.sum_sigma']
+  refine Finset.sum_bij
+    (fun x _ => (x.2, x.1)) ?_ ?_ ?_ ?_
+  · intro x hx
+    exact g4ArithmeticResidue_mem_farey
+      (Finset.mem_sigma.mp hx).1
+      (Finset.mem_sigma.mp hx).2
+  · intro x hx y hy hxy
+    cases x with
+    | mk q a =>
+      cases y with
+      | mk q' a' =>
+        simp only [Prod.mk.injEq] at hxy
+        rcases hxy with ⟨ha, hq⟩
+        subst q'
+        subst a'
+        rfl
+  · intro p hp
+    have hp' := Finset.mem_filter.mp hp
+    have hrect := Finset.mem_product.mp hp'.1
+    have hq : p.2 ∈ Finset.Icc 1 R := by
+      apply Finset.mem_Icc.mpr
+      constructor
+      · exact hp'.2.1
+      · have hqR := Finset.mem_range.mp hrect.2
+        omega
+    have ha : p.1 ∈ (Finset.range p.2).filter
+        (fun a => Nat.Coprime a p.2) := by
+      apply Finset.mem_filter.mpr
+      constructor
+      · exact Finset.mem_range.mpr hp'.2.2.1
+      · exact hp'.2.2.2
+    refine ⟨⟨p.2, p.1⟩, Finset.mem_sigma.mpr ⟨hq, ha⟩, ?_⟩
+    rfl
+  · intro x hx
+    exact (Goldbach.Notes.Note0001.g4ArithmeticResidue_tsum_eq_farey_term
+      η N α R x.2 x.1)
+
+
 /-- The noncentral Farey set is the Farey set with its chosen central
 fraction erased. -/
 theorem g4FareyNoncentralPairs_eq_erase
