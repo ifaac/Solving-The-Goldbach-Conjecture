@@ -865,11 +865,13 @@ theorem bumpPsiScale_iteratedDeriv (a : ℝ) (j : ℕ) :
   have hfun : bumpPsiScale a =
       fun t => a⁻¹ * bumpPsi (a⁻¹ * t) := by
     funext t
-    simp [bumpPsiScale, div_eq_mul_inv]
+    simp [bumpPsiScale, div_eq_mul_inv, mul_comm]
+  have hbump : ContDiff ℝ j bumpPsi :=
+    bumpPsi_contDiff.of_le (by simp)
   rw [hfun]
   funext t
   rw [iteratedDeriv_const_mul_field,
-    iteratedDeriv_comp_const_mul bumpPsi_contDiff]
+    iteratedDeriv_comp_const_mul hbump]
 
 /-- Exact L¹ scaling for every iterated derivative of a positive dilation. -/
 theorem bumpPsiScale_iteratedDeriv_L1 (a : ℝ) (ha : 0 < a) (j : ℕ) :
@@ -880,8 +882,12 @@ theorem bumpPsiScale_iteratedDeriv_L1 (a : ℝ) (ha : 0 < a) (j : ℕ) :
   have hpoint (t : ℝ) :
       |iteratedDeriv j (bumpPsiScale a) t| = g (a⁻¹ * t) := by
     rw [bumpPsiScale_iteratedDeriv]
-    simp [g, abs_mul,
-      abs_of_nonneg (show 0 ≤ a⁻¹ * (a⁻¹)^j by positivity)]
+    calc
+      |(a⁻¹ * (a⁻¹)^j) * iteratedDeriv j bumpPsi (a⁻¹ * t)| =
+          (a⁻¹ * (a⁻¹)^j) *
+            |iteratedDeriv j bumpPsi (a⁻¹ * t)| := by
+        rw [abs_mul, abs_of_nonneg (by positivity : 0 ≤ a⁻¹ * (a⁻¹)^j)]
+      _ = g (a⁻¹ * t) := by rfl
   have hfun :
       (fun t : ℝ => |iteratedDeriv j (bumpPsiScale a) t|) =
         (fun t : ℝ => g (a⁻¹ * t)) :=
@@ -904,7 +910,6 @@ theorem bumpPsiScale_iteratedDeriv_L1 (a : ℝ) (ha : 0 < a) (j : ℕ) :
     _ = (a⁻¹)^j *
           ∫ u : ℝ, |iteratedDeriv j bumpPsi u| := by
       field_simp [ha.ne']
-      ring
 
 /-- Iterated derivatives distribute over the two dilates defining G₄. -/
 theorem g4_bump_iteratedDeriv (j : ℕ) :
@@ -926,6 +931,9 @@ theorem g4_bump_iteratedDeriv (j : ℕ) :
     contDiff_const.mul (bumpPsiScale_contDiff scale₂)
   rw [hkernel]
   funext t
+  change iteratedDeriv j
+    ((fun t : ℝ => coeff₁ * bumpPsiScale scale₁ t) +
+     (fun t : ℝ => coeff₂ * bumpPsiScale scale₂ t)) t = _
   rw [iteratedDeriv_add h₁.contDiffAt h₂.contDiffAt]
   simp only [iteratedDeriv_const_mul_field]
 
@@ -940,9 +948,6 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
   have ha₂ : 0 < scale₂ := by norm_num [scale₂]
   have hb₁ : scale₁ ≤ 2 := by norm_num [scale₁]
   have hb₂ : scale₂ ≤ 2 := by norm_num [scale₂]
-  have hbase :=
-    iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
-      bumpPsi_contDiff bumpPsi_hasCompactSupport j
   have hscale₁ :=
     iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
       (bumpPsiScale_contDiff scale₁)
@@ -970,10 +975,10 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
           coeff₂ * iteratedDeriv j (bumpPsiScale scale₂) t|
           ≤ |coeff₁ * iteratedDeriv j (bumpPsiScale scale₁) t| +
             |coeff₂ * iteratedDeriv j (bumpPsiScale scale₂) t| :=
-              abs_add _ _
+              abs_add_le _ _
       _ = (16 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₁) t| +
             (9 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₂) t| := by
-        simp [coeff₁, coeff₂, abs_mul]
+        norm_num [coeff₁, coeff₂, abs_mul]
   have hmono := MeasureTheory.integral_mono_ae
     hleft hsum (Filter.Eventually.of_forall hpoint)
   calc
@@ -992,8 +997,9 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
     _ = ((16 / 7 : ℝ) * (2 / 3 : ℝ)^j +
           (9 / 7 : ℝ) * (1 / 2 : ℝ)^j) *
           ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
-      rw [bumpPsiScale_iteratedDeriv_L1 scale₁ ha₁ j,
-        bumpPsiScale_iteratedDeriv_L1 scale₂ ha₂ j]
+      have h₁L1 := bumpPsiScale_iteratedDeriv_L1 scale₁ ha₁ j
+      have h₂L1 := bumpPsiScale_iteratedDeriv_L1 scale₂ ha₂ j
+      rw [h₁L1, h₂L1]
       norm_num [scale₁, scale₂]
       ring
 
