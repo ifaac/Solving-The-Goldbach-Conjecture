@@ -1408,13 +1408,14 @@ a uniform pointwise bound with the expected distance factor.  This is
 the individual-frequency estimate used before summing the Poisson tail. -/
 theorem g4BumpFourier_off_center_decay
     (m : ℕ) (hm : 0 < m)
-    (T β : ℝ) (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2)
-    (k : ℤ) (hk : k ≠ 0) :
+    (T β : ℝ) (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2) :
     ∃ C : ℝ, 0 < C ∧
-      ‖g4BumpFourier (T * ((k : ℝ) - β))‖ ≤
-        C / (T * |(k : ℝ)| / 2) ^ m := by
+      ∀ k : ℤ, k ≠ 0 →
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖ ≤
+          C / (T * |(k : ℝ)| / 2) ^ m := by
   obtain ⟨C, hC, hdecay⟩ := g4_bump_fourier_rapid_decay m
   have hTpos : 0 < T := by linarith
+  refine ⟨C, hC, fun k hk => ?_⟩
   have hkabs : (1 : ℤ) ≤ |k| := by
     by_cases hkpos : 0 < k
     · rw [abs_of_pos hkpos]
@@ -1428,9 +1429,11 @@ theorem g4BumpFourier_off_center_decay
     apply abs_le.mpr
     constructor
     · calc
-        -((k : ℝ)) = -((k : ℝ) - β) + (-β) := by ring
-        _ ≤ |(k : ℝ) - β| + |β| :=
+        -(|(k : ℝ) - β| + |β|) =
+            -|(k : ℝ) - β| + -|β| := by ring
+        _ ≤ ((k : ℝ) - β) + β :=
           add_le_add (neg_abs_le _) (neg_abs_le _)
+        _ = (k : ℝ) := by ring
     · calc
         (k : ℝ) = ((k : ℝ) - β) + β := by ring
         _ ≤ |(k : ℝ) - β| + |β| :=
@@ -1459,7 +1462,6 @@ theorem g4BumpFourier_off_center_decay
   have hcompare :
       C / |x| ^ m ≤ C / (T * |(k : ℝ)| / 2) ^ m :=
     div_le_div_of_nonneg_left (le_of_lt hC) (pow_pos hdenpos m) hpow
-  refine ⟨C, hC, ?_⟩
   simpa [x] using le_trans hbound hcompare
 
 
