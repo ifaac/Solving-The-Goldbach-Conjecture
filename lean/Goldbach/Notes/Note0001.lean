@@ -1868,8 +1868,8 @@ theorem g4_bump_poisson_central_frequency_bound
     intro k hk
     simp [central, hk]
   have htail_norm : Summable (fun k : ℤ => ‖tail k‖) := by
-    simpa [tail, F, norm_ite] using
-      (g4BumpFourier_off_center_summable m hm T β hT hβ)
+    exact (g4BumpFourier_off_center_summable m hm T β hT hβ).congr fun k => by
+      by_cases hk : k = 0 <;> simp [tail, F, hk]
   have htail : Summable tail := Summable.of_norm htail_norm
   have hsplit (k : ℤ) : F k = central k + tail k := by
     by_cases hk : k = 0 <;> simp [central, tail, hk]
@@ -1916,7 +1916,7 @@ theorem g4_bump_poisson_central_frequency_bound
               ‖g4BumpFourier (T * ((k : ℝ) - β))‖) := by
             apply tsum_congr
             intro k
-            simp [tail, F, norm_ite]
+            by_cases hk : k = 0 <;> simp [tail, F, hk]
       _ ≤ D * (2 / T) ^ m := hD_bound
   refine ⟨D * 2 ^ m, by positivity, ?_⟩
   calc
