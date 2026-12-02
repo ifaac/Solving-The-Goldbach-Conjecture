@@ -1141,7 +1141,6 @@ theorem g4_farey_circle_separation
   have htarget : (1 : ℝ) / (Q : ℝ) ≤ |x - (k : ℝ)| := by
     rw [hdiff, abs_div, abs_of_pos hQR]
     exact (div_le_div_iff_of_pos_right hQR).2 hM_abs
-  rw [← AddCircle.coe_sub]
   simpa [Q, x, k, UnitAddCircle.norm_eq] using htarget
 
 
