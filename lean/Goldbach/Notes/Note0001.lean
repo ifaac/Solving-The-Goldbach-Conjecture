@@ -841,6 +841,164 @@ theorem g4_bump_L1_bound :
 
 
 
+
+/-! ### Derivative L¹ estimates -/
+
+/-- A smooth compactly supported real function has integrable absolute
+iterated derivatives of every order. -/
+theorem iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
+    {f : ℝ → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (hs : HasCompactSupport f) (j : ℕ) :
+    MeasureTheory.Integrable (fun t : ℝ => |iteratedDeriv j f t|) := by
+  have hcont : Continuous (iteratedDeriv j f) :=
+    (contDiff_iff_iteratedDeriv.mp hf).1 j (by simp)
+  have hcompact : HasCompactSupport (iteratedDeriv j f) := by
+    rw [iteratedDeriv_eq_equiv_comp]
+    exact (hs.iteratedFDeriv j).comp_left (map_zero _)
+  exact hcont.abs.integrable_of_hasCompactSupport hcompact.abs
+
+/-- The j-th derivative of a dilated normalized bump has the expected
+chain-rule factor a⁻¹ * (a⁻¹)^j. -/
+theorem bumpPsiScale_iteratedDeriv (a : ℝ) (j : ℕ) :
+    iteratedDeriv j (bumpPsiScale a) =
+      fun t => a⁻¹ * (a⁻¹)^j * iteratedDeriv j bumpPsi (a⁻¹ * t) := by
+  have hfun : bumpPsiScale a =
+      fun t => a⁻¹ * bumpPsi (a⁻¹ * t) := by
+    funext t
+    simp [bumpPsiScale, div_eq_mul_inv]
+  rw [hfun]
+  funext t
+  rw [iteratedDeriv_const_mul_field,
+    iteratedDeriv_comp_const_mul bumpPsi_contDiff]
+
+/-- Exact L¹ scaling for every iterated derivative of a positive dilation. -/
+theorem bumpPsiScale_iteratedDeriv_L1 (a : ℝ) (ha : 0 < a) (j : ℕ) :
+    (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale a) t|) =
+      (a⁻¹)^j * ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
+  let g : ℝ → ℝ := fun u =>
+    (a⁻¹ * (a⁻¹)^j) * |iteratedDeriv j bumpPsi u|
+  have hpoint (t : ℝ) :
+      |iteratedDeriv j (bumpPsiScale a) t| = g (a⁻¹ * t) := by
+    rw [bumpPsiScale_iteratedDeriv]
+    simp [g, abs_mul,
+      abs_of_nonneg (show 0 ≤ a⁻¹ * (a⁻¹)^j by positivity)]
+  have hfun :
+      (fun t : ℝ => |iteratedDeriv j (bumpPsiScale a) t|) =
+        (fun t : ℝ => g (a⁻¹ * t)) :=
+    funext hpoint
+  have hchange :
+      (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale a) t|) =
+        |a| • ∫ u : ℝ, g u := by
+    rw [hfun, MeasureTheory.Measure.integral_comp_inv_mul_left]
+  have hg :
+      (∫ u : ℝ, g u) =
+        (a⁻¹ * (a⁻¹)^j) *
+          ∫ u : ℝ, |iteratedDeriv j bumpPsi u| := by
+    simp [g, MeasureTheory.integral_const_mul]
+  calc
+    (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale a) t|) =
+        |a| • ∫ u : ℝ, g u := hchange
+    _ = a * ((a⁻¹ * (a⁻¹)^j) *
+          ∫ u : ℝ, |iteratedDeriv j bumpPsi u|) := by
+      rw [smul_eq_mul, abs_of_pos ha, hg]
+    _ = (a⁻¹)^j *
+          ∫ u : ℝ, |iteratedDeriv j bumpPsi u| := by
+      field_simp [ha.ne']
+      ring
+
+/-- Iterated derivatives distribute over the two dilates defining G₄. -/
+theorem g4_bump_iteratedDeriv (j : ℕ) :
+    iteratedDeriv j (g4Kernel bumpPsi) =
+      fun t =>
+        coeff₁ * iteratedDeriv j (bumpPsiScale scale₁) t +
+          coeff₂ * iteratedDeriv j (bumpPsiScale scale₂) t := by
+  have hkernel : g4Kernel bumpPsi =
+      (fun t =>
+        coeff₁ * bumpPsiScale scale₁ t +
+          coeff₂ * bumpPsiScale scale₂ t) := by
+    funext t
+    simp [g4Kernel, psiScale_bumpPsi_eq]
+  have h₁ : ContDiff ℝ (⊤ : ℕ∞)
+      (fun t : ℝ => coeff₁ * bumpPsiScale scale₁ t) :=
+    contDiff_const.mul (bumpPsiScale_contDiff scale₁)
+  have h₂ : ContDiff ℝ (⊤ : ℕ∞)
+      (fun t : ℝ => coeff₂ * bumpPsiScale scale₂ t) :=
+    contDiff_const.mul (bumpPsiScale_contDiff scale₂)
+  rw [hkernel]
+  funext t
+  rw [iteratedDeriv_add h₁.contDiffAt h₂.contDiffAt]
+  simp only [iteratedDeriv_const_mul_field]
+
+/-- The derivative L¹ estimate in Research Note 0001, valid for every
+nonnegative derivative order. -/
+theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
+    (∫ t : ℝ, |iteratedDeriv j (g4Kernel bumpPsi) t|) ≤
+      ((16 / 7 : ℝ) * (2 / 3 : ℝ)^j +
+        (9 / 7 : ℝ) * (1 / 2 : ℝ)^j) *
+          ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
+  have ha₁ : 0 < scale₁ := by norm_num [scale₁]
+  have ha₂ : 0 < scale₂ := by norm_num [scale₂]
+  have hb₁ : scale₁ ≤ 2 := by norm_num [scale₁]
+  have hb₂ : scale₂ ≤ 2 := by norm_num [scale₂]
+  have hbase :=
+    iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
+      bumpPsi_contDiff bumpPsi_hasCompactSupport j
+  have hscale₁ :=
+    iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
+      (bumpPsiScale_contDiff scale₁)
+      (bumpPsiScale_hasCompactSupport scale₁ ha₁ hb₁) j
+  have hscale₂ :=
+    iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
+      (bumpPsiScale_contDiff scale₂)
+      (bumpPsiScale_hasCompactSupport scale₂ ha₂ hb₂) j
+  have hleft :=
+    iteratedDeriv_abs_integrable_of_contDiff_hasCompactSupport
+      g4_bump_contDiff g4_bump_hasCompactSupport j
+  have hsum : MeasureTheory.Integrable
+      (fun t : ℝ =>
+        (16 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₁) t| +
+          (9 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₂) t|) :=
+    (hscale₁.const_mul (16 / 7 : ℝ)).add
+      (hscale₂.const_mul (9 / 7 : ℝ))
+  have hpoint (t : ℝ) :
+      |iteratedDeriv j (g4Kernel bumpPsi) t| ≤
+        (16 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₁) t| +
+          (9 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₂) t| := by
+    rw [g4_bump_iteratedDeriv]
+    calc
+      |coeff₁ * iteratedDeriv j (bumpPsiScale scale₁) t +
+          coeff₂ * iteratedDeriv j (bumpPsiScale scale₂) t|
+          ≤ |coeff₁ * iteratedDeriv j (bumpPsiScale scale₁) t| +
+            |coeff₂ * iteratedDeriv j (bumpPsiScale scale₂) t| :=
+              abs_add _ _
+      _ = (16 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₁) t| +
+            (9 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₂) t| := by
+        simp [coeff₁, coeff₂, abs_mul]
+  have hmono := MeasureTheory.integral_mono_ae
+    hleft hsum (Filter.Eventually.of_forall hpoint)
+  calc
+    (∫ t : ℝ, |iteratedDeriv j (g4Kernel bumpPsi) t|) ≤
+        ∫ t : ℝ,
+          ((16 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₁) t| +
+            (9 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₂) t|) := hmono
+    _ = (16 / 7 : ℝ) *
+          ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₁) t| +
+        (9 / 7 : ℝ) *
+          ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₂) t| := by
+      rw [MeasureTheory.integral_add
+        (hscale₁.const_mul (16 / 7 : ℝ))
+        (hscale₂.const_mul (9 / 7 : ℝ))]
+      simp [MeasureTheory.integral_const_mul]
+    _ = ((16 / 7 : ℝ) * (2 / 3 : ℝ)^j +
+          (9 / 7 : ℝ) * (1 / 2 : ℝ)^j) *
+          ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
+      rw [bumpPsiScale_iteratedDeriv_L1 scale₁ ha₁ j,
+        bumpPsiScale_iteratedDeriv_L1 scale₂ ha₂ j]
+      norm_num [scale₁, scale₂]
+      ring
+
+
+
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
 /-- The moment integrand of a dilated normalized bump is smooth. -/
