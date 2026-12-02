@@ -3246,3 +3246,21 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
 
 
 end Goldbach.Notes.Note0001
+
+/-- A uniform pointwise bound controls the norm of a finite sum by
+the number of summands times the common bound. This is the first
+aggregation lemma needed to pass from individual noncentral Farey
+Poisson terms to the complete major/minor-arc contribution. -/
+theorem g4_norm_sum_le_card_mul_of_forall
+    {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ℂ)
+    (B : ℝ) (hB : 0 ≤ B)
+    (hbound : ∀ i ∈ s, ‖f i‖ ≤ B) :
+    ‖∑ i ∈ s, f i‖ ≤ (s.card : ℝ) * B := by
+  calc
+    ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖ := norm_sum_le _ _
+    _ ≤ ∑ _i ∈ s, B := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact hbound i hi
+    _ = (s.card : ℝ) * B := by simp
+
