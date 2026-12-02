@@ -2191,6 +2191,93 @@ theorem g4BumpFourier_off_center_tsum_bound
         _ = C * (S + 1) * (2 / T) ^ m := by ring
 
 
+/-- A single constant controls the total noncentral Poisson tail for
+all scales T ≥ 1 and all centered frequencies |β| ≤ 1/2. -/
+theorem g4BumpFourier_off_center_tsum_uniform_bound
+    (m : ℕ) (hm : 1 < m) :
+    ∃ D : ℝ, 0 < D ∧
+      ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
+        (∑' k : ℤ,
+          if k = 0 then 0 else
+            ‖g4BumpFourier (T * ((k : ℝ) - β))‖) ≤
+          D * (2 / T) ^ m := by
+  obtain ⟨C, hC, hpoint⟩ :=
+    g4BumpFourier_off_center_decay m
+  have hmR : (1 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hseries : Summable (fun k : ℤ =>
+      |(k : ℝ)| ^ (-(m : ℝ))) :=
+    Real.summable_abs_int_rpow hmR
+  let S : ℝ := ∑' k : ℤ, |(k : ℝ)| ^ (-(m : ℝ))
+  have hS_nonneg : 0 ≤ S := by
+    dsimp [S]
+    exact tsum_nonneg fun k => Real.rpow_nonneg (abs_nonneg _) _
+  let D : ℝ := C * (S + 1)
+  have hDpos : 0 < D := by
+    dsimp [D]
+    exact mul_pos hC (by linarith)
+  refine ⟨D, hDpos, fun T β hT hβ => ?_⟩
+  have hTpos : 0 < T := by linarith
+  have hmajor : Summable (fun k : ℤ =>
+      C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ))) :=
+    hseries.mul_left (C * (2 / T) ^ m)
+  have hsum : Summable (fun k : ℤ =>
+      if k = 0 then 0 else
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖) :=
+    g4BumpFourier_off_center_summable m hm T β hT hβ
+  have hpointwise : ∀ k : ℤ,
+      (if k = 0 then 0 else
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖) ≤
+          C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) := by
+    intro k
+    by_cases hk : k = 0
+    · simp [hk]
+      positivity
+    · have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk
+      have hkr : 0 < |(k : ℝ)| := abs_pos.mpr hkR
+      have hfactor :
+          C / (T * |(k : ℝ)| / 2) ^ m =
+            C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) := by
+        rw [Real.rpow_neg hkr.le, Real.rpow_natCast]
+        field_simp [ne_of_gt hTpos, ne_of_gt hkr]
+        have hbase :
+            (T * |(k : ℝ)| / 2) * (2 / T) = |(k : ℝ)| := by
+          field_simp [ne_of_gt hTpos]
+          <;> ring
+        calc
+          |(k : ℝ)| ^ m =
+              ((T * |(k : ℝ)| / 2) * (2 / T)) ^ m := by rw [hbase]
+          _ = (T * |(k : ℝ)| / 2) ^ m * (2 / T) ^ m := by rw [mul_pow]
+    simpa only [if_neg hk] using
+      (hpoint T β hT hβ k hk).trans_eq hfactor
+  have hsum_le : (∑' k : ℤ,
+      if k = 0 then 0 else
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖) ≤
+      ∑' k : ℤ, C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) :=
+    hsum.tsum_le_tsum hpointwise hmajor
+  have hsum_factor :
+      (∑' k : ℤ, C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ))) =
+        C * (2 / T) ^ m * S := by
+    dsimp [S]
+    simpa [mul_assoc] using
+      hseries.tsum_mul_left (C * (2 / T) ^ m)
+  calc
+    (∑' k : ℤ,
+      if k = 0 then 0 else
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖)
+        ≤ ∑' k : ℤ, C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) :=
+      hsum_le
+    _ = C * (2 / T) ^ m * S := hsum_factor
+    _ ≤ D * (2 / T) ^ m := by
+      dsimp [D]
+      have hscale : 0 ≤ C * (2 / T) ^ m := by positivity
+      have hSle : S ≤ S + 1 := by linarith
+      calc
+        C * (2 / T) ^ m * S ≤
+            C * (2 / T) ^ m * (S + 1) :=
+          mul_le_mul_of_nonneg_left hSle hscale
+        _ = C * (S + 1) * (2 / T) ^ m := by ring
+
+
 /-- The Fourier transform of G₄ is infinitely differentiable. -/
 theorem g4BumpFourier_contDiff :
     ContDiff ℝ (⊤ : ℕ∞) g4BumpFourier := by
