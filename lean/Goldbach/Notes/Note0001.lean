@@ -1481,7 +1481,11 @@ theorem g4BumpFourier_off_center_summable
   have hmajor : Summable (fun k : ℤ =>
       C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ))) :=
     (Real.summable_abs_int_rpow hmR).mul_left _
-  apply Summable.of_nonneg_of_le
+  refine Summable.of_nonneg_of_le
+    (f := fun k : ℤ => C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)))
+    (g := fun k : ℤ =>
+      if k = 0 then 0 else
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖) ?_ ?_ hmajor
   · intro k
     positivity
   · intro k
@@ -1494,16 +1498,14 @@ theorem g4BumpFourier_off_center_summable
             C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) := by
         rw [Real.rpow_neg hkr.le, Real.rpow_natCast]
         field_simp [ne_of_gt hTpos, ne_of_gt hkr]
-        have hTp : T ^ m * T⁻¹ ^ m = 1 := by
-          rw [← mul_pow, mul_inv_cancel₀ hTpos.ne', one_pow]
-        have hhalf : (1 / 2 : ℝ) ^ m * 2 ^ m = 1 := by
-          rw [← mul_pow]
-          norm_num
+        have hbase :
+            (T * |(k : ℝ)| / 2) * (2 / T) = |(k : ℝ)| := by
+          field_simp [ne_of_gt hTpos]
+          <;> ring
         calc
           |(k : ℝ)| ^ m =
-              |(k : ℝ)| ^ m * (T ^ m * T⁻¹ ^ m) *
-                ((1 / 2 : ℝ) ^ m * 2 ^ m) := by ring
-          _ = |(k : ℝ)| ^ m := by rw [hTp, hhalf]; ring
+              ((T * |(k : ℝ)| / 2) * (2 / T)) ^ m := by rw [hbase]
+          _ = (T * |(k : ℝ)| / 2) ^ m * (2 / T) ^ m := by rw [mul_pow]
       simpa only [if_neg hk] using
         (hbound T β hT hβ k hk).trans_eq hfactor
   · exact hmajor
