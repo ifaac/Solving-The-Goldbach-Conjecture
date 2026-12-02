@@ -1386,6 +1386,54 @@ theorem g4_minor_arc_noncentral_scaled_frequency_lower_bound
       mul_le_mul_of_nonneg_left hdist hscale_nonneg
 
 
+/-- The finite set of reduced Farey fractions with denominator at
+most R, represented by numerator-denominator pairs (a,q). -/
+def g4FareyPairs (R : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.range (R + 1)).product (Finset.range (R + 1))).filter
+    (fun p => 0 < p.2 ∧ p.1 < p.2 ∧ Nat.Coprime p.1 p.2)
+
+/-- The Farey set is nonempty for every positive cutoff: it contains 0/1. -/
+theorem g4FareyPairs_nonempty {R : ℕ} (hR : 1 ≤ R) :
+    (g4FareyPairs R).Nonempty := by
+  refine ⟨(0, 1), ?_⟩
+  simp [g4FareyPairs, hR]
+
+/-- Circle distance from a real number to a reduced rational point. -/
+noncomputable def g4FareyDistance (x : ℝ) (p : ℕ × ℕ) : ℝ :=
+  ‖((((p.1 : ℝ) / (p.2 : ℝ) - x) : ℝ) : UnitAddCircle)‖
+
+/-- Every real point has a nearest reduced Farey fraction among the
+finitely many fractions of denominator at most R. -/
+theorem g4_exists_nearest_farey_fraction
+    {R : ℕ} (hR : 1 ≤ R) (x : ℝ) :
+    ∃ a₀ q₀ : ℕ,
+      0 < q₀ ∧ q₀ ≤ R ∧ a₀ < q₀ ∧ Nat.Coprime a₀ q₀ ∧
+        ∀ {a q : ℕ}, 0 < q → q ≤ R → a < q → Nat.Coprime a q →
+          ‖((((a₀ : ℝ) / (q₀ : ℝ) - x) : ℝ) : UnitAddCircle)‖ ≤
+            ‖((((a : ℝ) / (q : ℝ) - x) : ℝ) : UnitAddCircle)‖ := by
+  obtain ⟨p, hp, hmin⟩ :=
+    (g4FareyPairs R).exists_min_image (g4FareyDistance x)
+      (g4FareyPairs_nonempty hR)
+  have hp' := Finset.mem_filter.mp hp
+  rcases Finset.mem_product.mp hp'.1 with ⟨hp₁, hp₂⟩
+  have hpRange₁ : p.1 < R + 1 := by
+    simpa [Finset.mem_range] using hp₁
+  have hpRange₂ : p.2 < R + 1 := by
+    simpa [Finset.mem_range] using hp₂
+  have hpPos : 0 < p.2 := hp'.2.1
+  have hpNum : p.1 < p.2 := hp'.2.2.1
+  have hpCoprime : Nat.Coprime p.1 p.2 := hp'.2.2.2
+  have hpDen : p.2 ≤ R := by omega
+  refine ⟨p.1, p.2, hpPos, hpDen, hpNum, hpCoprime, ?_⟩
+  intro a q hq hqR ha hcop
+  have haRange : a < R + 1 := by omega
+  have hqRange : q < R + 1 := by omega
+  have hmem : (a, q) ∈ g4FareyPairs R := by
+    simp [g4FareyPairs, haRange, hqRange, hq, ha, hcop]
+  have hmin' := hmin (a, q) hmem
+  simpa [g4FareyDistance] using hmin'
+
+
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
 /-- The moment integrand of a dilated normalized bump is smooth. -/
