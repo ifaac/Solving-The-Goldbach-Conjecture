@@ -1305,33 +1305,28 @@ theorem g4_farey_circle_separation_of_nearest
       ‖((c₀ - x : ℝ) : UnitAddCircle)‖ ≤
         ‖((c - x : ℝ) : UnitAddCircle)‖ := by
     simpa [c₀, c] using hnearest
-  have hneg :
-      ‖((x - c : ℝ) : UnitAddCircle)‖ =
-        ‖((c - x : ℝ) : UnitAddCircle)‖ := by
-    rw [show x - c = -(c - x) by ring, map_neg, norm_neg]
-  have htriangle :
-      ‖((c₀ - c : ℝ) : UnitAddCircle)‖ ≤
-        ‖((c₀ - x : ℝ) : UnitAddCircle)‖ +
-          ‖((x - c : ℝ) : UnitAddCircle)‖ := by
-    calc
-      ‖((c₀ - c : ℝ) : UnitAddCircle)‖ =
-          ‖((c₀ - x + (x - c) : ℝ) : UnitAddCircle)‖ := by
-            congr 1
-            push_cast
-            ring
-      _ ≤ _ := norm_add_le _ _
-  have htriangle' :
-      ‖((c₀ - c : ℝ) : UnitAddCircle)‖ ≤
-        2 * ‖((c - x : ℝ) : UnitAddCircle)‖ := by
-    linarith [htriangle, hnearest', hneg]
+  have hnearestDist :
+      dist (c₀ : UnitAddCircle) (x : UnitAddCircle) ≤
+        dist (c : UnitAddCircle) (x : UnitAddCircle) := by
+    simpa only [dist_eq_norm] using hnearest'
+  have htriangleDist :
+      dist (c₀ : UnitAddCircle) (c : UnitAddCircle) ≤
+        dist (c₀ : UnitAddCircle) (x : UnitAddCircle) +
+          dist (x : UnitAddCircle) (c : UnitAddCircle) :=
+    dist_triangle _ _ _
+  have htriangleDist' :
+      dist (c₀ : UnitAddCircle) (c : UnitAddCircle) ≤
+        2 * dist (c : UnitAddCircle) (x : UnitAddCircle) := by
+    rw [dist_comm (x : UnitAddCircle) (c : UnitAddCircle)] at htriangleDist
+    linarith [htriangleDist, hnearestDist]
   have hsep' :
       (1 : ℝ) / ((q₀ : ℝ) * (q : ℝ)) ≤
-        ‖((c₀ - c : ℝ) : UnitAddCircle)‖ := by
-    simpa [c₀, c, mul_comm, mul_left_comm, mul_assoc] using hsep
+        dist (c₀ : UnitAddCircle) (c : UnitAddCircle) := by
+    simpa only [dist_eq_norm] using hsep
   have hdist :
       (1 : ℝ) / (2 * (q₀ : ℝ) * (q : ℝ)) ≤
-        ‖((c - x : ℝ) : UnitAddCircle)‖ := by
-    nlinarith [hsep', htriangle']
+        dist (c : UnitAddCircle) (x : UnitAddCircle) := by
+    nlinarith [hsep', htriangleDist']
   simpa [c] using hdist
 
 
@@ -1396,7 +1391,8 @@ def g4FareyPairs (R : ℕ) : Finset (ℕ × ℕ) :=
 theorem g4FareyPairs_nonempty {R : ℕ} (hR : 1 ≤ R) :
     (g4FareyPairs R).Nonempty := by
   refine ⟨(0, 1), ?_⟩
-  simp [g4FareyPairs, hR]
+  simp [g4FareyPairs]
+  omega
 
 /-- Circle distance from a real number to a reduced rational point. -/
 noncomputable def g4FareyDistance (x : ℝ) (p : ℕ × ℕ) : ℝ :=
@@ -1429,7 +1425,9 @@ theorem g4_exists_nearest_farey_fraction
   have haRange : a < R + 1 := by omega
   have hqRange : q < R + 1 := by omega
   have hmem : (a, q) ∈ g4FareyPairs R := by
-    simp [g4FareyPairs, haRange, hqRange, hq, ha, hcop]
+    simp only [g4FareyPairs, Finset.mem_filter, Finset.mem_product,
+      Finset.mem_range]
+    exact ⟨⟨haRange, hqRange⟩, hq, ha, hcop⟩
   have hmin' := hmin (a, q) hmem
   simpa [g4FareyDistance] using hmin'
 
