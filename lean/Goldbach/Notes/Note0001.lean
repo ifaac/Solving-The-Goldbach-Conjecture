@@ -3081,10 +3081,11 @@ theorem g4FareyPoissonTerm_rapid_decay
       ‖g4FareyPoissonTerm η N R α p‖ ≤ C / L ^ m := by
   obtain ⟨C, hC, hbound⟩ :=
     g4_bump_poisson_series_rapid_decay_uniform m hm
-      (η * N * (p.2 : ℝ) / R)
-      ((p.1 : ℝ) / (p.2 : ℝ) - α) L hT hL hLT hfreq
+  have h := hbound
+    (η * N * (p.2 : ℝ) / R)
+    ((p.1 : ℝ) / (p.2 : ℝ) - α) L hT hL hLT hfreq
   exact ⟨C, hC, by
-    simpa [g4FareyPoissonTerm] using hbound⟩
+    simpa [g4FareyPoissonTerm] using h⟩
 
 
 /-- Every noncentral rational contribution on a major arc has rapid
@@ -3110,6 +3111,8 @@ theorem g4_major_arc_noncentral_poisson_term_bound
   let δ : ℝ := (a : ℝ) / (q : ℝ) - α
   have hRpos : 0 < R := by linarith
   have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hqge : 1 ≤ (q : ℝ) := by
+    exact_mod_cast (show 1 ≤ q by omega)
   have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
   have hNpos : 0 < N := by nlinarith [hsize, hR, hη]
   have hηNpos : 0 < η * N := mul_pos hη hNpos
@@ -3118,19 +3121,21 @@ theorem g4_major_arc_noncentral_poisson_term_bound
     apply (le_div_iff₀ hRpos).2
     have hsizeq :=
       mul_le_mul_of_nonneg_right hsize (le_of_lt hqpos)
-    dsimp [T]
-    nlinarith [hsizeq, hR, hqR]
+    nlinarith [hsizeq, hR, hqge]
   have hL : 0 < L := by
     dsimp [L]
     positivity
   have hqRlarge : (9 / 10 : ℝ) ≤ (q : ℝ) * R := by
-    nlinarith [hqR, hR, hqpos]
+    have hqRmul : 1 ≤ (q : ℝ) * R := by
+      exact mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+    linarith
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 := by positivity
   have hLT : L ≤ T := by
     dsimp [L, T]
     calc
       (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
           (η * N / R ^ 2) * ((q : ℝ) * R) :=
-        mul_le_mul_of_nonneg_left hqRlarge (by positivity)
+        mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg
       _ = η * N * (q : ℝ) / R := by
         field_simp [ne_of_gt hRpos]
         <;> ring
@@ -3180,13 +3185,15 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
       ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
         ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖) :
     ∃ C : ℝ, 0 < C ∧
-      ‖g4FareyPoissonTerm η N α (a, q)‖ ≤
+      ‖g4FareyPoissonTerm η N R α (a, q)‖ ≤
         C / (((1 / 2 : ℝ) * (η * N / R ^ 2)) ^ m) := by
   let T : ℝ := η * N * (q : ℝ) / R
   let L : ℝ := (1 / 2 : ℝ) * (η * N / R ^ 2)
   let δ : ℝ := (a : ℝ) / (q : ℝ) - α
   have hRpos : 0 < R := by linarith
   have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hqge : 1 ≤ (q : ℝ) := by
+    exact_mod_cast (show 1 ≤ q by omega)
   have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
   have hT : 1 ≤ T := by
     apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
@@ -3194,19 +3201,21 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
     have hsizeq := mul_le_mul_of_nonneg_right
       hsize
       (le_of_lt hqpos)
-    dsimp [T]
-    nlinarith [hsizeq, hR, hqR]
+    nlinarith [hsizeq, hR, hqge]
   have hL : 0 < L := by
     dsimp [L]
     positivity
   have hqRlarge : (1 / 2 : ℝ) ≤ (q : ℝ) * R := by
-    nlinarith [hqR, hR, hqpos]
+    have hqRmul : 1 ≤ (q : ℝ) * R := by
+      exact mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+    linarith
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 := by positivity
   have hLT : L ≤ T := by
     dsimp [L, T]
     calc
       (1 / 2 : ℝ) * (η * N / R ^ 2) ≤
           (η * N / R ^ 2) * ((q : ℝ) * R) :=
-        mul_le_mul_of_nonneg_left hqRlarge (by positivity)
+        mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg
       _ = η * N * (q : ℝ) / R := by
         field_simp [ne_of_gt hRpos]
         <;> ring
