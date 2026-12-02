@@ -3644,3 +3644,68 @@ theorem g4_minor_arc_noncentral_poisson_sum_bound
       hsum
     _ ≤ 4 * (R : ℝ) ^ 2 * (C / L ^ m) :=
       mul_le_mul_of_nonneg_right hcard (le_of_lt (by positivity))
+
+
+/-- A reduced numerator-denominator pair with denominator at most R
+belongs to the finite Farey set used by the Poisson sum. -/
+theorem g4FareyPairs_mem_of_reduced
+    {R a q : ℕ}
+    (hq : 0 < q) (ha : a < q)
+    (hcop : Nat.Coprime a q) (hqR : q ≤ R) :
+    (a, q) ∈ Goldbach.Notes.Note0001.g4FareyPairs R := by
+  apply Finset.mem_filter.mpr
+  constructor
+  · apply Finset.mem_product.mpr
+    constructor
+    · simp only [Finset.mem_range]
+      omega
+    · simp only [Finset.mem_range]
+      omega
+  · exact ⟨hq, ha, hcop⟩
+
+
+/-- The noncentral Farey set is the Farey set with its chosen central
+fraction erased. -/
+theorem g4FareyNoncentralPairs_eq_erase
+    (R a₀ q₀ : ℕ) :
+    g4FareyNoncentralPairs R a₀ q₀ =
+      (Goldbach.Notes.Note0001.g4FareyPairs R).erase (a₀, q₀) := by
+  ext p
+  simp [g4FareyNoncentralPairs, and_comm]
+
+
+/-- Exact decomposition of the full Fourier-side Farey sum into the
+chosen central rational contribution and all remaining fractions. -/
+theorem g4FareyPoissonSum_eq_central_add_noncentral
+    (R : ℕ) (η N α : ℝ) (a₀ q₀ : ℕ)
+    (hcenter : (a₀, q₀) ∈ Goldbach.Notes.Note0001.g4FareyPairs R) :
+    Goldbach.Notes.Note0001.g4FareyPoissonSum R η N α =
+      Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α (a₀, q₀) +
+        g4FareyNoncentralPoissonSum R η N α a₀ q₀ := by
+  classical
+  have hnon := g4FareyNoncentralPairs_eq_erase R a₀ q₀
+  unfold Goldbach.Notes.Note0001.g4FareyPoissonSum
+    g4FareyNoncentralPoissonSum
+  rw [hnon]
+  calc
+    (∑ p ∈ Goldbach.Notes.Note0001.g4FareyPairs R,
+        Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α p) =
+      (∑ p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).erase (a₀, q₀),
+        Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α p) +
+        Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α (a₀, q₀) := by
+            exact (Finset.sum_erase_add
+              (Goldbach.Notes.Note0001.g4FareyPairs R)
+              (fun p =>
+                Goldbach.Notes.Note0001.g4FareyPoissonTerm
+                  η N (R : ℝ) α p)
+              hcenter).symm
+    _ = Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α (a₀, q₀) +
+        (∑ p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).erase (a₀, q₀),
+          Goldbach.Notes.Note0001.g4FareyPoissonTerm
+            η N (R : ℝ) α p) := by
+          abel
