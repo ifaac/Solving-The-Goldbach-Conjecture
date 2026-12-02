@@ -1407,7 +1407,7 @@ theorem g4BumpFourier_eq_schwartz (ξ : ℝ) :
 a uniform pointwise bound with the expected distance factor.  This is
 the individual-frequency estimate used before summing the Poisson tail. -/
 theorem g4BumpFourier_off_center_decay
-    (m : ℕ) (hm : 0 < m) :
+    (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
         ∀ k : ℤ, k ≠ 0 →
@@ -1475,7 +1475,7 @@ theorem g4BumpFourier_off_center_summable
       if k = 0 then 0 else
         ‖g4BumpFourier (T * ((k : ℝ) - β))‖) := by
   obtain ⟨C, hC, hbound⟩ :=
-    g4BumpFourier_off_center_decay m (by omega)
+    g4BumpFourier_off_center_decay m
   have hmR : (1 : ℝ) < (m : ℝ) := by exact_mod_cast hm
   have hTpos : 0 < T := by linarith
   have hmajor : Summable (fun k : ℤ =>
@@ -1483,10 +1483,7 @@ theorem g4BumpFourier_off_center_summable
     (Real.summable_abs_int_rpow hmR).mul_left _
   apply Summable.of_nonneg_of_le
   · intro k
-    by_cases hk : k = 0
-    · simp [hk]
-    · simp only [if_neg hk]
-      exact norm_nonneg _
+    positivity
   · intro k
     by_cases hk : k = 0
     · simp [hk]
@@ -1497,7 +1494,16 @@ theorem g4BumpFourier_off_center_summable
             C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) := by
         rw [Real.rpow_neg hkr.le, Real.rpow_natCast]
         field_simp [ne_of_gt hTpos, ne_of_gt hkr]
-        <;> ring
+        have hTp : T ^ m * T⁻¹ ^ m = 1 := by
+          rw [← mul_pow, mul_inv_cancel₀ hTpos.ne', one_pow]
+        have hhalf : (1 / 2 : ℝ) ^ m * 2 ^ m = 1 := by
+          rw [← mul_pow]
+          norm_num
+        calc
+          |(k : ℝ)| ^ m =
+              |(k : ℝ)| ^ m * (T ^ m * T⁻¹ ^ m) *
+                ((1 / 2 : ℝ) ^ m * 2 ^ m) := by ring
+          _ = |(k : ℝ)| ^ m := by rw [hTp, hhalf]; ring
       simpa only [if_neg hk] using
         (hbound T β hT hβ k hk).trans_eq hfactor
   · exact hmajor
