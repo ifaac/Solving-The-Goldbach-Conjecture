@@ -1235,6 +1235,55 @@ theorem g4_farey_scaled_gap_lower_bound
           (1 / (q₀ * q) - R / (q₀ * N)) := hfactor.symm
 
 
+/-- On a major arc centered at a reduced fraction a₀/q₀, every
+different reduced fraction a/q with q ≤ R has its scaled circle
+frequency bounded below by the uniform Farey gap. -/
+theorem g4_major_arc_noncentral_scaled_frequency_lower_bound
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀))
+    (η N R β : ℝ)
+    (hη : 0 < η) (hηle : η ≤ 1)
+    (hR : 1 ≤ R) (hsize : 10 * R ^ 2 ≤ η * N)
+    (hqR : (q : ℝ) ≤ R) (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ R / ((q₀ : ℝ) * N)) :
+    (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
+      (η * N * (q : ℝ) / R) *
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+              (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ := by
+  have hqRpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hq₀Rpos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hshift := g4_farey_circle_separation_shifted
+    hq hq₀ ha ha₀ hcop hcop₀ hpair β
+  have hraw :
+      1 / ((q₀ : ℝ) * (q : ℝ)) -
+          R / ((q₀ : ℝ) * N) ≤
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+              (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ := by
+    have hbetaCast : |β| ≤ R / ((q₀ : ℝ) * N) := hβ
+    have hqCast : (q₀ : ℝ) * (q : ℝ) =
+        ((q₀ * q : ℕ) : ℝ) := by
+      push_cast
+    rw [hqCast]
+    linarith
+  have hgap := g4_farey_scaled_gap_lower_bound
+    η N R (q : ℝ) (q₀ : ℝ)
+    hη hηle hR hsize hqRpos hq₀Rpos hqR hq₀R
+  have hscale_nonneg : 0 ≤ η * N * (q : ℝ) / R := by
+    positivity
+  calc
+    (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
+        (η * N * (q : ℝ) / R) *
+          (1 / ((q₀ : ℝ) * (q : ℝ)) -
+            R / ((q₀ : ℝ) * N)) := hgap
+    _ ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+                (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ :=
+      mul_le_mul_of_nonneg_left hraw hscale_nonneg
+
+
 
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
