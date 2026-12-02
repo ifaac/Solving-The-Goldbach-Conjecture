@@ -1188,6 +1188,53 @@ theorem g4_farey_circle_separation_shifted
   linarith
 
 
+/-- Under the major-arc size condition, the rational separation left
+after subtracting the allowed arc width is still large at the scale
+\(T_q=\eta Nq/R\). -/
+theorem g4_farey_scaled_gap_lower_bound
+    (η N R q q₀ : ℝ)
+    (hη : 0 < η) (hηle : η ≤ 1)
+    (hR : 1 ≤ R) (hsize : 10 * R ^ 2 ≤ η * N)
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (hqR : q ≤ R) (hq₀R : q₀ ≤ R) :
+    (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
+      (η * N * q / R) *
+        (1 / (q₀ * q) - R / (q₀ * N)) := by
+  have hRpos : 0 < R := lt_of_lt_of_le (by norm_num) hR
+  have hNpos : 0 < N := by nlinarith [hsize]
+  have hqRprod : q * R ≤ R ^ 2 := by
+    nlinarith [hqR, hRpos]
+  have hratio : q * R / N ≤ η / 10 := by
+    apply (div_le_iff₀ hNpos).2
+    nlinarith [hqRprod, hsize]
+  have hfactorLower : (9 / 10 : ℝ) ≤ 1 - q * R / N := by
+    linarith
+  have hdenpos : 0 < R * q₀ := mul_pos hRpos hq₀
+  have hdenle : R * q₀ ≤ R ^ 2 := by
+    nlinarith [hq₀R, hRpos]
+  have hnumpos : 0 < η * N := mul_pos hη hNpos
+  have hcoeff :
+      η * N / R ^ 2 ≤ η * N / (R * q₀) :=
+    div_le_div_of_nonneg_left (le_of_lt hnumpos) hdenpos hdenle
+  have hcoeff_nonneg : 0 ≤ η * N / (R * q₀) := by positivity
+  have hfactor :
+      (η * N * q / R) *
+          (1 / (q₀ * q) - R / (q₀ * N)) =
+        (η * N / (R * q₀)) * (1 - q * R / N) := by
+    field_simp [ne_of_gt hRpos, ne_of_gt hNpos,
+      ne_of_gt hq, ne_of_gt hq₀]
+    <;> ring
+  calc
+    (9 / 10 : ℝ) * (η * N / R ^ 2) =
+        (η * N / R ^ 2) * (9 / 10 : ℝ) := by ring
+    _ ≤ (η * N / (R * q₀)) * (9 / 10 : ℝ) :=
+      mul_le_mul_of_nonneg_right hcoeff (by norm_num)
+    _ ≤ (η * N / (R * q₀)) * (1 - q * R / N) :=
+      mul_le_mul_of_nonneg_left hfactorLower hcoeff_nonneg
+    _ = (η * N * q / R) *
+          (1 / (q₀ * q) - R / (q₀ * N)) := hfactor.symm
+
+
 
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
