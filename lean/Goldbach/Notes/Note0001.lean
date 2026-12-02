@@ -1465,6 +1465,44 @@ theorem g4BumpFourier_off_center_decay
   simpa [x] using le_trans hbound hcompare
 
 
+/-- The noncentral Fourier frequencies are absolutely summable.
+The comparison is with the convergent integer p-series, with exponent
+strictly larger than one. -/
+theorem g4BumpFourier_off_center_summable
+    (m : ℕ) (hm : 1 < m) (T β : ℝ)
+    (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2) :
+    Summable (fun k : ℤ =>
+      if k = 0 then 0 else
+        ‖g4BumpFourier (T * ((k : ℝ) - β))‖) := by
+  obtain ⟨C, hC, hbound⟩ :=
+    g4BumpFourier_off_center_decay m (by omega)
+  have hmR : (1 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hTpos : 0 < T := by linarith
+  have hmajor : Summable (fun k : ℤ =>
+      C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ))) :=
+    (Real.summable_abs_int_rpow hmR).mul_left _
+  apply Summable.of_nonneg_of_le
+  · intro k
+    by_cases hk : k = 0
+    · simp [hk]
+    · simp only [if_neg hk]
+      exact norm_nonneg _
+  · intro k
+    by_cases hk : k = 0
+    · simp [hk]
+    · have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk
+      have hkr : 0 < |(k : ℝ)| := abs_pos.mpr hkR
+      have hfactor :
+          C / (T * |(k : ℝ)| / 2) ^ m =
+            C * (2 / T) ^ m * |(k : ℝ)| ^ (-(m : ℝ)) := by
+        rw [Real.rpow_neg hkr.le, Real.rpow_natCast]
+        field_simp [ne_of_gt hTpos, ne_of_gt hkr]
+        <;> ring
+      simpa only [if_neg hk] using
+        (hbound T β hT hβ k hk).trans_eq hfactor
+  · exact hmajor
+
+
 /-- The Fourier transform of G₄ is infinitely differentiable. -/
 theorem g4BumpFourier_contDiff :
     ContDiff ℝ (⊤ : ℕ∞) g4BumpFourier := by
