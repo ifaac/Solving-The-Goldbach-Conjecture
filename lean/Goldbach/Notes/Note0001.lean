@@ -1145,6 +1145,49 @@ theorem g4_farey_circle_separation
   simpa [Q, x, k] using htarget
 
 
+/-- Adding a real offset to one of two distinct reduced fractions can
+decrease their circle separation by at most the absolute size of that
+offset. This is the shifted form used on a major arc. -/
+theorem g4_farey_circle_separation_shifted
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀)) (β : ℝ) :
+    (1 : ℝ) / (q₀ * q) - |β| ≤
+      ‖((((a₀ : ℝ) / (q₀ : ℝ) - (a : ℝ) / (q : ℝ) + β) : ℝ) :
+          UnitAddCircle)‖ := by
+  let δ : ℝ := (a₀ : ℝ) / (q₀ : ℝ) - (a : ℝ) / (q : ℝ)
+  let x : ℝ := δ + β
+  have hsep0 :=
+    g4_farey_circle_separation hq₀ hq ha₀ ha hcop₀ hcop hpair.symm
+  rw [UnitAddCircle.norm_eq] at hsep0
+  have hsep : (1 : ℝ) / (q₀ * q) ≤
+      |δ - (round δ : ℝ)| := by
+    simpa [δ] using hsep0
+  have hround : |δ - (round δ : ℝ)| ≤
+      |δ - (round x : ℝ)| := by
+    simpa using (round_le δ (round x))
+  have htriangle :
+      |δ - (round x : ℝ)| ≤
+        |x - (round x : ℝ)| + |β| := by
+    calc
+      |δ - (round x : ℝ)| =
+          |(x - (round x : ℝ)) + (-β)| := by
+            congr 1
+            dsimp [x, δ]
+            ring
+      _ ≤ |x - (round x : ℝ)| + |-β| := abs_add_le _ _
+      _ = |x - (round x : ℝ)| + |β| := by simp
+  have hcombined :
+      (1 : ℝ) / (q₀ * q) ≤
+        |x - (round x : ℝ)| + |β| :=
+    le_trans hsep (le_trans hround htriangle)
+  rw [UnitAddCircle.norm_eq]
+  dsimp [x, δ] at hcombined ⊢
+  linarith
+
+
 
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
