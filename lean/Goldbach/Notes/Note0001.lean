@@ -2535,16 +2535,20 @@ theorem g4_bump_poisson_series_rapid_decay_of_frequency_lower_bound
     exact le_trans hbound
       (div_le_div_of_nonneg_left (le_of_lt hCdecay)
         (pow_pos hL m) hpow)
+  have htailT :
+      ‖g4BumpPoissonSeries T β -
+        g4BumpFourier (T * |β - (round β : ℝ)|)‖ ≤
+        Ctail / T ^ m := by
+    simpa [g4BumpPoissonSeries] using htail
   have htail' :
       ‖g4BumpPoissonSeries T β - g4BumpFourier x‖ ≤
         Ctail / L ^ m := by
-    have htailT := htail
-    dsimp [x] at htailT
     have hpow : L ^ m ≤ T ^ m :=
       pow_le_pow_left₀ (le_of_lt hL) hLT m
-    exact le_trans htailT
+    have hscaled := le_trans htailT
       (div_le_div_of_nonneg_left (le_of_lt hCtail)
         (pow_pos hL m) hpow)
+    simpa [x] using hscaled
   refine ⟨Ctail + Cdecay, add_pos hCtail hCdecay, ?_⟩
   calc
     ‖g4BumpPoissonSeries T β‖ ≤
