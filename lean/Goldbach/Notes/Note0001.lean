@@ -3337,6 +3337,33 @@ theorem g4ArithmeticFourierInput_eq_reduced_residue_sum
   simp_rw [g4BumpCharacter_mul_factor_mul]
   simp [sub_eq_add_neg]
 
+
+/-- For each arithmetic denominator and reduced residue, the
+integer-frequency sum is exactly the corresponding Farey Poisson
+term, with the natural cutoff coerced to the real scale parameter. -/
+theorem g4ArithmeticResidue_tsum_eq_farey_term
+    (η N α : ℝ) (R : ℕ) (a q : ℕ) :
+    (∑' n : ℤ,
+      g4BumpCharacter
+        ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+      Complex.ofReal
+        (g4BumpScale
+          (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) =
+      g4FareyPoissonTerm η N (R : ℝ) α (a, q) := by
+  symm
+  exact g4FareyPoissonTerm_eq_tsum η N (R : ℝ) α a q
+
+/-- Under the positivity assumptions of the note, every arithmetic
+kernel scale T_q is positive for an allowed denominator. -/
+theorem g4ArithmeticScale_pos
+    {η N : ℝ} (hη : 0 < η) (hN : 0 < N)
+    {R q : ℕ} (hq : q ∈ Finset.Icc 1 R) :
+    0 < η * N * (q : ℝ) / (R : ℝ) := by
+  have hq' := Finset.mem_Icc.mp hq
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq'.1
+  have hRpos : 0 < (R : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : 0 < 1) hq'.2)
+  positivity
+
 /-- The Ramanujan sum is explicitly the finite sum over canonical
 reduced residue representatives. -/
 theorem g4RamanujanSum_eq_reduced_residue_sum
