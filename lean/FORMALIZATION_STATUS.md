@@ -163,16 +163,16 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
 
 
 - `Goldbach/Notes/Note0001.lean`:
-  `g4_mass_coefficient`, `g4_second_moment_coefficient`, and
-  `g4_fourth_moment_coefficient` verify the exact rational coefficients
-  in the fourth-order kernel. The corresponding scaled-moment combination
-  theorems prove mass one, second-moment cancellation, and fourth-moment
-  coefficient (-9). The module also proves `g4_core_plateau`,
-  `g4_core_positive), and `g4_support` from explicit plateau/support
-  hypotheses on the base bump. The construction and C∞ proof of the bump,
-  the integral change-of-variables theorem for scaled moments, Fourier
-  Taylor remainder, Schwartz decay, Poisson summation, and major/minor-arc
-  estimates remain unformalized.
+  proves the explicit normalized compactly-supported smooth bump; the
+  fourth-order kernel's plateau, support, outer-annulus formula, mass and
+  moment identities (including second-moment cancellation); and the
+  `L¹` bound `‖G₄‖₁ ≤ 25/7`. It also proves the scaled-moment
+  change-of-variables identity, rapid Schwartz Fourier decay, the
+  sixth-order Fourier Taylor remainder and quartic small-frequency bound,
+  exact frequency-shifted Poisson summation, and a central-frequency
+  approximation with an `O_m(T^{-m})` error for `T ≥ 1` and
+  `|β| ≤ 1/2`. The derivative `L¹` bounds and the subsequent
+  Ramanujan-sum major/minor-arc estimates for `b_R` remain unformalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
