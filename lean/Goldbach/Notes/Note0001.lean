@@ -1262,15 +1262,12 @@ theorem g4_major_arc_noncentral_scaled_frequency_lower_bound
           R / ((q₀ : ℝ) * N) ≤
         ‖((((a₀ : ℝ) / (q₀ : ℝ) -
               (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ := by
-    have hbetaCast : |β| ≤ R / ((q₀ : ℝ) * N) := hβ
-    have hqCast : (q₀ : ℝ) * (q : ℝ) =
-        ((q₀ * q : ℕ) : ℝ) := by
-      push_cast
-    rw [hqCast]
-    linarith
+    linarith [hshift, hβ]
   have hgap := g4_farey_scaled_gap_lower_bound
     η N R (q : ℝ) (q₀ : ℝ)
     hη hηle hR hsize hqRpos hq₀Rpos hqR hq₀R
+  have hRpos : 0 < R := by linarith
+  have hNpos : 0 < N := by nlinarith [hsize, hR]
   have hscale_nonneg : 0 ≤ η * N * (q : ℝ) / R := by
     positivity
   calc
