@@ -872,6 +872,7 @@ theorem bumpPsiScale_iteratedDeriv (a : ℝ) (j : ℕ) :
   funext t
   rw [iteratedDeriv_const_mul_field,
     iteratedDeriv_comp_const_mul hbump]
+  ring
 
 /-- Exact L¹ scaling for every iterated derivative of a positive dilation. -/
 theorem bumpPsiScale_iteratedDeriv_L1 (a : ℝ) (ha : 0 < a) (j : ℕ) :
@@ -929,12 +930,18 @@ theorem g4_bump_iteratedDeriv (j : ℕ) :
   have h₂ : ContDiff ℝ (⊤ : ℕ∞)
       (fun t : ℝ => coeff₂ * bumpPsiScale scale₂ t) :=
     contDiff_const.mul (bumpPsiScale_contDiff scale₂)
+  have h₁j : ContDiff ℝ j
+      (fun t : ℝ => coeff₁ * bumpPsiScale scale₁ t) :=
+    h₁.of_le (by simp)
+  have h₂j : ContDiff ℝ j
+      (fun t : ℝ => coeff₂ * bumpPsiScale scale₂ t) :=
+    h₂.of_le (by simp)
   rw [hkernel]
   funext t
   change iteratedDeriv j
     ((fun t : ℝ => coeff₁ * bumpPsiScale scale₁ t) +
      (fun t : ℝ => coeff₂ * bumpPsiScale scale₂ t)) t = _
-  rw [iteratedDeriv_add h₁.contDiffAt h₂.contDiffAt]
+  rw [iteratedDeriv_add h₁j.contDiffAt h₂j.contDiffAt]
   simp only [iteratedDeriv_const_mul_field]
 
 /-- The derivative L¹ estimate in Research Note 0001, valid for every
@@ -999,9 +1006,21 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
           ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
       have h₁L1 := bumpPsiScale_iteratedDeriv_L1 scale₁ ha₁ j
       have h₂L1 := bumpPsiScale_iteratedDeriv_L1 scale₂ ha₂ j
-      rw [h₁L1, h₂L1]
-      norm_num [scale₁, scale₂]
-      ring
+      calc
+        (16 / 7 : ℝ) *
+            ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₁) t| +
+          (9 / 7 : ℝ) *
+            ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₂) t| =
+          (16 / 7 : ℝ) *
+              ((scale₁⁻¹)^j * ∫ t : ℝ, |iteratedDeriv j bumpPsi t|) +
+            (9 / 7 : ℝ) *
+              ((scale₂⁻¹)^j * ∫ t : ℝ, |iteratedDeriv j bumpPsi t|) := by
+          simpa only [h₁L1, h₂L1]
+        _ = ((16 / 7 : ℝ) * (2 / 3 : ℝ)^j +
+              (9 / 7 : ℝ) * (1 / 2 : ℝ)^j) *
+              ∫ t : ℝ, |iteratedDeriv j bumpPsi t| := by
+          norm_num [scale₁, scale₂]
+          ring
 
 
 
