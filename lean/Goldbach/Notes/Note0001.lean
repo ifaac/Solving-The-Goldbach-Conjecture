@@ -3465,3 +3465,182 @@ theorem g4_major_arc_noncentral_poisson_sum_bound
       hsum
     _ ≤ 4 * (R : ℝ) ^ 2 * (C / L ^ m) :=
       mul_le_mul_of_nonneg_right hcard (le_of_lt (by positivity))
+
+
+/-- One common rapid-decay constant controls every noncentral Farey
+term on a minor arc, provided the selected central fraction is nearest
+among all reduced fractions with denominator at most R. -/
+theorem g4_minor_arc_noncentral_poisson_term_bound_uniform
+    (m : ℕ) (hm : 1 < m)
+    (η N R α : ℝ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * R ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hnearest :
+      ∀ {a q : ℕ}, 0 < q → (q : ℝ) ≤ R →
+        a < q → Nat.Coprime a q →
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (a q : ℕ), 0 < q → a < q → Nat.Coprime a q →
+        (q : ℝ) ≤ R → (a, q) ≠ (a₀, q₀) →
+        ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+            η N R α (a, q)‖ ≤
+          C / (((1 / 2 : ℝ) * (η * N / R ^ 2)) ^ m) := by
+  obtain ⟨C, hC, hrapid⟩ :=
+    Goldbach.Notes.Note0001.g4_bump_poisson_series_rapid_decay_uniform m hm
+  refine ⟨C, hC, ?_⟩
+  intro a q hq ha hcop hqR hpair
+  let T : ℝ := η * N * (q : ℝ) / R
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / R ^ 2)
+  let δ : ℝ := (a : ℝ) / (q : ℝ) - α
+  have hRpos : 0 < R := by linarith
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hqge : 1 ≤ (q : ℝ) := by
+    exact_mod_cast (show 1 ≤ q by omega)
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  have hT : 1 ≤ T := by
+    apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hqpos)
+    nlinarith [hsizeq, hR, hqge]
+  have hL : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hqRlarge : (1 / 2 : ℝ) ≤ (q : ℝ) * R := by
+    have hqRmul : 1 ≤ (q : ℝ) * R := by
+      calc
+        (1 : ℝ) = 1 * 1 := by ring
+        _ ≤ (q : ℝ) * R :=
+          mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+    linarith
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg R)
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (1 / 2 : ℝ) * (η * N / R ^ 2) ≤
+          (η * N / R ^ 2) * ((q : ℝ) * R) :=
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg)
+      _ = η * N * (q : ℝ) / R := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hgap :=
+    Goldbach.Notes.Note0001.g4_minor_arc_noncentral_scaled_frequency_lower_bound
+      hq hq₀ ha ha₀ hcop hcop₀ hpair η N R
+      hη hN hR hqR hq₀R α (hnearest hq hqR ha hcop)
+  have hfreq : L ≤ T * |δ - round δ| := by
+    calc
+      L ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖ := by
+        simpa [L, T] using hgap
+      _ = T * ‖(δ : UnitAddCircle)‖ := by simp [T, δ]
+      _ = T * |δ - round δ| := by rw [UnitAddCircle.norm_eq]
+  have hpoint := hrapid T δ L hT hL (by simpa [T] using hLT)
+    (by simpa [T, δ] using hfreq)
+  simpa [Goldbach.Notes.Note0001.g4FareyPoissonTerm, T, δ] using hpoint
+
+
+/-- The complete noncentral minor-arc Farey contribution is bounded
+by the Farey cardinality times one uniform rapid-decay bound. The
+nearest central fraction is excluded from this sum. -/
+theorem g4_minor_arc_noncentral_poisson_sum_bound
+    (m : ℕ) (hm : 1 < m)
+    (η N α : ℝ) (R : ℕ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hnearest :
+      ∀ {a q : ℕ}, 0 < q → (q : ℝ) ≤ (R : ℝ) →
+        a < q → Nat.Coprime a q →
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖g4FareyNoncentralPoissonSum R η N α a₀ q₀‖ ≤
+        4 * (R : ℝ) ^ 2 *
+          (C / (((1 / 2 : ℝ) *
+            (η * N / (R : ℝ) ^ 2)) ^ m)) := by
+  obtain ⟨C, hC, huniform⟩ :=
+    g4_minor_arc_noncentral_poisson_term_bound_uniform
+      m hm η N (R : ℝ) α a₀ q₀ hq₀ ha₀ hcop₀ hη hN
+      (by exact_mod_cast hR) hsize hq₀R hnearest
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  have hL : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hpoint :
+      ∀ p ∈ g4FareyNoncentralPairs R a₀ q₀,
+        ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α p‖ ≤ C / L ^ m := by
+    intro p hp
+    have hpfilter :
+        p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+          (fun p => p ≠ (a₀, q₀)) := by
+      change p ∈ g4FareyNoncentralPairs R a₀ q₀ at hp
+      exact hp
+    have hfilter := Finset.mem_filter.mp hpfilter
+    have hbase := hfilter.1
+    have hpair := hfilter.2
+    change p ∈
+      ((Finset.range (R + 1)).product (Finset.range (R + 1))).filter
+        (fun p => 0 < p.2 ∧ p.1 < p.2 ∧ Nat.Coprime p.1 p.2) at hbase
+    rcases Finset.mem_filter.mp hbase with ⟨hprod, hcond⟩
+    rcases Finset.mem_product.mp hprod with ⟨hnum, hden⟩
+    rcases hcond with ⟨hqpos, hap, hcop⟩
+    have hqNat : p.2 ≤ R := by
+      have hqRange := Finset.mem_range.mp hden
+      omega
+    have hqR : (p.2 : ℝ) ≤ (R : ℝ) := by
+      exact_mod_cast hqNat
+    have hterm := huniform p.1 p.2 hqpos hap hcop hqR hpair
+    simpa [L] using hterm
+  have hsum :=
+    g4_norm_sum_le_card_mul_of_forall
+      (g4FareyNoncentralPairs R a₀ q₀)
+      (fun p =>
+        Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α p)
+      (C / L ^ m)
+      (le_of_lt (by positivity))
+      hpoint
+  have hsubset :
+      g4FareyNoncentralPairs R a₀ q₀ ⊆
+        Goldbach.Notes.Note0001.g4FareyPairs R := by
+    intro p hp
+    change p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+      (fun p => p ≠ (a₀, q₀)) at hp
+    exact (Finset.mem_filter.mp hp).1
+  have hcardNat :=
+    Finset.card_le_card hsubset
+  have hcardReal :
+      ((g4FareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
+        ((Goldbach.Notes.Note0001.g4FareyPairs R).card : ℝ) := by
+    exact_mod_cast hcardNat
+  have hcard :
+      ((g4FareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
+        4 * (R : ℝ) ^ 2 :=
+    le_trans hcardReal
+      (Goldbach.Notes.Note0001.g4FareyPairs_card_le_four_R_sq hR)
+  refine ⟨C, hC, ?_⟩
+  change
+    ‖∑ p ∈ g4FareyNoncentralPairs R a₀ q₀,
+        Goldbach.Notes.Note0001.g4FareyPoissonTerm η N (R : ℝ) α p‖ ≤
+      4 * (R : ℝ) ^ 2 * (C / L ^ m)
+  calc
+    ‖∑ p ∈ g4FareyNoncentralPairs R a₀ q₀,
+        Goldbach.Notes.Note0001.g4FareyPoissonTerm η N (R : ℝ) α p‖ ≤
+        ((g4FareyNoncentralPairs R a₀ q₀).card : ℝ) * (C / L ^ m) :=
+      hsum
+    _ ≤ 4 * (R : ℝ) ^ 2 * (C / L ^ m) :=
+      mul_le_mul_of_nonneg_right hcard (le_of_lt (by positivity))
