@@ -1323,10 +1323,28 @@ theorem g4_farey_circle_separation_of_nearest
       (1 : ℝ) / ((q₀ : ℝ) * (q : ℝ)) ≤
         dist (c₀ : UnitAddCircle) (c : UnitAddCircle) := by
     simpa only [dist_eq_norm, AddCircle.coe_sub] using hsep
+  have hdenpos :
+      0 < (q₀ : ℝ) * (q : ℝ) := by
+    exact mul_pos (by exact_mod_cast hq₀) (by exact_mod_cast hq)
+  have hseparated :
+      (1 : ℝ) ≤
+        2 * dist (c : UnitAddCircle) (x : UnitAddCircle) *
+          ((q₀ : ℝ) * (q : ℝ)) := by
+    have hsepMul := (div_le_iff₀ hdenpos).mp hsep'
+    have htriangleMul :=
+      mul_le_mul_of_nonneg_right htriangleDist' (le_of_lt hdenpos)
+    calc
+      1 ≤ dist (c₀ : UnitAddCircle) (c : UnitAddCircle) *
+          ((q₀ : ℝ) * (q : ℝ)) := by
+            simpa [mul_comm] using hsepMul
+      _ ≤ 2 * dist (c : UnitAddCircle) (x : UnitAddCircle) *
+          ((q₀ : ℝ) * (q : ℝ)) := by
+            simpa [mul_assoc, mul_comm, mul_left_comm] using htriangleMul
   have hdist :
       (1 : ℝ) / (2 * (q₀ : ℝ) * (q : ℝ)) ≤
         dist (c : UnitAddCircle) (x : UnitAddCircle) := by
-    nlinarith [hsep', htriangleDist']
+    apply (div_le_iff₀ (mul_pos (by norm_num) hdenpos)).2
+    simpa [mul_assoc, mul_comm, mul_left_comm] using hseparated
   simpa only [dist_eq_norm, AddCircle.coe_sub, c] using hdist
 
 
