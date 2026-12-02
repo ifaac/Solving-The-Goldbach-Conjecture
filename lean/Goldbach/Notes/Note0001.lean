@@ -1491,6 +1491,7 @@ theorem g4BumpFourier_off_center_summable
   · intro k
     by_cases hk : k = 0
     · simp [hk]
+      positivity
     · have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk
       have hkr : 0 < |(k : ℝ)| := abs_pos.mpr hkR
       have hfactor :
@@ -1508,7 +1509,6 @@ theorem g4BumpFourier_off_center_summable
           _ = (T * |(k : ℝ)| / 2) ^ m * (2 / T) ^ m := by rw [mul_pow]
       simpa only [if_neg hk] using
         (hbound T β hT hβ k hk).trans_eq hfactor
-  · exact hmajor
 
 
 /-- The Fourier transform of G₄ is infinitely differentiable. -/
