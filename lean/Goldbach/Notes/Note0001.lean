@@ -1308,7 +1308,7 @@ theorem g4_farey_circle_separation_of_nearest
   have hnearestDist :
       dist (c₀ : UnitAddCircle) (x : UnitAddCircle) ≤
         dist (c : UnitAddCircle) (x : UnitAddCircle) := by
-    simpa only [dist_eq_norm] using hnearest'
+    simpa only [dist_eq_norm, AddCircle.coe_sub] using hnearest'
   have htriangleDist :
       dist (c₀ : UnitAddCircle) (c : UnitAddCircle) ≤
         dist (c₀ : UnitAddCircle) (x : UnitAddCircle) +
@@ -1322,12 +1322,12 @@ theorem g4_farey_circle_separation_of_nearest
   have hsep' :
       (1 : ℝ) / ((q₀ : ℝ) * (q : ℝ)) ≤
         dist (c₀ : UnitAddCircle) (c : UnitAddCircle) := by
-    simpa only [dist_eq_norm] using hsep
+    simpa only [dist_eq_norm, AddCircle.coe_sub] using hsep
   have hdist :
       (1 : ℝ) / (2 * (q₀ : ℝ) * (q : ℝ)) ≤
         dist (c : UnitAddCircle) (x : UnitAddCircle) := by
     nlinarith [hsep', htriangleDist']
-  simpa [c] using hdist
+  simpa only [dist_eq_norm, AddCircle.coe_sub, c] using hdist
 
 
 /-- On the minor arcs, once a nearest Farey fraction is selected,
@@ -1425,9 +1425,14 @@ theorem g4_exists_nearest_farey_fraction
   have haRange : a < R + 1 := by omega
   have hqRange : q < R + 1 := by omega
   have hmem : (a, q) ∈ g4FareyPairs R := by
-    simp only [g4FareyPairs, Finset.mem_filter, Finset.mem_product,
-      Finset.mem_range]
-    exact ⟨⟨haRange, hqRange⟩, hq, ha, hcop⟩
+    change (a, q) ∈
+      ((Finset.range (R + 1)).product (Finset.range (R + 1))).filter
+        (fun p => 0 < p.2 ∧ p.1 < p.2 ∧ Nat.Coprime p.1 p.2)
+    apply Finset.mem_filter.mpr
+    constructor
+    · exact Finset.mem_product.mpr
+        ⟨Finset.mem_range.mpr haRange, Finset.mem_range.mpr hqRange⟩
+    · exact ⟨hq, ha, hcop⟩
   have hmin' := hmin (a, q) hmem
   simpa [g4FareyDistance] using hmin'
 
@@ -2247,8 +2252,8 @@ theorem g4BumpFourier_off_center_tsum_uniform_bound
           |(k : ℝ)| ^ m =
               ((T * |(k : ℝ)| / 2) * (2 / T)) ^ m := by rw [hbase]
           _ = (T * |(k : ℝ)| / 2) ^ m * (2 / T) ^ m := by rw [mul_pow]
-    simpa only [if_neg hk] using
-      (hpoint T β hT hβ k hk).trans_eq hfactor
+      simpa only [if_neg hk] using
+        (hpoint T β hT hβ k hk).trans_eq hfactor
   have hsum_le : (∑' k : ℤ,
       if k = 0 then 0 else
         ‖g4BumpFourier (T * ((k : ℝ) - β))‖) ≤
