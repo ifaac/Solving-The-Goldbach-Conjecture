@@ -1659,6 +1659,17 @@ theorem g4BumpScale_hasCompactSupport (T : ℝ) (hT : 0 < T) :
 noncomputable def g4BumpCharacter (β t : ℝ) : ℂ :=
   Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)
 
+
+/-- Additive characters multiply by adding their frequencies. -/
+theorem g4BumpCharacter_add (β γ t : ℝ) :
+    g4BumpCharacter β t * g4BumpCharacter γ t =
+      g4BumpCharacter (β + γ) t := by
+  simp only [g4BumpCharacter]
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
 /-- The modulated scaled kernel appearing on the left of Poisson summation. -/
 noncomputable def g4BumpPoissonInput (T β t : ℝ) : ℂ :=
   g4BumpCharacter β t * Complex.ofReal (g4BumpScale T t)
