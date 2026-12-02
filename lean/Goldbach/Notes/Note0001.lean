@@ -2250,6 +2250,13 @@ theorem g4BumpCharacter_int_periodic (β : ℝ) (z n : ℤ) :
     push_cast
     ring
   rw [harg, Complex.exp_add]
+  have hperiod : Complex.exp
+      (((z * n : ℤ) : ℂ) * (2 * Real.pi * Complex.I)) = 1 :=
+    Complex.exp_int_mul_two_pi_mul_I (z * n)
+  have hcast : ((z * n : ℤ) : ℂ) = (z : ℂ) * (n : ℂ) := by
+    push_cast
+  rw [← hcast]
+  rw [hperiod]
   simp
 
 /-- The sampled, periodized Poisson input is one-periodic in its
@@ -2278,9 +2285,11 @@ integer has absolute value at most one half. -/
 theorem g4_abs_sub_round_le_half (β : ℝ) :
     |β - (round β : ℝ)| ≤ 1 / 2 := by
   rw [abs_sub_round_eq_min, min_le_iff]
-  rcases le_total (fract β) (1 / 2 : ℝ) with h | h
+  rcases le_total (Int.fract β) (1 / 2 : ℝ) with h | h
   · exact Or.inl h
-  · exact Or.inr (by linarith)
+  · exact Or.inr (by
+      have hfract := Int.fract_lt_one β
+      linarith)
 
 /-- The central-frequency approximation holds for every real frequency,
 not just a preselected representative in the interval [-1/2,1/2]. -/
