@@ -1916,7 +1916,7 @@ theorem g4_bump_poisson_central_frequency_bound
               ‖g4BumpFourier (T * ((k : ℝ) - β))‖) := by
             apply tsum_congr
             intro k
-            simp [tail, F]
+            simp [tail, F, norm_ite]
       _ ≤ D * (2 / T) ^ m := hD_bound
   refine ⟨D * 2 ^ m, by positivity, ?_⟩
   calc
