@@ -3127,7 +3127,10 @@ theorem g4_major_arc_noncentral_poisson_term_bound
     positivity
   have hqRlarge : (9 / 10 : ℝ) ≤ (q : ℝ) * R := by
     have hqRmul : 1 ≤ (q : ℝ) * R := by
-      exact mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+      calc
+        (1 : ℝ) = 1 * 1 := by ring
+        _ ≤ (q : ℝ) * R :=
+          mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
     linarith
   have hscale_nonneg : 0 ≤ η * N / R ^ 2 := by positivity
   have hLT : L ≤ T := by
@@ -3135,7 +3138,9 @@ theorem g4_major_arc_noncentral_poisson_term_bound
     calc
       (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
           (η * N / R ^ 2) * ((q : ℝ) * R) :=
-        mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg)
       _ = η * N * (q : ℝ) / R := by
         field_simp [ne_of_gt hRpos]
         <;> ring
@@ -3207,7 +3212,10 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
     positivity
   have hqRlarge : (1 / 2 : ℝ) ≤ (q : ℝ) * R := by
     have hqRmul : 1 ≤ (q : ℝ) * R := by
-      exact mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+      calc
+        (1 : ℝ) = 1 * 1 := by ring
+        _ ≤ (q : ℝ) * R :=
+          mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
     linarith
   have hscale_nonneg : 0 ≤ η * N / R ^ 2 := by positivity
   have hLT : L ≤ T := by
@@ -3215,7 +3223,9 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
     calc
       (1 / 2 : ℝ) * (η * N / R ^ 2) ≤
           (η * N / R ^ 2) * ((q : ℝ) * R) :=
-        mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg)
       _ = η * N * (q : ℝ) / R := by
         field_simp [ne_of_gt hRpos]
         <;> ring
