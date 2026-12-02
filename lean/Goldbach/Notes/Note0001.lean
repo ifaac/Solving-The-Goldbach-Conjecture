@@ -3361,7 +3361,8 @@ theorem g4ArithmeticScale_pos
     0 < η * N * (q : ℝ) / (R : ℝ) := by
   have hq' := Finset.mem_Icc.mp hq
   have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq'.1
-  have hRpos : 0 < (R : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : 0 < 1) hq'.2)
+  have hRnat : 0 < R := lt_of_lt_of_le (by omega) hq'.2
+  have hRpos : 0 < (R : ℝ) := by exact_mod_cast hRnat
   positivity
 
 /-- The Ramanujan sum is explicitly the finite sum over canonical
@@ -3814,10 +3815,10 @@ theorem g4ArithmeticFareyPoissonSum_eq
     (∑ q ∈ Finset.Icc 1 R,
       ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
         ∑' n : ℤ,
-          g4BumpCharacter
+          Goldbach.Notes.Note0001.g4BumpCharacter
             ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
           Complex.ofReal
-            (g4BumpScale
+            (Goldbach.Notes.Note0001.g4BumpScale
               (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) =
       Goldbach.Notes.Note0001.g4FareyPoissonSum R η N α := by
   classical
