@@ -1891,8 +1891,7 @@ theorem g4_bump_poisson_central_frequency_bound
   have hcentral_frequency :
       F 0 = g4BumpFourier (T * |β|) := by
     dsimp [F]
-    have harg : T * ((0 : ℤ) - β) = -(T * β) := by
-      norm_num
+    have harg : T * (((0 : ℤ) : ℝ) - β) = -(T * β) := by
       ring
     rw [harg]
     by_cases hβ_nonneg : 0 ≤ β
@@ -1921,7 +1920,6 @@ theorem g4_bump_poisson_central_frequency_bound
             simp [tail, F]
       _ ≤ D * (2 / T) ^ m := hD_bound
   refine ⟨D * 2 ^ m, by positivity, ?_⟩
-  rw [hcentral_frequency]
   calc
     ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
         g4BumpFourier (T * |β|)‖ =
