@@ -2658,6 +2658,88 @@ theorem g4_bump_poisson_central_frequency_bound
       ring
 
 
+/-- The noncentral Poisson tail has a uniform constant for every
+T ≥ 1 and every centered frequency β. -/
+theorem g4_bump_poisson_central_frequency_bound_uniform
+    (m : ℕ) (hm : 1 < m) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
+        ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
+            g4BumpFourier (T * |β|)‖ ≤ C / T ^ m := by
+  obtain ⟨D, hD, hD_bound⟩ :=
+    g4BumpFourier_off_center_tsum_uniform_bound m hm
+  refine ⟨D * 2 ^ m, by positivity, fun T β hT hβ => ?_⟩
+  have hTpos : 0 < T := by linarith
+  let F : ℤ → ℂ := fun k =>
+    g4BumpFourier (T * ((k : ℝ) - β))
+  let central : ℤ → ℂ := fun k => if k = 0 then F k else 0
+  let tail : ℤ → ℂ := fun k => if k = 0 then 0 else F k
+  have hcentral : HasSum central (F 0) := by
+    refine hasSum_single (α := ℂ) (0 : ℤ) ?_
+    intro k hk
+    simp [central, hk]
+  have htail_norm : Summable (fun k : ℤ => ‖tail k‖) := by
+    exact (g4BumpFourier_off_center_summable m hm T β hT hβ).congr fun k => by
+      by_cases hk : k = 0 <;> simp [tail, F, hk]
+  have htail : Summable tail := Summable.of_norm htail_norm
+  have hsplit (k : ℤ) : F k = central k + tail k := by
+    by_cases hk : k = 0 <;> simp [central, tail, hk]
+  have hfourier_sum :
+      (∑' k : ℤ, F k) = F 0 + ∑' k : ℤ, tail k := by
+    calc
+      (∑' k : ℤ, F k) =
+          ∑' k : ℤ, (central k + tail k) :=
+        tsum_congr fun k => hsplit k
+      _ = (∑' k : ℤ, central k) + ∑' k : ℤ, tail k :=
+        Summable.tsum_add hcentral.summable htail
+      _ = F 0 + ∑' k : ℤ, tail k := by
+        rw [hcentral.tsum_eq]
+  have hpoisson_sum :
+      (∑' n : ℤ, g4BumpPoissonInput T β n) =
+        F 0 + ∑' k : ℤ, tail k := by
+    rw [g4_bump_poisson_exact T β hTpos]
+    exact hfourier_sum
+  have hcentral_frequency :
+      F 0 = g4BumpFourier (T * |β|) := by
+    dsimp [F]
+    have harg : T * (((0 : ℤ) : ℝ) - β) = -(T * β) := by
+      ring
+    rw [harg]
+    by_cases hβ_nonneg : 0 ≤ β
+    · rw [abs_of_nonneg hβ_nonneg]
+      exact g4BumpFourier_even (T * β)
+    · have hβ_neg : β < 0 := lt_of_not_ge hβ_nonneg
+      rw [abs_of_neg hβ_neg]
+      exact congrArg g4BumpFourier (by ring)
+  have herror :
+      ‖(∑' n : ℤ, g4BumpPoissonInput T β n) - F 0‖ ≤
+        D * (2 / T) ^ m := by
+    rw [hpoisson_sum]
+    calc
+      ‖(F 0 + ∑' k : ℤ, tail k) - F 0‖ =
+          ‖∑' k : ℤ, tail k‖ := by
+            congr 1
+            abel
+      _ ≤ ∑' k : ℤ, ‖tail k‖ :=
+        norm_tsum_le_tsum_norm htail_norm
+      _ = ∑' k : ℤ,
+            (if k = 0 then 0 else
+              ‖g4BumpFourier (T * ((k : ℝ) - β))‖) := by
+            apply tsum_congr
+            intro k
+            by_cases hk : k = 0 <;> simp [tail, F, hk]
+      _ ≤ D * (2 / T) ^ m := hD_bound T β hT hβ
+  calc
+    ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
+        g4BumpFourier (T * |β|)‖ =
+      ‖(∑' n : ℤ, g4BumpPoissonInput T β n) - F 0‖ := by
+        rw [hcentral_frequency]
+    _ ≤ D * (2 / T) ^ m := herror
+    _ = D * 2 ^ m / T ^ m := by
+      rw [div_pow]
+      ring
+
+
 /-- Adding an integer to the frequency does not change the additive
 character sampled at integer arguments. -/
 theorem g4BumpCharacter_int_periodic (β : ℝ) (z n : ℤ) :
@@ -2787,6 +2869,99 @@ theorem g4_bump_poisson_series_rapid_decay_of_frequency_lower_bound
         (pow_pos hL m) hpow)
     simpa [x] using hscaled
   refine ⟨Ctail + Cdecay, add_pos hCtail hCdecay, ?_⟩
+  calc
+    ‖g4BumpPoissonSeries T β‖ ≤
+        ‖g4BumpPoissonSeries T β - g4BumpFourier x‖ +
+          ‖g4BumpFourier x‖ := by
+            calc
+              _ = ‖(g4BumpPoissonSeries T β -
+                    g4BumpFourier x) + g4BumpFourier x‖ := by
+                      congr 1
+                      abel
+              _ ≤ _ := norm_add_le _ _
+    _ ≤ Ctail / L ^ m + Cdecay / L ^ m :=
+      add_le_add htail' hfourier
+    _ = (Ctail + Cdecay) / L ^ m := by
+      rw [add_div]
+
+
+/-- Uniform central-frequency Poisson approximation, with β allowed
+to be any real frequency after reduction modulo the integers. -/
+theorem g4_bump_poisson_central_frequency_bound_periodic_uniform
+    (m : ℕ) (hm : 1 < m) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β : ℝ), 1 ≤ T →
+        ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
+          g4BumpFourier (T * |β - (round β : ℝ)|)‖ ≤ C / T ^ m := by
+  obtain ⟨C, hC, hcentral⟩ :=
+    g4_bump_poisson_central_frequency_bound_uniform m hm
+  refine ⟨C, hC, fun T β hT => ?_⟩
+  let β₀ : ℝ := β - (round β : ℝ)
+  have hβ₀ : |β₀| ≤ 1 / 2 := by
+    simpa [β₀] using g4_abs_sub_round_le_half β
+  have hperiod :
+      g4BumpPoissonSeries T β = g4BumpPoissonSeries T β₀ := by
+    have h := g4BumpPoissonSeries_int_periodic T β₀ (round β)
+    have hβ : β₀ + (round β : ℝ) = β := by
+      dsimp [β₀]
+      ring
+    rw [← hβ]
+    exact h
+  have hsum :
+      (∑' n : ℤ, g4BumpPoissonInput T β n) =
+        ∑' n : ℤ, g4BumpPoissonInput T β₀ n := by
+    simpa [g4BumpPoissonSeries] using hperiod
+  rw [hsum]
+  simpa [β₀] using hcentral T β₀ hT hβ₀
+
+
+/-- A single rapid-decay constant works uniformly for all scales,
+frequencies, and lower bounds on the distance to the nearest integer. -/
+theorem g4_bump_poisson_series_rapid_decay_uniform
+    (m : ℕ) (hm : 1 < m) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β L : ℝ), 1 ≤ T → 0 < L → L ≤ T →
+        L ≤ T * |β - (round β : ℝ)| →
+        ‖g4BumpPoissonSeries T β‖ ≤ C / L ^ m := by
+  obtain ⟨Ctail, hCtail, htail⟩ :=
+    g4_bump_poisson_central_frequency_bound_periodic_uniform m hm
+  obtain ⟨Cdecay, hCdecay, hdecay⟩ :=
+    g4_bump_fourier_rapid_decay m
+  refine ⟨Ctail + Cdecay, add_pos hCtail hCdecay,
+    fun T β L hT hL hLT hfreq => ?_⟩
+  let x : ℝ := T * |β - (round β : ℝ)|
+  have hxpos : 0 < x := by
+    dsimp [x]
+    exact lt_of_lt_of_le hL hfreq
+  have hraw :
+      ‖g4BumpFourier x‖ * x ^ m ≤ Cdecay := by
+    simpa [x, g4BumpFourier_eq_schwartz,
+      abs_of_pos hxpos, mul_comm] using
+      hdecay (T * |β - (round β : ℝ)|)
+  have hfourier :
+      ‖g4BumpFourier x‖ ≤ Cdecay / L ^ m := by
+    have hbound :
+        ‖g4BumpFourier x‖ ≤ Cdecay / x ^ m :=
+      (le_div_iff₀ (pow_pos hxpos m)).2 hraw
+    have hpow : L ^ m ≤ x ^ m :=
+      pow_le_pow_left₀ (le_of_lt hL) hfreq m
+    exact le_trans hbound
+      (div_le_div_of_nonneg_left (le_of_lt hCdecay)
+        (pow_pos hL m) hpow)
+  have htailT :
+      ‖g4BumpPoissonSeries T β -
+        g4BumpFourier (T * |β - (round β : ℝ)|)‖ ≤
+        Ctail / T ^ m := by
+    simpa [g4BumpPoissonSeries] using htail T β hT
+  have htail' :
+      ‖g4BumpPoissonSeries T β - g4BumpFourier x‖ ≤
+        Ctail / L ^ m := by
+    have hpow : L ^ m ≤ T ^ m :=
+      pow_le_pow_left₀ (le_of_lt hL) hLT m
+    have hscaled := le_trans htailT
+      (div_le_div_of_nonneg_left (le_of_lt hCtail)
+        (pow_pos hL m) hpow)
+    simpa [x] using hscaled
   calc
     ‖g4BumpPoissonSeries T β‖ ≤
         ‖g4BumpPoissonSeries T β - g4BumpFourier x‖ +
