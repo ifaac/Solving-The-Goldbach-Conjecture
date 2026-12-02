@@ -1847,4 +1847,90 @@ theorem g4_bump_poisson_exact (T β : ℝ) (hT : 0 < T) :
   exact g4BumpPoissonSchwartz_fourier T β hT k
 
 
+/-- The noncentral terms in the Poisson formula contribute a uniformly
+rapidly decaying error.  Consequently the full Poisson sum is its
+central Fourier frequency plus an error of arbitrary polynomial order. -/
+theorem g4_bump_poisson_central_frequency_bound
+    (m : ℕ) (hm : 1 < m) (T β : ℝ)
+    (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
+          g4BumpFourier (T * |β|)‖ ≤ C / T ^ m := by
+  have hTpos : 0 < T := by linarith
+  obtain ⟨D, hD, hD_bound⟩ :=
+    g4BumpFourier_off_center_tsum_bound m hm T β hT hβ
+  let F : ℤ → ℂ := fun k =>
+    g4BumpFourier (T * ((k : ℝ) - β))
+  let central : ℤ → ℂ := fun k => if k = 0 then F k else 0
+  let tail : ℤ → ℂ := fun k => if k = 0 then 0 else F k
+  have hcentral : HasSum central (F 0) := by
+    refine hasSum_single 0 ?_
+    intro k hk
+    simp [central, hk]
+  have htail_norm : Summable (fun k : ℤ => ‖tail k‖) := by
+    simpa [tail, F] using
+      (g4BumpFourier_off_center_summable m hm T β hT hβ)
+  have htail : Summable tail := Summable.of_norm htail_norm
+  have hsplit (k : ℤ) : F k = central k + tail k := by
+    by_cases hk : k = 0 <;> simp [central, tail, hk]
+  have hfourier_sum :
+      (∑' k : ℤ, F k) = F 0 + ∑' k : ℤ, tail k := by
+    calc
+      (∑' k : ℤ, F k) =
+          ∑' k : ℤ, (central k + tail k) :=
+        tsum_congr fun k => (hsplit k).symm
+      _ = (∑' k : ℤ, central k) + ∑' k : ℤ, tail k :=
+        Summable.tsum_add hcentral.summable htail
+      _ = F 0 + ∑' k : ℤ, tail k := by
+        rw [hcentral.tsum_eq]
+  have hpoisson_sum :
+      (∑' n : ℤ, g4BumpPoissonInput T β n) =
+        F 0 + ∑' k : ℤ, tail k := by
+    rw [g4_bump_poisson_exact T β hTpos]
+    exact hfourier_sum
+  have hcentral_frequency :
+      F 0 = g4BumpFourier (T * |β|) := by
+    dsimp [F]
+    have harg : T * ((0 : ℤ) - β) = -(T * β) := by
+      norm_num
+      ring
+    rw [harg]
+    by_cases hβ_nonneg : 0 ≤ β
+    · rw [abs_of_nonneg hβ_nonneg]
+      exact g4BumpFourier_even (T * β)
+    · have hβ_neg : β < 0 := lt_of_not_ge hβ_nonneg
+      rw [abs_of_neg hβ_neg]
+      congr 1
+      ring
+  have herror :
+      ‖(∑' n : ℤ, g4BumpPoissonInput T β n) - F 0‖ ≤
+        D * (2 / T) ^ m := by
+    rw [hpoisson_sum]
+    calc
+      ‖(F 0 + ∑' k : ℤ, tail k) - F 0‖ =
+          ‖∑' k : ℤ, tail k‖ := by
+            congr 1
+            abel
+      _ ≤ ∑' k : ℤ, ‖tail k‖ :=
+        norm_tsum_le_tsum_norm htail_norm
+      _ = ∑' k : ℤ,
+            (if k = 0 then 0 else
+              ‖g4BumpFourier (T * ((k : ℝ) - β))‖) := by
+            apply tsum_congr
+            intro k
+            simp [tail, F]
+      _ ≤ D * (2 / T) ^ m := hD_bound
+  refine ⟨D * 2 ^ m, by positivity, ?_⟩
+  rw [hcentral_frequency]
+  calc
+    ‖(∑' n : ℤ, g4BumpPoissonInput T β n) -
+        g4BumpFourier (T * |β|)‖ =
+      ‖(∑' n : ℤ, g4BumpPoissonInput T β n) - F 0‖ := by
+        rw [hcentral_frequency]
+    _ ≤ D * (2 / T) ^ m := herror
+    _ = D * 2 ^ m / T ^ m := by
+      rw [div_pow]
+      ring
+
+
 end Goldbach.Notes.Note0001
