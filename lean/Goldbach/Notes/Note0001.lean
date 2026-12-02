@@ -3124,7 +3124,7 @@ theorem g4_major_arc_noncentral_poisson_term_bound
     nlinarith [hsizeq, hR, hqge]
   have hL : 0 < L := by
     dsimp [L]
-    positivity
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
   have hqRlarge : (9 / 10 : ℝ) ≤ (q : ℝ) * R := by
     have hqRmul : 1 ≤ (q : ℝ) * R := by
       calc
@@ -3132,7 +3132,8 @@ theorem g4_major_arc_noncentral_poisson_term_bound
         _ ≤ (q : ℝ) * R :=
           mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
     linarith
-  have hscale_nonneg : 0 ≤ η * N / R ^ 2 := by positivity
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg R)
   have hLT : L ≤ T := by
     dsimp [L, T]
     calc
@@ -3200,6 +3201,8 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
   have hqge : 1 ≤ (q : ℝ) := by
     exact_mod_cast (show 1 ≤ q by omega)
   have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hNpos : 0 < N := by nlinarith [hsize, hR, hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
   have hT : 1 ≤ T := by
     apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
     apply (le_div_iff₀ hRpos).2
@@ -3387,9 +3390,13 @@ theorem g4_major_arc_noncentral_poisson_sum_bound
       m hm η N (R : ℝ) α β a₀ q₀ hq₀ ha₀ hcop₀
       hη hηle (by exact_mod_cast hR) hsize hq₀R hβ hα
   let L : ℝ := (9 / 10 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hNpos : 0 < N := by nlinarith [hsize, hR', hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
   have hL : 0 < L := by
     dsimp [L]
-    positivity
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
   have hpoint :
       ∀ p ∈ g4FareyNoncentralPairs R a₀ q₀,
         ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
@@ -3442,7 +3449,7 @@ theorem g4_major_arc_noncentral_poisson_sum_bound
       ((g4FareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
         4 * (R : ℝ) ^ 2 :=
     le_trans hcardReal
-      (Goldbach.Notes.Note0001.g4FareyPairs_card_le_four_R_sq R hR)
+      (Goldbach.Notes.Note0001.g4FareyPairs_card_le_four_R_sq hR)
   refine ⟨C, hC, ?_⟩
   change
     ‖∑ p ∈ g4FareyNoncentralPairs R a₀ q₀,
