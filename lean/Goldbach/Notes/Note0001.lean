@@ -3310,6 +3310,8 @@ theorem g4_major_arc_noncentral_poisson_term_bound_uniform
   have hqge : 1 ≤ (q : ℝ) := by
     exact_mod_cast (show 1 ≤ q by omega)
   have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hNpos : 0 < N := by nlinarith [hsize, hR, hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
   have hT : 1 ≤ T := by
     apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
     apply (le_div_iff₀ hRpos).2
@@ -3318,7 +3320,7 @@ theorem g4_major_arc_noncentral_poisson_term_bound_uniform
     nlinarith [hsizeq, hR, hqge]
   have hL : 0 < L := by
     dsimp [L]
-    positivity
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
   have hqRlarge : (9 / 10 : ℝ) ≤ (q : ℝ) * R := by
     have hqRmul : 1 ≤ (q : ℝ) * R := by
       calc
@@ -3326,7 +3328,8 @@ theorem g4_major_arc_noncentral_poisson_term_bound_uniform
         _ ≤ (q : ℝ) * R :=
           mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
     linarith
-  have hscale_nonneg : 0 ≤ η * N / R ^ 2 := by positivity
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg R)
   have hLT : L ≤ T := by
     dsimp [L, T]
     calc
