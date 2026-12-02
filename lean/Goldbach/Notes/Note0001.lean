@@ -2502,4 +2502,64 @@ theorem g4_bump_poisson_central_frequency_bound_periodic
   simpa [β₀] using hbound
 
 
+/-- Away from every integer frequency by at least L/T, the periodized
+Poisson input is rapidly decreasing.  The first term is controlled by
+Schwartz decay of the central Fourier frequency; the second is the
+already-proved noncentral Poisson tail. -/
+theorem g4_bump_poisson_series_rapid_decay_of_frequency_lower_bound
+    (m : ℕ) (hm : 1 < m) (T β L : ℝ)
+    (hT : 1 ≤ T) (hL : 0 < L) (hLT : L ≤ T)
+    (hfreq : L ≤ T * |β - (round β : ℝ)|) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖g4BumpPoissonSeries T β‖ ≤ C / L ^ m := by
+  obtain ⟨Ctail, hCtail, htail⟩ :=
+    g4_bump_poisson_central_frequency_bound_periodic m hm T β hT
+  obtain ⟨Cdecay, hCdecay, hdecay⟩ :=
+    g4_bump_fourier_rapid_decay m
+  let x : ℝ := T * |β - (round β : ℝ)|
+  have hxpos : 0 < x := by
+    dsimp [x]
+    exact lt_of_lt_of_le hL hfreq
+  have hraw :
+      ‖g4BumpFourier x‖ * x ^ m ≤ Cdecay := by
+    simpa [x, g4BumpFourier_eq_schwartz,
+      abs_of_pos hxpos, mul_comm] using
+      hdecay (T * |β - (round β : ℝ)|)
+  have hfourier :
+      ‖g4BumpFourier x‖ ≤ Cdecay / L ^ m := by
+    have hbound :
+        ‖g4BumpFourier x‖ ≤ Cdecay / x ^ m :=
+      (le_div_iff₀ (pow_pos hxpos m)).2 hraw
+    have hpow : L ^ m ≤ x ^ m :=
+      pow_le_pow_left₀ (le_of_lt hL) hfreq m
+    exact le_trans hbound
+      (div_le_div_of_nonneg_left (le_of_lt hCdecay)
+        (pow_pos hL m) hpow)
+  have htail' :
+      ‖g4BumpPoissonSeries T β - g4BumpFourier x‖ ≤
+        Ctail / L ^ m := by
+    have htailT := htail
+    dsimp [x] at htailT
+    have hpow : L ^ m ≤ T ^ m :=
+      pow_le_pow_left₀ (le_of_lt hL) hLT m
+    exact le_trans htailT
+      (div_le_div_of_nonneg_left (le_of_lt hCtail)
+        (pow_pos hL m) hpow)
+  refine ⟨Ctail + Cdecay, add_pos hCtail hCdecay, ?_⟩
+  calc
+    ‖g4BumpPoissonSeries T β‖ ≤
+        ‖g4BumpPoissonSeries T β - g4BumpFourier x‖ +
+          ‖g4BumpFourier x‖ := by
+            calc
+              _ = ‖(g4BumpPoissonSeries T β -
+                    g4BumpFourier x) + g4BumpFourier x‖ := by
+                      congr 1
+                      abel
+              _ ≤ _ := norm_add_le _ _
+    _ ≤ Ctail / L ^ m + Cdecay / L ^ m :=
+      add_le_add htail' hfourier
+    _ = (Ctail + Cdecay) / L ^ m := by
+      rw [add_div]
+
+
 end Goldbach.Notes.Note0001
