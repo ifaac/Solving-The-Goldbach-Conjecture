@@ -3844,7 +3844,7 @@ theorem g4ArithmeticFareyPoissonSum_eq
     have hq : p.2 ∈ Finset.Icc 1 R := by
       apply Finset.mem_Icc.mpr
       constructor
-      · exact hp'.2.1
+      · omega
       · have hqR := Finset.mem_range.mp hrect.2
         omega
     have ha : p.1 ∈ (Finset.range p.2).filter
