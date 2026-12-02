@@ -1282,6 +1282,110 @@ theorem g4_major_arc_noncentral_scaled_frequency_lower_bound
 
 
 
+/-- If a reduced Farey fraction is nearest to a real point on the
+circle, every distinct reduced fraction is at least half the Farey
+separation away from that point. -/
+theorem g4_farey_circle_separation_of_nearest
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀))
+    (x : ℝ)
+    (hnearest :
+      ‖((((a₀ : ℝ) / (q₀ : ℝ) - x) : ℝ) : UnitAddCircle)‖ ≤
+        ‖((((a : ℝ) / (q : ℝ) - x) : ℝ) : UnitAddCircle)‖) :
+    (1 : ℝ) / (2 * (q₀ : ℝ) * (q : ℝ)) ≤
+      ‖((((a : ℝ) / (q : ℝ) - x) : ℝ) : UnitAddCircle)‖ := by
+  let c₀ : ℝ := (a₀ : ℝ) / (q₀ : ℝ)
+  let c : ℝ := (a : ℝ) / (q : ℝ)
+  have hsep :=
+    g4_farey_circle_separation hq₀ hq ha₀ ha hcop₀ hcop hpair.symm
+  have hnearest' :
+      ‖((c₀ - x : ℝ) : UnitAddCircle)‖ ≤
+        ‖((c - x : ℝ) : UnitAddCircle)‖ := by
+    simpa [c₀, c] using hnearest
+  have hneg :
+      ‖((x - c : ℝ) : UnitAddCircle)‖ =
+        ‖((c - x : ℝ) : UnitAddCircle)‖ := by
+    rw [show x - c = -(c - x) by ring, map_neg, norm_neg]
+  have htriangle :
+      ‖((c₀ - c : ℝ) : UnitAddCircle)‖ ≤
+        ‖((c₀ - x : ℝ) : UnitAddCircle)‖ +
+          ‖((x - c : ℝ) : UnitAddCircle)‖ := by
+    calc
+      ‖((c₀ - c : ℝ) : UnitAddCircle)‖ =
+          ‖((c₀ - x + (x - c) : ℝ) : UnitAddCircle)‖ := by
+            congr 1
+            push_cast
+            ring
+      _ ≤ _ := norm_add_le _ _
+  have htriangle' :
+      ‖((c₀ - c : ℝ) : UnitAddCircle)‖ ≤
+        2 * ‖((c - x : ℝ) : UnitAddCircle)‖ := by
+    linarith [htriangle, hnearest', hneg]
+  have hsep' :
+      (1 : ℝ) / ((q₀ : ℝ) * (q : ℝ)) ≤
+        ‖((c₀ - c : ℝ) : UnitAddCircle)‖ := by
+    simpa [c₀, c, mul_comm, mul_left_comm, mul_assoc] using hsep
+  have hdist :
+      (1 : ℝ) / (2 * (q₀ : ℝ) * (q : ℝ)) ≤
+        ‖((c - x : ℝ) : UnitAddCircle)‖ := by
+    nlinarith [hsep', htriangle']
+  simpa [c] using hdist
+
+
+/-- On the minor arcs, once a nearest Farey fraction is selected,
+every other fraction has scaled circle frequency at least
+\(\eta N/(2R^2)\). -/
+theorem g4_minor_arc_noncentral_scaled_frequency_lower_bound
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀))
+    (η N R : ℝ)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hqR : (q : ℝ) ≤ R) (hq₀R : (q₀ : ℝ) ≤ R)
+    (x : ℝ)
+    (hnearest :
+      ‖((((a₀ : ℝ) / (q₀ : ℝ) - x) : ℝ) : UnitAddCircle)‖ ≤
+        ‖((((a : ℝ) / (q : ℝ) - x) : ℝ) : UnitAddCircle)‖) :
+    (1 / 2 : ℝ) * (η * N / R ^ 2) ≤
+      (η * N * (q : ℝ) / R) *
+        ‖((((a : ℝ) / (q : ℝ) - x) : ℝ) : UnitAddCircle)‖ := by
+  have hqRpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hq₀Rpos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hRpos : 0 < R := by linarith
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  have hdist :=
+    g4_farey_circle_separation_of_nearest hq hq₀ ha ha₀ hcop hcop₀
+      hpair x hnearest
+  have hdenpos : 0 < 2 * R * (q₀ : ℝ) :=
+    mul_pos (mul_pos (by norm_num) hRpos) hq₀Rpos
+  have hdenle : 2 * R * (q₀ : ℝ) ≤ 2 * R ^ 2 := by
+    nlinarith [hq₀R]
+  have hcoeff :
+      η * N / (2 * R ^ 2) ≤ η * N / (2 * R * (q₀ : ℝ)) :=
+    div_le_div_of_nonneg_left (le_of_lt hηNpos) hdenpos hdenle
+  have hscale :
+      (η * N * (q : ℝ) / R) *
+          (1 / (2 * (q₀ : ℝ) * (q : ℝ))) =
+        η * N / (2 * R * (q₀ : ℝ)) := by
+    field_simp [ne_of_gt hRpos, ne_of_gt hqRpos, ne_of_gt hq₀Rpos]
+    <;> ring
+  have hscale_nonneg : 0 ≤ η * N * (q : ℝ) / R := by positivity
+  calc
+    (1 / 2 : ℝ) * (η * N / R ^ 2) =
+        η * N / (2 * R ^ 2) := by ring
+    _ ≤ η * N / (2 * R * (q₀ : ℝ)) := hcoeff
+    _ = (η * N * (q : ℝ) / R) *
+          (1 / (2 * (q₀ : ℝ) * (q : ℝ))) := hscale.symm
+    _ ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a : ℝ) / (q : ℝ) - x) : ℝ) : UnitAddCircle)‖ :=
+      mul_le_mul_of_nonneg_left hdist hscale_nonneg
+
+
 /-! ### Exact integral moments of the actual fourth-order kernel -/
 
 /-- The moment integrand of a dilated normalized bump is smooth. -/
