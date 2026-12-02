@@ -3248,6 +3248,60 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
     (by simpa [T, δ] using hfreq)
 
 
+/-! ### Arithmetic Ramanujan-sum bridge
+
+The original note defines the arithmetic coefficient by summing the
+additive characters over reduced residue classes. We represent those
+classes by their canonical natural representatives satisfying a < q.
+-/
+
+/-- The Ramanujan sum, represented by the canonical reduced residues
+0 ≤ a < q and the additive character e(an/q). -/
+noncomputable def g4RamanujanSum (q : ℕ) (n : ℤ) : ℂ :=
+  ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+    g4BumpCharacter ((a : ℝ) / (q : ℝ)) (n : ℝ)
+
+/-- The arithmetic coefficient b_R(n) from Research Note 0001.
+The denominator cutoff is the natural number R; the summation
+range 1 ≤ q ≤ R excludes the zero modulus. -/
+noncomputable def g4ArithmeticWeight
+    (η N : ℝ) (R : ℕ) (n : ℤ) : ℂ :=
+  ∑ q ∈ Finset.Icc 1 R,
+    g4RamanujanSum q n *
+      Complex.ofReal
+        (g4BumpScale (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))
+
+/-- The Fourier-side summand of the arithmetic coefficient. The
+negative frequency in the character is essential: it matches
+e(-αn) in the Fourier transform. -/
+noncomputable def g4ArithmeticFourierInput
+    (η N : ℝ) (R : ℕ) (α : ℝ) (n : ℤ) : ℂ :=
+  g4ArithmeticWeight η N R n *
+    g4BumpCharacter (-α) (n : ℝ)
+
+/-- Each reduced-residue contribution in the arithmetic Fourier
+expansion is exactly the corresponding periodized Poisson input.
+This is the local identity that fixes the sign convention. -/
+theorem g4FareyPoissonTerm_eq_tsum
+    (η N R α : ℝ) (a q : ℕ) :
+    g4FareyPoissonTerm η N R α (a, q) =
+      ∑' n : ℤ,
+        g4BumpCharacter
+          ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+        Complex.ofReal
+          (g4BumpScale (η * N * (q : ℝ) / R) (n : ℝ)) := by
+  simp [g4FareyPoissonTerm, g4BumpPoissonSeries,
+    g4BumpPoissonInput]
+
+/-- The Ramanujan sum is explicitly the finite sum over canonical
+reduced residue representatives. -/
+theorem g4RamanujanSum_eq_reduced_residue_sum
+    (q : ℕ) (n : ℤ) :
+    g4RamanujanSum q n =
+      ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+        g4BumpCharacter ((a : ℝ) / (q : ℝ)) (n : ℝ) := by
+  rfl
+
 end Goldbach.Notes.Note0001
 
 /-- A uniform pointwise bound controls the norm of a finite sum by
