@@ -1340,11 +1340,19 @@ theorem g4_farey_circle_separation_of_nearest
       _ ≤ 2 * dist (c : UnitAddCircle) (x : UnitAddCircle) *
           ((q₀ : ℝ) * (q : ℝ)) := by
             simpa [mul_assoc, mul_comm, mul_left_comm] using htriangleMul
+  have hdenpos₂ :
+      0 < 2 * (q₀ : ℝ) * (q : ℝ) :=
+    mul_pos (mul_pos (by norm_num) (by exact_mod_cast hq₀))
+      (by exact_mod_cast hq)
   have hdist :
       (1 : ℝ) / (2 * (q₀ : ℝ) * (q : ℝ)) ≤
         dist (c : UnitAddCircle) (x : UnitAddCircle) := by
-    apply (div_le_iff₀ (mul_pos (by norm_num) hdenpos)).2
-    simpa [mul_assoc, mul_comm, mul_left_comm] using hseparated
+    apply (div_le_iff₀ hdenpos₂).2
+    calc
+      1 ≤ 2 * dist (c : UnitAddCircle) (x : UnitAddCircle) *
+          ((q₀ : ℝ) * (q : ℝ)) := hseparated
+      _ = dist (c : UnitAddCircle) (x : UnitAddCircle) *
+          (2 * (q₀ : ℝ) * (q : ℝ)) := by ring
   simpa only [dist_eq_norm, AddCircle.coe_sub, c] using hdist
 
 
