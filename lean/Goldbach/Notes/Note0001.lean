@@ -1049,11 +1049,11 @@ theorem g4_farey_cross_difference_ne_zero
     exact ⟨a, by ac_rfl⟩
   have hq₀_dvd_q : q₀ ∣ q :=
     hcop₀.symm.dvd_of_dvd_mul_left hq₀_dvd_a₀q
-  have hq : q = q₀ := Nat.dvd_antisymm hq_dvd_q₀ hq₀_dvd_q
+  have hqeq : q = q₀ := Nat.dvd_antisymm hq_dvd_q₀ hq₀_dvd_q
   have ha_mul : a * q = a₀ * q := by
-    simpa [hq] using hmul
+    simpa [hqeq] using hmul
   have ha : a = a₀ := Nat.mul_right_cancel hq ha_mul
-  exact hpair (Prod.ext ha hq)
+  exact hpair (Prod.ext ha hqeq)
 
 /-- The circle distance of two different reduced fractions is at least
 the reciprocal of the product of their denominators. -/
@@ -1103,7 +1103,6 @@ theorem g4_farey_circle_separation
     dsimp [x, D, Q]
     push_cast
     field_simp [hqNe, hq₀Ne]
-    ring
   have hM_ne : M ≠ 0 := by
     intro hM
     have hzeroR : (D : ℝ) - (k : ℝ) * (Q : ℝ) = 0 := by
@@ -1138,10 +1137,11 @@ theorem g4_farey_circle_separation
     rw [hx_repr]
     dsimp [M]
     push_cast
-    ring
+    field_simp [hQNe]
   have htarget : (1 : ℝ) / (Q : ℝ) ≤ |x - (k : ℝ)| := by
     rw [hdiff, abs_div, abs_of_pos hQR]
     exact (div_le_div_iff_of_pos_right hQR).2 hM_abs
+  rw [← AddCircle.coe_sub]
   simpa [Q, x, k, UnitAddCircle.norm_eq] using htarget
 
 
