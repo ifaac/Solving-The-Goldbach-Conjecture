@@ -2282,7 +2282,7 @@ theorem g4_major_arc_central_fourier_quartic_bound
   refine ⟨C, hC, ?_⟩
   calc
     ‖g4BumpFourier ((η * N * q₀ / R) * |β|) - 1‖ ≤
-        C * |(η * N * q₀ / R) * |β|| ^ 4 :=
+        C * |((η * N * q₀ / R) * |β|)| ^ 4 :=
       hquartic _ hfreq_abs_le
     _ = C * ((η * N * q₀ / R) * |β|) ^ 4 := by
       rw [abs_of_nonneg hfreq_nonneg]
@@ -2306,7 +2306,7 @@ theorem g4BumpPoissonInput_fourier_shift (T β ξ : ℝ) :
   rw [← mul_assoc, ← Complex.exp_add]
   congr 1
   push_cast
-  ring
+  ring_nf
 
 /-- The Fourier transform of the modulated Schwartz input is exactly
 \(\widehat G_4(T(k-\beta))\). -/
