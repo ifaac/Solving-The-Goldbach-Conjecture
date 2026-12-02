@@ -3762,6 +3762,22 @@ theorem g4FareyPairs_mem_of_reduced
   · exact ⟨hq, ha, hcop⟩
 
 
+/-- Every denominator/residue index in the arithmetic expansion
+is one of the reduced Farey pairs used by the Poisson-side sum. -/
+theorem g4ArithmeticResidue_mem_farey
+    {R q a : ℕ}
+    (hq : q ∈ Finset.Icc 1 R)
+    (ha : a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q)) :
+    (a, q) ∈ Goldbach.Notes.Note0001.g4FareyPairs R := by
+  have hq' := Finset.mem_Icc.mp hq
+  have ha' := Finset.mem_filter.mp ha
+  exact g4FareyPairs_mem_of_reduced
+    (by omega)
+    (Finset.mem_range.mp ha'.1)
+    ha'.2
+    hq'.2
+
+
 /-- The noncentral Farey set is the Farey set with its chosen central
 fraction erased. -/
 theorem g4FareyNoncentralPairs_eq_erase
