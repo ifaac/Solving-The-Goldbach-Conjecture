@@ -169,10 +169,12 @@ remains **PARTIAL**; none is being represented as a complete formal proof.
   `L¹` bound `‖G₄‖₁ ≤ 25/7`. It also proves the scaled-moment
   change-of-variables identity, rapid Schwartz Fourier decay, the
   sixth-order Fourier Taylor remainder and quartic small-frequency bound,
-  exact frequency-shifted Poisson summation, and a central-frequency
+  exact frequency-shifted Poisson summation, a central-frequency
   approximation with an `O_m(T^{-m})` error for `T ≥ 1` and
-  `|β| ≤ 1/2`. The derivative `L¹` bounds and the subsequent
-  Ramanujan-sum major/minor-arc estimates for `b_R` remain unformalized.
+  `|β| ≤ 1/2`, and the all-orders derivative estimate
+  `‖G₄⁽ʲ⁾‖₁ ≤ (16/7·(2/3)^j + 9/7·(1/2)^j)‖ψ⁽ʲ⁾‖₁`.
+  The Ramanujan-sum major/minor-arc estimates for `b_R` remain
+  unformalized.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
