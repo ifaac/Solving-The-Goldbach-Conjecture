@@ -1124,12 +1124,13 @@ theorem g4_farey_circle_separation
     have hkloZ : (-1 : ℤ) < k := by exact_mod_cast hklo
     have hkhiZ : k < 1 := by exact_mod_cast hkhi
     have hk0 : k = 0 := by omega
-    apply g4_farey_cross_difference_ne_zero hcop hcop₀ hpair
+    have hcross_ne :=
+      g4_farey_cross_difference_ne_zero hcop hcop₀ hpair
     have hD0R : (D : ℝ) = 0 := by
       rw [hk0] at hzeroR
       simpa using hzeroR
     have hD0 : D = 0 := by exact_mod_cast hD0R
-    simpa [D] using hD0
+    exact hcross_ne (by simpa [D] using hD0)
   have hM_abs : (1 : ℝ) ≤ |(M : ℝ)| := by
     exact_mod_cast (Int.one_le_abs hM_ne)
   have hdiff : x - (k : ℝ) = (M : ℝ) / (Q : ℝ) := by
