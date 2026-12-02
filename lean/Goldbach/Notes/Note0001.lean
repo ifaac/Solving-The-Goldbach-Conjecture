@@ -9,10 +9,10 @@ open scoped FourierTransform SchwartzMap
 
 This module formalizes the explicit normalized smooth bump, the
 fourth-order kernel G₄ and its exact moment identities, Schwartz Fourier
-decay, the sixth-order Fourier Taylor remainder, and exact shifted Poisson
-summation with a uniform central-frequency error estimate. The derivative
-L¹ bounds and the Ramanujan-sum major/minor-arc estimates remain open
-formalization obligations.
+decay, the sixth-order Fourier Taylor remainder, exact shifted Poisson
+summation with a uniform central-frequency error estimate, and the
+all-orders derivative L¹ bound for G₄. The Ramanujan-sum major/minor-arc
+estimates remain open formalization obligations.
 -/
 
 namespace Goldbach.Notes.Note0001
