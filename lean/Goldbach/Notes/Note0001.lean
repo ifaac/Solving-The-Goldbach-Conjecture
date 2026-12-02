@@ -3065,4 +3065,164 @@ theorem g4FareyPairs_card_le_four_R_sq {R : ℕ} (hR : 1 ≤ R) :
     _ = 4 * (R : ℝ) ^ 2 := by ring
 
 
+/-- The uniform Poisson rapid-decay estimate applied to one reduced
+rational contribution in the finite Farey sum. -/
+theorem g4FareyPoissonTerm_rapid_decay
+    (m : ℕ) (hm : 1 < m) (η N R α L : ℝ)
+    (p : ℕ × ℕ)
+    (hT : 1 ≤ η * N * (p.2 : ℝ) / R)
+    (hL : 0 < L)
+    (hLT : L ≤ η * N * (p.2 : ℝ) / R)
+    (hfreq :
+      L ≤ (η * N * (p.2 : ℝ) / R) *
+        |((p.1 : ℝ) / (p.2 : ℝ) - α) -
+          round ((p.1 : ℝ) / (p.2 : ℝ) - α)|) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖g4FareyPoissonTerm η N R α p‖ ≤ C / L ^ m := by
+  obtain ⟨C, hC, hbound⟩ :=
+    g4_bump_poisson_series_rapid_decay_uniform m hm
+      (η * N * (p.2 : ℝ) / R)
+      ((p.1 : ℝ) / (p.2 : ℝ) - α) L hT hL hLT hfreq
+  exact ⟨C, hC, by
+    simpa [g4FareyPoissonTerm] using hbound⟩
+
+
+/-- Every noncentral rational contribution on a major arc has rapid
+decay at the common Farey scale 9ηN/(10R²). -/
+theorem g4_major_arc_noncentral_poisson_term_bound
+    (m : ℕ) (hm : 1 < m)
+    (η N R α β : ℝ)
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀))
+    (hη : 0 < η) (hηle : η ≤ 1)
+    (hR : 1 ≤ R) (hsize : 10 * R ^ 2 ≤ η * N)
+    (hqR : (q : ℝ) ≤ R) (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ R / ((q₀ : ℝ) * N))
+    (hα : α = (a₀ : ℝ) / (q₀ : ℝ) + β) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖g4FareyPoissonTerm η N R α (a, q)‖ ≤
+        C / (((9 / 10 : ℝ) * (η * N / R ^ 2)) ^ m) := by
+  let T : ℝ := η * N * (q : ℝ) / R
+  let L : ℝ := (9 / 10 : ℝ) * (η * N / R ^ 2)
+  let δ : ℝ := (a : ℝ) / (q : ℝ) - α
+  have hRpos : 0 < R := by linarith
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hNpos : 0 < N := by nlinarith [hsize, hR, hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
+  have hT : 1 ≤ T := by
+    apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hqpos)
+    dsimp [T]
+    nlinarith [hsizeq, hR, hqR]
+  have hL : 0 < L := by
+    dsimp [L]
+    positivity
+  have hqRlarge : (9 / 10 : ℝ) ≤ (q : ℝ) * R := by
+    nlinarith [hqR, hR, hqpos]
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
+          (η * N / R ^ 2) * ((q : ℝ) * R) :=
+        mul_le_mul_of_nonneg_left hqRlarge (by positivity)
+      _ = η * N * (q : ℝ) / R := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hgap :=
+    g4_major_arc_noncentral_scaled_frequency_lower_bound
+      hq hq₀ ha ha₀ hcop hcop₀ hpair η N R β
+      hη hηle hR hsize hqR hq₀R hβ
+  have hcircle :
+      ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+          (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ =
+        ‖(δ : UnitAddCircle)‖ := by
+    have harg :
+        (a₀ : ℝ) / (q₀ : ℝ) -
+          (a : ℝ) / (q : ℝ) + β = -δ := by
+      dsimp [δ]
+      rw [hα]
+      ring
+    rw [harg, AddCircle.coe_neg, norm_neg]
+  have hfreq : L ≤ T * |δ - round δ| := by
+    calc
+      L ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+            (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ := by
+        simpa [L, T] using hgap
+      _ = T * ‖(δ : UnitAddCircle)‖ := by rw [hcircle]
+      _ = T * |δ - round δ| := by rw [UnitAddCircle.norm_eq]
+  exact g4FareyPoissonTerm_rapid_decay m hm η N R α L (a, q)
+    (by simpa [T] using hT) hL (by simpa [T] using hLT)
+    (by simpa [T, δ] using hfreq)
+
+
+/-- Every noncentral rational contribution on a minor arc has rapid
+decay at the common Farey scale ηN/(2R²), once a nearest fraction is
+chosen. -/
+theorem g4_minor_arc_noncentral_poisson_term_bound
+    (m : ℕ) (hm : 1 < m)
+    (η N R α : ℝ)
+    {a q a₀ q₀ : ℕ}
+    (hq : 0 < q) (hq₀ : 0 < q₀)
+    (ha : a < q) (ha₀ : a₀ < q₀)
+    (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
+    (hpair : (a, q) ≠ (a₀, q₀))
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hqR : (q : ℝ) ≤ R) (hq₀R : (q₀ : ℝ) ≤ R)
+    (hnearest :
+      ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+        ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖g4FareyPoissonTerm η N α (a, q)‖ ≤
+        C / (((1 / 2 : ℝ) * (η * N / R ^ 2)) ^ m) := by
+  let T : ℝ := η * N * (q : ℝ) / R
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / R ^ 2)
+  let δ : ℝ := (a : ℝ) / (q : ℝ) - α
+  have hRpos : 0 < R := by linarith
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hT : 1 ≤ T := by
+    apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq := mul_le_mul_of_nonneg_right
+      (show 10 * R ^ 2 ≤ η * N from by nlinarith [hR])
+      (le_of_lt hqpos)
+    dsimp [T]
+    nlinarith [hsizeq, hR, hqR]
+  have hL : 0 < L := by
+    dsimp [L]
+    positivity
+  have hqRlarge : (1 / 2 : ℝ) ≤ (q : ℝ) * R := by
+    nlinarith [hqR, hR, hqpos]
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (1 / 2 : ℝ) * (η * N / R ^ 2) ≤
+          (η * N / R ^ 2) * ((q : ℝ) * R) :=
+        mul_le_mul_of_nonneg_left hqRlarge (by positivity)
+      _ = η * N * (q : ℝ) / R := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hgap :=
+    g4_minor_arc_noncentral_scaled_frequency_lower_bound
+      hq hq₀ ha ha₀ hcop hcop₀ hpair η N R hη hN hR hqR hq₀R α hnearest
+  have hfreq : L ≤ T * |δ - round δ| := by
+    calc
+      L ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖ := by
+        simpa [L, T] using hgap
+      _ = T * ‖(δ : UnitAddCircle)‖ := by
+        simp [T, δ]
+      _ = T * |δ - round δ| := by rw [UnitAddCircle.norm_eq]
+  exact g4FareyPoissonTerm_rapid_decay m hm η N R α L (a, q)
+    (by simpa [T] using hT) hL (by simpa [T] using hLT)
+    (by simpa [T, δ] using hfreq)
+
+
 end Goldbach.Notes.Note0001
