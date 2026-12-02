@@ -2251,11 +2251,9 @@ theorem g4BumpCharacter_int_periodic (β : ℝ) (z n : ℤ) :
     ring
   rw [harg, Complex.exp_add]
   have hperiod : Complex.exp
-      (((z * n : ℤ) : ℂ) * (2 * Real.pi * Complex.I)) = 1 :=
-    Complex.exp_int_mul_two_pi_mul_I (z * n)
-  have hcast : ((z * n : ℤ) : ℂ) = (z : ℂ) * (n : ℂ) := by
-    push_cast
-  rw [← hcast]
+      ((z : ℂ) * (n : ℂ) * (2 * Real.pi * Complex.I)) = 1 := by
+    simpa only [Int.cast_mul] using
+      (Complex.exp_int_mul_two_pi_mul_I (z * n))
   rw [hperiod]
   simp
 
