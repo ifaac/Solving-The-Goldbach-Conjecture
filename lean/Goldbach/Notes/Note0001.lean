@@ -3174,6 +3174,7 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
     (hcop : Nat.Coprime a q) (hcop₀ : Nat.Coprime a₀ q₀)
     (hpair : (a, q) ≠ (a₀, q₀))
     (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * R ^ 2 ≤ η * N)
     (hqR : (q : ℝ) ≤ R) (hq₀R : (q₀ : ℝ) ≤ R)
     (hnearest :
       ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
@@ -3191,7 +3192,7 @@ theorem g4_minor_arc_noncentral_poisson_term_bound
     apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
     apply (le_div_iff₀ hRpos).2
     have hsizeq := mul_le_mul_of_nonneg_right
-      (show 10 * R ^ 2 ≤ η * N from by nlinarith [hR])
+      hsize
       (le_of_lt hqpos)
     dsimp [T]
     nlinarith [hsizeq, hR, hqR]
