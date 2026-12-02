@@ -3304,6 +3304,39 @@ theorem g4FareyPoissonTerm_eq_tsum
   simp [g4FareyPoissonTerm, g4BumpPoissonSeries,
     g4BumpPoissonInput]
 
+
+
+/-- Moving a smooth-kernel factor between two additive characters
+does not change the combined frequency. -/
+theorem g4BumpCharacter_mul_factor_mul
+    (β γ t : ℝ) (c : ℂ) :
+    g4BumpCharacter β t * c * g4BumpCharacter γ t =
+      g4BumpCharacter (β + γ) t * c := by
+  calc
+    g4BumpCharacter β t * c * g4BumpCharacter γ t =
+        (g4BumpCharacter β t * g4BumpCharacter γ t) * c := by
+          ac_rfl
+    _ = g4BumpCharacter (β + γ) t * c := by
+          rw [g4BumpCharacter_add]
+
+/-- Expanding the Ramanujan sums in b_R and multiplying by e(-αn)
+produces exactly the finite sum of shifted arithmetic frequencies.
+The shift is a/q - α, not α - a/q. -/
+theorem g4ArithmeticFourierInput_eq_reduced_residue_sum
+    (η N α : ℝ) (R : ℕ) (n : ℤ) :
+    g4ArithmeticFourierInput η N R α n =
+      ∑ q ∈ Finset.Icc 1 R,
+        ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          g4BumpCharacter
+            ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+          Complex.ofReal
+            (g4BumpScale (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+  simp only [g4ArithmeticFourierInput, g4ArithmeticWeight,
+    g4RamanujanSum]
+  simp_rw [Finset.sum_mul]
+  simp_rw [g4BumpCharacter_mul_factor_mul]
+  simp [sub_eq_add_neg]
+
 /-- The Ramanujan sum is explicitly the finite sum over canonical
 reduced residue representatives. -/
 theorem g4RamanujanSum_eq_reduced_residue_sum
