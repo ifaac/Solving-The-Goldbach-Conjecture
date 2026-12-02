@@ -994,9 +994,9 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
           ((16 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₁) t| +
             (9 / 7 : ℝ) * |iteratedDeriv j (bumpPsiScale scale₂) t|) := hmono
     _ = (16 / 7 : ℝ) *
-          ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₁) t| +
+          (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₁) t|) +
         (9 / 7 : ℝ) *
-          ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₂) t| := by
+          (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₂) t|) := by
       rw [MeasureTheory.integral_add
         (hscale₁.const_mul (16 / 7 : ℝ))
         (hscale₂.const_mul (9 / 7 : ℝ))]
@@ -1008,13 +1008,13 @@ theorem g4_bump_iteratedDeriv_L1_bound (j : ℕ) :
       have h₂L1 := bumpPsiScale_iteratedDeriv_L1 scale₂ ha₂ j
       calc
         (16 / 7 : ℝ) *
-            ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₁) t| +
+            (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₁) t|) +
           (9 / 7 : ℝ) *
-            ∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₂) t| =
+            (∫ t : ℝ, |iteratedDeriv j (bumpPsiScale scale₂) t|) =
           (16 / 7 : ℝ) *
-              ((scale₁⁻¹)^j * ∫ t : ℝ, |iteratedDeriv j bumpPsi t|) +
+              ((scale₁⁻¹)^j * (∫ t : ℝ, |iteratedDeriv j bumpPsi t|)) +
             (9 / 7 : ℝ) *
-              ((scale₂⁻¹)^j * ∫ t : ℝ, |iteratedDeriv j bumpPsi t|) := by
+              ((scale₂⁻¹)^j * (∫ t : ℝ, |iteratedDeriv j bumpPsi t|)) := by
           have hm₁ := congrArg (fun z : ℝ => (16 / 7 : ℝ) * z) h₁L1
           have hm₂ := congrArg (fun z : ℝ => (9 / 7 : ℝ) * z) h₂L1
           linarith
