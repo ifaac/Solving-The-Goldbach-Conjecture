@@ -1864,11 +1864,11 @@ theorem g4_bump_poisson_central_frequency_bound
   let central : ℤ → ℂ := fun k => if k = 0 then F k else 0
   let tail : ℤ → ℂ := fun k => if k = 0 then 0 else F k
   have hcentral : HasSum central (F 0) := by
-    refine hasSum_single 0 ?_
+    refine hasSum_single (α := ℂ) (0 : ℤ) ?_
     intro k hk
     simp [central, hk]
   have htail_norm : Summable (fun k : ℤ => ‖tail k‖) := by
-    simpa [tail, F] using
+    simpa [tail, F, norm_ite] using
       (g4BumpFourier_off_center_summable m hm T β hT hβ)
   have htail : Summable tail := Summable.of_norm htail_norm
   have hsplit (k : ℤ) : F k = central k + tail k := by
@@ -1878,7 +1878,7 @@ theorem g4_bump_poisson_central_frequency_bound
     calc
       (∑' k : ℤ, F k) =
           ∑' k : ℤ, (central k + tail k) :=
-        tsum_congr fun k => (hsplit k).symm
+        tsum_congr fun k => hsplit k
       _ = (∑' k : ℤ, central k) + ∑' k : ℤ, tail k :=
         Summable.tsum_add hcentral.summable htail
       _ = F 0 + ∑' k : ℤ, tail k := by
@@ -1899,8 +1899,7 @@ theorem g4_bump_poisson_central_frequency_bound
       exact g4BumpFourier_even (T * β)
     · have hβ_neg : β < 0 := lt_of_not_ge hβ_nonneg
       rw [abs_of_neg hβ_neg]
-      congr 1
-      ring
+      exact congrArg g4BumpFourier (by ring)
   have herror :
       ‖(∑' n : ℤ, g4BumpPoissonInput T β n) - F 0‖ ≤
         D * (2 / T) ^ m := by
