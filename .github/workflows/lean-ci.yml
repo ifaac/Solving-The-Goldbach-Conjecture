@@ -2,7 +2,7 @@ name: Lean formal verification
 
 on:
   push:
-    branches: [main, lean-formalize-note-0001-complete]
+    branches: [main, lean-formalize-note-0001-complete, lean-formalize-note-0002-core]
     paths:
       - "lean/**"
       - ".github/workflows/lean-ci.yml"
