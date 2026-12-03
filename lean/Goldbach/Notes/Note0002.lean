@@ -704,10 +704,20 @@ theorem lagrangeWeight_resolvent_pos
     · exact (div_lt_one hden).2 (by linarith)
   have hprod :
       ∏ i : Fin m, nodeSq m i / (nodeSq m i + s) < 1 := by
-    apply Finset.prod_lt_one
-    · intro i hi
-      exact (hfactor i).2
-    · exact ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+    calc
+      ∏ i : Fin m, nodeSq m i / (nodeSq m i + s) =
+          ∏ i ∈ (Finset.univ : Finset (Fin m)),
+            nodeSq m i / (nodeSq m i + s) := by simp
+      _ < ∏ i ∈ (Finset.univ : Finset (Fin m)), (1 : ℝ) :=
+        Finset.prod_lt_prod_of_nonempty₀
+          (by
+            intro i hi
+            exact (hfactor i).1)
+          (by
+            intro i hi
+            exact (hfactor i).2)
+          ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+      _ = 1 := by simp
   exact mul_pos (one_div_pos.mpr hs) (sub_pos.mpr hprod)
 
 end Goldbach.Notes.Note0002
