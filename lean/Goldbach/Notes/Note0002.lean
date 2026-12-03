@@ -5178,9 +5178,15 @@ theorem higherOrderKernel_power_parameter_floor_cutoff
     dsimp [R]
     exact Nat.floor_pos.mpr hNtheta
   have hR : 1 ≤ R := by omega
+  have hNpos : 0 < N := by
+    have hthreshold :
+        0 < (10 : ℝ) ^ (1 /
+          (1 - θ * (2 + 1 / (4 * (m : ℝ))))) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact lt_of_lt_of_le hthreshold hNlarge
   have hRle : (R : ℝ) ≤ N ^ θ := by
     dsimp [R]
-    exact Nat.floor_le (by positivity)
+    exact Nat.floor_le (Real.rpow_nonneg (le_of_lt hNpos) θ)
   obtain ⟨hηpos, hηle, hsize⟩ :=
     higherOrderKernel_power_parameter_size_condition
       m hm θ N R hθpos hθlt hNlarge hR hRle
