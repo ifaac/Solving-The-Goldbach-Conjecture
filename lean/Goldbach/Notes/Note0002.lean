@@ -1301,7 +1301,7 @@ theorem higherOrderKernelComplexMomentIntegrand_integrable
         t ^ n • Complex.ofReal (higherOrderKernel m t))
     exact HasCompactSupport.smul_left (R := ℝ) (M := ℂ)
       (f := fun t : ℝ => t ^ n) hsupp
-  (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous.integrable_of_hasCompactSupport
+  exact (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous.integrable_of_hasCompactSupport
     hcompact
 
 /-- Every iterated derivative of the Fourier transform is the Fourier
@@ -1566,12 +1566,13 @@ theorem higherOrderKernelFourier_taylor_remainder_bound
     ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1,
       ‖higherOrderKernelFourier m hm x - 1‖ ≤ C * x ^ (2 * m) := by
   have hcontFull :
-      ContDiffOn ℝ (↑(2 * m : ℕ))
+      ContDiffOn ℝ (↑(2 * m : ℕ) : WithTop ℕ∞)
         (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) :=
     ((higherOrderKernelFourier_contDiff m hm).of_le
-      (show (↑(2 * m : ℕ) : ℕ∞) ≤ ⊤ from le_top)).contDiffOn
+      (show (↑(2 * m : ℕ) : WithTop ℕ∞) ≤ ⊤ from le_top)).contDiffOn
   have hlevel :
-      (↑(2 * m - 1 : ℕ) + 1 : ℕ∞) = ↑(2 * m : ℕ) := by
+      (↑(2 * m - 1 : ℕ) + 1 : WithTop ℕ∞) =
+        ↑(2 * m : ℕ) := by
     have hnat : 2 * m - 1 + 1 = 2 * m := by omega
     exact_mod_cast hnat
   have hcont :
@@ -3084,7 +3085,7 @@ theorem higherOrderKernel_major_arc_arithmetic_fourier_bound
       hη hηle hR' hsize hq₀pos hq₀R hβ
   obtain ⟨Ccentral, hCcentral, hcentralPoisson⟩ :=
     higherOrderKernel_major_arc_central_poisson_bound
-      m hm η N (R : ℝ) α β a₀ q₀ hq₀ ha₀ hη hηle hR hsize hq₀R hβ hα
+      m hm η N (R : ℝ) α β a₀ q₀ hq₀ ha₀ hη hηle hR' hsize hq₀R hβ hα
   have hcentralOne :
       ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
           (a₀, q₀) - 1‖ ≤
@@ -3170,7 +3171,7 @@ theorem higherOrderKernel_major_arc_arithmetic_fourier_bound
         higherOrderKernelArithmeticFourierInput m η N R α n) =
         higherOrderKernelFareyPoissonSum m hm R η N α :=
     higherOrderKernelArithmeticFourierInput_tsum_eq_fareyPoissonSum
-      m hm hη hN R α
+      m hm hη hNpos R α
   have hsplit :=
     higherOrderKernelFareyPoissonSum_eq_central_add_noncentral
       m hm R η N α a₀ q₀ hcenter
