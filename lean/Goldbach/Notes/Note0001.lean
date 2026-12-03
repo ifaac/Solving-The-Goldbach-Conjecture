@@ -4437,3 +4437,121 @@ theorem g4_minor_arc_arithmetic_fourier_bound
   refine ⟨Cnoncentral + Ccentral,
     add_pos hCnoncentral hCcentral, ?_⟩
   simpa [L] using hminor
+
+
+/-! ### Explicit major and minor arcs on a real lift of the circle -/
+
+/-- The inverse image on ℝ of the major arcs on 𝕋: a point is in a
+major arc when it is within R/(qN), modulo an integer, of a reduced
+fraction a/q with 1 ≤ q ≤ R. -/
+def g4MajorArcLift (R : ℕ) (N α : ℝ) : Prop :=
+  ∃ (a q : ℕ) (k : ℤ),
+    0 < q ∧ q ≤ R ∧ a < q ∧ Nat.Coprime a q ∧
+      |α - (a : ℝ) / (q : ℝ) - (k : ℝ)| ≤
+        (R : ℝ) / ((q : ℝ) * N)
+
+/-- The minor arcs are the complement of the major arcs. -/
+def g4MinorArcLift (R : ℕ) (N α : ℝ) : Prop :=
+  ¬ g4MajorArcLift R N α
+
+/-- The arithmetic Fourier input is one-periodic in α, because every
+frequency is sampled at an integer n. -/
+theorem g4_arithmetic_fourier_input_int_periodic
+    (η N α : ℝ) (R : ℕ) (z n : ℤ) :
+    Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+        η N (R : ℕ) (α + (z : ℝ)) n =
+      Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+        η N R α n := by
+  unfold Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+  have hfreq :
+      -(α + (z : ℝ)) = -α + ((-z : ℤ) : ℝ) := by
+    push_cast
+    ring
+  rw [hfreq,
+    Goldbach.Notes.Note0001.g4BumpCharacter_int_periodic (-α) (-z) n]
+
+/-- Consequently the full arithmetic Fourier sum is one-periodic in
+the real representative of the torus variable. -/
+theorem g4_arithmetic_fourier_input_tsum_int_periodic
+    (η N α : ℝ) (R : ℕ) (z : ℤ) :
+    (∑' n : ℤ,
+      Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+        η N R (α + (z : ℝ)) n) =
+    ∑' n : ℤ,
+      Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+        η N R α n := by
+  apply tsum_congr
+  intro n
+  exact g4_arithmetic_fourier_input_int_periodic η N α R z n
+
+/-- The major-arc estimate in the note, now stated for membership in
+the explicitly defined major arcs rather than only for a chosen
+center and local coordinate. -/
+theorem g4_major_arc_lift_arithmetic_fourier_bound
+    (m : ℕ) (hm : 1 < m)
+    (η N α : ℝ) (R : ℕ)
+    (hη : 0 < η) (hηle : η ≤ 1) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hmem : g4MajorArcLift R N α) :
+    ∃ Cquartic Ctail : ℝ, 0 ≤ Cquartic ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) - 1‖
+        ≤ Cquartic * η ^ 4 +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (η * N / (R : ℝ) ^ 2)) ^ m)) := by
+  rcases hmem with
+    ⟨a₀, q₀, k, hq₀, hq₀Rnat, ha₀, hcop₀, hβdist⟩
+  let α₀ : ℝ := α - (k : ℝ)
+  let β : ℝ := α₀ - (a₀ : ℝ) / (q₀ : ℝ)
+  have hβeq : β = α - (a₀ : ℝ) / (q₀ : ℝ) - (k : ℝ) := by
+    dsimp [β, α₀]
+    ring
+  have hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N) := by
+    rw [hβeq]
+    exact hβdist
+  have hαrepr :
+      α₀ = (a₀ : ℝ) / (q₀ : ℝ) + β := by
+    dsimp [α₀, β]
+    ring
+  have hq₀R : (q₀ : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hq₀Rnat
+  obtain ⟨Cquartic, Ctail, hCquartic, hCtail, hbound⟩ :=
+    Goldbach.Notes.Note0001.g4_major_arc_arithmetic_fourier_bound
+      m hm η N α₀ β R a₀ q₀
+      hq₀ ha₀ hcop₀ hη hηle hR hsize hq₀R hβ hαrepr
+  have hα₀ : α₀ + (k : ℝ) = α := by
+    dsimp [α₀]
+    ring
+  have hsum :
+      (∑' n : ℤ,
+        Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) =
+      (∑' n : ℤ,
+        Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α₀ n) := by
+    apply tsum_congr
+    intro n
+    rw [← hα₀]
+    exact g4_arithmetic_fourier_input_int_periodic η N α₀ R k n
+  refine ⟨Cquartic, Ctail, hCquartic, hCtail, ?_⟩
+  rw [hsum]
+  exact hbound
+
+/-- The minor-arc estimate is in fact uniform in α, and therefore
+applies in particular on the complement of the major arcs. -/
+theorem g4_minor_arc_lift_arithmetic_fourier_bound
+    (m : ℕ) (hm : 1 < m)
+    (η N α : ℝ) (R : ℕ)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (_hminor : g4MinorArcLift R N α) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n)‖
+        ≤ 25 / 7 +
+          4 * (R : ℝ) ^ 2 *
+            (C /
+              (((1 / 2 : ℝ) *
+                (η * N / (R : ℝ) ^ 2)) ^ m)) := by
+  exact g4_minor_arc_arithmetic_fourier_bound
+    m hm η N α R hη hN hR hsize
