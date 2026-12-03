@@ -1565,21 +1565,10 @@ theorem higherOrderKernelFourier_taylor_remainder_bound
     (m : ℕ) (hm : 2 ≤ m) :
     ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1,
       ‖higherOrderKernelFourier m hm x - 1‖ ≤ C * x ^ (2 * m) := by
-  have hcontFull :
-      ContDiffOn ℝ ((2 * m : ℕ∞) : WithTop ℕ∞)
-        (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) :=
-    ((higherOrderKernelFourier_contDiff m hm).of_le
-      (show ((2 * m : ℕ∞) : WithTop ℕ∞) ≤ (⊤ : WithTop ℕ∞) from le_top)).contDiffOn
-  have hlevel :
-      ((↑(2 * m - 1 : ℕ) + 1 : ℕ∞) : WithTop ℕ∞) =
-        ((2 * m : ℕ∞) : WithTop ℕ∞) := by
-    have hnat : 2 * m - 1 + 1 = 2 * m := by omega
-    exact_mod_cast hnat
   have hcont :
-      ContDiffOn ℝ ((↑(2 * m - 1 : ℕ) + 1 : ℕ∞) : WithTop ℕ∞)
-        (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) := by
-    rw [hlevel]
-    exact hcontFull
+      ContDiffOn ℝ ((2 * m - 1) + 1 : ℕ)
+        (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) :=
+    ((higherOrderKernelFourier_contDiff m hm).of_le (by simp)).contDiffOn
   obtain ⟨C, hC⟩ :=
     exists_taylor_mean_remainder_bound (n := 2 * m - 1) hcont
   refine ⟨C, fun x hx => ?_⟩
