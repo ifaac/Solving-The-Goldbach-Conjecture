@@ -1626,6 +1626,22 @@ theorem higherOrderKernelCharacter_add (β γ t : ℝ) :
   push_cast
   ring
 
+/-- Multiplication by a fixed complex factor commutes with combining
+two additive characters into their sum frequency. -/
+theorem higherOrderKernelCharacter_mul_factor_mul
+    (β γ t : ℝ) (c : ℂ) :
+    higherOrderKernelCharacter β t * c *
+        higherOrderKernelCharacter γ t =
+      higherOrderKernelCharacter (β + γ) t * c := by
+  calc
+    higherOrderKernelCharacter β t * c *
+        higherOrderKernelCharacter γ t =
+        (higherOrderKernelCharacter β t *
+          higherOrderKernelCharacter γ t) * c := by
+            ac_rfl
+    _ = higherOrderKernelCharacter (β + γ) t * c := by
+          rw [higherOrderKernelCharacter_add]
+
 /-- Adding an integer to the frequency leaves an integer sample unchanged. -/
 theorem higherOrderKernelCharacter_int_periodic
     (β : ℝ) (z n : ℤ) :
@@ -2177,7 +2193,7 @@ theorem higherOrderKernelArithmeticFourierInput_eq_reduced_residue_sum
   simp only [higherOrderKernelArithmeticFourierInput,
     higherOrderKernelArithmeticWeight, higherOrderKernelRamanujanSum]
   simp_rw [Finset.sum_mul]
-  simp_rw [higherOrderKernelCharacter_add]
+  simp_rw [higherOrderKernelCharacter_mul_factor_mul]
   simp [sub_eq_add_neg]
 
 /-- Every arithmetic scale at an allowed denominator is positive. -/
@@ -2635,7 +2651,7 @@ theorem higherOrderKernel_major_arc_noncentral_poisson_sum_bound
     have hterm := huniform p.1 p.2 hqpos hap hcop hqR hpair
     simpa [L] using hterm
   have hsum :=
-    Goldbach.Notes.Note0001.g4_norm_sum_le_card_mul_of_forall
+    g4_norm_sum_le_card_mul_of_forall
       (higherOrderKernelFareyNoncentralPairs R a₀ q₀)
       (fun p =>
         higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p)
@@ -2867,8 +2883,9 @@ theorem higherOrderKernel_major_arc_central_poisson_bound
     have hsizeq :=
       mul_le_mul_of_nonneg_right hsize (le_of_lt hq₀pos)
     nlinarith [hsizeq, hR', hq₀ge]
-  have hηN_le_N : η * N ≤ N :=
-    mul_le_of_le_one_left (le_of_lt hNpos) hηle
+  have hηN_le_N : η * N ≤ N := by
+    simpa using
+      mul_le_mul_of_nonneg_right hηle (le_of_lt hNpos)
   have hNlower : 10 * (R : ℝ) ^ 2 ≤ N :=
     le_trans hsize hηN_le_N
   have hq₀Nlower :
