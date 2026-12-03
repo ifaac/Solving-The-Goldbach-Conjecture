@@ -57,10 +57,14 @@ Lean lemmas is not a substitute for a Lean proof.
   [run 46574647483](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46574647483).
   Its placeholder/user-axiom scan and `lake build` succeeded for the merged
   Note 0068–0069 batch and all previously merged modules.
-- **No complete PDF note is currently certified as fully formalized.**
-  The compiled declarations are exact arithmetic, support, phase, variance,
-  and finite-summation components. The analytic estimates and final
-  prime-pair aggregations remain outside Lean.
+- The current `lean-formalize-note-0001-complete` branch has also passed the
+  full placeholder/user-axiom scan and `lake build` in
+  [run 47155652860](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47155652860).
+- **Note 0001 is fully formalized on PR #23's branch, but is not yet merged into `main`.**
+  Its stated smooth-kernel, Fourier/Poisson, Ramanujan-sum, and major/minor-arc
+  estimates have corresponding Lean proofs. No complete note has yet been
+  merged into `main` as **FORMALIZED**; the other note modules remain partial
+  or not formalized as recorded below.
 
 ## Note-by-note inventory
 
@@ -71,7 +75,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 | Note | Research note | Overall Lean status |
 |---:|---|---|
-| 0001 | Fourth-order smoothing kernel | PARTIAL |
+| 0001 | Fourth-order smoothing kernel | FORMALIZED on PR #23 branch (unmerged) |
 | 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
@@ -158,23 +162,27 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 ## Additional exact Lean declarations
 
-The modules below provide supporting declarations only. Every listed note
-remains **PARTIAL**; none is being represented as a complete formal proof.
+The modules below are the Lean note modules currently imported by
+`Goldbach.lean`. Note 0001 is fully formalized on PR #23's branch but is not
+yet merged into `main`; the other modules described below remain **PARTIAL**
+and are not represented as complete formal proofs.
 
 
-- `Goldbach/Notes/Note0001.lean`:
+- `Goldbach/Notes/Note0001.lean` (**FORMALIZED on PR #23's branch**):
   proves the explicit normalized compactly-supported smooth bump; the
   fourth-order kernel's plateau, support, outer-annulus formula, mass and
-  moment identities (including second-moment cancellation); and the
-  `L¹` bound `‖G₄‖₁ ≤ 25/7`. It also proves the scaled-moment
-  change-of-variables identity, rapid Schwartz Fourier decay, the
-  sixth-order Fourier Taylor remainder and quartic small-frequency bound,
-  exact frequency-shifted Poisson summation, a central-frequency
-  approximation with an `O_m(T^{-m})` error for `T ≥ 1` and
-  `|β| ≤ 1/2`, and the all-orders derivative estimate
-  `‖G₄⁽ʲ⁾‖₁ ≤ (16/7·(2/3)^j + 9/7·(1/2)^j)‖ψ⁽ʲ⁾‖₁`.
-  The Ramanujan-sum major/minor-arc estimates for `b_R` remain
-  unformalized.
+  moment identities (including second-moment cancellation); the
+  `L¹` bound `‖G₄‖₁ ≤ 25/7`; and the all-orders derivative `L¹` bound.
+  It proves the scaled-moment change-of-variables identity, rapid Schwartz
+  Fourier decay, the sixth-order Fourier Taylor remainder and quartic
+  small-frequency bound, exact frequency-shifted Poisson summation, and the
+  uniform central-frequency approximation. It also formalizes the finite
+  Ramanujan-weighted coefficient `b_R`, its exact reduced-residue/Farey–Poisson
+  expansion, the noncentral major/minor-arc rapid-decay aggregation, and the
+  final major-arc and minor-arc Fourier bounds, including the inverse-eighth-root
+  parameter choice. These proofs cover every established claim in
+  `docs/0001-fourth-order-smoothing-kernel.tex`; no open formalization
+  obligation remains for that note.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
@@ -320,7 +328,7 @@ Formalization is dependency-driven, not merely a sequence of copying equations f
    Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
    weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
    normalizations match each note.
-3. **Formalize the spectral/exceptional-set chain (Notes 0001–0065).** Distinguish exact
+3. **Formalize the remaining spectral/exceptional-set chain (Notes 0002–0065).** Note 0001 is complete on PR #23; distinguish exact
    identities, finite rational certificates, imported literature theorems, conditional
    implications, obstructions, and open conjectures.
 4. **Formalize the upper-tail chain (Notes 0073–0082).** Keep RH inputs explicit or import
