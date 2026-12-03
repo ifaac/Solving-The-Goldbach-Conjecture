@@ -4631,8 +4631,10 @@ theorem g4_eta_inverse_eighth_root_size_iff
       10 * ((R : ℝ) ^ 2 / η) ≤ N := by
   constructor
   · intro h
+    have hmul : 10 * (R : ℝ) ^ 2 ≤ N * η := by
+      nlinarith [h]
     have hdiv : (10 * (R : ℝ) ^ 2) / η ≤ N :=
-      (div_le_iff₀ hη.1).2 (by simpa [mul_comm] using h)
+      (div_le_iff₀ hη.1).2 hmul
     calc
       10 * ((R : ℝ) ^ 2 / η) =
           (10 * (R : ℝ) ^ 2) / η := by ring
@@ -4643,8 +4645,9 @@ theorem g4_eta_inverse_eighth_root_size_iff
         (10 * (R : ℝ) ^ 2) / η =
             10 * ((R : ℝ) ^ 2 / η) := by ring
         _ ≤ N := h
-    have hh := (div_le_iff₀ hη.1).1 hdiv
-    simpa [mul_comm] using hh
+    have hmul : 10 * (R : ℝ) ^ 2 ≤ N * η :=
+      (div_le_iff₀ hη.1).1 hdiv
+    nlinarith [hmul]
 
 /-- Major-arc bound with η supplied through the inverse-eighth-root
 parameter condition from the final parameter choice in the note. -/
