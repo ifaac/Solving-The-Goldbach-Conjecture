@@ -610,7 +610,6 @@ theorem lagrangeWeight_resolvent_identity
         intro i hi
         rw [show Q = nodeResolventQuotient m s by rfl,
           nodeResolventQuotient_eval_node_div m hm hs i]
-        rfl
       _ = Q.eval 0 := hinterp
   have hsumMul :
       pval * (∑ i : Fin m,
@@ -683,7 +682,7 @@ theorem lagrangeWeight_resolvent_identity
     (∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s)) =
         (1 / s) *
           (s * (∑ i : Fin m,
-            lagrangeWeight m i / (nodeSq m i + s)) := by
+            lagrangeWeight m i / (nodeSq m i + s))) := by
               field_simp [ne_of_gt hs]
     _ = (1 / s) *
           (1 - ∏ i : Fin m, nodeSq m i / (nodeSq m i + s)) := by
