@@ -36,6 +36,11 @@ commit
 The push-triggered verification on the merge commit also passed in
 [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378).
 
+The clean Note 0002 pull-request branch also passes the forbidden-placeholder/user-axiom
+scan and full `lake build` in [PR CI run 47171878219](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47171878219),
+on commit [`f30f83c`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/f30f83c925f016186335c084275a77f74bbe5e48).
+This is a PR-head verification, not yet a change merged to `main`.
+
 The successful full build certifies the Lean declarations imported by
 `Goldbach.lean` in the verified PR-head tree. It does not prove the strong
 Goldbach conjecture or any research-note result that is not formalized in the
@@ -51,6 +56,15 @@ compiled Lean project.
   uniform central-frequency approximation; the finite Ramanujan-weighted
   coefficient and reduced-residue/Farey–Poisson expansion; noncentral
   major/minor-arc decay; and the final major-arc and minor-arc Fourier bounds.
+
+- `Goldbach/Notes/Note0002.lean` is **PARTIAL**. It proves the Lagrange
+  interpolation identity for the equally spaced squared nodes, the exact
+  first non-cancelled node moment, and defines the actual signed higher-order
+  kernel as a finite combination of normalized dilates. The PR-head build
+  verifies its smoothness, evenness, compact support, unit mass, cancellation
+  of all lower positive even moments, and exact first surviving even moment.
+  The central-plateau positivity and the Fourier/Poisson and major/minor-arc
+  estimates have not yet been formalized.
 
 - `Goldbach/UpperTail/Arithmetic.lean` proves:
   - positivity of a positive integer strictly below a prime not being divisible by it;

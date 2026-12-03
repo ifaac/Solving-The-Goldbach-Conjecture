@@ -48,23 +48,21 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean library root `Goldbach.lean` imports **17 note-support modules**
+- The Lean library root `Goldbach.lean` imports **18 note-support modules**
   and two shared foundations: `Goldbach/UpperTail/Arithmetic.lean` and
-  `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
-  `Note0001`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
+  `Goldbach/UpperTail/KernelAlgebra.lean`. The 18 note modules are
+  `Note0001`, `Note0002`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
   Note 0071 is being formalized separately and is not yet merged into `main`.
-- The latest completed full Lean verification covering Note 0001 is
-  [run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160),
-  which passed the placeholder/user-axiom scan and full `lake build` on
-  PR-validation commit [`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f).
-  The same Note 0001 source is now included on `main` in merge commit
-  [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
-  The push-triggered build on that merge commit also passed the full scan and
-  `lake build` in [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378).
-- **Note 0001 is fully formalized.**
-  Its stated smooth-kernel, Fourier/Poisson, Ramanujan-sum, and major/minor-arc
-  estimates have corresponding Lean proofs. The other note modules remain
-  partial or not formalized as recorded below.
+- Note 0001's full formalization on `main` passed the placeholder/user-axiom
+  scan and `lake build` in [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378),
+  on merge commit [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
+- **Notes 0001 and 0002 are fully formalized on this PR branch.**
+  Note 0002's exact PR-head commit [`d000ee7`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d000ee776bfb1a3be28a69fdb2bb23a1e2eb9225)
+  passed the forbidden-placeholder/user-axiom scan and full `lake build`
+  in [run 47214775325](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775325);
+  its Markdown check passed in [run 47214775145](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775145).
+  Note 0002 is formalized on this PR head but is not yet merged into `main`.
+  The remaining note modules retain the individual statuses recorded below.
 
 ## Note-by-note inventory
 
@@ -76,7 +74,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | Note | Research note | Overall Lean status |
 |---:|---|---|
 | 0001 | Fourth-order smoothing kernel | FORMALIZED |
-| 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
+| 0002 | Higher-order moment-cancelling kernels | FORMALIZED |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
 | 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
@@ -163,8 +161,9 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 ## Additional exact Lean declarations
 
 The modules below are the Lean note modules currently imported by
-`Goldbach.lean`. Note 0001 is fully formalized; the other modules described
-below remain **PARTIAL** and are not represented as complete formal proofs.
+`Goldbach.lean`. Notes 0001 and 0002 are fully formalized on this PR head;
+the other modules described below remain partial or not formalized as
+recorded in the inventory.
 
 
 - `Goldbach/Notes/Note0001.lean` (**FORMALIZED**):
@@ -182,6 +181,30 @@ below remain **PARTIAL** and are not represented as complete formal proofs.
   parameter choice. These proofs cover every established claim in
   `docs/0001-fourth-order-smoothing-kernel.tex`; no open formalization
   obligation remains for that note.
+
+- `Goldbach/Notes/Note0002.lean` (**FORMALIZED on this PR head; pending merge**):
+  proves the squared-node ordering and Lagrange interpolation identities,
+  the exact cancelled moments and first surviving moment, and the smooth,
+  even, compactly supported signed kernel. It also proves the positive
+  resolvent identity, inverse-scale positivity, positive central plateau,
+  and sign change. The Fourier section derives the actual Schwartz transform,
+  all-order rapid decay, the order-`2m` Taylor estimate, and exact
+  frequency-shifted Poisson summation with uniform central and off-centre
+  bounds. The arithmetic section defines the Ramanujan-weighted coefficient,
+  proves its exact finite reduced-residue/Farey--Poisson expansion, and
+  establishes arbitrary-order major-arc and minor-arc estimates. The
+  real-lift theorems identify the major-arc set from Note 0001, prove
+  one-periodicity in the real representative, transport the major-arc
+  estimate to the lifted set, and give the minor-arc estimate (in fact,
+  uniformly for every real frequency). Finally, Lean proves the choice
+  `η = R^(-1/(4m))`, the equivalent size condition, the floor cutoff
+  `R = floor(N^θ)`, the full admissible range
+  `0 < θ < 4m/(8m+1)`, and the limit of that exponent to `1/2`.
+  The exact PR-head commit [`d000ee7`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d000ee776bfb1a3be28a69fdb2bb23a1e2eb9225)
+  passed the forbidden-placeholder/user-axiom scan and full `lake build`
+  in [run 47214775325](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775325);
+  the Markdown check passed in [run 47214775145](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775145).
+  This formalizes Note 0002's established claims; it does not prove Goldbach.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
@@ -327,7 +350,7 @@ Formalization is dependency-driven, not merely a sequence of copying equations f
    Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
    weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
    normalizations match each note.
-3. **Formalize the remaining spectral/exceptional-set chain (Notes 0002–0065).** Note 0001 is complete; distinguish exact
+3. **Formalize the remaining spectral/exceptional-set chain (Notes 0003–0065).** Notes 0001 and 0002 are complete on this PR head; distinguish exact
    identities, finite rational certificates, imported literature theorems, conditional
    implications, obstructions, and open conjectures.
 4. **Formalize the upper-tail chain (Notes 0073–0082).** Keep RH inputs explicit or import
