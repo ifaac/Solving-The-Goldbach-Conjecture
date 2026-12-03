@@ -3789,7 +3789,4 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform_order
 
 
 
-/-- The integer samples of the modulated, scaled higher-order kernel
-are summable, by Schwartz regularity. -/
-
 end Goldbach.Notes.Note0002
