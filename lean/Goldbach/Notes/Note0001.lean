@@ -4631,10 +4631,19 @@ theorem g4_eta_inverse_eighth_root_size_iff
       10 * ((R : ℝ) ^ 2 / η) ≤ N := by
   constructor
   · intro h
-    apply (div_le_iff₀ hη.1).2
-    simpa [mul_comm] using h
+    have hdiv : (10 * (R : ℝ) ^ 2) / η ≤ N :=
+      (div_le_iff₀ hη.1).2 (by simpa [mul_comm] using h)
+    calc
+      10 * ((R : ℝ) ^ 2 / η) =
+          (10 * (R : ℝ) ^ 2) / η := by ring
+      _ ≤ N := hdiv
   · intro h
-    have hh := (div_le_iff₀ hη.1).1 h
+    have hdiv : (10 * (R : ℝ) ^ 2) / η ≤ N := by
+      calc
+        (10 * (R : ℝ) ^ 2) / η =
+            10 * ((R : ℝ) ^ 2 / η) := by ring
+        _ ≤ N := h
+    have hh := (div_le_iff₀ hη.1).1 hdiv
     simpa [mul_comm] using hh
 
 /-- Major-arc bound with η supplied through the inverse-eighth-root
