@@ -8,8 +8,8 @@ This first module formalizes the interpolation spine of the note:
 the equally spaced squared dilation nodes are distinct, the barycentric
 weights are the evaluations at zero of the Lagrange basis, and those
 weights reproduce evaluation at zero for every polynomial of degree
-less than the number of nodes. The vanishing moments through order
-2(m-1) follow as a direct specialization.
+less than the number of nodes. The resulting weighted node-moment
+cancellations through degree m-1 are proved explicitly below.
 
 The higher moment formula, positivity of the central plateau, and the
 uniform Fourier/major-arc/minor-arc estimates remain separate obligations.
@@ -74,8 +74,8 @@ theorem weighted_eval_eq_eval_zero
   have hsum :
       I.eval 0 =
         ∑ i : Fin m, lagrangeWeight m i * P.eval (nodeSq m i) := by
-    dsimp [I, lagrangeWeight]
-    simp [Lagrange.interpolate_apply, mul_comm]
+    simp [I, lagrangeWeight, Lagrange.interpolate_apply,
+      eval_finsetSum, eval_mul, eval_C, mul_comm]
   calc
     (∑ i : Fin m, lagrangeWeight m i * P.eval (nodeSq m i)) =
         I.eval 0 := hsum.symm
@@ -86,7 +86,7 @@ theorem weighted_eval_eq_eval_zero
 /-- The weights have total mass one. -/
 theorem lagrangeWeight_mass (m : ℕ) (hm : 2 ≤ m) :
     (∑ i : Fin m, lagrangeWeight m i) = 1 := by
-  have h := weighted_eval_eq_eval_zero m hm (1 : ℝ[X]) (by simp)
+  have h := weighted_eval_eq_eval_zero m hm (1 : ℝ[X]) (by omega)
   simpa using h
 
 /-- All positive even moments below order 2m are cancelled by the
@@ -100,7 +100,7 @@ theorem lagrangeWeight_moment_cancel
     exact WithBot.coe_lt_coe.mpr (by omega)
   have h := weighted_eval_eq_eval_zero m hm (X ^ r) hdeg
   have hzero : (X ^ r : ℝ[X]).eval 0 = 0 := by
-    simp [eval_X_pow, Nat.ne_of_gt hr₀]
-  simpa [eval_X_pow, Nat.ne_of_gt hr₀, hzero] using h
+    simp [Nat.ne_of_gt hr₀]
+  simpa [Nat.ne_of_gt hr₀, hzero] using h
 
 end Goldbach.Notes.Note0002
