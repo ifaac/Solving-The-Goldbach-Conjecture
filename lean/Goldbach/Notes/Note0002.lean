@@ -4940,4 +4940,17 @@ theorem higherOrderKernel_power_parameter_minor_arc_bound_order
     m hm A hA (higherOrderKernelEtaChoice m R) N α R
     hηpos hNpos hR hsize
 
+/-- The admissible exponent in Note 0002 converges to one half as
+the cancellation order m tends to infinity. -/
+theorem higherOrderKernel_parameter_exponent_tendsto :
+    Tendsto
+      (fun m : ℕ =>
+        (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+      atTop (𝓝 (1 / 2 : ℝ)) := by
+  simpa [add_comm] using
+    (tendsto_add_mul_div_add_mul_atTop_nhds
+      (0 : ℝ) (1 : ℝ) (4 : ℝ) (d := (8 : ℝ))
+      (by norm_num : (8 : ℝ) ≠ 0))
+
+
 end Goldbach.Notes.Note0002
