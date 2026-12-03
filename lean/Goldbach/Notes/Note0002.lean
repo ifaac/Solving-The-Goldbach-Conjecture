@@ -727,4 +727,135 @@ theorem lagrangeWeight_resolvent_pos
       _ = 1 := by simp
   exact mul_pos (one_div_pos.mpr hs) (sub_pos.mpr hprod)
 
+
+/-- The square-root dilation scale recovers its squared node. -/
+theorem nodeScale_sq (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    (nodeScale m i) ^ 2 = nodeSq m i := by
+  simp [nodeScale, Real.sq_sqrt (le_of_lt (nodeSq_pos m hm i))]
+
+/-- A resolvent term is a scaled Cauchy kernel. -/
+theorem nodeResolventTerm_eq_scaled
+    (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    (fun t : ℝ => (nodeSq m i + t ^ 2)⁻¹) =
+      fun t : ℝ =>
+        ((nodeScale m i)⁻¹) ^ 2 *
+          (1 + ((nodeScale m i)⁻¹ * t) ^ 2)⁻¹ := by
+  funext t
+  have ha : 0 < nodeScale m i := nodeScale_pos m hm i
+  rw [← nodeScale_sq m hm i]
+  have hden : (nodeScale m i) ^ 2 + t ^ 2 ≠ 0 := by
+    exact ne_of_gt (add_pos (sq_pos_of_pos ha) (sq_nonneg t))
+  have hunit : 1 + ((nodeScale m i)⁻¹ * t) ^ 2 ≠ 0 := by
+    positivity
+  field_simp [ha.ne', hden, hunit] <;> ring
+
+/-- Each real-line resolvent term is integrable. -/
+theorem nodeResolventTerm_integrable
+    (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    MeasureTheory.Integrable
+      (fun t : ℝ => (nodeSq m i + t ^ 2)⁻¹) := by
+  rw [nodeResolventTerm_eq_scaled m hm i]
+  have ha : 0 < nodeScale m i := nodeScale_pos m hm i
+  have hb : (nodeScale m i)⁻¹ ≠ 0 := inv_ne_zero ha.ne'
+  have hbase :
+      MeasureTheory.Integrable
+        (fun t : ℝ => (1 + ((nodeScale m i)⁻¹ * t) ^ 2)⁻¹) :=
+    integrable_inv_one_add_mul_sq (b := (nodeScale m i)⁻¹) hb
+  exact hbase.const_mul (((nodeScale m i)⁻¹) ^ 2)
+
+/-- The integral of each real-line resolvent term is exactly pi over
+the corresponding dilation scale. -/
+theorem nodeResolventTerm_integral
+    (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    (∫ t : ℝ, (nodeSq m i + t ^ 2)⁻¹) =
+      Real.pi / nodeScale m i := by
+  rw [nodeResolventTerm_eq_scaled m hm i,
+    MeasureTheory.integral_const_mul,
+    integral_univ_inv_one_add_mul_sq ((nodeScale m i)⁻¹)]
+  rw [abs_of_pos (inv_pos.mpr (nodeScale_pos m hm i))]
+  field_simp [nodeScale_pos m hm i |>.ne'] <;> ring
+
+/-- Positivity of the Lagrange-weighted inverse square-root moment.
+The integral proof uses the positive resolvent and the exact Cauchy-kernel
+integral on the real line. -/
+theorem lagrangeWeight_inverse_scale_pos (m : ℕ) (hm : 2 ≤ m) :
+    0 < ∑ i : Fin m, lagrangeWeight m i / nodeScale m i := by
+  let F : ℝ → ℝ := fun t =>
+    ∑ i : Fin m,
+      lagrangeWeight m i * (nodeSq m i + t ^ 2)⁻¹
+  have htermInt (i : Fin m) :
+      MeasureTheory.Integrable
+        (fun t : ℝ =>
+          lagrangeWeight m i * (nodeSq m i + t ^ 2)⁻¹) :=
+    (nodeResolventTerm_integrable m hm i).const_mul (lagrangeWeight m i)
+  have hFint : MeasureTheory.Integrable F := by
+    simpa [F] using
+      (MeasureTheory.integrable_finsetSum
+        (Finset.univ : Finset (Fin m)) (fun i hi => htermInt i))
+  have hF_integral :
+      (∫ t : ℝ, F t) =
+        Real.pi * (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) := by
+    calc
+      (∫ t : ℝ, F t) =
+          ∑ i : Fin m,
+            ∫ t : ℝ,
+              lagrangeWeight m i * (nodeSq m i + t ^ 2)⁻¹ := by
+        simpa [F] using
+          (MeasureTheory.integral_finsetSum
+            (Finset.univ : Finset (Fin m)) (fun i hi => htermInt i))
+      _ = ∑ i : Fin m,
+            lagrangeWeight m i * (Real.pi / nodeScale m i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [MeasureTheory.integral_const_mul,
+          nodeResolventTerm_integral m hm i]
+      _ = ∑ i : Fin m,
+            Real.pi * (lagrangeWeight m i / nodeScale m i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+      _ = Real.pi * (∑ i : Fin m,
+            lagrangeWeight m i / nodeScale m i) := by
+        rw [Finset.mul_sum]
+  have hbad :
+      {t : ℝ | ¬ 0 ≤ F t} ⊆ ({0} : Set ℝ) := by
+    intro t ht
+    by_contra ht0
+    have hpos : 0 < F t := by
+      simpa [F, div_eq_mul_inv] using
+        (lagrangeWeight_resolvent_pos m hm (sq_pos_of_ne_zero ht0))
+    have hneg : F t < 0 := lt_of_not_ge ht
+    linarith
+  have hF_nonneg : 0 ≤ᵐ[volume] F := by
+    rw [ae_iff]
+    exact measure_mono_null hbad (by simp)
+  have hF_support : 0 < volume (Function.support F) := by
+    have hsubset :
+        Set.Ioo (1 : ℝ) 2 ⊆ Function.support F := by
+      intro t ht
+      rw [Function.mem_support]
+      apply ne_of_gt
+      have htpos : 0 < t ^ 2 :=
+        sq_pos_of_pos (lt_trans zero_lt_one ht.1)
+      simpa [F, div_eq_mul_inv] using
+        (lagrangeWeight_resolvent_pos m hm htpos)
+    have hvol : volume (Set.Ioo (1 : ℝ) 2) = 1 := by simp
+    calc
+      0 < 1 := by norm_num
+      _ = volume (Set.Ioo (1 : ℝ) 2) := hvol.symm
+      _ ≤ volume (Function.support F) := measure_mono hsubset
+  have hIntegralPos : 0 < ∫ t : ℝ, F t :=
+    (MeasureTheory.integral_pos_iff_support_of_nonneg_ae
+      hF_nonneg hFint).2 hF_support
+  rw [hF_integral] at hIntegralPos
+  by_contra hnot
+  have hsum_nonpos :
+      (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) ≤ 0 :=
+    le_of_not_gt hnot
+  have hprod_nonpos :
+      Real.pi *
+        (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos Real.pi_pos.le hsum_nonpos
+  linarith
+
 end Goldbach.Notes.Note0002
