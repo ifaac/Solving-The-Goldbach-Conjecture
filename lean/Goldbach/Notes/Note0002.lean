@@ -106,8 +106,6 @@ theorem lagrangeWeight_moment_cancel
     simp [Nat.ne_of_gt hr₀]
   simpa [Nat.ne_of_gt hr₀, hzero] using h
 
-end Goldbach.Notes.Note0002
-
 
 /-- The monic polynomial vanishing at every squared dilation node. -/
 noncomputable def nodePolynomial (m : ℕ) : ℝ[X] :=
@@ -195,3 +193,5 @@ theorem lagrangeWeight_top_moment (m : ℕ) (hm : 2 ≤ m) :
       rw [hzero, nodePolynomial_eval_zero]
       rw [pow_succ]
       ring
+
+end Goldbach.Notes.Note0002
