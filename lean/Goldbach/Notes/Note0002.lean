@@ -864,4 +864,100 @@ theorem lagrangeWeight_inverse_scale_pos (m : ℕ) (hm : 2 ≤ m) :
     mul_nonpos_of_nonneg_of_nonpos Real.pi_pos.le hsum_nonpos
   linarith
 
+
+/-- On the unit interval, every dilated normalized bump is on its
+constant core, so the signed kernel is itself constant there. -/
+theorem higherOrderKernel_plateau
+    (m : ℕ) (hm : 2 ≤ m) {t : ℝ} (ht : |t| ≤ 1) :
+    higherOrderKernel m t =
+      bumpPhiIntegral⁻¹ *
+        (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) := by
+  unfold higherOrderKernel
+  calc
+    (∑ i : Fin m,
+        lagrangeWeight m i * bumpPsiScale (nodeScale m i) t) =
+      ∑ i : Fin m,
+        lagrangeWeight m i *
+          ( (nodeScale m i)⁻¹ * bumpPhiIntegral⁻¹) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [bumpPsiScale]
+      have ha : 0 < nodeScale m i := nodeScale_pos m hm i
+      have habs : |t / nodeScale m i| ≤ (3 / 4 : ℝ) := by
+        rw [abs_div, abs_of_pos ha]
+        apply (div_le_iff₀ ha).2
+        nlinarith [ht, nodeScale_ge_three_halves m hm i]
+      rw [bumpPsi_eq_inv_integral_of_abs_le habs]
+    _ = bumpPhiIntegral⁻¹ *
+        (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+
+/-- The higher-order signed kernel is strictly positive on its central
+unit interval. -/
+theorem higherOrderKernel_pos_of_abs_le
+    (m : ℕ) (hm : 2 ≤ m) {t : ℝ} (ht : |t| ≤ 1) :
+    0 < higherOrderKernel m t := by
+  rw [higherOrderKernel_plateau m hm ht]
+  exact mul_pos (inv_pos.mpr bumpPhiIntegral_pos)
+    (lagrangeWeight_inverse_scale_pos m hm)
+
+/-- A zero second moment together with the positive central plateau forces
+the signed kernel to take a negative value somewhere. -/
+theorem higherOrderKernel_negative_exists
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ t : ℝ, higherOrderKernel m t < 0 := by
+  by_contra hnone
+  have hnonneg : ∀ t : ℝ, 0 ≤ higherOrderKernel m t := by
+    intro t
+    exact le_of_not_gt (fun ht => hnone ⟨t, ht⟩)
+  let F : ℝ → ℝ := higherOrderKernelMomentIntegrand m 1
+  have hFint : MeasureTheory.Integrable F := by
+    exact higherOrderKernelMomentIntegrand_integrable m 1 hm
+  have hF_nonneg : 0 ≤ᵐ[MeasureTheory.volume] F := by
+    filter_upwards with t
+    simpa [F, higherOrderKernelMomentIntegrand] using
+      (mul_nonneg (sq_nonneg t) (hnonneg t))
+  have hzero : (∫ t : ℝ, F t) = 0 := by
+    simpa [F, higherOrderKernelEvenMoment] using
+      (higherOrderKernel_lowerMoment_cancel m 1 hm (by norm_num) (by omega))
+  have hsubset :
+      Set.Ioo (1 / 4 : ℝ) (1 / 2 : ℝ) ⊆ Function.support F := by
+    intro t ht
+    rw [Function.mem_support]
+    apply ne_of_gt
+    have htpos : 0 < t := by linarith
+    have htabs : |t| ≤ 1 := by
+      rw [abs_of_pos htpos]
+      linarith
+    have hGpos : 0 < higherOrderKernel m t :=
+      higherOrderKernel_pos_of_abs_le m hm htabs
+    have ht2 : 0 < t ^ 2 := sq_pos_of_pos htpos
+    have hprod : 0 < t ^ 2 * higherOrderKernel m t :=
+      mul_pos ht2 hGpos
+    simpa [F, higherOrderKernelMomentIntegrand] using hprod
+  have hsupport :
+      0 < MeasureTheory.volume (Function.support F) := by
+    have hvol :
+        0 < MeasureTheory.volume (Set.Ioo (1 / 4 : ℝ) (1 / 2 : ℝ)) := by
+      simp
+      norm_num
+    exact lt_of_lt_of_le hvol (MeasureTheory.measure_mono hsubset)
+  have hIntegralPos : 0 < ∫ t : ℝ, F t :=
+    (MeasureTheory.integral_pos_iff_support_of_nonneg_ae
+      hF_nonneg hFint).2 hsupport
+  rw [hzero] at hIntegralPos
+  norm_num at hIntegralPos
+
+/-- The higher-order kernel takes both positive and negative values. -/
+theorem higherOrderKernel_changes_sign
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ t₋ t₊ : ℝ,
+      higherOrderKernel m t₋ < 0 ∧ 0 < higherOrderKernel m t₊ := by
+  obtain ⟨t₋, ht₋⟩ := higherOrderKernel_negative_exists m hm
+  refine ⟨t₋, 0, ht₋, ?_⟩
+  exact higherOrderKernel_pos_of_abs_le m hm (by norm_num)
+
 end Goldbach.Notes.Note0002
