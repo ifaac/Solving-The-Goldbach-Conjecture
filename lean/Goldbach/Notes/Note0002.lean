@@ -11,11 +11,11 @@ weights reproduce evaluation at zero for every polynomial of degree
 less than the number of nodes. The resulting weighted node-moment
 cancellations through degree m-1 are proved explicitly below.
 
-The exact top weighted node moment is proved below. The actual scaled kernel
-and its support and moment transfer are formalized in the second part of this
-module. Positivity of the central plateau, the resulting sign-change argument,
-and the uniform Fourier, Poisson, major-arc, and minor-arc estimates remain
-open obligations.
+The exact top weighted node moment is proved below. The actual signed kernel, its support and moment transfer, the positive
+central plateau, and the resulting sign-change argument are formalized below.
+The Schwartz Fourier decay and exact shifted Poisson formula are also proved.
+The general order-2m small-frequency expansion and the uniform Farey
+major-arc and minor-arc estimates remain open obligations.
 -/
 
 open Polynomial
@@ -1259,3 +1259,347 @@ theorem higherOrderKernel_poisson_exact
 
 
 end Goldbach.Notes.Note0002
+
+
+/-! ### Fourier jets and the general order-2m small-frequency expansion -/
+
+/-- The complex moment integrand used to differentiate the Fourier
+transform of the higher-order kernel under the integral sign. -/
+noncomputable def higherOrderKernelComplexMomentIntegrand
+    (m n : ℕ) (t : ℝ) : ℂ :=
+  t ^ n • Complex.ofReal (higherOrderKernel m t)
+
+/-- Every complex moment integrand is infinitely differentiable. -/
+theorem higherOrderKernelComplexMomentIntegrand_contDiff
+    (m n : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞)
+      (higherOrderKernelComplexMomentIntegrand m n) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ n) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow n
+  have hreal :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (higherOrderKernel m t)) :=
+    Complex.ofRealCLM.contDiff.comp (higherOrderKernel_contDiff m)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ =>
+      t ^ n • Complex.ofReal (higherOrderKernel m t))
+  exact hpow.smul hreal
+
+/-- Every complex moment integrand is integrable by compact support. -/
+theorem higherOrderKernelComplexMomentIntegrand_integrable
+    (m n : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable
+      (higherOrderKernelComplexMomentIntegrand m n) := by
+  have hsupp :
+      HasCompactSupport
+        (fun t : ℝ => Complex.ofReal (higherOrderKernel m t)) :=
+    (higherOrderKernel_hasCompactSupport m hm).comp_left
+      (g := Complex.ofReal) (by simp)
+  have hcompact :
+      HasCompactSupport
+        (higherOrderKernelComplexMomentIntegrand m n) := by
+    change HasCompactSupport
+      (fun t : ℝ =>
+        t ^ n • Complex.ofReal (higherOrderKernel m t))
+    exact HasCompactSupport.smul_left (R := ℝ) (M := ℂ)
+      (f := fun t : ℝ => t ^ n) hsupp
+  exact (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous
+    .integrable_of_hasCompactSupport hcompact
+
+/-- Every iterated derivative of the Fourier transform is the Fourier
+transform of the corresponding polynomially weighted kernel. -/
+theorem higherOrderKernelFourier_iteratedDeriv
+    (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
+    iteratedDeriv n (higherOrderKernelFourier m hm) =
+      𝓕 (fun t : ℝ =>
+        (-2 * Real.pi * Complex.I * t) ^ n •
+          Complex.ofReal (higherOrderKernel m t)) := by
+  change iteratedDeriv n
+    (𝓕 (fun t : ℝ => Complex.ofReal (higherOrderKernel m t))) = _
+  exact Real.iteratedDeriv_fourier
+    (f := fun t : ℝ => Complex.ofReal (higherOrderKernel m t))
+    (N := ⊤)
+    (fun r hr =>
+      higherOrderKernelComplexMomentIntegrand_integrable m r hm)
+    le_top
+
+/-- The general real moment integrand of the higher-order kernel. -/
+noncomputable def higherOrderKernelRealMomentIntegrand
+    (m n : ℕ) (t : ℝ) : ℝ :=
+  t ^ n * higherOrderKernel m t
+
+/-- Every real moment integrand is infinitely differentiable. -/
+theorem higherOrderKernelRealMomentIntegrand_contDiff
+    (m n : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞)
+      (higherOrderKernelRealMomentIntegrand m n) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ n) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow n
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ n * higherOrderKernel m t)
+  exact hpow.mul (higherOrderKernel_contDiff m)
+
+/-- Every real moment integrand is integrable by compact support. -/
+theorem higherOrderKernelRealMomentIntegrand_integrable
+    (m n : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable (higherOrderKernelRealMomentIntegrand m n) :=
+  (higherOrderKernelRealMomentIntegrand_contDiff m n).continuous
+    .integrable_of_hasCompactSupport
+      (higherOrderKernel_hasCompactSupport m hm).mul_left
+
+/-- The n-th real moment of the complete higher-order kernel. -/
+noncomputable def higherOrderKernelRealMoment (m n : ℕ) : ℝ :=
+  ∫ t : ℝ, higherOrderKernelRealMomentIntegrand m n t
+
+/-- The even real moments are the moments already computed exactly. -/
+theorem higherOrderKernelRealMoment_even (m r : ℕ) :
+    higherOrderKernelRealMoment m (2 * r) =
+      higherOrderKernelEvenMoment m r := by
+  rfl
+
+/-- Every odd real moment vanishes because the kernel is even. -/
+theorem higherOrderKernelRealMoment_odd
+    (m r : ℕ) (hm : 2 ≤ m) :
+    higherOrderKernelRealMoment m (2 * r + 1) = 0 := by
+  let f : ℝ → ℝ :=
+    higherOrderKernelRealMomentIntegrand m (2 * r + 1)
+  have hpow (t : ℝ) :
+      (-t) ^ (2 * r + 1) = -(t ^ (2 * r + 1)) := by
+    calc
+      (-t) ^ (2 * r + 1) = (-t) ^ (2 * r) * (-t) := by
+        rw [pow_succ]
+      _ = t ^ (2 * r) * (-t) := by
+        congr 1
+        rw [pow_mul, show (-t) ^ 2 = t ^ 2 by ring, ← pow_mul]
+      _ = -(t ^ (2 * r + 1)) := by
+        rw [pow_succ]
+        ring
+  have hodd (t : ℝ) : f (-t) = -f t := by
+    simp [f, higherOrderKernelRealMomentIntegrand, hpow,
+      higherOrderKernel_even]
+  have hreflect :
+      (∫ t : ℝ, f (-t)) = ∫ t : ℝ, f t := by
+    simpa [f] using
+      (MeasureTheory.Measure.integral_comp_inv_mul_left f (-1 : ℝ))
+  have hneg :
+      (∫ t : ℝ, f (-t)) = -(∫ t : ℝ, f t) := by
+    rw [← MeasureTheory.integral_neg]
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with t
+    exact hodd t
+  have hzero : (∫ t : ℝ, f t) = 0 := by
+    rw [← hreflect] at hneg
+    linarith
+  simpa [f, higherOrderKernelRealMoment,
+    higherOrderKernelRealMomentIntegrand] using hzero
+
+/-- Fourier derivatives at zero are the scalar Fourier constant times
+the corresponding real moments. -/
+theorem higherOrderKernelFourier_iteratedDeriv_zero
+    (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
+    iteratedDeriv n (higherOrderKernelFourier m hm) 0 =
+      ∫ t : ℝ,
+        (-2 * Real.pi * Complex.I * t) ^ n •
+          Complex.ofReal (higherOrderKernel m t) := by
+  rw [higherOrderKernelFourier_iteratedDeriv m hm n]
+  rw [Real.fourier_eq]
+  simp
+
+/-- The n-th Fourier derivative at zero is explicitly determined by
+the n-th real moment. -/
+theorem higherOrderKernelFourier_iteratedDeriv_zero_formula
+    (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
+    iteratedDeriv n (higherOrderKernelFourier m hm) 0 =
+      (-2 * Real.pi * Complex.I) ^ n *
+        Complex.ofReal (higherOrderKernelRealMoment m n) := by
+  rw [higherOrderKernelFourier_iteratedDeriv_zero m hm n]
+  have hpoint (t : ℝ) :
+      (-2 * Real.pi * Complex.I * t) ^ n •
+          Complex.ofReal (higherOrderKernel m t) =
+        (-2 * Real.pi * Complex.I) ^ n *
+          Complex.ofReal (higherOrderKernelRealMomentIntegrand m n t) := by
+    simp only [higherOrderKernelRealMomentIntegrand, smul_eq_mul,
+      Complex.ofReal_mul, mul_pow, Complex.ofReal_pow]
+    ring
+  calc
+    (∫ t : ℝ,
+      (-2 * Real.pi * Complex.I * t) ^ n •
+        Complex.ofReal (higherOrderKernel m t)) =
+      ∫ t : ℝ,
+        (-2 * Real.pi * Complex.I) ^ n *
+          Complex.ofReal (higherOrderKernelRealMomentIntegrand m n t) := by
+            apply MeasureTheory.integral_congr_ae
+            exact Filter.Eventually.of_forall hpoint
+    _ = (-2 * Real.pi * Complex.I) ^ n *
+          ∫ t : ℝ,
+            Complex.ofReal (higherOrderKernelRealMomentIntegrand m n t) := by
+              rw [MeasureTheory.integral_const_mul]
+    _ = (-2 * Real.pi * Complex.I) ^ n *
+          Complex.ofReal (higherOrderKernelRealMoment m n) := by
+            rw [integral_complex_ofReal, higherOrderKernelRealMoment]
+
+/-- The higher-order Fourier transform is infinitely differentiable. -/
+theorem higherOrderKernelFourier_contDiff
+    (m : ℕ) (hm : 2 ≤ m) :
+    ContDiff ℝ (⊤ : ℕ∞) (higherOrderKernelFourier m hm) := by
+  let F : 𝓢(ℝ, ℂ) := 𝓕 (higherOrderKernelSchwartz m hm)
+  have heq :
+      higherOrderKernelFourier m hm = fun ξ : ℝ => F ξ := by
+    funext ξ
+    exact higherOrderKernelFourier_eq_schwartz m hm ξ
+  rw [heq]
+  exact F.smooth ⊤
+
+/-- The Fourier transform takes the value one at zero. -/
+theorem higherOrderKernelFourier_at_zero
+    (m : ℕ) (hm : 2 ≤ m) :
+    higherOrderKernelFourier m hm 0 = 1 := by
+  have hmass : higherOrderKernelRealMoment m 0 = 1 := by
+    rw [show (0 : ℕ) = 2 * 0 by norm_num,
+      higherOrderKernelRealMoment_even, higherOrderKernel_mass m hm]
+  have h := higherOrderKernelFourier_iteratedDeriv_zero_formula m hm 0
+  simpa only [iteratedDeriv_zero, pow_zero, one_mul,
+    hmass, Complex.ofReal_one] using h
+
+/-- All odd-order derivatives of the higher-order Fourier transform
+vanish at zero. -/
+theorem higherOrderKernelFourier_odd_jets_zero
+    (m r : ℕ) (hm : 2 ≤ m) :
+    iteratedDeriv (2 * r + 1) (higherOrderKernelFourier m hm) 0 = 0 := by
+  rw [higherOrderKernelFourier_iteratedDeriv_zero_formula,
+    higherOrderKernelRealMoment_odd m r hm]
+  simp
+
+/-- Every positive even-order derivative below order 2m vanishes at zero. -/
+theorem higherOrderKernelFourier_even_jets_zero
+    (m r : ℕ) (hm : 2 ≤ m) (hr₀ : 0 < r) (hr : r < m) :
+    iteratedDeriv (2 * r) (higherOrderKernelFourier m hm) 0 = 0 := by
+  rw [higherOrderKernelFourier_iteratedDeriv_zero_formula,
+    higherOrderKernelRealMoment_even,
+    higherOrderKernel_lowerMoment_cancel m r hm hr₀ hr]
+  simp
+
+/-- The Fourier transform of the real even kernel is even. -/
+theorem higherOrderKernelFourier_even
+    (m : ℕ) (hm : 2 ≤ m) (ξ : ℝ) :
+    higherOrderKernelFourier m hm (-ξ) =
+      higherOrderKernelFourier m hm ξ := by
+  change
+    𝓕 (fun t : ℝ => Complex.ofReal (higherOrderKernel m t)) (-ξ) =
+      𝓕 (fun t : ℝ => Complex.ofReal (higherOrderKernel m t)) ξ
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  let f : ℝ → ℂ := fun t =>
+    Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) *
+      Complex.ofReal (higherOrderKernel m t)
+  have hchange :
+      (∫ t : ℝ, f (-t)) = ∫ t : ℝ, f t := by
+    simpa [f] using
+      (MeasureTheory.Measure.integral_comp_inv_mul_left f (-1 : ℝ))
+  calc
+    (∫ t : ℝ,
+      Complex.exp (↑(-2 * Real.pi * t * (-ξ)) * Complex.I) •
+        Complex.ofReal (higherOrderKernel m t)) =
+      ∫ t : ℝ, f (-t) := by
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards with t
+        simp [f, smul_eq_mul, higherOrderKernel_even]
+    _ = ∫ t : ℝ, f t := hchange
+    _ = ∫ t : ℝ,
+        Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+          Complex.ofReal (higherOrderKernel m t) := by
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards with t
+        simp [f, smul_eq_mul]
+
+/-- Every nonconstant Fourier jet below degree 2m vanishes at zero. -/
+theorem higherOrderKernelFourier_lower_jet_zero
+    (m : ℕ) (hm : 2 ≤ m) (k : ℕ)
+    (hk₀ : k ≠ 0) (hk : k < 2 * m) :
+    iteratedDeriv k (higherOrderKernelFourier m hm) 0 = 0 := by
+  rcases Nat.even_or_odd k with ⟨r, hr⟩ | ⟨r, hr⟩
+  · have hkeq : k = 2 * r := by omega
+    have hr₀ : 0 < r := by omega
+    have hrlt : r < m := by omega
+    rw [hkeq]
+    exact higherOrderKernelFourier_even_jets_zero m r hm hr₀ hrlt
+  · have hkeq : k = 2 * r + 1 := by omega
+    rw [hkeq]
+    exact higherOrderKernelFourier_odd_jets_zero m r hm
+
+/-- The Taylor polynomial of degree 2m-1 at the origin is the constant
+one, by the exact cancellation of all lower nonconstant moments. -/
+theorem higherOrderKernelFourier_taylorPolynomial
+    (m : ℕ) (hm : 2 ≤ m) (x : ℝ) :
+    taylorWithinEval (higherOrderKernelFourier m hm) (2 * m - 1)
+      (Set.Icc (0 : ℝ) 1) 0 x = 1 := by
+  have hs : UniqueDiffOn ℝ (Set.Icc (0 : ℝ) 1) :=
+    uniqueDiffOn_Icc (by norm_num)
+  have hwithin (k : ℕ) :
+      iteratedDerivWithin k (higherOrderKernelFourier m hm)
+          (Set.Icc (0 : ℝ) 1) 0 =
+        iteratedDeriv k (higherOrderKernelFourier m hm) 0 :=
+    iteratedDerivWithin_eq_iteratedDeriv hs
+      ((higherOrderKernelFourier_contDiff m hm).of_le (by simp)).contDiffAt
+      (by simp)
+  have hjet :
+      ∀ k ∈ Finset.range (2 * m), k ≠ 0 →
+        iteratedDeriv k (higherOrderKernelFourier m hm) 0 = 0 := by
+    intro k hk hk₀
+    exact higherOrderKernelFourier_lower_jet_zero m hm k hk₀
+      (Finset.mem_range.mp hk)
+  have horder : 2 * m - 1 + 1 = 2 * m := by omega
+  rw [taylor_within_apply, horder]
+  simp_rw [hwithin]
+  rw [Finset.sum_eq_single 0]
+  · simp [higherOrderKernelFourier_at_zero m hm]
+  · intro k hk hk₀
+    simp [hjet k hk hk₀]
+  · simp
+
+/-- On the unit interval the order-2m Fourier expansion has a uniform
+remainder bounded by a constant times x^(2m). -/
+theorem higherOrderKernelFourier_taylor_remainder_bound
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1,
+      ‖higherOrderKernelFourier m hm x - 1‖ ≤ C * x ^ (2 * m) := by
+  have hcont :
+      ContDiffOn ℝ (2 * m)
+        (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) :=
+    ((higherOrderKernelFourier_contDiff m hm).of_le (by simp)).contDiffOn
+  obtain ⟨C, hC⟩ :=
+    exists_taylor_mean_remainder_bound (n := 2 * m - 1) hcont
+  refine ⟨C, fun x hx => ?_⟩
+  have hBound :
+      ‖higherOrderKernelFourier m hm x -
+        taylorWithinEval (higherOrderKernelFourier m hm) (2 * m - 1)
+          (Set.Icc (0 : ℝ) 1) 0 x‖ ≤ C * x ^ (2 * m) := by
+    simpa [sub_zero, show 2 * m - 1 + 1 = 2 * m by omega] using hC x hx
+  rw [higherOrderKernelFourier_taylorPolynomial m hm] at hBound
+  simpa using hBound
+
+/-- Since the kernel is even, the order-2m small-frequency estimate holds
+for both signs of the real frequency. -/
+theorem higherOrderKernelFourier_taylor_small_frequency
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ C : ℝ, ∀ ξ : ℝ, |ξ| ≤ 1 →
+      ‖higherOrderKernelFourier m hm ξ - 1‖ ≤ C * |ξ| ^ (2 * m) := by
+  obtain ⟨C, hC⟩ :=
+    higherOrderKernelFourier_taylor_remainder_bound m hm
+  refine ⟨C, fun ξ hξ => ?_⟩
+  have hmem : |ξ| ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨abs_nonneg ξ, hξ⟩
+  have hF :
+      higherOrderKernelFourier m hm ξ =
+        higherOrderKernelFourier m hm |ξ| := by
+    by_cases h : 0 ≤ ξ
+    · rw [abs_of_nonneg h]
+    · have hneg : ξ < 0 := lt_of_not_ge h
+      rw [abs_of_neg hneg]
+      exact (higherOrderKernelFourier_even m hm ξ).symm
+  calc
+    ‖higherOrderKernelFourier m hm ξ - 1‖ =
+      ‖higherOrderKernelFourier m hm |ξ| - 1‖ := by rw [hF]
+    _ ≤ C * |ξ| ^ (2 * m) := hC |ξ| hmem
