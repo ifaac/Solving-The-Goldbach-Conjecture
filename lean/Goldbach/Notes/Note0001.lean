@@ -4600,7 +4600,6 @@ theorem g4_eta_inverse_eighth_root_exists
     dsimp [x]
     field_simp [ne_of_gt hRpos]
   have hηdef : η = g4EtaInverseEighthRoot R := by
-    dsimp [η, z, y, x, g4EtaInverseEighthRoot]
     rfl
   rw [← hηdef]
   exact ⟨hηpos, hmul⟩
@@ -4709,7 +4708,11 @@ theorem g4_eta_scaled_R_rpow
         (R : ℝ) ^ (17 / 8 : ℝ) := by
     have hexp : (17 : ℝ) * (8 : ℝ)⁻¹ = (17 / 8 : ℝ) := by
       norm_num
-    rw [← hexp, ← Real.rpow_natCast_mul (le_of_lt hRpos) 17 ((8 : ℝ)⁻¹)]
+    calc
+      ((R : ℝ) ^ 17) ^ ((8 : ℝ)⁻¹) =
+          (R : ℝ) ^ ((17 : ℝ) * (8 : ℝ)⁻¹) :=
+        (Real.rpow_natCast_mul (le_of_lt hRpos) 17 ((8 : ℝ)⁻¹)).symm
+      _ = (R : ℝ) ^ (17 / 8 : ℝ) := by rw [hexp]
   rw [hA8] at hrootA
   exact hrootA.symm.trans hrootB
 
