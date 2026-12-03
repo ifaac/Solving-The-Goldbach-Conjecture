@@ -2129,7 +2129,7 @@ theorem higherOrderKernel_poisson_central_frequency_bound_periodic_uniform
     rw [← hβ]
     exact h
   rw [hperiod]
-  simpa [β₀] using hcentral T β₀ hT
+  simpa [β₀] using hcentral T β₀ hT hβ₀
 
 /-- The Poisson approximation is uniform after reducing β modulo integers. -/
 theorem higherOrderKernel_poisson_central_frequency_bound_periodic
