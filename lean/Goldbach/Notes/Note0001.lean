@@ -4268,7 +4268,8 @@ theorem g4_minor_arc_arithmetic_fourier_bound
               (η * N / (R : ℝ) ^ 2)) ^ m)) := by
   classical
   obtain ⟨a₀, q₀, hq₀, hq₀Nat, ha₀, hcop₀, hnearest⟩ :=
-    g4_exists_nearest_farey_fraction (R := R) hR α
+    Goldbach.Notes.Note0001.g4_exists_nearest_farey_fraction
+      (R := R) hR α
   have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
   have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
   have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
