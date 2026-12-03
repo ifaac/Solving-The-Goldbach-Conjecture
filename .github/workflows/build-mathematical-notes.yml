@@ -27,7 +27,7 @@ jobs:
         timeout-minutes: 8
         run: |
           sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30
-          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-base texlive-latex-recommended texlive-fonts-recommended
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
       - name: Compile every mathematical note
         run: |
           mkdir -p build
