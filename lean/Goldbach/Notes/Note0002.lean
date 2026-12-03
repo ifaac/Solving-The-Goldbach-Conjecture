@@ -853,6 +853,48 @@ theorem nodeResolventTerm_integral
   rw [abs_of_pos (inv_pos.mpr (nodeScale_pos m hm i))]
   field_simp [(nodeScale_pos m hm i).ne']
 
+/-- The real-line Cauchy-resolvent integrand for the inverse-scale
+Lagrange moment. -/
+noncomputable def higherOrderKernelResolventIntegrand
+    (m : ℕ) (t : ℝ) : ℝ :=
+  ∑ i : Fin m,
+    lagrangeWeight m i * (nodeSq m i + t ^ 2)⁻¹
+
+/-- Exact integral representation of the positive inverse-scale
+Lagrange moment, using the real-line Cauchy kernel. -/
+theorem higherOrderKernel_inverse_scale_integral
+    (m : ℕ) (hm : 2 ≤ m) :
+    (∫ t : ℝ, higherOrderKernelResolventIntegrand m t) =
+      Real.pi *
+        (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) := by
+  have htermInt (i : Fin m) :
+      MeasureTheory.Integrable
+        (fun t : ℝ =>
+          lagrangeWeight m i * (nodeSq m i + t ^ 2)⁻¹) :=
+    (nodeResolventTerm_integrable m hm i).const_mul
+      (lagrangeWeight m i)
+  calc
+    (∫ t : ℝ, higherOrderKernelResolventIntegrand m t) =
+        ∑ i : Fin m,
+          ∫ t : ℝ,
+            lagrangeWeight m i * (nodeSq m i + t ^ 2)⁻¹ := by
+      simpa [higherOrderKernelResolventIntegrand] using
+        (MeasureTheory.integral_finsetSum
+          (Finset.univ : Finset (Fin m)) (fun i hi => htermInt i))
+    _ = ∑ i : Fin m,
+          lagrangeWeight m i * (Real.pi / nodeScale m i) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [MeasureTheory.integral_const_mul,
+        nodeResolventTerm_integral m hm i]
+    _ = Real.pi *
+          (∑ i : Fin m, lagrangeWeight m i / nodeScale m i) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+
+
 /-- Positivity of the Lagrange-weighted inverse square-root moment.
 The integral proof uses the positive resolvent and the exact Cauchy-kernel
 integral on the real line. -/
