@@ -1257,10 +1257,6 @@ theorem higherOrderKernel_poisson_exact
   intro k
   exact higherOrderKernelPoissonSchwartz_fourier m hm T β hT k
 
-
-end Goldbach.Notes.Note0002
-
-
 /-! ### Fourier jets and the general order-2m small-frequency expansion -/
 
 /-- The complex moment integrand used to differentiate the Fourier
@@ -1304,8 +1300,9 @@ theorem higherOrderKernelComplexMomentIntegrand_integrable
         t ^ n • Complex.ofReal (higherOrderKernel m t))
     exact HasCompactSupport.smul_left (R := ℝ) (M := ℂ)
       (f := fun t : ℝ => t ^ n) hsupp
-  exact (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous
-    .integrable_of_hasCompactSupport hcompact
+  exact
+    ((higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous)
+      .integrable_of_hasCompactSupport hcompact
 
 /-- Every iterated derivative of the Fourier transform is the Fourier
 transform of the corresponding polynomially weighted kernel. -/
@@ -1345,9 +1342,9 @@ theorem higherOrderKernelRealMomentIntegrand_contDiff
 theorem higherOrderKernelRealMomentIntegrand_integrable
     (m n : ℕ) (hm : 2 ≤ m) :
     MeasureTheory.Integrable (higherOrderKernelRealMomentIntegrand m n) :=
-  (higherOrderKernelRealMomentIntegrand_contDiff m n).continuous
+  ((higherOrderKernelRealMomentIntegrand_contDiff m n).continuous)
     .integrable_of_hasCompactSupport
-      (higherOrderKernel_hasCompactSupport m hm).mul_left
+      ((higherOrderKernel_hasCompactSupport m hm).mul_left)
 
 /-- The n-th real moment of the complete higher-order kernel. -/
 noncomputable def higherOrderKernelRealMoment (m n : ℕ) : ℝ :=
@@ -1603,3 +1600,5 @@ theorem higherOrderKernelFourier_taylor_small_frequency
     ‖higherOrderKernelFourier m hm ξ - 1‖ =
       ‖higherOrderKernelFourier m hm |ξ| - 1‖ := by rw [hF]
     _ ≤ C * |ξ| ^ (2 * m) := hC |ξ| hmem
+
+end Goldbach.Notes.Note0002
