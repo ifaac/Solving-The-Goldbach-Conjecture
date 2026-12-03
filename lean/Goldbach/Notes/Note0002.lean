@@ -618,7 +618,7 @@ theorem lagrangeWeight_resolvent_identity
       pval * (∑ i : Fin m,
           lagrangeWeight m i / (nodeSq m i + s)) =
           ∑ i : Fin m,
-            (pval * lagrangeWeight m i) / (nodeSq m i + s) := by
+            pval * (lagrangeWeight m i / (nodeSq m i + s)) := by
         rw [Finset.mul_sum]
       _ = ∑ i : Fin m,
             lagrangeWeight m i * (pval / (nodeSq m i + s)) := by
