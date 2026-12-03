@@ -2,15 +2,15 @@
 
 ![Project abandoned](assets/goldbach-abandoned-final.svg)
 
-> **Current status (3 December 2026):** The banner above is retained unchanged as a historical notice. Its statement that the project is abandoned and that no further verification is planned is outdated: formal verification is continuing. Note 0001 has passed the full Lean CI build; the other notes remain incomplete and their current status is tracked below.
+> **Current status (4 December 2026):** The banner above is retained unchanged as a historical notice. Its statement that the project is abandoned and that no further verification is planned is outdated: formal verification is continuing. Notes 0001 and 0002 are now fully formalized in Lean. Note 0002 has passed the full pinned Lean build and forbidden-placeholder/user-axiom scan on its verified PR head and has been merged into `main`; the remaining notes are tracked below.
 
-**Status (3 December 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
+**Status (4 December 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
 
 ## Verification status
 
-The [repository-wide mathematical claim audit](REPOSITORY_AUDIT.md) classifies all 82 numbered notes, the README claims, finite verifiers, rational certificates, external results, and CI evidence. **Note 0001 (Fourth-order smoothing kernel) is now the first complete research note formalized in this repository's Lean project.** The other notes remain partial, conditional, open, or not yet formalized as recorded in the audit and [Lean ledger](lean/FORMALIZATION_STATUS.md). This formalization does not prove the strong Goldbach conjecture.
+The [repository-wide mathematical claim audit](REPOSITORY_AUDIT.md) classifies all 82 numbered notes, the README claims, finite verifiers, rational certificates, external results, and CI evidence. **Notes 0001 (Fourth-order smoothing kernel) and 0002 (Higher-order moment-cancelling kernels) are now fully formalized in this repository's Lean project.** The remaining notes are partial, conditional, open, or not yet formalized as recorded in the audit and [Lean ledger](lean/FORMALIZATION_STATUS.md). These formalizations do not prove the strong Goldbach conjecture.
 
-The [Lean project](lean/README.md) is pinned to Lean 4.36.0 and Mathlib 4.36.0. The complete Note 0001 development in `lean/Goldbach/Notes/Note0001.lean` passed the forbidden-placeholder/user-axiom scan and full `lake build` in [Lean CI run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160), validating commit [`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f). The same Note 0001 source is now on `main` in merge commit [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece). The push-triggered Lean verification on the merge commit also passed in [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378).
+The [Lean project](lean/README.md) is pinned to Lean 4.36.0 and Mathlib 4.36.0. Note 0001 passed the forbidden-placeholder/user-axiom scan and full `lake build` on `main` in [Lean CI run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378), on commit [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece). Note 0002 passed the same checks on exact PR-head commit [`3185535`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/31855359144a1d019049e688bfeb5af9883bedb8) in [Lean CI run 47217133062](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133062), then was squash-merged into `main` as [`e310d43`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/e310d4326961504569c586b84bd377708625daa3). The post-merge `main` verification is running.
 
 The Dirichlet-GRH theorem cited in Notes 0045–0046 is **externally** Lean-verified in the separate [leanprover-community/riemann-hypothesis project](https://github.com/leanprover-community/riemann-hypothesis). This repository has not imported that project or checked compatibility with its pinned toolchain. The [CWI finite verification](https://ir.cwi.nl/pub/4680/) covers even integers through $`10^{14}`$; with Kaniecki's published RH criterion, the cited result gives an at-most-four-primes consequence, not binary Goldbach.
 
@@ -79,7 +79,7 @@ The [Lean formalization ledger](lean/FORMALIZATION_STATUS.md) tracks complete-no
 ## Mathematical notes
 
 - [0001 — Fourth-order smoothing kernel (PDF; fully formalized in Lean)](docs/0001-fourth-order-smoothing-kernel.pdf)
-- [0002 — Higher-order moment-cancelling kernels (PDF)](docs/0002-higher-order-moment-kernel.pdf)
+- [0002 — Higher-order moment-cancelling kernels (PDF; fully formalized in Lean)](docs/0002-higher-order-moment-kernel.pdf)
 - [0003 — Higher-order archimedean moment expansion (PDF)](docs/0003-high-order-archimedean-moment-expansion.pdf)
 - [0004 — Sign-split zero-pair decomposition (PDF)](docs/0004-sign-split-zero-pair-decomposition.pdf)
 - [0005 — Signed-kernel major-arc lemma (PDF)](docs/0005-signed-kernel-major-arc-lemma.pdf)
