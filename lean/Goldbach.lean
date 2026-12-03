@@ -1,4 +1,4 @@
--- Supporting note modules are partial until their complete claims meet the ledger's acceptance standard.
+-- Note-module completeness is recorded in FORMALIZATION_STATUS.md; imports alone are not certification.
 import Goldbach.UpperTail.Arithmetic
 
 import Goldbach.UpperTail.KernelAlgebra

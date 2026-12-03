@@ -53,10 +53,15 @@ Lean lemmas is not a substitute for a Lean proof.
   `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
   `Note0001`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
   Note 0071 is being formalized separately and is not yet merged into `main`.
-- The latest completed full Lean verification on `main` is
-  [run 46574647483](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46574647483).
-  Its placeholder/user-axiom scan and `lake build` succeeded for the merged
-  Note 0068–0069 batch and all previously merged modules.
+- The latest completed full Lean verification covering Note 0001 is
+  [run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160),
+  which passed the placeholder/user-axiom scan and full `lake build` on
+  PR-validation commit [`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f).
+  The same Note 0001 source is now included on `main` in merge commit
+  [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
+  The push-triggered build on that merge commit is
+  [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378)
+  and was still in progress when this ledger was updated.
 - **Note 0001 is fully formalized.**
   Its stated smooth-kernel, Fourier/Poisson, Ramanujan-sum, and major/minor-arc
   estimates have corresponding Lean proofs. The other note modules remain

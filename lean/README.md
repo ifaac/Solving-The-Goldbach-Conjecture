@@ -25,18 +25,33 @@ tracks complete-note Lean status.
 
 ## Latest verified Lean build
 
-The latest completed successful Lean build is
-[CI run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194),
-at commit
-[`311ccfe`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f).
-The forbidden-placeholder/user-axiom scan and **Build every formal proof** step
-succeeded; `lake build` completed all 18,258 Lake jobs.
+The complete Note 0001 development passed the forbidden-placeholder/user-axiom
+scan and **Build every formal proof** (`lake build`) in
+[CI run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160),
+which validated PR-head commit
+[`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f).
+The exact Note 0001 source from that verified commit is now on `main` in merge
+commit
+[`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
+A separate push-triggered verification of the merge commit is
+[run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378);
+it was still in progress when this file was updated.
 
-This certifies the Lean declarations present in that commit only. It does not
-verify any PDF/TeX research-note argument merely because the note uses a related
-algebraic identity.
+The successful full build certifies the Lean declarations imported by
+`Goldbach.lean` in the verified PR-head tree. It does not prove the strong
+Goldbach conjecture or any research-note result that is not formalized in the
+compiled Lean project.
 
 ## Current formal coverage
+
+- `Goldbach/Notes/Note0001.lean` is **FORMALIZED**. It proves the explicit
+  normalized compactly-supported smooth bump and fourth-order kernel; support,
+  plateau, outer-annulus, mass and moment identities; the `L¹` and
+  all-orders derivative bounds; scaled-moment change of variables; Schwartz
+  Fourier decay and Taylor estimates; shifted Poisson summation and its
+  uniform central-frequency approximation; the finite Ramanujan-weighted
+  coefficient and reduced-residue/Farey–Poisson expansion; noncentral
+  major/minor-arc decay; and the final major-arc and minor-arc Fourier bounds.
 
 - `Goldbach/UpperTail/Arithmetic.lean` proves:
   - positivity of a positive integer strictly below a prime not being divisible by it;
@@ -69,8 +84,8 @@ still need complete Lean formalization.
 Not yet formalized as complete Lean results are the RH cofactor/Mertens estimates,
 prime-sum replacement errors, analytic pole expansion, three continuous-region
 estimates, two-variable Abel summation, and discrete prime-sampling errors in Notes
-0073–0082. No complete note in the repository currently meets the formalization
-acceptance standard.
+0073–0082. Aside from Note 0001, no other complete note in the repository currently
+meets the formalization acceptance standard.
 
 No RH/GRH or ratios hypothesis may be hidden in an axiom. Any such input must
 either be imported from a compatible, pinned, formally verified development or remain

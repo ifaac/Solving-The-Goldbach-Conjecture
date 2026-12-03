@@ -1,6 +1,6 @@
 # Repository-wide mathematical claim audit
 
-**Audit date:** 1 December 2026  
+**Audit date:** 3 December 2026  
 **Repository:** `ifaac/Solving-The-Goldbach-Conjecture`  
 **Scope:** all 82 numbered TeX/PDF notes, the root README and its unnumbered claims, all rational verifier scripts, both JSON certificates, the Lean sources, and the CI workflows.
 
@@ -21,13 +21,9 @@ A note can carry several labels. For example, an exact finite identity inside a 
 ## Executive findings
 
 1. The repository has **82 numbered TeX sources and 82 matching PDFs**. All pairs exist in the Git tree.
-2. **No complete research note is currently certified as fully formalized in Lean.**
-3. The in-repository Lean project proves a small set of arithmetic and algebraic helper lemmas. Its current sources are:
-   - `lean/Goldbach/UpperTail/Arithmetic.lean`
-   - `lean/Goldbach/UpperTail/KernelAlgebra.lean`
-   - `lean/Goldbach/Notes/Note0072.lean`
-   - imported by `lean/Goldbach.lean`.
-4. The successful [Lean CI run 46564240194](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46564240194) built 18,258 Lake jobs at commit `311ccfe1a8bd4a2d73669b5d78e529c8a2bc138f`. The no-`sorry`/`admit`/user-axiom scan also passed. **18,258 is the Lake job count, not the number of mathematical theorems.**
+2. **Note 0001 (Fourth-order smoothing kernel) is now fully formalized in this repository's Lean project and is the first complete note marked LEAN-PROVED.**
+3. The in-repository Lean project now includes the complete Note 0001 development, alongside the arithmetic/algebra foundations and partial note modules. The imported note modules are `Note0001`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`, plus `Goldbach/UpperTail/Arithmetic.lean` and `Goldbach/UpperTail/KernelAlgebra.lean`.
+4. The full [Lean CI run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160) passed on PR-validation commit [`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f): both the forbidden-placeholder/user-axiom scan and the complete `lake build` succeeded. The same Note 0001 Lean source is present on `main` in merge commit [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece). The push-triggered post-merge run [47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378) was still in progress at the time of this audit update.
 5. The Note 0072 Lean file contains one supporting arithmetic lemma, `no_short_cofactor_representation`. It does not formalize the Fourier decomposition, geometric magnitude bounds, Chebyshev prime sums, or the final low-prime-pair ($`o(n)`$) estimate.
 6. The root README's claim that the external Dirichlet-GRH theorem is formally verified is supportable as an **external** fact, but the external proof is not imported into this repository's Lean project. The external readable GRH Lean development is based on `lsernau/grh-lean` commit `72fead102f663d5c7a407964a13dc0cf9d977207`, and the repository's stated Lean/Mathlib versions differ from this project's pinned Lean 4.36.0 / Mathlib 4.36.0. See the [external theorem inventory](#external-results-and-bibliography).
 7. The PDF workflow checks TeX compilation only. Markdown validation checks markup only. Neither verifies mathematics.
@@ -36,8 +32,9 @@ A note can carry several labels. For example, an exact finite identity inside a 
 
 ## Exact in-repository Lean declarations
 
-The successful Lean build currently compiles only these source declarations:
+The successful full Lean build compiles the declarations imported by `Goldbach.lean`, including:
 
+- `Notes/Note0001.lean` (**complete note; LEAN-PROVED**): the explicit normalized smooth bump and fourth-order kernel; support, plateau, mass and moment identities; the `L¹` and all-orders derivative bounds; scaled-moment change of variables; Schwartz Fourier decay and Taylor estimates; shifted Poisson summation and its uniform central-frequency error; the finite Ramanujan-weighted coefficient and its reduced-residue/Farey–Poisson expansion; noncentral major/minor-arc decay; and the final major-arc and minor-arc Fourier bounds.
 - `Arithmetic.lean`: `not_dvd_of_pos_lt`,
   `product_collision_forces_left_divides_right`,
   `product_collision_forces_right_divides_left`,
@@ -55,9 +52,9 @@ The successful Lean build currently compiles only these source declarations:
   `geometric_sum_mul_one_sub`,
   `upper_tail_geometric_sum`,
   and `upper_tail_pole_sign_conversion`. It also defines the additive character `e`.
-- `Notes/Note0072.lean`: `no_short_cofactor_representation`.
+- `Notes/Note0066.lean`–`Notes/Note0070.lean` and `Notes/Note0072.lean`–`Notes/Note0082.lean`: partial supporting declarations catalogued in `lean/FORMALIZATION_STATUS.md`. These do not make those notes complete.
 
-These declarations are genuinely Lean-checked. They are helpers and algebraic identities, not the complete claims of any research note.
+The Note 0001 module passed the repository's forbidden-placeholder/user-axiom scan and full `lake build` in [run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160). The other notes remain at the statuses shown in the ledger.
 
 The latest successful PDF typesetting workflow is
 [run 46555206021](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46555206021).
@@ -69,7 +66,7 @@ The status below is at the **complete-note level**. A note may contain valid exa
 
 | Note | Main claim / mathematical content | Evidence classification and remaining obligation |
 |---:|---|---|
-| 0001 | Fourth-order smoothing kernel; explicit smooth bump, moment cancellation, Fourier decay, and Poisson/major-arc localization. | **INFORMAL-UNCHECKED.** The bump and moment formulas are written in TeX. No Lean proof or independent complete check of the Fourier/Poisson and uniform error estimates. |
+| 0001 | Fourth-order smoothing kernel; explicit smooth bump, moment cancellation, Fourier decay, and Poisson/major-arc localization. | **LEAN-PROVED.** The complete bump/kernel construction, support and moment identities, derivative bounds, Fourier decay/Taylor estimates, shifted Poisson summation, Ramanujan/Farey–Poisson expansion, and final major/minor-arc bounds are formalized in `lean/Goldbach/Notes/Note0001.lean`. The module passed the forbidden-placeholder/user-axiom scan and full `lake build` in [run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160). |
 | 0002 | Higher-order signed kernels built by Lagrange interpolation to cancel moments. | **INFORMAL-UNCHECKED.** The interpolation construction is explicit; positivity, support, moment identities, and all Fourier estimates have not been formalized in Lean or independently checked in full. |
 | 0003 | Higher-order archimedean moment expansion for the smoothed zero-pair contribution. | **INFORMAL-UNCHECKED.** The stated moment cancellation and expansion depend on analytic uniformity and remainder estimates not checked in Lean. |
 | 0004 | Sign-split zero-pair decomposition. | **INFORMAL-UNCHECKED.** The decomposition is presented in TeX; the full zero-family estimates and uniform error terms are not Lean-checked. |
@@ -243,4 +240,4 @@ The repository's rational replay workflow was updated so changes to `certificate
 5. Formalize or explicitly retain as open the missing analytic estimates. Do not replace an open hypothesis with an axiom or a theorem-shaped assumption in the project library.
 6. Keep the root README and this audit synchronized with actual CI evidence. A successful build changes a status only for declarations actually built.
 
-**Bottom line:** the repository contains useful mathematical structures, exact finite calculations, several conditional reductions, and a small Lean-verified algebraic foundation. It does not contain a Lean-verified proof of any complete research note, the full Type-II discrepancy estimate, the full upper-tail estimate, or the strong Goldbach conjecture.
+**Bottom line:** the repository now contains one complete Lean-formalized research note (Note 0001), alongside useful mathematical structures, exact finite calculations, and several conditional reductions. It still does not contain a Lean-verified proof of the full Type-II discrepancy estimate, the full upper-tail estimate, or the strong Goldbach conjecture.
