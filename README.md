@@ -1,5 +1,9 @@
 # Solving the Goldbach Conjecture
 
+![Project abandoned](assets/goldbach-abandoned-final.svg)
+
+> **Current status (3 December 2026):** The banner above is retained unchanged as a historical notice. Its statement that the project is abandoned and that no further verification is planned is outdated: formal verification is continuing. Note 0001 has passed the full Lean CI build; the other notes remain incomplete and their current status is tracked below.
+
 **Status (3 December 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
 
 ## Verification status
