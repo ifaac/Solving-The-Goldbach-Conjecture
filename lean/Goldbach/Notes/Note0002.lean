@@ -97,7 +97,7 @@ theorem lagrangeWeight_moment_cancel
       lagrangeWeight m i * (nodeSq m i) ^ r) = 0 := by
   have hdeg : (X ^ r : ℝ[X]).degree < m := by
     rw [degree_X_pow]
-    exact WithBot.coe_lt_coe.mpr (by omega)
+    exact WithBot.coe_lt_coe.mpr hr
   have h := weighted_eval_eq_eval_zero m hm (X ^ r) hdeg
   have hzero : (X ^ r : ℝ[X]).eval 0 = 0 := by
     simp [Nat.ne_of_gt hr₀]
