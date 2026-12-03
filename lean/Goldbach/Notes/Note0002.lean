@@ -3789,4 +3789,847 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform_order
 
 
 
+
+
+/-! ### Arbitrary-order major-arc and minor-arc estimates -/
+
+/-- One constant controls every noncentral higher-order Farey term
+on a fixed major arc. -/
+theorem higherOrderKernel_major_arc_noncentral_term_bound_uniform_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N R α β : ℝ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hηle : η ≤ 1)
+    (hR : 1 ≤ R) (hsize : 10 * R ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ R / ((q₀ : ℝ) * N))
+    (hα : α = (a₀ : ℝ) / (q₀ : ℝ) + β) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (a q : ℕ), 0 < q → a < q → Nat.Coprime a q →
+        (q : ℝ) ≤ R → (a, q) ≠ (a₀, q₀) →
+        ‖higherOrderKernelFareyPoissonTerm m hm η N R α (a, q)‖ ≤
+          C / (((9 / 10 : ℝ) * (η * N / R ^ 2)) ^ A) := by
+  obtain ⟨C, hC, hrapid⟩ :=
+    higherOrderKernel_poisson_series_rapid_decay_uniform_order m hm A hA
+  refine ⟨C, hC, ?_⟩
+  intro a q hq ha hcop hqR hpair
+  let T : ℝ := η * N * (q : ℝ) / R
+  let L : ℝ := (9 / 10 : ℝ) * (η * N / R ^ 2)
+  let δ : ℝ := (a : ℝ) / (q : ℝ) - α
+  have hRpos : 0 < R := by linarith
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hqge : 1 ≤ (q : ℝ) := by
+    exact_mod_cast (show 1 ≤ q by omega)
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hNpos : 0 < N := by nlinarith [hsize, hR, hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
+  have hT : 1 ≤ T := by
+    apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hqpos)
+    nlinarith [hsizeq, hR, hqge]
+  have hL : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hqRlarge : (9 / 10 : ℝ) ≤ (q : ℝ) * R := by
+    have hqRmul : 1 ≤ (q : ℝ) * R := by
+      calc
+        (1 : ℝ) = 1 * 1 := by ring
+        _ ≤ (q : ℝ) * R :=
+          mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+    linarith
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg R)
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (9 / 10 : ℝ) * (η * N / R ^ 2) ≤
+          (η * N / R ^ 2) * ((q : ℝ) * R) :=
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg)
+      _ = η * N * (q : ℝ) / R := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hgap :=
+    Goldbach.Notes.Note0001.g4_major_arc_noncentral_scaled_frequency_lower_bound
+      hq hq₀ ha ha₀ hcop hcop₀ hpair η N R β
+      hη hηle hR hsize hqR hq₀R hβ
+  have hcircle :
+      ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+          (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ =
+        ‖(δ : UnitAddCircle)‖ := by
+    have harg :
+        (a₀ : ℝ) / (q₀ : ℝ) -
+          (a : ℝ) / (q : ℝ) + β = -δ := by
+      dsimp [δ]
+      rw [hα]
+      ring
+    rw [harg, AddCircle.coe_neg, norm_neg]
+  have hfreq : L ≤ T * |δ - round δ| := by
+    calc
+      L ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a₀ : ℝ) / (q₀ : ℝ) -
+            (a : ℝ) / (q : ℝ) + β) : ℝ) : UnitAddCircle)‖ := by
+        simpa [L, T] using hgap
+      _ = T * ‖(δ : UnitAddCircle)‖ := by rw [hcircle]
+      _ = T * |δ - round δ| := by rw [UnitAddCircle.norm_eq]
+  have hpoint := hrapid T δ L hT hL (by simpa [T] using hLT)
+    (by simpa [T, δ] using hfreq)
+  simpa [higherOrderKernelFareyPoissonTerm, T, δ, L] using hpoint
+
+/-- One constant controls every noncentral higher-order Farey term
+when the selected rational is nearest to α. -/
+
+/-- Uniform rapid-decay bound for each noncentral minor-arc Farey term
+at every decay order A > 1. -/
+/-- One constant controls every noncentral higher-order Farey term
+when the selected rational is nearest to α. -/
+theorem higherOrderKernel_minor_arc_noncentral_term_bound_uniform_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N R α : ℝ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * R ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hnearest :
+      ∀ {a q : ℕ}, 0 < q → (q : ℝ) ≤ R →
+        a < q → Nat.Coprime a q →
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (a q : ℕ), 0 < q → a < q → Nat.Coprime a q →
+        (q : ℝ) ≤ R → (a, q) ≠ (a₀, q₀) →
+        ‖higherOrderKernelFareyPoissonTerm m hm η N R α (a, q)‖ ≤
+          C / (((1 / 2 : ℝ) * (η * N / R ^ 2)) ^ A) := by
+  obtain ⟨C, hC, hrapid⟩ :=
+    higherOrderKernel_poisson_series_rapid_decay_uniform_order m hm A hA
+  refine ⟨C, hC, ?_⟩
+  intro a q hq ha hcop hqR hpair
+  let T : ℝ := η * N * (q : ℝ) / R
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / R ^ 2)
+  let δ : ℝ := (a : ℝ) / (q : ℝ) - α
+  have hRpos : 0 < R := by linarith
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hqge : 1 ≤ (q : ℝ) := by
+    exact_mod_cast (show 1 ≤ q by omega)
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  have hT : 1 ≤ T := by
+    apply (show 1 ≤ η * N * (q : ℝ) / R from ?_)
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hqpos)
+    nlinarith [hsizeq, hR, hqge]
+  have hL : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hqRlarge : (1 / 2 : ℝ) ≤ (q : ℝ) * R := by
+    have hqRmul : 1 ≤ (q : ℝ) * R := by
+      calc
+        (1 : ℝ) = 1 * 1 := by ring
+        _ ≤ (q : ℝ) * R :=
+          mul_le_mul hqge hR (by norm_num) (le_of_lt hqpos)
+    linarith
+  have hscale_nonneg : 0 ≤ η * N / R ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg R)
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (1 / 2 : ℝ) * (η * N / R ^ 2) ≤
+          (η * N / R ^ 2) * ((q : ℝ) * R) :=
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hqRlarge hscale_nonneg)
+      _ = η * N * (q : ℝ) / R := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hgap :=
+    Goldbach.Notes.Note0001.g4_minor_arc_noncentral_scaled_frequency_lower_bound
+      hq hq₀ ha ha₀ hcop hcop₀ hpair η N R
+      hη hN hR hqR hq₀R α (hnearest hq hqR ha hcop)
+  have hfreq : L ≤ T * |δ - round δ| := by
+    calc
+      L ≤ (η * N * (q : ℝ) / R) *
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖ := by
+        simpa [L, T] using hgap
+      _ = T * ‖(δ : UnitAddCircle)‖ := by simp [T, δ]
+      _ = T * |δ - round δ| := by rw [UnitAddCircle.norm_eq]
+  have hpoint := hrapid T δ L hT hL (by simpa [T] using hLT)
+    (by simpa [T, δ] using hfreq)
+  simpa [higherOrderKernelFareyPoissonTerm, T, δ, L] using hpoint
+
+/-- Aggregate the uniform major-arc term estimate over every
+noncentral reduced Farey fraction. -/
+
+/-- Sum of all noncentral major-arc Farey terms at arbitrary decay order. -/
+/-- Aggregate the uniform major-arc term estimate over every
+noncentral reduced Farey fraction. -/
+theorem higherOrderKernel_major_arc_noncentral_poisson_sum_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N α β : ℝ) (R : ℕ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hηle : η ≤ 1) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N))
+    (hα : α = (a₀ : ℝ) / (q₀ : ℝ) + β) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖higherOrderKernelFareyNoncentralPoissonSum
+          m hm R η N α a₀ q₀‖ ≤
+        4 * (R : ℝ) ^ 2 *
+          (C / (((9 / 10 : ℝ) *
+            (η * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨C, hC, huniform⟩ :=
+    higherOrderKernel_major_arc_noncentral_term_bound_uniform_order
+      m hm A hA η N (R : ℝ) α β a₀ q₀ hq₀ ha₀ hcop₀
+      hη hηle (by exact_mod_cast hR) hsize hq₀R hβ hα
+  let L : ℝ := (9 / 10 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hNpos : 0 < N := by nlinarith [hsize, hR', hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
+  have hL : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hpoint :
+      ∀ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+        ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p‖
+          ≤ C / L ^ A := by
+    intro p hp
+    have hpfilter :
+        p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+          (fun p => p ≠ (a₀, q₀)) := by
+      change p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀ at hp
+      exact hp
+    have hfilter := Finset.mem_filter.mp hpfilter
+    have hbase := hfilter.1
+    have hpair := hfilter.2
+    change p ∈
+      ((Finset.range (R + 1)).product (Finset.range (R + 1))).filter
+        (fun p => 0 < p.2 ∧ p.1 < p.2 ∧ Nat.Coprime p.1 p.2) at hbase
+    rcases Finset.mem_filter.mp hbase with ⟨hprod, hcond⟩
+    rcases Finset.mem_product.mp hprod with ⟨hnum, hden⟩
+    rcases hcond with ⟨hqpos, hap, hcop⟩
+    have hqNat : p.2 ≤ R := by
+      have hqRange := Finset.mem_range.mp hden
+      omega
+    have hqR : (p.2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hqNat
+    have hterm := huniform p.1 p.2 hqpos hap hcop hqR hpair
+    simpa [L] using hterm
+  have hsum :=
+    g4_norm_sum_le_card_mul_of_forall
+      (higherOrderKernelFareyNoncentralPairs R a₀ q₀)
+      (fun p =>
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p)
+      (C / L ^ A)
+      (le_of_lt (by positivity))
+      hpoint
+  have hsubset :
+      higherOrderKernelFareyNoncentralPairs R a₀ q₀ ⊆
+        Goldbach.Notes.Note0001.g4FareyPairs R := by
+    intro p hp
+    change p ∈
+      (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+        (fun p => p ≠ (a₀, q₀)) at hp
+    exact (Finset.mem_filter.mp hp).1
+  have hcardNat := Finset.card_le_card hsubset
+  have hcardReal :
+      ((higherOrderKernelFareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
+        ((Goldbach.Notes.Note0001.g4FareyPairs R).card : ℝ) := by
+    exact_mod_cast hcardNat
+  have hcard :
+      ((higherOrderKernelFareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
+        4 * (R : ℝ) ^ 2 :=
+    le_trans hcardReal
+      (Goldbach.Notes.Note0001.g4FareyPairs_card_le_four_R_sq hR)
+  refine ⟨C, hC, ?_⟩
+  change
+    ‖∑ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p‖ ≤
+      4 * (R : ℝ) ^ 2 * (C / L ^ A)
+  calc
+    ‖∑ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p‖ ≤
+        ((higherOrderKernelFareyNoncentralPairs R a₀ q₀).card : ℝ) *
+          (C / L ^ A) := hsum
+    _ ≤ 4 * (R : ℝ) ^ 2 * (C / L ^ A) :=
+      mul_le_mul_of_nonneg_right hcard (le_of_lt (by positivity))
+
+/-- Aggregate the uniform minor-arc term estimate over every
+noncentral reduced Farey fraction. -/
+
+/-- Sum of all noncentral minor-arc Farey terms at arbitrary decay order. -/
+/-- Aggregate the uniform minor-arc term estimate over every
+noncentral reduced Farey fraction. -/
+theorem higherOrderKernel_minor_arc_noncentral_poisson_sum_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N α : ℝ) (R : ℕ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hnearest :
+      ∀ {a q : ℕ}, 0 < q → (q : ℝ) ≤ (R : ℝ) →
+        a < q → Nat.Coprime a q →
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖higherOrderKernelFareyNoncentralPoissonSum
+          m hm R η N α a₀ q₀‖ ≤
+        4 * (R : ℝ) ^ 2 *
+          (C / (((1 / 2 : ℝ) *
+            (η * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨C, hC, huniform⟩ :=
+    higherOrderKernel_minor_arc_noncentral_term_bound_uniform_order
+      m hm A hA η N (R : ℝ) α a₀ q₀ hq₀ ha₀ hcop₀ hη hN
+      (by exact_mod_cast hR) hsize hq₀R hnearest
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  have hL : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hpoint :
+      ∀ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+        ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p‖
+          ≤ C / L ^ A := by
+    intro p hp
+    have hpfilter :
+        p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+          (fun p => p ≠ (a₀, q₀)) := by
+      change p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀ at hp
+      exact hp
+    have hfilter := Finset.mem_filter.mp hpfilter
+    have hbase := hfilter.1
+    have hpair := hfilter.2
+    change p ∈
+      ((Finset.range (R + 1)).product (Finset.range (R + 1))).filter
+        (fun p => 0 < p.2 ∧ p.1 < p.2 ∧ Nat.Coprime p.1 p.2) at hbase
+    rcases Finset.mem_filter.mp hbase with ⟨hprod, hcond⟩
+    rcases Finset.mem_product.mp hprod with ⟨hnum, hden⟩
+    rcases hcond with ⟨hqpos, hap, hcop⟩
+    have hqNat : p.2 ≤ R := by
+      have hqRange := Finset.mem_range.mp hden
+      omega
+    have hqR : (p.2 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hqNat
+    have hterm := huniform p.1 p.2 hqpos hap hcop hqR hpair
+    simpa [L] using hterm
+  have hsum :=
+    g4_norm_sum_le_card_mul_of_forall
+      (higherOrderKernelFareyNoncentralPairs R a₀ q₀)
+      (fun p =>
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p)
+      (C / L ^ A)
+      (le_of_lt (by positivity))
+      hpoint
+  have hsubset :
+      higherOrderKernelFareyNoncentralPairs R a₀ q₀ ⊆
+        Goldbach.Notes.Note0001.g4FareyPairs R := by
+    intro p hp
+    change p ∈
+      (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+        (fun p => p ≠ (a₀, q₀)) at hp
+    exact (Finset.mem_filter.mp hp).1
+  have hcardNat := Finset.card_le_card hsubset
+  have hcardReal :
+      ((higherOrderKernelFareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
+        ((Goldbach.Notes.Note0001.g4FareyPairs R).card : ℝ) := by
+    exact_mod_cast hcardNat
+  have hcard :
+      ((higherOrderKernelFareyNoncentralPairs R a₀ q₀).card : ℝ) ≤
+        4 * (R : ℝ) ^ 2 :=
+    le_trans hcardReal
+      (Goldbach.Notes.Note0001.g4FareyPairs_card_le_four_R_sq hR)
+  refine ⟨C, hC, ?_⟩
+  change
+    ‖∑ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p‖ ≤
+      4 * (R : ℝ) ^ 2 * (C / L ^ A)
+  calc
+    ‖∑ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p‖ ≤
+        ((higherOrderKernelFareyNoncentralPairs R a₀ q₀).card : ℝ) *
+          (C / L ^ A) := hsum
+    _ ≤ 4 * (R : ℝ) ^ 2 * (C / L ^ A) :=
+      mul_le_mul_of_nonneg_right hcard (le_of_lt (by positivity))
+
+
+
+/-! ### Central major-arc Taylor control and the complete major-arc bound -/
+
+/-- On a major arc, the central Fourier frequency is at most η,
+so the order-2m moment cancellation gives an O(η^(2m)) error. -/
+
+/-- The central major-arc Poisson term has arbitrary-order aliasing error. -/
+/-- On a major arc, the central rational's Poisson term differs from
+the central Fourier value by only the uniform Poisson aliasing tail. -/
+theorem higherOrderKernel_major_arc_central_poisson_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N R α β : ℝ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hη : 0 < η) (hηle : η ≤ 1) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N))
+    (hα : α = (a₀ : ℝ) / (q₀ : ℝ) + β) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) -
+        higherOrderKernelFourier m hm
+          ((η * N * (q₀ : ℝ) / (R : ℝ)) * |β|)‖ ≤
+        C / (η * N * (q₀ : ℝ) / (R : ℝ)) ^ A := by
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hNpos : 0 < N := by nlinarith [hsize, hR', hη]
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hq₀ge : (1 : ℝ) ≤ (q₀ : ℝ) := by
+    exact_mod_cast (show 1 ≤ q₀ by omega)
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
+  let T : ℝ := η * N * (q₀ : ℝ) / (R : ℝ)
+  let δ : ℝ := (a₀ : ℝ) / (q₀ : ℝ) - α
+  have hTpos : 0 < T := by
+    dsimp [T]
+    exact div_pos (mul_pos hηNpos hq₀pos) hRpos
+  have hT : 1 ≤ T := by
+    dsimp [T]
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hq₀pos)
+    nlinarith [hsizeq, hR', hq₀ge]
+  have hηN_le_N : η * N ≤ N := by
+    simpa using
+      mul_le_mul_of_nonneg_right hηle (le_of_lt hNpos)
+  have hNlower : 10 * (R : ℝ) ^ 2 ≤ N :=
+    le_trans hsize hηN_le_N
+  have hq₀Nlower :
+      10 * (R : ℝ) ≤ (q₀ : ℝ) * N := by
+    have hmul :=
+      mul_le_mul_of_nonneg_right hNlower (le_of_lt hq₀pos)
+    nlinarith [hmul, hR', hq₀ge]
+  have hratio :
+      (R : ℝ) / ((q₀ : ℝ) * N) ≤ (1 / 10 : ℝ) := by
+    apply (div_le_iff₀ (mul_pos hq₀pos hNpos)).2
+    nlinarith [hq₀Nlower]
+  have hβsmall : |β| ≤ (1 / 10 : ℝ) :=
+    le_trans hβ hratio
+  have hround : round (-β) = 0 := by
+    apply (round_eq_zero_iff).2
+    simp only [Set.mem_Ico]
+    have hb := abs_le.mp hβsmall
+    constructor <;> linarith
+  have hfrequency : (a₀ : ℝ) / (q₀ : ℝ) - α = -β := by
+    rw [hα]
+    ring
+  obtain ⟨Ccentral, hCcentral, hcentral⟩ :=
+    higherOrderKernel_poisson_central_frequency_bound_periodic_uniform_order m hm A hA
+  have htermEq :
+      higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) =
+        higherOrderKernelPoissonSeries m T (-β) := by
+    simp [higherOrderKernelFareyPoissonTerm, T, hfrequency]
+  have hfrequency_abs :
+      |(-β) - (round (-β) : ℝ)| = |β| := by
+    rw [hround]
+    simp
+  refine ⟨Ccentral, hCcentral, ?_⟩
+  rw [htermEq]
+  simpa [T, hfrequency_abs] using hcentral T (-β) hT
+
+
+/-- The full arithmetic Fourier transform has the higher-order
+major-arc approximation: its main error is O(η^(2m)), with all
+noncentral rational contributions in the rapid-decay remainder. -/
+
+/-- Full higher-order major-arc approximation with arbitrary off-central
+decay order A. -/
+/-- The full arithmetic Fourier transform has the higher-order
+major-arc approximation: its main error is O(η^(2m)), with all
+noncentral rational contributions in the rapid-decay remainder. -/
+theorem higherOrderKernel_major_arc_arithmetic_fourier_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N α β : ℝ) (R : ℕ) (a₀ q₀ : ℕ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hη : 0 < η) (hηle : η ≤ 1)
+    (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N))
+    (hα : α = (a₀ : ℝ) / (q₀ : ℝ) + β) :
+    ∃ Cmain Ctail : ℝ, 0 ≤ Cmain ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n) - 1‖
+        ≤ Cmain * η ^ (2 * m) +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (η * N / (R : ℝ) ^ 2)) ^ A)) := by
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hNpos : 0 < N := by nlinarith [hsize, hR', hη]
+  have hηNpos : 0 < η * N := mul_pos hη hNpos
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hq₀ge : (1 : ℝ) ≤ (q₀ : ℝ) := by
+    exact_mod_cast (show 1 ≤ q₀ by omega)
+  let T : ℝ := η * N * (q₀ : ℝ) / (R : ℝ)
+  let L : ℝ := (9 / 10 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  have hTpos : 0 < T := by
+    dsimp [T]
+    exact div_pos (mul_pos hηNpos hq₀pos) hRpos
+  have hT : 1 ≤ T := by
+    dsimp [T]
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hq₀pos)
+    nlinarith [hsizeq, hR', hq₀ge]
+  obtain ⟨Cmain, hCmain, hmajorFourier⟩ :=
+    higherOrderKernel_major_arc_central_fourier_bound
+      m hm η N (R : ℝ) (q₀ : ℝ) β
+      hη hηle hR' hsize hq₀pos hq₀R hβ
+  obtain ⟨Ccentral, hCcentral, hcentralPoisson⟩ :=
+    higherOrderKernel_major_arc_central_poisson_bound_order
+      m hm A hA η N (R : ℝ) α β a₀ q₀ hq₀ ha₀ hη hηle hR' hsize hq₀R hβ hα
+  have hcentralOne :
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) - 1‖ ≤
+        Cmain * η ^ (2 * m) + Ccentral / T ^ A := by
+    calc
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+            (a₀, q₀) - 1‖ =
+          ‖(higherOrderKernelFareyPoissonTerm
+                m hm η N (R : ℝ) α (a₀, q₀) -
+              higherOrderKernelFourier m hm (T * |β|)) +
+            (higherOrderKernelFourier m hm (T * |β|) - 1)‖ := by
+              congr 1
+              abel
+      _ ≤
+          ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+              (a₀, q₀) - higherOrderKernelFourier m hm (T * |β|)‖ +
+          ‖higherOrderKernelFourier m hm (T * |β|) - 1‖ :=
+        norm_add_le _ _
+      _ ≤ Ccentral / T ^ A + Cmain * η ^ (2 * m) :=
+        add_le_add (by simpa [T] using hcentralPoisson) hmajorFourier
+      _ = Cmain * η ^ (2 * m) + Ccentral / T ^ A := by ring
+  obtain ⟨Cnoncentral, hCnoncentral, hnoncentral⟩ :=
+    higherOrderKernel_major_arc_noncentral_poisson_sum_bound_order
+      m hm A hA η N α β R a₀ q₀
+      hq₀ ha₀ hcop₀ hη hηle hR hsize hq₀R hβ hα
+  have hLpos : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hq₀Rlarge : (9 / 10 : ℝ) ≤ (q₀ : ℝ) * (R : ℝ) := by
+    have hq₀Rmul : (1 : ℝ) ≤ (q₀ : ℝ) * (R : ℝ) := by
+      nlinarith [hq₀ge, hR']
+    linarith
+  have hscale_nonneg : 0 ≤ η * N / (R : ℝ) ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg (R : ℝ))
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (9 / 10 : ℝ) * (η * N / (R : ℝ) ^ 2) ≤
+          (η * N / (R : ℝ) ^ 2) *
+            ((q₀ : ℝ) * (R : ℝ)) :=
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hq₀Rlarge hscale_nonneg)
+      _ = η * N * (q₀ : ℝ) / (R : ℝ) := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hpow : L ^ A ≤ T ^ A :=
+    pow_le_pow_left₀ (le_of_lt hLpos) hLT A
+  have hcentralTail :
+      Ccentral / T ^ A ≤
+        4 * (R : ℝ) ^ 2 * (Ccentral / L ^ A) := by
+    calc
+      Ccentral / T ^ A ≤ Ccentral / L ^ A :=
+        div_le_div_of_nonneg_left
+          (le_of_lt hCcentral) (pow_pos hLpos A) hpow
+      _ ≤ 4 * (R : ℝ) ^ 2 * (Ccentral / L ^ A) := by
+        have hfactor : (1 : ℝ) ≤ 4 * (R : ℝ) ^ 2 := by
+          nlinarith [hR']
+        have hratio_nonneg : 0 ≤ Ccentral / L ^ A := by positivity
+        simpa using
+          (mul_le_mul_of_nonneg_right hfactor hratio_nonneg)
+  have hcombined :
+      Ccentral / T ^ A +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A)
+        ≤
+      4 * (R : ℝ) ^ 2 *
+          ((Cnoncentral + Ccentral) / L ^ A) := by
+    calc
+      Ccentral / T ^ A +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A)
+          ≤
+        4 * (R : ℝ) ^ 2 * (Ccentral / L ^ A) +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A) :=
+        add_le_add hcentralTail le_rfl
+      _ = 4 * (R : ℝ) ^ 2 *
+          ((Cnoncentral + Ccentral) / L ^ A) := by ring
+  have hq₀Rnat : q₀ ≤ R := by exact_mod_cast hq₀R
+  have hcenter :
+      (a₀, q₀) ∈ Goldbach.Notes.Note0001.g4FareyPairs R :=
+    higherOrderKernelFareyPairs_mem_of_reduced hq₀ ha₀ hcop₀ hq₀Rnat
+  have hglobal :
+      (∑' n : ℤ,
+        higherOrderKernelArithmeticFourierInput m η N R α n) =
+        higherOrderKernelFareyPoissonSum m hm R η N α :=
+    higherOrderKernelArithmeticFourierInput_tsum_eq_fareyPoissonSum
+      m hm hη hNpos R α
+  have hsplit :=
+    higherOrderKernelFareyPoissonSum_eq_central_add_noncentral
+      m hm R η N α a₀ q₀ hcenter
+  have hmajor :
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n) - 1‖
+        ≤ Cmain * η ^ (2 * m) +
+          4 * (R : ℝ) ^ 2 *
+            ((Cnoncentral + Ccentral) / L ^ A) := by
+    rw [hglobal, hsplit]
+    calc
+      ‖(higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+            (a₀, q₀) +
+          higherOrderKernelFareyNoncentralPoissonSum
+            m hm R η N α a₀ q₀) - 1‖
+          ≤
+        ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+            (a₀, q₀) - 1‖ +
+          ‖higherOrderKernelFareyNoncentralPoissonSum
+            m hm R η N α a₀ q₀‖ := by
+              have heq :
+                  (higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+                      (a₀, q₀) +
+                    higherOrderKernelFareyNoncentralPoissonSum
+                      m hm R η N α a₀ q₀) - 1 =
+                  (higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+                      (a₀, q₀) - 1) +
+                    higherOrderKernelFareyNoncentralPoissonSum
+                      m hm R η N α a₀ q₀ := by ring
+              rw [heq]
+              exact norm_add_le _ _
+      _ ≤
+        (Cmain * η ^ (2 * m) + Ccentral / T ^ A) +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A) :=
+        add_le_add hcentralOne (by simpa [L] using hnoncentral)
+      _ =
+        Cmain * η ^ (2 * m) +
+          (Ccentral / T ^ A +
+            4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A)) := by ring
+      _ ≤
+        Cmain * η ^ (2 * m) +
+          4 * (R : ℝ) ^ 2 *
+            ((Cnoncentral + Ccentral) / L ^ A) :=
+        by nlinarith [hcombined]
+  refine ⟨Cmain, Cnoncentral + Ccentral, hCmain,
+    add_pos hCnoncentral hCcentral, ?_⟩
+  simpa [L] using hmajor
+
+/-! ### Uniform higher-order minor-arc bound -/
+
+/-- The higher-order arithmetic Fourier transform is uniformly bounded
+by a constant central Fourier amplitude plus the rapid-decay Farey tail.
+This is stronger than the same estimate restricted to the minor arcs. -/
+
+/-- Full higher-order minor-arc bound with arbitrary off-central decay
+order A. -/
+/-- The higher-order arithmetic Fourier transform is uniformly bounded
+by a constant central Fourier amplitude plus the rapid-decay Farey tail.
+This is stronger than the same estimate restricted to the minor arcs. -/
+theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N α : ℝ) (R : ℕ)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N) :
+    ∃ Cbase Ctail : ℝ, 0 < Cbase ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n)‖ ≤
+        Cbase +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail / (((1 / 2 : ℝ) *
+              (η * N / (R : ℝ) ^ 2)) ^ A)) := by
+  classical
+  obtain ⟨a₀, q₀, hq₀, hq₀Nat, ha₀, hcop₀, hnearest⟩ :=
+    Goldbach.Notes.Note0001.g4_exists_nearest_farey_fraction
+      (R := R) hR α
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hq₀ge : (1 : ℝ) ≤ (q₀ : ℝ) := by
+    exact_mod_cast (show 1 ≤ q₀ by omega)
+  have hq₀R : (q₀ : ℝ) ≤ (R : ℝ) := by exact_mod_cast hq₀Nat
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  let T : ℝ := η * N * (q₀ : ℝ) / (R : ℝ)
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  let δ : ℝ := (a₀ : ℝ) / (q₀ : ℝ) - α
+  have hTpos : 0 < T := by
+    dsimp [T]
+    exact div_pos (mul_pos hηNpos hq₀pos) hRpos
+  have hT : 1 ≤ T := by
+    dsimp [T]
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hq₀pos)
+    nlinarith [hsizeq, hR', hq₀ge]
+  obtain ⟨Ccentral, hCcentral, hcentral⟩ :=
+    higherOrderKernel_poisson_central_frequency_bound_periodic_uniform_order m hm A hA
+  obtain ⟨Cfourier, hCfourier, hfourierDecay⟩ :=
+    higherOrderKernel_fourier_rapid_decay m hm 0
+  have htermEq :
+      higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) =
+        higherOrderKernelPoissonSeries m T δ := by
+    simp [higherOrderKernelFareyPoissonTerm, T, δ]
+  have hcentralPoisson :
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) -
+        higherOrderKernelFourier m hm
+          (T * |δ - (round δ : ℝ)|)‖ ≤ Ccentral / T ^ A := by
+    rw [htermEq]
+    simpa [higherOrderKernelPoissonSeries] using hcentral T δ hT
+  have hfourier :
+      ‖higherOrderKernelFourier m hm
+          (T * |δ - (round δ : ℝ)|)‖ ≤ Cfourier := by
+    have h := hfourierDecay (T * |δ - (round δ : ℝ)|)
+    simpa using h
+  have hcentralNorm :
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀)‖ ≤ Cfourier + Ccentral / T ^ A := by
+    calc
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+            (a₀, q₀)‖ =
+          ‖(higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+                (a₀, q₀) -
+              higherOrderKernelFourier m hm
+                (T * |δ - (round δ : ℝ)|)) +
+            higherOrderKernelFourier m hm
+              (T * |δ - (round δ : ℝ)|)‖ := by
+                congr 1
+                abel
+      _ ≤
+          ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+              (a₀, q₀) -
+            higherOrderKernelFourier m hm
+              (T * |δ - (round δ : ℝ)|)‖ +
+          ‖higherOrderKernelFourier m hm
+            (T * |δ - (round δ : ℝ)|)‖ :=
+        norm_add_le _ _
+      _ ≤ Ccentral / T ^ A + Cfourier :=
+        add_le_add hcentralPoisson hfourier
+      _ = Cfourier + Ccentral / T ^ A := by ring
+  have hnearestReal :
+      ∀ {a q : ℕ}, 0 < q → (q : ℝ) ≤ (R : ℝ) →
+        a < q → Nat.Coprime a q →
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖ := by
+    intro a q hq hqR ha hcop
+    apply hnearest hq
+    · exact_mod_cast hqR
+    · exact ha
+    · exact hcop
+  obtain ⟨Cnoncentral, hCnoncentral, hnoncentral⟩ :=
+    higherOrderKernel_minor_arc_noncentral_poisson_sum_bound_order
+      m hm A hA η N α R a₀ q₀
+      hq₀ ha₀ hcop₀ hη hN hR hsize hq₀R hnearestReal
+  have hLpos : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hq₀Rlarge : (1 / 2 : ℝ) ≤ (q₀ : ℝ) * (R : ℝ) := by
+    nlinarith [hq₀ge, hR']
+  have hscale_nonneg : 0 ≤ η * N / (R : ℝ) ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg (R : ℝ))
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (1 / 2 : ℝ) * (η * N / (R : ℝ) ^ 2) ≤
+          (η * N / (R : ℝ) ^ 2) *
+            ((q₀ : ℝ) * (R : ℝ)) :=
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hq₀Rlarge hscale_nonneg)
+      _ = η * N * (q₀ : ℝ) / (R : ℝ) := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hpow : L ^ A ≤ T ^ A :=
+    pow_le_pow_left₀ (le_of_lt hLpos) hLT A
+  have hcentralTail :
+      Ccentral / T ^ A ≤
+        4 * (R : ℝ) ^ 2 * (Ccentral / L ^ A) := by
+    calc
+      Ccentral / T ^ A ≤ Ccentral / L ^ A :=
+        div_le_div_of_nonneg_left
+          (le_of_lt hCcentral) (pow_pos hLpos A) hpow
+      _ ≤ 4 * (R : ℝ) ^ 2 * (Ccentral / L ^ A) := by
+        have hfactor : (1 : ℝ) ≤ 4 * (R : ℝ) ^ 2 := by
+          nlinarith [hR']
+        have hratio_nonneg : 0 ≤ Ccentral / L ^ A := by positivity
+        simpa using
+          (mul_le_mul_of_nonneg_right hfactor hratio_nonneg)
+  have hcombined :
+      Ccentral / T ^ A +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A) ≤
+        4 * (R : ℝ) ^ 2 *
+          ((Cnoncentral + Ccentral) / L ^ A) := by
+    calc
+      Ccentral / T ^ A +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A)
+          ≤
+        4 * (R : ℝ) ^ 2 * (Ccentral / L ^ A) +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A) :=
+        add_le_add hcentralTail le_rfl
+      _ = 4 * (R : ℝ) ^ 2 *
+          ((Cnoncentral + Ccentral) / L ^ A) := by ring
+  have hcenter :
+      (a₀, q₀) ∈ Goldbach.Notes.Note0001.g4FareyPairs R :=
+    higherOrderKernelFareyPairs_mem_of_reduced hq₀ ha₀ hcop₀ hq₀Nat
+  have hglobal :
+      (∑' n : ℤ,
+        higherOrderKernelArithmeticFourierInput m η N R α n) =
+        higherOrderKernelFareyPoissonSum m hm R η N α :=
+    higherOrderKernelArithmeticFourierInput_tsum_eq_fareyPoissonSum
+      m hm hη hN R α
+  have hsplit :=
+    higherOrderKernelFareyPoissonSum_eq_central_add_noncentral
+      m hm R η N α a₀ q₀ hcenter
+  have hnoncentralBound :
+      ‖higherOrderKernelFareyNoncentralPoissonSum
+          m hm R η N α a₀ q₀‖ ≤
+        4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A) := by
+    simpa [L] using hnoncentral
+  have hminor :
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n)‖ ≤
+        Cfourier +
+          4 * (R : ℝ) ^ 2 *
+            ((Cnoncentral + Ccentral) / L ^ A) := by
+    rw [hglobal, hsplit]
+    calc
+      ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+            (a₀, q₀) +
+          higherOrderKernelFareyNoncentralPoissonSum
+            m hm R η N α a₀ q₀‖ ≤
+        ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+            (a₀, q₀)‖ +
+          ‖higherOrderKernelFareyNoncentralPoissonSum
+            m hm R η N α a₀ q₀‖ :=
+          norm_add_le _ _
+      _ ≤ (Cfourier + Ccentral / T ^ A) +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A) :=
+        add_le_add hcentralNorm hnoncentralBound
+      _ = Cfourier +
+          (Ccentral / T ^ A +
+            4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ A)) := by ring
+      _ ≤ Cfourier +
+          4 * (R : ℝ) ^ 2 *
+            ((Cnoncentral + Ccentral) / L ^ A) := by
+              linarith [hcombined]
+  refine ⟨Cfourier, Cnoncentral + Ccentral,
+    hCfourier, add_pos hCnoncentral hCcentral, ?_⟩
+  simpa [L] using hminor
+
+
 end Goldbach.Notes.Note0002
