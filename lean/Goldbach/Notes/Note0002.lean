@@ -4605,4 +4605,341 @@ theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound_order
   simpa [L] using hminor
 
 
+
+/-! ### The general-m parameter choice -/
+
+/-- The general higher-order smoothing parameter
+η = R^(-1/(4m)), written as the inverse of a positive real power. -/
+noncomputable def higherOrderKernelEtaChoice (m R : ℕ) : ℝ :=
+  (((R : ℝ) ^ (1 / (4 * (m : ℝ))))⁻¹)
+
+/-- The general-m parameter is positive for every positive cutoff. -/
+theorem higherOrderKernel_eta_choice_pos
+    {m R : ℕ} (hR : 1 ≤ R) :
+    0 < higherOrderKernelEtaChoice m R := by
+  have hRpos : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  unfold higherOrderKernelEtaChoice
+  exact inv_pos.mpr (Real.rpow_pos_of_pos hRpos _)
+
+/-- For m ≥ 2 and R ≥ 1, the selected smoothing parameter satisfies
+the required upper bound η ≤ 1. -/
+theorem higherOrderKernel_eta_choice_le_one
+    {m R : ℕ} (hm : 2 ≤ m) (hR : 1 ≤ R) :
+    higherOrderKernelEtaChoice m R ≤ 1 := by
+  have hRreal : (1 : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hRreal
+  have hmpos : 0 < (m : ℝ) := by
+    exact_mod_cast (show 0 < m by omega)
+  have hexp : 0 < 1 / (4 * (m : ℝ)) := by positivity
+  have hdenpos :
+      0 < (R : ℝ) ^ (1 / (4 * (m : ℝ))) :=
+    Real.rpow_pos_of_pos hRpos _
+  have hden :
+      1 ≤ (R : ℝ) ^ (1 / (4 * (m : ℝ))) :=
+    Real.one_le_rpow hRreal hexp.le
+  have hfrac :
+      1 / ((R : ℝ) ^ (1 / (4 * (m : ℝ)))) ≤ 1 :=
+    (div_le_iff₀ hdenpos).2 hden
+  simpa [higherOrderKernelEtaChoice, one_div] using hfrac
+
+/-- The selected η makes R²/η exactly R^(2+1/(4m)). -/
+theorem higherOrderKernel_eta_scaled_R_rpow
+    {m R : ℕ} (hR : 1 ≤ R) :
+    (R : ℝ) ^ 2 / higherOrderKernelEtaChoice m R =
+      (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) := by
+  have hRpos : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  have hRpow2 : (R : ℝ) ^ (2 : ℝ) = (R : ℝ) ^ 2 := by
+    rw [Real.rpow_natCast]
+  unfold higherOrderKernelEtaChoice
+  rw [← hRpow2]
+  rw [div_eq_mul_inv]
+  simp only [inv_inv]
+  rw [← Real.rpow_add hRpos]
+
+/-- With η = R^(-1/(4m)), the analytic size condition
+10 R² ≤ ηN is equivalent to 10 R^(2+1/(4m)) ≤ N. -/
+theorem higherOrderKernel_eta_choice_size_iff
+    {m R : ℕ} {N : ℝ} (hR : 1 ≤ R) :
+    10 * (R : ℝ) ^ 2 ≤ higherOrderKernelEtaChoice m R * N ↔
+      10 * (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤ N := by
+  have hηpos : 0 < higherOrderKernelEtaChoice m R :=
+    higherOrderKernel_eta_choice_pos hR
+  have hscale := higherOrderKernel_eta_scaled_R_rpow hR
+  constructor
+  · intro h
+    have hmul :
+        10 * (R : ℝ) ^ 2 ≤ N * higherOrderKernelEtaChoice m R := by
+      nlinarith [h]
+    have hdiv :
+        (10 * (R : ℝ) ^ 2) / higherOrderKernelEtaChoice m R ≤ N :=
+      (div_le_iff₀ hηpos).2 hmul
+    calc
+      10 * (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) =
+          (10 * (R : ℝ) ^ 2) / higherOrderKernelEtaChoice m R := by
+            rw [← hscale]
+            ring
+      _ ≤ N := hdiv
+  · intro h
+    have hdiv :
+        (10 * (R : ℝ) ^ 2) / higherOrderKernelEtaChoice m R ≤ N := by
+      calc
+        (10 * (R : ℝ) ^ 2) / higherOrderKernelEtaChoice m R =
+            10 * ((R : ℝ) ^ 2 / higherOrderKernelEtaChoice m R) := by ring
+        _ = 10 * (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) := by
+          rw [hscale]
+        _ ≤ N := h
+    have hmul :
+        10 * (R : ℝ) ^ 2 ≤ N * higherOrderKernelEtaChoice m R :=
+      (div_le_iff₀ hηpos).1 hdiv
+    nlinarith [hmul]
+
+/-- Under the general-m parameter choice, the leading major-arc
+error η^(2m) is exactly R^(-1/2). -/
+theorem higherOrderKernel_eta_choice_even_power
+    {m R : ℕ} (hm : 2 ≤ m) (hR : 1 ≤ R) :
+    higherOrderKernelEtaChoice m R ^ (2 * m) =
+      ((R : ℝ) ^ (1 / 2 : ℝ))⁻¹ := by
+  have hRpos : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  have hmpos : 0 < (m : ℝ) := by
+    exact_mod_cast (show 0 < m by omega)
+  have hexp :
+      (1 / (4 * (m : ℝ))) * ((2 * m : ℕ) : ℝ) =
+        (1 / 2 : ℝ) := by
+    push_cast
+    field_simp [ne_of_gt hmpos]
+    <;> ring
+  have hpower :
+      ((R : ℝ) ^ (1 / (4 * (m : ℝ)))) ^ (2 * m) =
+        (R : ℝ) ^ (1 / 2 : ℝ) := by
+    calc
+      ((R : ℝ) ^ (1 / (4 * (m : ℝ)))) ^ (2 * m) =
+          ((R : ℝ) ^ (1 / (4 * (m : ℝ)))) ^
+            ((2 * m : ℕ) : ℝ) := by
+              rw [← Real.rpow_natCast]
+      _ = (R : ℝ) ^
+            ((1 / (4 * (m : ℝ))) * ((2 * m : ℕ) : ℝ)) := by
+              rw [← Real.rpow_mul (le_of_lt hRpos)]
+      _ = (R : ℝ) ^ (1 / 2 : ℝ) := by rw [hexp]
+  calc
+    higherOrderKernelEtaChoice m R ^ (2 * m) =
+        (((R : ℝ) ^ (1 / (4 * (m : ℝ)))) ^ (2 * m))⁻¹ := by
+          simp [higherOrderKernelEtaChoice, inv_pow]
+    _ = ((R : ℝ) ^ (1 / 2 : ℝ))⁻¹ := by rw [hpower]
+
+/-! ### The asymptotic power-parameter regime -/
+
+/-- For 0 < θ < 4m/(8m+1), the explicit threshold
+N₀ = 10^(1/(1-θ(2+1/(4m)))) gives
+1 ≤ N^θ and 10(N^θ)^(2+1/(4m)) ≤ N. -/
+theorem higherOrderKernel_power_parameter_condition_of_large
+    (m : ℕ) (hm : 2 ≤ m) (θ N : ℝ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N) :
+    1 ≤ N ^ θ ∧
+      10 * (N ^ θ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤ N := by
+  have hmpos : 0 < (m : ℝ) := by
+    exact_mod_cast (show 0 < m by omega)
+  let p : ℝ := 2 + 1 / (4 * (m : ℝ))
+  have hp_eq :
+      p = (8 * (m : ℝ) + 1) / (4 * (m : ℝ)) := by
+    dsimp [p]
+    field_simp [ne_of_gt hmpos]
+    <;> ring
+  have hthetaMul :
+      θ * (8 * (m : ℝ) + 1) < 4 * (m : ℝ) :=
+    (lt_div_iff₀ (by positivity : 0 < 8 * (m : ℝ) + 1)).1 hθlt
+  have hθp : θ * p < 1 := by
+    rw [hp_eq]
+    calc
+      θ * ((8 * (m : ℝ) + 1) / (4 * (m : ℝ))) =
+          (θ * (8 * (m : ℝ) + 1)) / (4 * (m : ℝ)) := by ring
+      _ < 1 :=
+        (div_lt_iff₀ (by positivity : 0 < 4 * (m : ℝ))).2 hthetaMul
+  let δ : ℝ := 1 - θ * p
+  have hδ : 0 < δ := by
+    dsimp [δ]
+    linarith
+  have hN₀gt1 : 1 < (10 : ℝ) ^ (1 / δ) :=
+    Real.one_lt_rpow (by norm_num) (by positivity)
+  have hNlarge' :
+      (10 : ℝ) ^ (1 / δ) ≤ N := by
+    simpa [δ, p] using hNlarge
+  have hNpos : 0 < N :=
+    lt_of_lt_of_le (by positivity) hNlarge'
+  have hNgt1 : 1 < N :=
+    lt_of_lt_of_le hN₀gt1 hNlarge'
+  have h10pow : ((10 : ℝ) ^ (1 / δ)) ^ δ = 10 := by
+    rw [← Real.rpow_mul (by positivity : 0 ≤ (10 : ℝ))]
+    have hinv : (1 / δ) * δ = 1 := by
+      field_simp [ne_of_gt hδ]
+    rw [hinv]
+    norm_num
+  have h10le : 10 ≤ N ^ δ := by
+    calc
+      10 = ((10 : ℝ) ^ (1 / δ)) ^ δ := h10pow.symm
+      _ ≤ N ^ δ :=
+        Real.rpow_le_rpow (by positivity)
+          hNlarge' hδ.le
+  have hsum : θ * p + δ = 1 := by
+    dsimp [δ]
+    ring
+  have hfactor : N ^ (θ * p) * N ^ δ = N := by
+    rw [← Real.rpow_add hNpos]
+    rw [hsum]
+    simp
+  have hmain : 10 * N ^ (θ * p) ≤ N := by
+    calc
+      10 * N ^ (θ * p) = N ^ (θ * p) * 10 := by ring
+      _ ≤ N ^ (θ * p) * N ^ δ :=
+        mul_le_mul_of_nonneg_left h10le
+          (le_of_lt (Real.rpow_pos_of_pos hNpos _))
+      _ = N := hfactor
+  have hscaled :
+      10 * (N ^ θ) ^ p ≤ N := by
+    calc
+      10 * (N ^ θ) ^ p = 10 * N ^ (θ * p) := by
+        rw [← Real.rpow_mul (le_of_lt hNpos) θ p]
+      _ ≤ N := hmain
+  refine ⟨Real.one_le_rpow hNgt1.le hθpos.le, ?_⟩
+  simpa [p] using hscaled
+
+/-- For every fixed 0 < θ < 4m/(8m+1), the general-m
+power-parameter inequalities hold for all sufficiently large N. -/
+theorem higherOrderKernel_power_parameter_condition_eventually
+    (m : ℕ) (hm : 2 ≤ m) (θ : ℝ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1)) :
+    ∃ N₀ : ℝ, 0 < N₀ ∧
+      ∀ N : ℝ, N₀ ≤ N →
+        1 ≤ N ^ θ ∧
+          10 * (N ^ θ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤ N := by
+  refine
+    ⟨(10 : ℝ) ^ (1 /
+      (1 - θ * (2 + 1 / (4 * (m : ℝ))))), by positivity, ?_⟩
+  intro N hNlarge
+  exact higherOrderKernel_power_parameter_condition_of_large
+    m hm θ N hθpos hθlt hNlarge
+
+/-- The general-m power condition remains valid for an integer
+Farey cutoff R no larger than the real scale N^θ. -/
+theorem higherOrderKernel_power_parameter_condition_of_cutoff_le
+    (m : ℕ) (hm : 2 ≤ m) (θ N : ℝ) (R : ℕ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
+    (hRle : (R : ℝ) ≤ N ^ θ) :
+    10 * (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤ N := by
+  have hRpow :
+      (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤
+        (N ^ θ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) :=
+    Real.rpow_le_rpow (by positivity) hRle (by positivity)
+  have hNpow :=
+    (higherOrderKernel_power_parameter_condition_of_large
+      m hm θ N hθpos hθlt hNlarge).2
+  calc
+    10 * (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤
+        10 * (N ^ θ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) :=
+      mul_le_mul_of_nonneg_left hRpow (by norm_num)
+    _ ≤ N := hNpow
+
+/-- The final parameter choice supplies all side conditions needed
+by the higher-order major- and minor-arc estimates. -/
+theorem higherOrderKernel_power_parameter_size_condition
+    (m : ℕ) (hm : 2 ≤ m) (θ N : ℝ) (R : ℕ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ) :
+    0 < higherOrderKernelEtaChoice m R ∧
+      higherOrderKernelEtaChoice m R ≤ 1 ∧
+      10 * (R : ℝ) ^ 2 ≤ higherOrderKernelEtaChoice m R * N := by
+  have hRpow :=
+    higherOrderKernel_power_parameter_condition_of_cutoff_le
+      m hm θ N R hθpos hθlt hNlarge hRle
+  have hηpos := higherOrderKernel_eta_choice_pos hR
+  have hηle := higherOrderKernel_eta_choice_le_one hm hR
+  have hsize :
+      10 * (R : ℝ) ^ 2 ≤ higherOrderKernelEtaChoice m R * N :=
+    (higherOrderKernel_eta_choice_size_iff hR).2 hRpow
+  exact ⟨hηpos, hηle, hsize⟩
+
+/-- Major-arc estimate with η selected by the final general-m
+power-parameter regime. -/
+theorem higherOrderKernel_power_parameter_major_arc_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (θ N α β : ℝ) (R : ℕ) (a₀ q₀ : ℕ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ)
+    (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
+    (hcop₀ : Nat.Coprime a₀ q₀)
+    (hq₀R : (q₀ : ℝ) ≤ R)
+    (hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N))
+    (hα : α = (a₀ : ℝ) / (q₀ : ℝ) + β) :
+    ∃ Cmain Ctail : ℝ, 0 ≤ Cmain ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m
+            (higherOrderKernelEtaChoice m R) N R α n) - 1‖
+        ≤ Cmain * (higherOrderKernelEtaChoice m R) ^ (2 * m) +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (higherOrderKernelEtaChoice m R * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨hηpos, hηle, hsize⟩ :=
+    higherOrderKernel_power_parameter_size_condition
+      m hm θ N R hθpos hθlt hNlarge hR hRle
+  exact higherOrderKernel_major_arc_arithmetic_fourier_bound_order
+    m hm A hA (higherOrderKernelEtaChoice m R) N α β R a₀ q₀
+    hq₀ ha₀ hcop₀ hηpos hηle hR hsize hq₀R hβ hα
+
+/-- Uniform minor-arc estimate with η selected by the final general-m
+power-parameter regime. -/
+theorem higherOrderKernel_power_parameter_minor_arc_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (θ N α : ℝ) (R : ℕ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ) :
+    ∃ Cbase Ctail : ℝ, 0 < Cbase ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m
+            (higherOrderKernelEtaChoice m R) N R α n)‖ ≤
+        Cbase +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((1 / 2 : ℝ) *
+                (higherOrderKernelEtaChoice m R * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨hηpos, hηle, hsize⟩ :=
+    higherOrderKernel_power_parameter_size_condition
+      m hm θ N R hθpos hθlt hNlarge hR hRle
+  have hNpos : 0 < N := by
+    have hthreshold :
+        0 < (10 : ℝ) ^ (1 /
+          (1 - θ * (2 + 1 / (4 * (m : ℝ))))) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact lt_of_lt_of_le hthreshold hNlarge
+  exact higherOrderKernel_minor_arc_arithmetic_fourier_bound_order
+    m hm A hA (higherOrderKernelEtaChoice m R) N α R
+    hηpos hNpos hR hsize
+
 end Goldbach.Notes.Note0002
