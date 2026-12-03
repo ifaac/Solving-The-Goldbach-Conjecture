@@ -63,8 +63,13 @@ theorem lagrangeWeight_eq_product
       ∏ j ∈ (Finset.univ : Finset (Fin m)).erase i,
         (-(nodeSq m j)) / (nodeSq m i - nodeSq m j) := by
   classical
-  simp [lagrangeWeight, Lagrange.basis, Lagrange.basisDivisor,
-    div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+  change
+    (Lagrange.basis (Finset.univ : Finset (Fin m)) (nodeSq m) i).eval 0 = _
+  rw [Lagrange.basis, eval_prod]
+  apply Finset.prod_congr rfl
+  intro j hj
+  simp [Lagrange.basisDivisor, div_eq_mul_inv]
+  ring
 
 /-- The Lagrange basis polynomial is the explicit product
 L_j(X) = ∏_{ℓ ≠ j} (X - x_ℓ)/(x_j - x_ℓ) from the note. -/
@@ -295,23 +300,16 @@ theorem nodeSq_strictMono (m : ℕ) (hm : 2 ≤ m) :
   have hnum :
       7 * (i.val : ℝ) < 7 * (j.val : ℝ) :=
     mul_lt_mul_of_pos_left (by exact_mod_cast hijval) (by norm_num)
-  have hden : 0 < (4 : ℝ) * ((m - 1 : ℕ) : ℝ) := by positivity
+  have hmpos : 0 < m - 1 := by omega
+  have hden : 0 < (4 : ℝ) * ((m - 1 : ℕ) : ℝ) := by
+    exact mul_pos (by norm_num) (by exact_mod_cast hmpos)
   have hdiv :
       7 * (i.val : ℝ) / (4 * ((m - 1 : ℕ) : ℝ)) <
         7 * (j.val : ℝ) / (4 * ((m - 1 : ℕ) : ℝ)) := by
     rw [div_eq_mul_inv, div_eq_mul_inv]
     exact mul_lt_mul_of_pos_right hnum (inv_pos.mpr hden)
   unfold nodeSq
-  exact add_lt_add_left hdiv _
-
-/-- The positive dilation scales are also strictly increasing. -/
-theorem nodeScale_strictMono (m : ℕ) (hm : 2 ≤ m) :
-    StrictMono (nodeScale m) := by
-  intro i j hij
-  unfold nodeScale
-  exact Real.sqrt_lt_sqrt
-    (le_of_lt (nodeSq_pos m hm i))
-    (nodeSq_strictMono m hm hij)
+  exact add_lt_add_left hdiv (9 / 4 : ℝ)
 
 
 /-- The positive dilation scale attached to each squared node. -/
@@ -323,6 +321,15 @@ theorem nodeScale_pos (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
     0 < nodeScale m i := by
   unfold nodeScale
   exact Real.sqrt_pos.2 (nodeSq_pos m hm i)
+
+/-- The positive dilation scales are also strictly increasing. -/
+theorem nodeScale_strictMono (m : ℕ) (hm : 2 ≤ m) :
+    StrictMono (nodeScale m) := by
+  intro i j hij
+  unfold nodeScale
+  exact Real.sqrt_lt_sqrt
+    (le_of_lt (nodeSq_pos m hm i))
+    (nodeSq_strictMono m hm hij)
 
 /-- Every dilation scale is at least three halves. -/
 theorem nodeScale_ge_three_halves (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
@@ -371,8 +378,13 @@ theorem lagrange_interpolation_sum
           Lagrange.basis
             (Finset.univ : Finset (Fin m)) (nodeSq m) i := by
   classical
-  rw [lagrange_interpolation_identity m hm P hP]
-  simp [Lagrange.interpolate]
+  calc
+    P =
+        Lagrange.interpolate
+          (Finset.univ : Finset (Fin m)) (nodeSq m)
+          (fun i => P.eval (nodeSq m i)) :=
+      lagrange_interpolation_identity m hm P hP
+    _ = _ := by simp [Lagrange.interpolate]
 
 
 /-- The higher-order signed kernel is the Lagrange-weighted sum of
@@ -4828,7 +4840,7 @@ theorem higherOrderKernel_major_arc_arithmetic_fourier_bound_of_lift_order
     (η N α : ℝ) (R : ℕ)
     (hη : 0 < η) (hηle : η ≤ 1) (hR : 1 ≤ R)
     (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
-    (hmem : Goldbach.Notes.Note0001.g4MajorArcLift R N α) :
+    (hmem : _root_.g4MajorArcLift R N α) :
     ∃ Cmain Ctail : ℝ, 0 ≤ Cmain ∧ 0 < Ctail ∧
       ‖(∑' n : ℤ,
           higherOrderKernelArithmeticFourierInput m η N R α n) - 1‖
@@ -4876,7 +4888,7 @@ theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound_of_lift_order
     (η N α : ℝ) (R : ℕ)
     (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
     (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
-    (hminor : Goldbach.Notes.Note0001.g4MinorArcLift R N α) :
+    (hminor : _root_.g4MinorArcLift R N α) :
     ∃ Cbase Ctail : ℝ, 0 < Cbase ∧ 0 < Ctail ∧
       ‖(∑' n : ℤ,
           higherOrderKernelArithmeticFourierInput m η N R α n)‖ ≤
@@ -5272,7 +5284,7 @@ theorem higherOrderKernel_power_parameter_major_arc_bound_of_lift_order
         (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
     (hR : 1 ≤ R)
     (hRle : (R : ℝ) ≤ N ^ θ)
-    (hmem : Goldbach.Notes.Note0001.g4MajorArcLift R N α) :
+    (hmem : _root_.g4MajorArcLift R N α) :
     ∃ Cmain Ctail : ℝ, 0 ≤ Cmain ∧ 0 < Ctail ∧
       ‖(∑' n : ℤ,
           higherOrderKernelArithmeticFourierInput m
@@ -5301,7 +5313,7 @@ theorem higherOrderKernel_power_parameter_minor_arc_bound_of_lift_order
         (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
     (hR : 1 ≤ R)
     (hRle : (R : ℝ) ≤ N ^ θ)
-    (hminor : Goldbach.Notes.Note0001.g4MinorArcLift R N α) :
+    (hminor : _root_.g4MinorArcLift R N α) :
     ∃ Cbase Ctail : ℝ, 0 < Cbase ∧ 0 < Ctail ∧
       ‖(∑' n : ℤ,
           higherOrderKernelArithmeticFourierInput m
