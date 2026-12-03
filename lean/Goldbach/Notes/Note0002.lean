@@ -239,7 +239,9 @@ theorem nodeScale_pos (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
 theorem nodeScale_ge_three_halves (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
     (3 / 2 : ℝ) ≤ nodeScale m i := by
   unfold nodeScale
-  apply (Real.le_sqrt (by norm_num) (by positivity)).2
+  apply
+    (Real.le_sqrt (by norm_num : 0 ≤ (3 / 2 : ℝ))
+      (le_of_lt (nodeSq_pos m hm i))).2
   nlinarith [nodeSq_ge_nine_fourths m hm i]
 
 /-- Every dilation scale is at most two. -/
@@ -414,8 +416,20 @@ theorem higherOrderKernel_lowerMoment_cancel
       _ = (nodeSq m i) ^ r := by
         simp [nodeScale, Real.sq_sqrt (le_of_lt (nodeSq_pos m hm i))]
   simp_rw [hscale]
-  rw [← Finset.sum_mul]
-  simp [lagrangeWeight_moment_cancel m r hm hr₀ hr]
+  have hfactor :
+      (∑ i : Fin m,
+        lagrangeWeight m i * ((nodeSq m i) ^ r * bumpEvenMoment r)) =
+      (∑ i : Fin m,
+        lagrangeWeight m i * (nodeSq m i) ^ r) * bumpEvenMoment r := by
+    calc
+      _ = ∑ i : Fin m,
+            (lagrangeWeight m i * (nodeSq m i) ^ r) * bumpEvenMoment r := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+      _ = _ := by rw [Finset.sum_mul]
+  rw [hfactor, lagrangeWeight_moment_cancel m r hm hr₀ hr]
+  simp
 
 /-- The first non-cancelled even moment of the full signed kernel. -/
 theorem higherOrderKernel_topMoment (m : ℕ) (hm : 2 ≤ m) :
@@ -431,7 +445,19 @@ theorem higherOrderKernel_topMoment (m : ℕ) (hm : 2 ≤ m) :
       _ = (nodeSq m i) ^ m := by
         simp [nodeScale, Real.sq_sqrt (le_of_lt (nodeSq_pos m hm i))]
   simp_rw [hscale]
-  rw [← Finset.sum_mul, lagrangeWeight_top_moment m hm]
+  have hfactor :
+      (∑ i : Fin m,
+        lagrangeWeight m i * ((nodeSq m i) ^ m * bumpEvenMoment m)) =
+      (∑ i : Fin m,
+        lagrangeWeight m i * (nodeSq m i) ^ m) * bumpEvenMoment m := by
+    calc
+      _ = ∑ i : Fin m,
+            (lagrangeWeight m i * (nodeSq m i) ^ m) * bumpEvenMoment m := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+      _ = _ := by rw [Finset.sum_mul]
+  rw [hfactor, lagrangeWeight_top_moment m hm]
   ring
 
 end Goldbach.Notes.Note0002
