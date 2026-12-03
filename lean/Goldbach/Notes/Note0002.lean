@@ -19,6 +19,7 @@ major-arc and minor-arc estimates remain open obligations.
 -/
 
 open Polynomial
+open Filter
 open scoped FourierTransform SchwartzMap
 open Goldbach.Notes.Note0001
 
@@ -1300,8 +1301,8 @@ theorem higherOrderKernelComplexMomentIntegrand_integrable
         t ^ n • Complex.ofReal (higherOrderKernel m t))
     exact HasCompactSupport.smul_left (R := ℝ) (M := ℂ)
       (f := fun t : ℝ => t ^ n) hsupp
-  exact (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous
-    .integrable_of_hasCompactSupport hcompact
+  (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous.integrable_of_hasCompactSupport
+    hcompact
 
 /-- Every iterated derivative of the Fourier transform is the Fourier
 transform of the corresponding polynomially weighted kernel. -/
@@ -1341,9 +1342,8 @@ theorem higherOrderKernelRealMomentIntegrand_contDiff
 theorem higherOrderKernelRealMomentIntegrand_integrable
     (m n : ℕ) (hm : 2 ≤ m) :
     MeasureTheory.Integrable (higherOrderKernelRealMomentIntegrand m n) :=
-  exact (higherOrderKernelRealMomentIntegrand_contDiff m n).continuous
-    .integrable_of_hasCompactSupport
-      ((higherOrderKernel_hasCompactSupport m hm).mul_left)
+  (higherOrderKernelRealMomentIntegrand_contDiff m n).continuous.integrable_of_hasCompactSupport
+    ((higherOrderKernel_hasCompactSupport m hm).mul_left)
 
 /-- The n-th real moment of the complete higher-order kernel. -/
 noncomputable def higherOrderKernelRealMoment (m n : ℕ) : ℝ :=
@@ -1566,16 +1566,19 @@ theorem higherOrderKernelFourier_taylor_remainder_bound
     ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1,
       ‖higherOrderKernelFourier m hm x - 1‖ ≤ C * x ^ (2 * m) := by
   have hcontFull :
-      ContDiffOn ℝ (2 * m : ℕ∞)
+      ContDiffOn ℝ (↑(2 * m : ℕ))
         (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) :=
-    ((higherOrderKernelFourier_contDiff m hm).of_le (by simp)).contDiffOn
-  have hindex : 1 ≤ 2 * m := by omega
+    ((higherOrderKernelFourier_contDiff m hm).of_le
+      (show (↑(2 * m : ℕ) : ℕ∞) ≤ ⊤ from le_top)).contDiffOn
+  have hlevel :
+      (↑(2 * m - 1 : ℕ) + 1 : ℕ∞) = ↑(2 * m : ℕ) := by
+    have hnat : 2 * m - 1 + 1 = 2 * m := by omega
+    exact_mod_cast hnat
   have hcont :
       ContDiffOn ℝ (↑(2 * m - 1 : ℕ) + 1)
         (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) := by
-    convert hcontFull using 1
-    norm_cast
-    omega
+    rw [hlevel]
+    exact hcontFull
   obtain ⟨C, hC⟩ :=
     exists_taylor_mean_remainder_bound (n := 2 * m - 1) hcont
   refine ⟨C, fun x hx => ?_⟩
@@ -1973,6 +1976,8 @@ theorem higherOrderKernel_poisson_central_frequency_bound
   have hpoisson_sum :
       higherOrderKernelPoissonSeries m T β =
         F 0 + ∑' k : ℤ, tail k := by
+    change (∑' n : ℤ, higherOrderKernelPoissonInput m T β n) =
+      F 0 + ∑' k : ℤ, tail k
     rw [higherOrderKernel_poisson_exact m hm T β hTpos]
     exact hfourier_sum
   have hcentral_frequency :
@@ -2016,6 +2021,116 @@ theorem higherOrderKernel_poisson_central_frequency_bound
       rw [div_pow]
       ring
 
+/-- A single constant controls the central Poisson aliasing error
+for every scale T ≥ 1 and every centered frequency |β| ≤ 1/2. -/
+theorem higherOrderKernel_poisson_central_frequency_bound_uniform
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ D : ℝ, 0 < D ∧
+      ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
+        ‖higherOrderKernelPoissonSeries m T β -
+          higherOrderKernelFourier m hm (T * |β|)‖ ≤ D / T ^ m := by
+  obtain ⟨D, hD, hD_bound⟩ :=
+    higherOrderKernelFourier_off_center_tsum_uniform_bound m hm
+  refine ⟨D * 2 ^ m, by positivity, fun T β hT hβ => ?_⟩
+  have hTpos : 0 < T := by linarith
+  let F : ℤ → ℂ := fun k =>
+    higherOrderKernelFourier m hm (T * ((k : ℝ) - β))
+  let central : ℤ → ℂ := fun k => if k = 0 then F k else 0
+  let tail : ℤ → ℂ := fun k => if k = 0 then 0 else F k
+  have hcentral : HasSum central (F 0) := by
+    refine hasSum_single (α := ℂ) (0 : ℤ) ?_
+    intro k hk
+    simp [central, hk]
+  have htail_norm : Summable (fun k : ℤ => ‖tail k‖) := by
+    exact (higherOrderKernelFourier_off_center_summable
+      m hm T β hT hβ).congr fun k => by
+        by_cases hk : k = 0 <;> simp [tail, F, hk]
+  have htail : Summable tail := Summable.of_norm htail_norm
+  have hsplit (k : ℤ) : F k = central k + tail k := by
+    by_cases hk : k = 0 <;> simp [central, tail, hk]
+  have hfourier_sum :
+      (∑' k : ℤ, F k) = F 0 + ∑' k : ℤ, tail k := by
+    calc
+      (∑' k : ℤ, F k) =
+          ∑' k : ℤ, (central k + tail k) :=
+        tsum_congr fun k => hsplit k
+      _ = (∑' k : ℤ, central k) + ∑' k : ℤ, tail k :=
+        Summable.tsum_add hcentral.summable htail
+      _ = F 0 + ∑' k : ℤ, tail k := by rw [hcentral.tsum_eq]
+  have hpoisson_sum :
+      higherOrderKernelPoissonSeries m T β =
+        F 0 + ∑' k : ℤ, tail k := by
+    change (∑' n : ℤ, higherOrderKernelPoissonInput m T β n) =
+      F 0 + ∑' k : ℤ, tail k
+    rw [higherOrderKernel_poisson_exact m hm T β hTpos]
+    exact hfourier_sum
+  have hcentral_frequency :
+      F 0 = higherOrderKernelFourier m hm (T * |β|) := by
+    dsimp [F]
+    have harg : T * (((0 : ℤ) : ℝ) - β) = -(T * β) := by ring
+    rw [harg]
+    by_cases hβ_nonneg : 0 ≤ β
+    · rw [abs_of_nonneg hβ_nonneg]
+      exact higherOrderKernelFourier_even m hm (T * β)
+    · have hβ_neg : β < 0 := lt_of_not_ge hβ_nonneg
+      rw [abs_of_neg hβ_neg]
+      exact congrArg (higherOrderKernelFourier m hm) (by ring)
+  have herror :
+      ‖higherOrderKernelPoissonSeries m T β - F 0‖ ≤
+        D * (2 / T) ^ m := by
+    rw [hpoisson_sum]
+    calc
+      ‖(F 0 + ∑' k : ℤ, tail k) - F 0‖ =
+          ‖∑' k : ℤ, tail k‖ := by
+            congr 1
+            abel
+      _ ≤ ∑' k : ℤ, ‖tail k‖ :=
+        norm_tsum_le_tsum_norm htail_norm
+      _ = ∑' k : ℤ,
+            (if k = 0 then 0 else
+              ‖higherOrderKernelFourier m hm
+                (T * ((k : ℝ) - β))‖) := by
+            apply tsum_congr
+            intro k
+            by_cases hk : k = 0 <;> simp [tail, F, hk]
+      _ ≤ D * (2 / T) ^ m := hD_bound T β hT hβ
+  calc
+    ‖higherOrderKernelPoissonSeries m T β -
+        higherOrderKernelFourier m hm (T * |β|)‖ =
+      ‖higherOrderKernelPoissonSeries m T β - F 0‖ := by
+        rw [hcentral_frequency]
+    _ ≤ D * (2 / T) ^ m := herror
+    _ = D * 2 ^ m / T ^ m := by
+      rw [div_pow]
+      ring
+
+/-- A uniform central Poisson estimate after reducing β modulo integers. -/
+theorem higherOrderKernel_poisson_central_frequency_bound_periodic_uniform
+    (m : ℕ) (hm : 2 ≤ m) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β : ℝ), 1 ≤ T →
+        ‖higherOrderKernelPoissonSeries m T β -
+          higherOrderKernelFourier m hm
+            (T * |β - (round β : ℝ)|)‖ ≤ C / T ^ m := by
+  obtain ⟨C, hC, hcentral⟩ :=
+    higherOrderKernel_poisson_central_frequency_bound_uniform m hm
+  refine ⟨C, hC, fun T β hT => ?_⟩
+  let β₀ : ℝ := β - (round β : ℝ)
+  have hβ₀ : |β₀| ≤ 1 / 2 := by
+    simpa [β₀] using
+      Goldbach.Notes.Note0001.g4_abs_sub_round_le_half β
+  have hperiod :
+      higherOrderKernelPoissonSeries m T β =
+        higherOrderKernelPoissonSeries m T β₀ := by
+    have h := higherOrderKernelPoissonSeries_int_periodic m T β₀ (round β)
+    have hβ : β₀ + (round β : ℝ) = β := by
+      dsimp [β₀]
+      ring
+    rw [← hβ]
+    exact h
+  rw [hperiod]
+  simpa [β₀] using hcentral T β₀ hT
+
 /-- The Poisson approximation is uniform after reducing β modulo integers. -/
 theorem higherOrderKernel_poisson_central_frequency_bound_periodic
     (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 1 ≤ T) :
@@ -2051,7 +2166,7 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform
         L ≤ T * |β - (round β : ℝ)| →
         ‖higherOrderKernelPoissonSeries m T β‖ ≤ C / L ^ m := by
   obtain ⟨Ctail, hCtail, htail⟩ :=
-    higherOrderKernel_poisson_central_frequency_bound_periodic m hm
+    higherOrderKernel_poisson_central_frequency_bound_periodic_uniform m hm
   obtain ⟨Cdecay, hCdecay, hdecay⟩ :=
     higherOrderKernel_fourier_rapid_decay m hm m
   refine ⟨Ctail + Cdecay, add_pos hCtail hCdecay,
@@ -2214,7 +2329,7 @@ theorem higherOrderKernelFareyPairs_mem_of_reduced
     (hq : 0 < q) (ha : a < q)
     (hcop : Nat.Coprime a q) (hqR : q ≤ R) :
     (a, q) ∈ Goldbach.Notes.Note0001.g4FareyPairs R :=
-  Goldbach.Notes.Note0001.g4FareyPairs_mem_of_reduced hq ha hcop hqR
+  g4FareyPairs_mem_of_reduced hq ha hcop hqR
 
 /-- Every denominator/residue index in the arithmetic expansion
 is a member of the finite Farey-pair set. -/
@@ -2583,7 +2698,7 @@ theorem higherOrderKernel_minor_arc_noncentral_term_bound_uniform
   have hgap :=
     Goldbach.Notes.Note0001.g4_minor_arc_noncentral_scaled_frequency_lower_bound
       hq hq₀ ha ha₀ hcop hcop₀ hpair η N R
-      hη hN hR hsize hqR hq₀R α (hnearest hq hqR ha hcop)
+      hη hN hR hqR hq₀R α (hnearest hq hqR ha hcop)
   have hfreq : L ≤ T * |δ - round δ| := by
     calc
       L ≤ (η * N * (q : ℝ) / R) *
@@ -2747,7 +2862,7 @@ theorem higherOrderKernel_minor_arc_noncentral_poisson_sum_bound
     have hterm := huniform p.1 p.2 hqpos hap hcop hqR hpair
     simpa [L] using hterm
   have hsum :=
-    Goldbach.Notes.Note0001.g4_norm_sum_le_card_mul_of_forall
+    g4_norm_sum_le_card_mul_of_forall
       (higherOrderKernelFareyNoncentralPairs R a₀ q₀)
       (fun p =>
         higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p)
@@ -2854,7 +2969,7 @@ theorem higherOrderKernel_major_arc_central_poisson_bound
     (m : ℕ) (hm : 2 ≤ m)
     (η N R α β : ℝ) (a₀ q₀ : ℕ)
     (hq₀ : 0 < q₀) (ha₀ : a₀ < q₀)
-    (hη : 0 < η) (hR : 1 ≤ R)
+    (hη : 0 < η) (hηle : η ≤ 1) (hR : 1 ≤ R)
     (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
     (hq₀R : (q₀ : ℝ) ≤ R)
     (hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N))
@@ -2969,7 +3084,7 @@ theorem higherOrderKernel_major_arc_arithmetic_fourier_bound
       hη hηle hR' hsize hq₀pos hq₀R hβ
   obtain ⟨Ccentral, hCcentral, hcentralPoisson⟩ :=
     higherOrderKernel_major_arc_central_poisson_bound
-      m hm η N α β a₀ q₀ hq₀ ha₀ hη hR hsize hq₀R hβ hα
+      m hm η N (R : ℝ) α β a₀ q₀ hq₀ ha₀ hη hηle hR hsize hq₀R hβ hα
   have hcentralOne :
       ‖higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
           (a₀, q₀) - 1‖ ≤
