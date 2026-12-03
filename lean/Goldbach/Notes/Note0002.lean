@@ -1772,17 +1772,17 @@ theorem higherOrderKernelFourier_off_center_decay
   have hdenpos : 0 < T * |(k : ℝ)| / 2 := by positivity
   have hxpos : 0 < |x| := lt_of_lt_of_le hdenpos hxlower
   have hpow : (T * |(k : ℝ)| / 2) ^ m ≤ |x| ^ m :=
-    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower m
+    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower A
   have hraw : |x| ^ m *
       ‖higherOrderKernelFourier m hm x‖ ≤ C := by
     simpa [x] using hdecay x
   have hbound :
       ‖higherOrderKernelFourier m hm x‖ ≤ C / |x| ^ m :=
-    (le_div_iff₀ (pow_pos hxpos m)).2 (by simpa [mul_comm] using hraw)
+    (le_div_iff₀ (pow_pos hxpos A)).2 (by simpa [mul_comm] using hraw)
   have hcompare :
       C / |x| ^ m ≤ C / (T * |(k : ℝ)| / 2) ^ m :=
     div_le_div_of_nonneg_left (le_of_lt hC)
-      (pow_pos hdenpos m) hpow
+      (pow_pos hdenpos A) hpow
   simpa [x] using le_trans hbound hcompare
 
 /-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
@@ -1868,7 +1868,7 @@ theorem higherOrderKernelFourier_off_center_tsum_uniform_bound
       if k = 0 then 0 else
         ‖higherOrderKernelFourier m hm
           (T * ((k : ℝ) - β))‖) :=
-    higherOrderKernelFourier_off_center_summable m hm T β hT hβ
+    higherOrderKernelFourier_off_center_summable_order m hm A hA T β hT hβ
   have hpointwise : ∀ k : ℤ,
       (if k = 0 then 0 else
         ‖higherOrderKernelFourier m hm
@@ -2172,13 +2172,13 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform
       ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / L ^ m := by
     have hbound :
         ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / x ^ m :=
-      (le_div_iff₀ (pow_pos hxpos m)).2
+      (le_div_iff₀ (pow_pos hxpos A)).2
         (by simpa [abs_of_pos hxpos, mul_comm] using hraw)
     have hpow : L ^ m ≤ x ^ m :=
-      pow_le_pow_left₀ (le_of_lt hL) hfreq m
+      pow_le_pow_left₀ (le_of_lt hL) hfreq A
     exact le_trans hbound
       (div_le_div_of_nonneg_left (le_of_lt hCdecay)
-        (pow_pos hL m) hpow)
+        (pow_pos hL A) hpow)
   have htailT :
       ‖higherOrderKernelPoissonSeries m T β -
         higherOrderKernelFourier
@@ -2189,10 +2189,10 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform
       ‖higherOrderKernelPoissonSeries m T β -
         higherOrderKernelFourier m hm x‖ ≤ Ctail / L ^ m := by
     have hpow : L ^ m ≤ T ^ m :=
-      pow_le_pow_left₀ (le_of_lt hL) hLT m
+      pow_le_pow_left₀ (le_of_lt hL) hLT A
     have hscaled := le_trans htailT
       (div_le_div_of_nonneg_left (le_of_lt hCtail)
-        (pow_pos hL m) hpow)
+        (pow_pos hL A) hpow)
     simpa [x] using hscaled
   calc
     ‖higherOrderKernelPoissonSeries m T β‖ ≤
@@ -3458,17 +3458,17 @@ theorem higherOrderKernelFourier_off_center_decay_order
   have hdenpos : 0 < T * |(k : ℝ)| / 2 := by positivity
   have hxpos : 0 < |x| := lt_of_lt_of_le hdenpos hxlower
   have hpow : (T * |(k : ℝ)| / 2) ^ A ≤ |x| ^ A :=
-    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower m
+    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower A
   have hraw : |x| ^ A *
       ‖higherOrderKernelFourier m hm x‖ ≤ C := by
     simpa [x] using hdecay x
   have hbound :
       ‖higherOrderKernelFourier m hm x‖ ≤ C / |x| ^ A :=
-    (le_div_iff₀ (pow_pos hxpos m)).2 (by simpa [mul_comm] using hraw)
+    (le_div_iff₀ (pow_pos hxpos A)).2 (by simpa [mul_comm] using hraw)
   have hcompare :
       C / |x| ^ A ≤ C / (T * |(k : ℝ)| / 2) ^ A :=
     div_le_div_of_nonneg_left (le_of_lt hC)
-      (pow_pos hdenpos m) hpow
+      (pow_pos hdenpos A) hpow
   simpa [x] using le_trans hbound hcompare
 
 /-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
@@ -3559,7 +3559,7 @@ theorem higherOrderKernelFourier_off_center_tsum_uniform_bound_order
       if k = 0 then 0 else
         ‖higherOrderKernelFourier m hm
           (T * ((k : ℝ) - β))‖) :=
-    higherOrderKernelFourier_off_center_summable m hm T β hT hβ
+    higherOrderKernelFourier_off_center_summable_order m hm A hA T β hT hβ
   have hpointwise : ∀ k : ℤ,
       (if k = 0 then 0 else
         ‖higherOrderKernelFourier m hm
@@ -3761,13 +3761,13 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform_order
       ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / L ^ A := by
     have hbound :
         ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / x ^ A :=
-      (le_div_iff₀ (pow_pos hxpos m)).2
+      (le_div_iff₀ (pow_pos hxpos A)).2
         (by simpa [abs_of_pos hxpos, mul_comm] using hraw)
     have hpow : L ^ A ≤ x ^ A :=
-      pow_le_pow_left₀ (le_of_lt hL) hfreq m
+      pow_le_pow_left₀ (le_of_lt hL) hfreq A
     exact le_trans hbound
       (div_le_div_of_nonneg_left (le_of_lt hCdecay)
-        (pow_pos hL m) hpow)
+        (pow_pos hL A) hpow)
   have htailT :
       ‖higherOrderKernelPoissonSeries m T β -
         higherOrderKernelFourier
@@ -3778,10 +3778,10 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform_order
       ‖higherOrderKernelPoissonSeries m T β -
         higherOrderKernelFourier m hm x‖ ≤ Ctail / L ^ A := by
     have hpow : L ^ A ≤ T ^ A :=
-      pow_le_pow_left₀ (le_of_lt hL) hLT m
+      pow_le_pow_left₀ (le_of_lt hL) hLT A
     have hscaled := le_trans htailT
       (div_le_div_of_nonneg_left (le_of_lt hCtail)
-        (pow_pos hL m) hpow)
+        (pow_pos hL A) hpow)
     simpa [x] using hscaled
   calc
     ‖higherOrderKernelPoissonSeries m T β‖ ≤
