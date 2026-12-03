@@ -4518,7 +4518,7 @@ theorem g4_major_arc_lift_arithmetic_fourier_bound
   have hq₀R : (q₀ : ℝ) ≤ (R : ℝ) := by
     exact_mod_cast hq₀Rnat
   obtain ⟨Cquartic, Ctail, hCquartic, hCtail, hbound⟩ :=
-    Goldbach.Notes.Note0001.g4_major_arc_arithmetic_fourier_bound
+    g4_major_arc_arithmetic_fourier_bound
       m hm η N α₀ β R a₀ q₀
       hq₀ ha₀ hcop₀ hη hηle hR hsize hq₀R hβ hαrepr
   have hα₀ : α₀ + (k : ℝ) = α := by
