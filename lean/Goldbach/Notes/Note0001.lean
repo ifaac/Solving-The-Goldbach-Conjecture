@@ -4861,3 +4861,74 @@ theorem g4_major_arc_lift_arithmetic_fourier_bound_of_eta_choice
   exact g4_major_arc_lift_arithmetic_fourier_bound
     m hm η N α R hη.1 (g4_eta_inverse_eighth_root_le_one hR hη)
     hR hsize hmem
+
+
+/-- The final power-parameter regime supplies the size hypothesis for
+the major-arc estimate, with the concrete choice η = R^(-1/8). -/
+theorem g4_power_parameter_major_arc_bound
+    (m : ℕ) (hm : 1 < m)
+    (θ N α : ℝ) (R : ℕ)
+    (hθpos : 0 < θ) (hθlt : θ < 8 / 17)
+    (hNlarge :
+      (10 : ℝ) ^ (1 / (1 - θ * (17 / 8 : ℝ))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ)
+    (hmem : g4MajorArcLift R N α) :
+    ∃ Cquartic Ctail : ℝ, 0 ≤ Cquartic ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+            (g4EtaInverseEighthRoot R) N R α n) - 1‖
+        ≤ Cquartic * (g4EtaInverseEighthRoot R) ^ 4 +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (g4EtaInverseEighthRoot R * N / (R : ℝ) ^ 2)) ^ m)) := by
+  have hη : g4EtaInverseEighthRootCondition R
+      (g4EtaInverseEighthRoot R) :=
+    g4_eta_inverse_eighth_root_exists hR
+  have hR17 : 10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤ N :=
+    g4_power_parameter_condition_of_cutoff_le
+      θ N R hθpos hθlt hNlarge hRle
+  have hsize :
+      10 * (R : ℝ) ^ 2 ≤
+        g4EtaInverseEighthRoot R * N :=
+    (g4_eta_inverse_eighth_root_size_iff_rpow hR hη).1 hR17
+  exact g4_major_arc_lift_arithmetic_fourier_bound_of_eta_choice
+    m hm (g4EtaInverseEighthRoot R) N α R hη hR hsize hmem
+
+/-- The same final power-parameter regime supplies the size hypothesis
+for the minor-arc estimate, with η = R^(-1/8). -/
+theorem g4_power_parameter_minor_arc_bound
+    (m : ℕ) (hm : 1 < m)
+    (θ N α : ℝ) (R : ℕ)
+    (hθpos : 0 < θ) (hθlt : θ < 8 / 17)
+    (hNlarge :
+      (10 : ℝ) ^ (1 / (1 - θ * (17 / 8 : ℝ))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ)
+    (hminor : g4MinorArcLift R N α) :
+    ∃ Cminor : ℝ, 0 < Cminor ∧
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput
+            (g4EtaInverseEighthRoot R) N R α n)‖
+        ≤ 25 / 7 +
+          4 * (R : ℝ) ^ 2 *
+            (Cminor /
+              (((1 / 2 : ℝ) *
+                (g4EtaInverseEighthRoot R * N / (R : ℝ) ^ 2)) ^ m)) := by
+  have hη : g4EtaInverseEighthRootCondition R
+      (g4EtaInverseEighthRoot R) :=
+    g4_eta_inverse_eighth_root_exists hR
+  have hR17 : 10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤ N :=
+    g4_power_parameter_condition_of_cutoff_le
+      θ N R hθpos hθlt hNlarge hRle
+  have hsize :
+      10 * (R : ℝ) ^ 2 ≤
+        g4EtaInverseEighthRoot R * N :=
+    (g4_eta_inverse_eighth_root_size_iff_rpow hR hη).1 hR17
+  have hNpos : 0 < N := by
+    have hbase : 0 < (10 : ℝ) ^ (1 / (1 - θ * (17 / 8 : ℝ))) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact lt_of_lt_of_le hbase hNlarge
+  exact g4_minor_arc_lift_arithmetic_fourier_bound
+    m hm (g4EtaInverseEighthRoot R) N α R hη.1 hNpos hR hsize hminor
