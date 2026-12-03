@@ -184,13 +184,19 @@ below remain **PARTIAL** and are not represented as complete formal proofs.
   obligation remains for that note.
 
 - `Goldbach/Notes/Note0002.lean` (**PARTIAL**):
-  defines the equally spaced squared dilation nodes and Lagrange weights,
-  proves polynomial reproduction at zero for degrees below the node count,
-  and derives the mass identity, lower-moment cancellations, and the exact
-  first non-cancelled weighted node moment
-  `(-1)^(m+1) * ∏ nodeSq(m,i)`. The positivity of the central plateau,
-  the scaled-kernel support and sign-change arguments, and all Fourier,
-  major-arc, and minor-arc estimates remain open.
+  defines the equally spaced squared dilation nodes, their square-root scales,
+  the Lagrange weights, the node polynomial, and the full finite signed kernel
+  `higherOrderKernel`. Lean proves the scales lie in `[3/2, 2]`, the kernel
+  is smooth and even with compact support in `[-7/4, 7/4]`, its zeroth moment
+  is one, its even moments of orders `2, 4, ..., 2m-2` vanish, and its first
+  surviving even moment is
+  `(-1)^(m+1) * bumpEvenMoment(m) * ∏ nodeSq(m,i)`.
+  The central-plateau positivity (equivalently, the positivity of
+  `∑ lagrangeWeight(m,i) / nodeScale(m,i)`), the resulting sign-change
+  argument, and the Fourier/Poisson, major-arc, and minor-arc estimates remain
+  open. The successful PR-head verification is run
+  [47171878219](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47171878219),
+  on commit [`f30f83c`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/f30f83c925f016186335c084275a77f74bbe5e48).
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
