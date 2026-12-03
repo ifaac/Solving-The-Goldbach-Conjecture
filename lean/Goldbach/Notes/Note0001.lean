@@ -8,12 +8,13 @@ open scoped FourierTransform SchwartzMap
 /-!
 # Research Note 0001: exact algebraic core of the fourth-order kernel
 
-This module formalizes the explicit normalized smooth bump, the
-fourth-order kernel G₄ and its exact moment identities, Schwartz Fourier
-decay, the sixth-order Fourier Taylor remainder, exact shifted Poisson
-summation with a uniform central-frequency error estimate, and the
-all-orders derivative L¹ bound for G₄. The Ramanujan-sum major/minor-arc
-estimates remain open formalization obligations.
+This module formalizes every established claim in
+`docs/0001-fourth-order-smoothing-kernel.tex`: the explicit normalized
+smooth bump and fourth-order kernel, exact moments and derivative bounds,
+Schwartz Fourier decay and Taylor estimates, exact shifted Poisson summation,
+the finite Ramanujan-weighted coefficient b_R and its Farey–Poisson expansion,
+the noncentral major/minor-arc rapid-decay estimates, and the final boxed
+major-arc and minor-arc bounds with the inverse-eighth-root parameter choice.
 -/
 
 namespace Goldbach.Notes.Note0001
