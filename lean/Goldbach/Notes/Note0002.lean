@@ -4641,7 +4641,7 @@ theorem higherOrderKernel_eta_choice_le_one
     Real.one_le_rpow hRreal hexp.le
   have hfrac :
       1 / ((R : ℝ) ^ (1 / (4 * (m : ℝ)))) ≤ 1 :=
-    (div_le_iff₀ hdenpos).2 hden
+    (div_le_one₀ hdenpos).2 hden
   simpa [higherOrderKernelEtaChoice, one_div] using hfrac
 
 /-- The selected η makes R²/η exactly R^(2+1/(4m)). -/
@@ -4651,12 +4651,10 @@ theorem higherOrderKernel_eta_scaled_R_rpow
       (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) := by
   have hRpos : 0 < (R : ℝ) := by
     exact_mod_cast (show 0 < R by omega)
-  have hRpow2 : (R : ℝ) ^ (2 : ℝ) = (R : ℝ) ^ 2 := by
-    rw [Real.rpow_natCast]
   unfold higherOrderKernelEtaChoice
-  rw [← hRpow2]
   rw [div_eq_mul_inv]
   simp only [inv_inv]
+  rw [← Real.rpow_natCast]
   rw [← Real.rpow_add hRpos]
 
 /-- With η = R^(-1/(4m)), the analytic size condition
@@ -4666,8 +4664,8 @@ theorem higherOrderKernel_eta_choice_size_iff
     10 * (R : ℝ) ^ 2 ≤ higherOrderKernelEtaChoice m R * N ↔
       10 * (R : ℝ) ^ ((2 : ℝ) + 1 / (4 * (m : ℝ))) ≤ N := by
   have hηpos : 0 < higherOrderKernelEtaChoice m R :=
-    higherOrderKernel_eta_choice_pos hR
-  have hscale := higherOrderKernel_eta_scaled_R_rpow hR
+    higherOrderKernel_eta_choice_pos (m := m) (R := R) hR
+  have hscale := higherOrderKernel_eta_scaled_R_rpow (m := m) (R := R) hR
   constructor
   · intro h
     have hmul :
@@ -4760,8 +4758,8 @@ theorem higherOrderKernel_power_parameter_condition_of_large
     calc
       θ * ((8 * (m : ℝ) + 1) / (4 * (m : ℝ))) =
           (θ * (8 * (m : ℝ) + 1)) / (4 * (m : ℝ)) := by ring
-      _ < 1 :=
-        (div_lt_iff₀ (by positivity : 0 < 4 * (m : ℝ))).2 hthetaMul
+      _ < 1 := by
+        nlinarith [hthetaMul]
   let δ : ℝ := 1 - θ * p
   have hδ : 0 < δ := by
     dsimp [δ]
@@ -4868,7 +4866,7 @@ theorem higherOrderKernel_power_parameter_size_condition
   have hRpow :=
     higherOrderKernel_power_parameter_condition_of_cutoff_le
       m hm θ N R hθpos hθlt hNlarge hRle
-  have hηpos := higherOrderKernel_eta_choice_pos hR
+  have hηpos := higherOrderKernel_eta_choice_pos (m := m) (R := R) hR
   have hηle := higherOrderKernel_eta_choice_le_one hm hR
   have hsize :
       10 * (R : ℝ) ^ 2 ≤ higherOrderKernelEtaChoice m R * N :=
