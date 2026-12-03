@@ -267,8 +267,9 @@ noncomputable def coeff₂ : ℝ := -(9 / 7)
 /--
 The scale law for the 2j-th moment of a dilated normalized kernel:
 the moment is multiplied by a^(2j).
-This is kept as a symbolic algebraic definition; the integral
-change-of-variables theorem for the actual bump is a separate task.
+This auxiliary definition isolates coefficient algebra; the later
+`g4_bumpEvenMoment_formula` theorem proves the corresponding identity
+for the actual integral moments of G₄.
 -/
 noncomputable def scaledMoment (μ : ℕ → ℝ) (a : ℝ) (j : ℕ) : ℝ :=
   a ^ (2 * j) * μ j
@@ -4564,6 +4565,71 @@ The positivity condition selects the positive eighth root uniquely. -/
 def g4EtaInverseEighthRootCondition (R : ℕ) (η : ℝ) : Prop :=
   0 < η ∧ η ^ 8 * (R : ℝ) = 1
 
+/-- A concrete positive inverse eighth root, expressed by three square roots. -/
+noncomputable def g4EtaInverseEighthRoot (R : ℕ) : ℝ :=
+  Real.sqrt (Real.sqrt (Real.sqrt ((R : ℝ)⁻¹)))
+
+/-- The inverse-eighth-root parameter exists for every positive integer cutoff. -/
+theorem g4_eta_inverse_eighth_root_exists
+    {R : ℕ} (hR : 1 ≤ R) :
+    g4EtaInverseEighthRootCondition R (g4EtaInverseEighthRoot R) := by
+  have hRpos : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  let x : ℝ := (R : ℝ)⁻¹
+  let y : ℝ := Real.sqrt x
+  let z : ℝ := Real.sqrt y
+  let η : ℝ := Real.sqrt z
+  have hx : 0 < x := by
+    dsimp [x]
+    exact inv_pos.mpr hRpos
+  have hy : 0 < y := Real.sqrt_pos.2 hx
+  have hz : 0 < z := Real.sqrt_pos.2 hy
+  have hηpos : 0 < η := Real.sqrt_pos.2 hz
+  have hy2 : y ^ 2 = x := Real.sq_sqrt (le_of_lt hx)
+  have hz2 : z ^ 2 = y := Real.sq_sqrt (le_of_lt hy)
+  have hη2 : η ^ 2 = z := Real.sq_sqrt (le_of_lt hz)
+  have hη8 : η ^ 8 = x := by
+    calc
+      η ^ 8 = (η ^ 2) ^ 4 := by ring
+      _ = z ^ 4 := by rw [hη2]
+      _ = (z ^ 2) ^ 2 := by ring
+      _ = y ^ 2 := by rw [hz2]
+      _ = x := hy2
+  have hmul : η ^ 8 * (R : ℝ) = 1 := by
+    rw [hη8]
+    dsimp [x]
+    field_simp [ne_of_gt hRpos]
+  have hηdef : η = g4EtaInverseEighthRoot R := by
+    dsimp [η, z, y, x, g4EtaInverseEighthRoot]
+    rfl
+  rw [← hηdef]
+  exact ⟨hηpos, hmul⟩
+
+/-- Positivity makes the algebraic inverse-eighth-root choice unique. -/
+theorem g4_eta_inverse_eighth_root_unique
+    {R : ℕ} (hR : 1 ≤ R) {η₁ η₂ : ℝ}
+    (hη₁ : g4EtaInverseEighthRootCondition R η₁)
+    (hη₂ : g4EtaInverseEighthRootCondition R η₂) :
+    η₁ = η₂ := by
+  have hRpos : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  have hpow : η₁ ^ 8 = η₂ ^ 8 := by
+    calc
+      η₁ ^ 8 = (η₁ ^ 8 * (R : ℝ)) / (R : ℝ) := by
+        field_simp [ne_of_gt hRpos]
+      _ = (η₂ ^ 8 * (R : ℝ)) / (R : ℝ) := by
+        rw [hη₁.2, hη₂.2]
+      _ = η₂ ^ 8 := by
+        field_simp [ne_of_gt hRpos]
+  have hroot₁ :
+      (η₁ ^ 8) ^ ((8 : ℝ)⁻¹) = η₁ :=
+    Real.pow_rpow_inv_natCast (le_of_lt hη₁.1) (by norm_num)
+  have hroot₂ :
+      (η₂ ^ 8) ^ ((8 : ℝ)⁻¹) = η₂ :=
+    Real.pow_rpow_inv_natCast (le_of_lt hη₂.1) (by norm_num)
+  rw [hpow] at hroot₁
+  exact hroot₁.symm.trans hroot₂
+
 /-- For R ≥ 1, the inverse-eighth-root choice has 0 < η ≤ 1. -/
 theorem g4_eta_inverse_eighth_root_le_one
     {R : ℕ} {η : ℝ}
@@ -4621,6 +4687,42 @@ theorem g4_eta_scaled_R_eighth_power
         _ = (R : ℝ) ^ 16 * (η ^ 8 * (R : ℝ)) := by
           rw [← hη.2]
         _ = (R : ℝ) ^ 17 * η ^ 8 := by ring
+
+/-- The positive eighth root identity gives the exact real-power
+form of the scale appearing in the final parameter choice. -/
+theorem g4_eta_scaled_R_rpow
+    {R : ℕ} {η : ℝ}
+    (hR : 1 ≤ R)
+    (hη : g4EtaInverseEighthRootCondition R η) :
+    (R : ℝ) ^ 2 / η = (R : ℝ) ^ (17 / 8 : ℝ) := by
+  have hRpos : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  have hApos : 0 < (R : ℝ) ^ 2 / η :=
+    div_pos (pow_pos hRpos 2) hη.1
+  have hA8 := g4_eta_scaled_R_eighth_power hR hη
+  have hrootA :
+      (((R : ℝ) ^ 2 / η) ^ 8) ^ ((8 : ℝ)⁻¹) =
+        (R : ℝ) ^ 2 / η :=
+    Real.pow_rpow_inv_natCast (le_of_lt hApos) (by norm_num)
+  have hrootB :
+      ((R : ℝ) ^ 17) ^ ((8 : ℝ)⁻¹) =
+        (R : ℝ) ^ (17 / 8 : ℝ) := by
+    have hexp : (17 : ℝ) * (8 : ℝ)⁻¹ = (17 / 8 : ℝ) := by
+      norm_num
+    rw [← hexp, ← Real.rpow_natCast_mul (le_of_lt hRpos) 17 ((8 : ℝ)⁻¹)]
+  rw [hA8] at hrootA
+  exact hrootA.symm.trans hrootB
+
+/-- The original size hypothesis is equivalent to the displayed
+(R^{17/8}) condition, with the exponent interpreted as a real power. -/
+theorem g4_eta_inverse_eighth_root_size_iff_rpow
+    {R : ℕ} {η N : ℝ}
+    (hR : 1 ≤ R)
+    (hη : g4EtaInverseEighthRootCondition R η) :
+    10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤ N ↔
+      10 * (R : ℝ) ^ 2 ≤ η * N := by
+  rw [← g4_eta_scaled_R_rpow hR hη]
+  exact (g4_eta_inverse_eighth_root_size_iff hη).symm
 
 /-- With η = R^(-1/8), the size condition 10 R² ≤ ηN is
 equivalent to 10 R^(17/8) ≤ N, written without fractional powers. -/
