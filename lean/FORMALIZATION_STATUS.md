@@ -57,10 +57,10 @@ Lean lemmas is not a substitute for a Lean proof.
   [run 46574647483](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46574647483).
   Its placeholder/user-axiom scan and `lake build` succeeded for the merged
   Note 0068–0069 batch and all previously merged modules.
-- **No complete PDF note is currently certified as fully formalized.**
-  The compiled declarations are exact arithmetic, support, phase, variance,
-  and finite-summation components. The analytic estimates and final
-  prime-pair aggregations remain outside Lean.
+- **Note 0001 is fully formalized.**
+  Its stated smooth-kernel, Fourier/Poisson, Ramanujan-sum, and major/minor-arc
+  estimates have corresponding Lean proofs. The other note modules remain
+  partial or not formalized as recorded below.
 
 ## Note-by-note inventory
 
@@ -71,7 +71,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 | Note | Research note | Overall Lean status |
 |---:|---|---|
-| 0001 | Fourth-order smoothing kernel | PARTIAL |
+| 0001 | Fourth-order smoothing kernel | FORMALIZED |
 | 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
@@ -158,21 +158,26 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 ## Additional exact Lean declarations
 
-The modules below provide supporting declarations only. Every listed note
-remains **PARTIAL**; none is being represented as a complete formal proof.
+The modules below are the Lean note modules currently imported by
+`Goldbach.lean`. Note 0001 is fully formalized; the other modules described
+below remain **PARTIAL** and are not represented as complete formal proofs.
 
 
-- `Goldbach/Notes/Note0001.lean`:
-  `g4_mass_coefficient`, `g4_second_moment_coefficient`, and
-  `g4_fourth_moment_coefficient` verify the exact rational coefficients
-  in the fourth-order kernel. The corresponding scaled-moment combination
-  theorems prove mass one, second-moment cancellation, and fourth-moment
-  coefficient (-9). The module also proves `g4_core_plateau`,
-  `g4_core_positive), and `g4_support` from explicit plateau/support
-  hypotheses on the base bump. The construction and C∞ proof of the bump,
-  the integral change-of-variables theorem for scaled moments, Fourier
-  Taylor remainder, Schwartz decay, Poisson summation, and major/minor-arc
-  estimates remain unformalized.
+- `Goldbach/Notes/Note0001.lean` (**FORMALIZED**):
+  proves the explicit normalized compactly-supported smooth bump; the
+  fourth-order kernel's plateau, support, outer-annulus formula, mass and
+  moment identities (including second-moment cancellation); the
+  `L¹` bound `‖G₄‖₁ ≤ 25/7`; and the all-orders derivative `L¹` bound.
+  It proves the scaled-moment change-of-variables identity, rapid Schwartz
+  Fourier decay, the sixth-order Fourier Taylor remainder and quartic
+  small-frequency bound, exact frequency-shifted Poisson summation, and the
+  uniform central-frequency approximation. It also formalizes the finite
+  Ramanujan-weighted coefficient `b_R`, its exact reduced-residue/Farey–Poisson
+  expansion, the noncentral major/minor-arc rapid-decay aggregation, and the
+  final major-arc and minor-arc Fourier bounds, including the inverse-eighth-root
+  parameter choice. These proofs cover every established claim in
+  `docs/0001-fourth-order-smoothing-kernel.tex`; no open formalization
+  obligation remains for that note.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
@@ -318,7 +323,7 @@ Formalization is dependency-driven, not merely a sequence of copying equations f
    Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
    weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
    normalizations match each note.
-3. **Formalize the spectral/exceptional-set chain (Notes 0001–0065).** Distinguish exact
+3. **Formalize the remaining spectral/exceptional-set chain (Notes 0002–0065).** Note 0001 is complete; distinguish exact
    identities, finite rational certificates, imported literature theorems, conditional
    implications, obstructions, and open conjectures.
 4. **Formalize the upper-tail chain (Notes 0073–0082).** Keep RH inputs explicit or import
