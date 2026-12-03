@@ -2089,4 +2089,327 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform
       add_le_add htail' hfourier
     _ = (Ctail + Cdecay) / L ^ m := by rw [add_div]
 
+
+
+/-! ### The arithmetic Fourier input and its finite Farey--Poisson expansion -/
+
+/-- The integer samples of the modulated, scaled higher-order kernel
+are summable, by Schwartz regularity. -/
+theorem higherOrderKernelPoissonInput_int_summable
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    Summable (fun n : ℤ =>
+      higherOrderKernelPoissonInput m T β (n : ℝ)) := by
+  let f := higherOrderKernelPoissonSchwartz m hm T β hT
+  have hdecay :
+      (f : ℝ → ℂ) =O[cocompact ℝ] (|·| ^ (-2 : ℝ)) :=
+    f.isBigO_cocompact_rpow (-2)
+  have hs : Summable (fun n : ℤ => (f : ℝ → ℂ) n) :=
+    summable_of_isBigO
+      (Real.summable_abs_int_rpow (by norm_num : (1 : ℝ) < 2))
+      (hdecay.comp_tendsto Int.tendsto_coe_cofinite)
+  simpa [f, higherOrderKernelPoissonSchwartz,
+    higherOrderKernelPoissonInput] using hs
+
+/-- The higher-order Ramanujan sum, represented by canonical
+reduced-residue representatives 0 ≤ a < q. -/
+noncomputable def higherOrderKernelRamanujanSum
+    (q : ℕ) (n : ℤ) : ℂ :=
+  ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+    higherOrderKernelCharacter ((a : ℝ) / (q : ℝ)) (n : ℝ)
+
+/-- The arithmetic weight from Note 0002, using the normalized
+higher-order signed kernel at each scale. -/
+noncomputable def higherOrderKernelArithmeticWeight
+    (m : ℕ) (η N : ℝ) (R : ℕ) (n : ℤ) : ℂ :=
+  ∑ q ∈ Finset.Icc 1 R,
+    higherOrderKernelRamanujanSum q n *
+      Complex.ofReal
+        (higherOrderKernelScale m
+          (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))
+
+/-- The Fourier-side summand of the arithmetic weight, with the
+negative frequency matching the factor e(-αn). -/
+noncomputable def higherOrderKernelArithmeticFourierInput
+    (m : ℕ) (η N : ℝ) (R : ℕ) (α : ℝ) (n : ℤ) : ℂ :=
+  higherOrderKernelArithmeticWeight m η N R n *
+    higherOrderKernelCharacter (-α) (n : ℝ)
+
+/-- The Poisson contribution of a reduced rational a/q. -/
+noncomputable def higherOrderKernelFareyPoissonTerm
+    (m : ℕ) (hm : 2 ≤ m) (η N R α : ℝ) (p : ℕ × ℕ) : ℂ :=
+  higherOrderKernelPoissonSeries m
+    (η * N * (p.2 : ℝ) / R)
+    ((p.1 : ℝ) / (p.2 : ℝ) - α)
+
+/-- The full finite Farey-side Poisson sum. Its index set is exactly
+the reduced Farey-pair set used in Note 0001. -/
+noncomputable def higherOrderKernelFareyPoissonSum
+    (m : ℕ) (hm : 2 ≤ m) (R : ℕ) (η N α : ℝ) : ℂ :=
+  ∑ p ∈ Goldbach.Notes.Note0001.g4FareyPairs R,
+    higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p
+
+/-- The noncentral Farey set is the reduced Farey set with its selected
+central fraction removed. -/
+def higherOrderKernelFareyNoncentralPairs
+    (R a₀ q₀ : ℕ) : Finset (ℕ × ℕ) :=
+  (Goldbach.Notes.Note0001.g4FareyPairs R).filter
+    (fun p => p ≠ (a₀, q₀))
+
+/-- The sum of all noncentral higher-order Farey--Poisson terms. -/
+noncomputable def higherOrderKernelFareyNoncentralPoissonSum
+    (m : ℕ) (hm : 2 ≤ m) (R : ℕ) (η N α : ℝ)
+    (a₀ q₀ : ℕ) : ℂ :=
+  ∑ p ∈ higherOrderKernelFareyNoncentralPairs R a₀ q₀,
+    higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p
+
+/-- Expanding the higher-order Ramanujan sums gives the finite
+sum over all reduced denominator/residue pairs. -/
+theorem higherOrderKernelArithmeticFourierInput_eq_reduced_residue_sum
+    (m : ℕ) (η N α : ℝ) (R : ℕ) (n : ℤ) :
+    higherOrderKernelArithmeticFourierInput m η N R α n =
+      ∑ q ∈ Finset.Icc 1 R,
+        ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          higherOrderKernelCharacter
+              ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+            Complex.ofReal
+              (higherOrderKernelScale m
+                (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+  simp only [higherOrderKernelArithmeticFourierInput,
+    higherOrderKernelArithmeticWeight, higherOrderKernelRamanujanSum]
+  simp_rw [Finset.sum_mul]
+  simp_rw [higherOrderKernelCharacter_add]
+  simp [sub_eq_add_neg]
+
+/-- Every arithmetic scale at an allowed denominator is positive. -/
+theorem higherOrderKernelArithmeticScale_pos
+    {η N : ℝ} (hη : 0 < η) (hN : 0 < N)
+    {R q : ℕ} (hq : q ∈ Finset.Icc 1 R) :
+    0 < η * N * (q : ℝ) / (R : ℝ) := by
+  have hq' := Finset.mem_Icc.mp hq
+  have hqpos : 0 < (q : ℝ) := by exact_mod_cast hq'.1
+  have hRnat : 0 < R := lt_of_lt_of_le (by omega) hq'.2
+  have hRpos : 0 < (R : ℝ) := by exact_mod_cast hRnat
+  positivity
+
+/-- A reduced denominator/residue pair belongs to the finite
+Farey-pair set of Note 0001. -/
+theorem higherOrderKernelFareyPairs_mem_of_reduced
+    {R a q : ℕ}
+    (hq : 0 < q) (ha : a < q)
+    (hcop : Nat.Coprime a q) (hqR : q ≤ R) :
+    (a, q) ∈ Goldbach.Notes.Note0001.g4FareyPairs R :=
+  Goldbach.Notes.Note0001.g4FareyPairs_mem_of_reduced hq ha hcop hqR
+
+/-- Every denominator/residue index in the arithmetic expansion
+is a member of the finite Farey-pair set. -/
+theorem higherOrderKernelArithmeticResidue_mem_farey
+    {R q a : ℕ}
+    (hq : q ∈ Finset.Icc 1 R)
+    (ha : a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q)) :
+    (a, q) ∈ Goldbach.Notes.Note0001.g4FareyPairs R := by
+  have hq' := Finset.mem_Icc.mp hq
+  have ha' := Finset.mem_filter.mp ha
+  exact higherOrderKernelFareyPairs_mem_of_reduced
+    (by omega)
+    (Finset.mem_range.mp ha'.1)
+    ha'.2 hq'.2
+
+/-- Reindex the finite denominator/residue sum by the canonical
+reduced Farey-pair set. -/
+theorem higherOrderKernelArithmeticFareyPoissonSum_eq
+    (m : ℕ) (hm : 2 ≤ m) (η N α : ℝ) (R : ℕ) :
+    (∑ q ∈ Finset.Icc 1 R,
+      ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+        ∑' n : ℤ,
+          higherOrderKernelCharacter
+              ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+            Complex.ofReal
+              (higherOrderKernelScale m
+                (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) =
+      higherOrderKernelFareyPoissonSum m hm R η N α := by
+  classical
+  rw [Finset.sum_sigma']
+  refine Finset.sum_bij
+    (fun x _ => (x.2, x.1)) ?_ ?_ ?_ ?_
+  · intro x hx
+    exact higherOrderKernelArithmeticResidue_mem_farey
+      (Finset.mem_sigma.mp hx).1
+      (Finset.mem_sigma.mp hx).2
+  · intro x hx y hy hxy
+    cases x with
+    | mk q a =>
+      cases y with
+      | mk q' a' =>
+        simp only [Prod.mk.injEq] at hxy
+        rcases hxy with ⟨ha, hq⟩
+        subst q'
+        subst a'
+        rfl
+  · intro p hp
+    have hp' := Finset.mem_filter.mp hp
+    have hrect := Finset.mem_product.mp hp'.1
+    have hq : p.2 ∈ Finset.Icc 1 R := by
+      apply Finset.mem_Icc.mpr
+      constructor
+      · omega
+      · have hqR := Finset.mem_range.mp hrect.2
+        omega
+    have ha : p.1 ∈ (Finset.range p.2).filter
+        (fun a => Nat.Coprime a p.2) := by
+      apply Finset.mem_filter.mpr
+      constructor
+      · exact Finset.mem_range.mpr hp'.2.2.1
+      · exact hp'.2.2.2
+    refine ⟨⟨p.2, p.1⟩, Finset.mem_sigma.mpr ⟨hq, ha⟩, ?_⟩
+    rfl
+  · intro x hx
+    rfl
+
+/-- The complete arithmetic Fourier input has the exact finite
+Farey-side Poisson representation. -/
+theorem higherOrderKernelArithmeticFourierInput_tsum_eq_fareyPoissonSum
+    (m : ℕ) (hm : 2 ≤ m) {η N : ℝ}
+    (hη : 0 < η) (hN : 0 < N)
+    (R : ℕ) (α : ℝ) :
+    (∑' n : ℤ,
+      higherOrderKernelArithmeticFourierInput m η N R α n) =
+      higherOrderKernelFareyPoissonSum m hm R η N α := by
+  classical
+  have hterm :
+      ∀ q ∈ Finset.Icc 1 R,
+        ∀ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          Summable (fun n : ℤ =>
+            higherOrderKernelCharacter
+                ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+              Complex.ofReal
+                (higherOrderKernelScale m
+                  (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
+    intro q hq a ha
+    have hT :
+        0 < η * N * (q : ℝ) / (R : ℝ) :=
+      higherOrderKernelArithmeticScale_pos hη hN hq
+    simpa [higherOrderKernelPoissonInput,
+      higherOrderKernelCharacter] using
+      higherOrderKernelPoissonInput_int_summable
+        m hm (η * N * (q : ℝ) / (R : ℝ))
+        ((a : ℝ) / (q : ℝ) - α) hT
+  have hsumResidues (q : ℕ) (hq : q ∈ Finset.Icc 1 R) :
+      Summable (fun n : ℤ =>
+        ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          higherOrderKernelCharacter
+              ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+            Complex.ofReal
+              (higherOrderKernelScale m
+                (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
+    have hfinite :
+        ∀ s : Finset ℕ,
+          (∀ a ∈ s,
+            Summable (fun n : ℤ =>
+              higherOrderKernelCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (higherOrderKernelScale m
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)))) →
+          Summable (fun n : ℤ =>
+            ∑ a ∈ s,
+              higherOrderKernelCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (higherOrderKernelScale m
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+          intro _
+          simp
+      | @insert a s ha ih =>
+          intro hs
+          simp only [Finset.sum_insert ha]
+          exact (hs a (Finset.mem_insert_self a s)).add
+            (ih (by
+              intro b hb
+              exact hs b (Finset.mem_insert_of_mem hb)))
+    exact hfinite _ (by
+      intro a ha
+      exact hterm q hq a ha)
+  calc
+    (∑' n : ℤ,
+        higherOrderKernelArithmeticFourierInput m η N R α n) =
+      ∑' n : ℤ,
+        ∑ q ∈ Finset.Icc 1 R,
+          ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            higherOrderKernelCharacter
+                ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+              Complex.ofReal
+                (higherOrderKernelScale m
+                  (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+        apply tsum_congr
+        intro n
+        exact higherOrderKernelArithmeticFourierInput_eq_reduced_residue_sum
+          m η N α R n
+    _ = ∑ q ∈ Finset.Icc 1 R,
+          ∑' n : ℤ,
+            ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+              higherOrderKernelCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (higherOrderKernelScale m
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+        rw [Summable.tsum_finsetSum (by
+          intro q hq
+          exact hsumResidues q hq)]
+    _ = ∑ q ∈ Finset.Icc 1 R,
+          ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            ∑' n : ℤ,
+              higherOrderKernelCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (higherOrderKernelScale m
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+        apply Finset.sum_congr rfl
+        intro q hq
+        exact Summable.tsum_finsetSum (by
+          intro a ha
+          exact hterm q hq a ha)
+    _ = higherOrderKernelFareyPoissonSum m hm R η N α :=
+      higherOrderKernelArithmeticFareyPoissonSum_eq m hm η N α R
+
+/-- The finite Farey sum splits into the selected central rational
+and the sum over all remaining reduced fractions. -/
+theorem higherOrderKernelFareyPoissonSum_eq_central_add_noncentral
+    (m : ℕ) (hm : 2 ≤ m) (R : ℕ) (η N α : ℝ)
+    (a₀ q₀ : ℕ)
+    (hcenter :
+      (a₀, q₀) ∈ Goldbach.Notes.Note0001.g4FareyPairs R) :
+    higherOrderKernelFareyPoissonSum m hm R η N α =
+      higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) +
+        higherOrderKernelFareyNoncentralPoissonSum
+          m hm R η N α a₀ q₀ := by
+  classical
+  have hnon :
+      higherOrderKernelFareyNoncentralPairs R a₀ q₀ =
+        (Goldbach.Notes.Note0001.g4FareyPairs R).erase (a₀, q₀) := by
+    ext p
+    simp [higherOrderKernelFareyNoncentralPairs, and_comm]
+  unfold higherOrderKernelFareyPoissonSum
+    higherOrderKernelFareyNoncentralPoissonSum
+  rw [hnon]
+  calc
+    (∑ p ∈ Goldbach.Notes.Note0001.g4FareyPairs R,
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p) =
+      (∑ p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).erase (a₀, q₀),
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p) +
+        higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α (a₀, q₀) := by
+          exact (Finset.sum_erase_add
+            (Goldbach.Notes.Note0001.g4FareyPairs R)
+            (fun p =>
+              higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p)
+            hcenter).symm
+    _ = higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α
+          (a₀, q₀) +
+        (∑ p ∈ (Goldbach.Notes.Note0001.g4FareyPairs R).erase (a₀, q₀),
+          higherOrderKernelFareyPoissonTerm m hm η N (R : ℝ) α p) := by
+          abel
+
 end Goldbach.Notes.Note0002
