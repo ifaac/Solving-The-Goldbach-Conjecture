@@ -191,17 +191,18 @@ b_{R,m}(n):=
 \bigcup_{\substack{0\leq a<q\\(a,q)=1}}
 \left\{
 \alpha\in\R:
-\left\|\alpha-\frac aq\right\|
+\exists k\in\Z,\quad
+\left|\alpha-\frac aq-k\right|
 \leq\frac{R}{qN}
 \right\},
 \qquad
 \mathfrak m_{\mathrm{lift}}(R):=
 \R\setminus\mathcal M_{\mathrm{lift}}(R).
+\]
 
 The sets above are the real lifts of the major and minor arcs on
 $\T=\R/\Z$. All Fourier expressions are one-periodic in $\alpha$,
 so the estimates are independent of the chosen lift.
-\]
 
 \[
 \begin{gathered}
@@ -222,7 +223,8 @@ T\geq1,\quad 0<L\leq T,\quad L\leq T\|\beta\|.
 
 \[
 \begin{gathered}
-\alpha=\frac{a_0}{q_0}+\beta\in\mathcal M(R),\qquad
+\alpha=\frac{a_0}{q_0}+k+\beta
+\in\mathcal M_{\mathrm{lift}}(R),\quad k\in\Z,\qquad
 |\beta|\leq\frac{R}{q_0N},\\
 T_{q_0}|\beta|\leq\eta,\\
 (q,a)\neq(q_0,a_0),\quad q,q_0\leq R
