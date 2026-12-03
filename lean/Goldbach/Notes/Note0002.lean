@@ -11,11 +11,14 @@ weights reproduce evaluation at zero for every polynomial of degree
 less than the number of nodes. The resulting weighted node-moment
 cancellations through degree m-1 are proved explicitly below.
 
-The higher moment formula, positivity of the central plateau, and the
-uniform Fourier/major-arc/minor-arc estimates remain separate obligations.
+The exact top weighted node moment is proved below. The actual scaled kernel
+and its support and moment transfer are formalized in the second part of this
+module. Positivity of the central plateau and the uniform Fourier,
+major-arc, and minor-arc estimates remain open obligations.
 -/
 
 open Polynomial
+open Goldbach.Notes.Note0001
 
 namespace Goldbach.Notes.Note0002
 
@@ -194,5 +197,241 @@ theorem lagrangeWeight_top_moment (m : ℕ) (hm : 2 ≤ m) :
       rw [hzero, nodePolynomial_eval_zero]
       rw [pow_succ]
       ring
+
+
+/-! ### The actual higher-order signed kernel -/
+
+/-- The squared nodes lie in the interval prescribed by Research Note 0002. -/
+theorem nodeSq_ge_nine_fourths (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    (9 / 4 : ℝ) ≤ nodeSq m i := by
+  have hmpos : 0 < m - 1 := by omega
+  have hden : 0 < (4 : ℝ) * ((m - 1 : ℕ) : ℝ) := by positivity
+  unfold nodeSq
+  apply le_add_of_nonneg_right
+  exact div_nonneg (by positivity) (le_of_lt hden)
+
+/-- No squared node exceeds the upper endpoint four. -/
+theorem nodeSq_le_four (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    nodeSq m i ≤ 4 := by
+  have hmpos : 0 < m - 1 := by omega
+  have hiNat : i.val ≤ m - 1 := by omega
+  have hiReal : (i.val : ℝ) ≤ ((m - 1 : ℕ) : ℝ) := by
+    exact_mod_cast hiNat
+  have hden : 0 < (4 : ℝ) * ((m - 1 : ℕ) : ℝ) := by positivity
+  have hfrac :
+      7 * (i.val : ℝ) / (4 * ((m - 1 : ℕ) : ℝ)) ≤ 7 / 4 := by
+    apply (div_le_iff₀ hden).2
+    nlinarith
+  unfold nodeSq
+  linarith
+
+/-- The positive dilation scale attached to each squared node. -/
+noncomputable def nodeScale (m : ℕ) (i : Fin m) : ℝ :=
+  Real.sqrt (nodeSq m i)
+
+/-- Every dilation scale is positive. -/
+theorem nodeScale_pos (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    0 < nodeScale m i := by
+  unfold nodeScale
+  exact Real.sqrt_pos.2 (nodeSq_pos m hm i)
+
+/-- Every dilation scale is at least three halves. -/
+theorem nodeScale_ge_three_halves (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    (3 / 2 : ℝ) ≤ nodeScale m i := by
+  unfold nodeScale
+  apply (Real.le_sqrt (by norm_num) (by positivity)).2
+  nlinarith [nodeSq_ge_nine_fourths m hm i]
+
+/-- Every dilation scale is at most two. -/
+theorem nodeScale_le_two (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    nodeScale m i ≤ 2 := by
+  unfold nodeScale
+  apply (Real.sqrt_le_iff).2
+  constructor
+  · norm_num
+  · nlinarith [nodeSq_le_four m hm i]
+
+/-- The higher-order signed kernel is the Lagrange-weighted sum of
+the normalized bump at the squared-node dilation scales. -/
+noncomputable def higherOrderKernel (m : ℕ) (t : ℝ) : ℝ :=
+  ∑ i : Fin m,
+    lagrangeWeight m i * bumpPsiScale (nodeScale m i) t
+
+/-- The higher-order signed kernel is infinitely differentiable. -/
+theorem higherOrderKernel_contDiff (m : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (higherOrderKernel m) := by
+  classical
+  unfold higherOrderKernel
+  apply ContDiff.sum
+  intro i hi
+  exact
+    (contDiff_const :
+      ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => lagrangeWeight m i)).mul
+      (bumpPsiScale_contDiff (nodeScale m i))
+
+/-- The higher-order signed kernel is even. -/
+theorem higherOrderKernel_even (m : ℕ) (t : ℝ) :
+    higherOrderKernel m (-t) = higherOrderKernel m t := by
+  simp [higherOrderKernel, bumpPsiScale_even]
+
+/-- Every scaled bump in the higher-order combination vanishes outside
+the common support interval, so the complete signed sum vanishes there. -/
+theorem higherOrderKernel_zero_of_abs_ge
+    (m : ℕ) (hm : 2 ≤ m) {t : ℝ}
+    (ht : (7 / 4 : ℝ) ≤ |t|) :
+    higherOrderKernel m t = 0 := by
+  classical
+  unfold higherOrderKernel
+  apply Finset.sum_eq_zero
+  intro i hi
+  have hzero :=
+    bumpPsiScale_zero_of_abs_ge (nodeScale m i)
+      (nodeScale_pos m hm i) (nodeScale_le_two m hm i) ht
+  simp [hzero]
+
+/-- The support of the higher-order signed kernel is contained in
+the interval [-7/4, 7/4]. -/
+theorem higherOrderKernel_support_subset (m : ℕ) (hm : 2 ≤ m) :
+    Function.support (higherOrderKernel m) ⊆
+      Set.Icc (-(7 / 4 : ℝ)) (7 / 4) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t htIcc
+  have hnot : ¬ (-(7 / 4 : ℝ) ≤ t ∧ t ≤ 7 / 4) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hlt : t < -(7 / 4 : ℝ) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_neg (by linarith : t < 0)]
+      linarith
+    exact higherOrderKernel_zero_of_abs_ge m hm hlarge
+  · have hgt : (7 / 4 : ℝ) < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) ≤ |t| := by
+      rw [abs_of_pos (by linarith : 0 < t)]
+      linarith
+    exact higherOrderKernel_zero_of_abs_ge m hm hlarge
+
+/-- The higher-order signed kernel has compact support. -/
+theorem higherOrderKernel_hasCompactSupport (m : ℕ) (hm : 2 ≤ m) :
+    HasCompactSupport (higherOrderKernel m) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc : IsCompact (Set.Icc (-(7 / 4 : ℝ)) (7 / 4)))
+    (higherOrderKernel_support_subset m hm)
+
+/-- The even-moment integrand of the higher-order signed kernel. -/
+noncomputable def higherOrderKernelMomentIntegrand
+    (m r : ℕ) (t : ℝ) : ℝ :=
+  t ^ (2 * r) * higherOrderKernel m t
+
+/-- Every even-moment integrand of the higher-order kernel is smooth. -/
+theorem higherOrderKernelMomentIntegrand_contDiff (m r : ℕ) :
+    ContDiff ℝ (⊤ : ℕ∞) (higherOrderKernelMomentIntegrand m r) := by
+  have hpow :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ (2 * r)) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).pow (2 * r)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => t ^ (2 * r) * higherOrderKernel m t)
+  exact hpow.mul (higherOrderKernel_contDiff m)
+
+/-- Every even-moment integrand is integrable by compact support. -/
+theorem higherOrderKernelMomentIntegrand_integrable
+    (m r : ℕ) (hm : 2 ≤ m) :
+    MeasureTheory.Integrable (higherOrderKernelMomentIntegrand m r) :=
+  (higherOrderKernelMomentIntegrand_contDiff m r).continuous.integrable_of_hasCompactSupport
+    (higherOrderKernel_hasCompactSupport m hm).mul_left
+
+/-- The even moments of the higher-order signed kernel. -/
+noncomputable def higherOrderKernelEvenMoment (m r : ℕ) : ℝ :=
+  ∫ t : ℝ, higherOrderKernelMomentIntegrand m r t
+
+/-- The even moments of the full signed kernel are the Lagrange-weighted
+sum of the scaled moments of the normalized bump. -/
+theorem higherOrderKernel_evenMoment_formula
+    (m r : ℕ) (hm : 2 ≤ m) :
+    higherOrderKernelEvenMoment m r =
+      ∑ i : Fin m,
+        lagrangeWeight m i *
+          ((nodeScale m i) ^ (2 * r) * bumpEvenMoment r) := by
+  classical
+  have htermInt (i : Fin m) :
+      MeasureTheory.Integrable
+        (fun t : ℝ =>
+          lagrangeWeight m i *
+            bumpPsiScaleMomentIntegrand (nodeScale m i) r t) :=
+    (bumpPsiScaleMomentIntegrand_integrable
+      (nodeScale m i) (nodeScale_pos m hm i) (nodeScale_le_two m hm i) r).const_mul
+      (lagrangeWeight m i)
+  have hpoint (t : ℝ) :
+      higherOrderKernelMomentIntegrand m r t =
+        ∑ i : Fin m,
+          lagrangeWeight m i *
+            bumpPsiScaleMomentIntegrand (nodeScale m i) r t := by
+    simp only [higherOrderKernelMomentIntegrand, higherOrderKernel,
+      bumpPsiScaleMomentIntegrand]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  calc
+    higherOrderKernelEvenMoment m r =
+        ∫ t : ℝ,
+          ∑ i : Fin m,
+            lagrangeWeight m i *
+              bumpPsiScaleMomentIntegrand (nodeScale m i) r t := by
+      unfold higherOrderKernelEvenMoment
+      apply MeasureTheory.integral_congr_ae
+      exact Filter.Eventually.of_forall hpoint
+    _ = ∑ i : Fin m,
+          ∫ t : ℝ,
+            lagrangeWeight m i *
+              bumpPsiScaleMomentIntegrand (nodeScale m i) r t := by
+      simpa using
+        (MeasureTheory.integral_finsetSum
+          (Finset.univ : Finset (Fin m)) (fun i hi => htermInt i))
+    _ = ∑ i : Fin m,
+          lagrangeWeight m i *
+            ((nodeScale m i) ^ (2 * r) * bumpEvenMoment r) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [MeasureTheory.integral_const_mul,
+        bumpPsiScale_evenMoment (nodeScale m i) (nodeScale_pos m hm i) r]
+
+/-- The higher-order signed kernel has unit total mass. -/
+theorem higherOrderKernel_mass (m : ℕ) (hm : 2 ≤ m) :
+    higherOrderKernelEvenMoment m 0 = 1 := by
+  rw [higherOrderKernel_evenMoment_formula m 0 hm, bumpEvenMoment_zero]
+  simpa using lagrangeWeight_mass m hm
+
+/-- Every positive even moment below degree 2m is cancelled. -/
+theorem higherOrderKernel_lowerMoment_cancel
+    (m r : ℕ) (hm : 2 ≤ m) (hr₀ : 0 < r) (hr : r < m) :
+    higherOrderKernelEvenMoment m r = 0 := by
+  rw [higherOrderKernel_evenMoment_formula m r hm]
+  have hscale (i : Fin m) :
+      (nodeScale m i) ^ (2 * r) = (nodeSq m i) ^ r := by
+    calc
+      (nodeScale m i) ^ (2 * r) = ((nodeScale m i) ^ 2) ^ r := by
+        rw [pow_mul]
+      _ = (nodeSq m i) ^ r := by
+        simp [nodeScale, Real.sq_sqrt (le_of_lt (nodeSq_pos m hm i))]
+  simp_rw [hscale]
+  rw [← Finset.sum_mul]
+  simp [lagrangeWeight_moment_cancel m r hm hr₀ hr]
+
+/-- The first non-cancelled even moment of the full signed kernel. -/
+theorem higherOrderKernel_topMoment (m : ℕ) (hm : 2 ≤ m) :
+    higherOrderKernelEvenMoment m m =
+      (-1 : ℝ) ^ (m + 1) * bumpEvenMoment m *
+        (∏ i : Fin m, nodeSq m i) := by
+  rw [higherOrderKernel_evenMoment_formula m m hm]
+  have hscale (i : Fin m) :
+      (nodeScale m i) ^ (2 * m) = (nodeSq m i) ^ m := by
+    calc
+      (nodeScale m i) ^ (2 * m) = ((nodeScale m i) ^ 2) ^ m := by
+        rw [pow_mul]
+      _ = (nodeSq m i) ^ m := by
+        simp [nodeScale, Real.sq_sqrt (le_of_lt (nodeSq_pos m hm i))]
+  simp_rw [hscale]
+  rw [← Finset.sum_mul, lagrangeWeight_top_moment m hm]
+  ring
 
 end Goldbach.Notes.Note0002
