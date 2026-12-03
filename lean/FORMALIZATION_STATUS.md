@@ -48,10 +48,10 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean library root `Goldbach.lean` imports **17 note-support modules**
+- The Lean library root `Goldbach.lean` imports **18 note-support modules**
   and two shared foundations: `Goldbach/UpperTail/Arithmetic.lean` and
-  `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
-  `Note0001`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
+  `Goldbach/UpperTail/KernelAlgebra.lean`. The 18 note modules are
+  `Note0001`, `Note0002`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
   Note 0071 is being formalized separately and is not yet merged into `main`.
 - The latest completed full Lean verification on `main` is
   [run 46574647483](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/46574647483).
@@ -76,7 +76,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | Note | Research note | Overall Lean status |
 |---:|---|---|
 | 0001 | Fourth-order smoothing kernel | FORMALIZED on PR #23 branch (unmerged) |
-| 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
+| 0002 | Higher-order moment-cancelling kernels | PARTIAL |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
 | 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
@@ -164,8 +164,9 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 
 The modules below are the Lean note modules currently imported by
 `Goldbach.lean`. Note 0001 is fully formalized on PR #23's branch but is not
-yet merged into `main`; the other modules described below remain **PARTIAL**
-and are not represented as complete formal proofs.
+yet merged into `main`. Note 0002 has an initial, explicitly partial
+interpolation module on its separate PR branch; the other modules described
+below remain **PARTIAL** and are not represented as complete formal proofs.
 
 
 - `Goldbach/Notes/Note0001.lean` (**FORMALIZED on PR #23's branch**):
@@ -184,6 +185,16 @@ and are not represented as complete formal proofs.
   `docs/0001-fourth-order-smoothing-kernel.tex`; no open formalization
   obligation remains for that note.
 
+- `Goldbach/Notes/Note0002.lean` (**PARTIAL on its separate PR branch**):
+  defines the equally spaced squared dilation nodes, proves their
+  distinctness and positivity, and defines the Lagrange weights as the
+  basis-polynomial evaluations at zero. It proves the exact Lagrange
+  interpolation identity for every polynomial of degree less than the
+  number of nodes, hence the total mass identity and cancellation of all
+  weighted node moments of degrees 1 through m-1. The top moment formula,
+  positivity of the central plateau, kernel support/sign-change claims,
+  and all Fourier/major-arc/minor-arc estimates remain open.
+  
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
   positive multiple below twice its modulus;
@@ -328,7 +339,7 @@ Formalization is dependency-driven, not merely a sequence of copying equations f
    Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
    weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
    normalizations match each note.
-3. **Formalize the remaining spectral/exceptional-set chain (Notes 0002–0065).** Note 0001 is complete on PR #23; distinguish exact
+3. **Formalize the remaining spectral/exceptional-set chain (Notes 0003–0065).** Notes 0001 and 0002 have partial or complete modules on their respective PR branches; distinguish exact
    identities, finite rational certificates, imported literature theorems, conditional
    implications, obstructions, and open conjectures.
 4. **Formalize the upper-tail chain (Notes 0073–0082).** Keep RH inputs explicit or import
