@@ -56,13 +56,15 @@ Lean lemmas is not a substitute for a Lean proof.
 - Note 0001's full formalization on `main` passed the placeholder/user-axiom
   scan and `lake build` in [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378),
   on merge commit [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
-- **Notes 0001 and 0002 are fully formalized on this PR branch.**
-  Note 0002's exact PR-head commit [`d000ee7`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d000ee776bfb1a3be28a69fdb2bb23a1e2eb9225)
-  passed the forbidden-placeholder/user-axiom scan and full `lake build`
-  in [run 47214775325](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775325);
-  its Markdown check passed in [run 47214775145](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775145).
-  Note 0002 is formalized on this PR head but is not yet merged into `main`.
-  The remaining note modules retain the individual statuses recorded below.
+- **Notes 0001 and 0002 are fully formalized on `main`.**
+  Note 0002 passed the forbidden-placeholder/user-axiom scan and full pinned
+  `lake build` in [PR CI run 47217133062](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133062)
+  on exact verified PR-head commit [`3185535`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/31855359144a1d019049e688bfeb5af9883bedb8);
+  the Markdown check passed in [run 47217133472](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133472).
+  The source was squash-merged into `main` as
+  [`e310d43`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/e310d4326961504569c586b84bd377708625daa3).
+  The post-merge `main` Lean verification is running. The remaining note
+  modules retain the individual statuses recorded below.
 
 ## Note-by-note inventory
 
@@ -161,7 +163,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 ## Additional exact Lean declarations
 
 The modules below are the Lean note modules currently imported by
-`Goldbach.lean`. Notes 0001 and 0002 are fully formalized on this PR head;
+`Goldbach.lean`. Notes 0001 and 0002 are fully formalized on `main`;
 the other modules described below remain partial or not formalized as
 recorded in the inventory.
 
@@ -182,7 +184,7 @@ recorded in the inventory.
   `docs/0001-fourth-order-smoothing-kernel.tex`; no open formalization
   obligation remains for that note.
 
-- `Goldbach/Notes/Note0002.lean` (**FORMALIZED on this PR head; pending merge**):
+- `Goldbach/Notes/Note0002.lean` (**FORMALIZED on main**):
   proves the squared-node ordering and Lagrange interpolation identities,
   the exact cancelled moments and first surviving moment, and the smooth,
   even, compactly supported signed kernel. It also proves the positive
@@ -200,10 +202,12 @@ recorded in the inventory.
   `η = R^(-1/(4m))`, the equivalent size condition, the floor cutoff
   `R = floor(N^θ)`, the full admissible range
   `0 < θ < 4m/(8m+1)`, and the limit of that exponent to `1/2`.
-  The exact PR-head commit [`d000ee7`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d000ee776bfb1a3be28a69fdb2bb23a1e2eb9225)
-  passed the forbidden-placeholder/user-axiom scan and full `lake build`
-  in [run 47214775325](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775325);
-  the Markdown check passed in [run 47214775145](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47214775145).
+  The exact verified PR-head commit [`3185535`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/31855359144a1d019049e688bfeb5af9883bedb8)
+  passed the forbidden-placeholder/user-axiom scan and full pinned
+  `lake build` in [run 47217133062](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133062);
+  the Markdown check passed in [run 47217133472](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133472).
+  The verified source was squash-merged into `main` as
+  [`e310d43`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/e310d4326961504569c586b84bd377708625daa3).
   This formalizes Note 0002's established claims; it does not prove Goldbach.
 
 - `Goldbach/Notes/Note0066.lean`:
@@ -350,7 +354,7 @@ Formalization is dependency-driven, not merely a sequence of copying equations f
    Fourier analysis, additive characters, divisor/Möbius sums, prime-counting upper bounds,
    weighted sums, and asymptotic notation. Reuse these only after their hypotheses and
    normalizations match each note.
-3. **Formalize the remaining spectral/exceptional-set chain (Notes 0003–0065).** Notes 0001 and 0002 are complete on this PR head; distinguish exact
+3. **Formalize the remaining spectral/exceptional-set chain (Notes 0003–0065).** Notes 0001 and 0002 are complete on `main`; distinguish exact
    identities, finite rational certificates, imported literature theorems, conditional
    implications, obstructions, and open conjectures.
 4. **Formalize the upper-tail chain (Notes 0073–0082).** Keep RH inputs explicit or import
