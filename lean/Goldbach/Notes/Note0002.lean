@@ -744,7 +744,9 @@ theorem nodeResolventTerm_eq_scaled
   have ha : 0 < nodeScale m i := nodeScale_pos m hm i
   rw [← nodeScale_sq m hm i]
   have hden : (nodeScale m i) ^ 2 + t ^ 2 ≠ 0 := by
-    exact ne_of_gt (add_pos (sq_pos_of_pos ha) (sq_nonneg t))
+    have hpos : 0 < (nodeScale m i) ^ 2 + t ^ 2 := by
+      nlinarith [sq_pos_of_pos ha, sq_nonneg t]
+    exact ne_of_gt hpos
   have hunit : 1 + ((nodeScale m i)⁻¹ * t) ^ 2 ≠ 0 := by
     positivity
   field_simp [ha.ne', hden, hunit] <;> ring
@@ -773,7 +775,7 @@ theorem nodeResolventTerm_integral
     MeasureTheory.integral_const_mul,
     integral_univ_inv_one_add_mul_sq ((nodeScale m i)⁻¹)]
   rw [abs_of_pos (inv_pos.mpr (nodeScale_pos m hm i))]
-  field_simp [nodeScale_pos m hm i |>.ne'] <;> ring
+  field_simp [(nodeScale_pos m hm i).ne']
 
 /-- Positivity of the Lagrange-weighted inverse square-root moment.
 The integral proof uses the positive resolvent and the exact Cauchy-kernel
@@ -826,10 +828,10 @@ theorem lagrangeWeight_inverse_scale_pos (m : ℕ) (hm : 2 ≤ m) :
         (lagrangeWeight_resolvent_pos m hm (sq_pos_of_ne_zero ht0))
     have hneg : F t < 0 := lt_of_not_ge ht
     linarith
-  have hF_nonneg : 0 ≤ᵐ[volume] F := by
-    rw [ae_iff]
-    exact measure_mono_null hbad (by simp)
-  have hF_support : 0 < volume (Function.support F) := by
+  have hF_nonneg : 0 ≤ᵐ[MeasureTheory.volume] F := by
+    rw [MeasureTheory.ae_iff]
+    exact MeasureTheory.measure_mono_null hbad (by simp)
+  have hF_support : 0 < MeasureTheory.volume (Function.support F) := by
     have hsubset :
         Set.Ioo (1 : ℝ) 2 ⊆ Function.support F := by
       intro t ht
@@ -839,11 +841,12 @@ theorem lagrangeWeight_inverse_scale_pos (m : ℕ) (hm : 2 ≤ m) :
         sq_pos_of_pos (lt_trans zero_lt_one ht.1)
       simpa [F, div_eq_mul_inv] using
         (lagrangeWeight_resolvent_pos m hm htpos)
-    have hvol : volume (Set.Ioo (1 : ℝ) 2) = 1 := by simp
+    have hvol : MeasureTheory.volume (Set.Ioo (1 : ℝ) 2) = 1 := by simp
     calc
       0 < 1 := by norm_num
       _ = volume (Set.Ioo (1 : ℝ) 2) := hvol.symm
-      _ ≤ volume (Function.support F) := measure_mono hsubset
+      _ ≤ MeasureTheory.volume (Function.support F) :=
+        MeasureTheory.measure_mono hsubset
   have hIntegralPos : 0 < ∫ t : ℝ, F t :=
     (MeasureTheory.integral_pos_iff_support_of_nonneg_ae
       hF_nonneg hFint).2 hF_support
