@@ -30,32 +30,33 @@ a_j:=\sqrt{x_j},
 \]
 
 \[
+\begin{gathered}
 L_j(x):=
 \prod_{\substack{1\leq\ell\leq m\\\ell\neq j}}
-\frac{x-x_\ell}{x_j-x_\ell},
-\qquad
+\frac{x-x_\ell}{x_j-x_\ell},\\
 \lambda_j:=L_j(0)=
 \prod_{\substack{1\leq\ell\leq m\\\ell\neq j}}
 \frac{-x_\ell}{x_j-x_\ell},\\
-P(x)=\sum_{j=1}^{m}P(x_j)L_j(x)
-\qquad(\deg P\leq m-1),\\
-\sum_{j=1}^{m}\lambda_jP(x_j)=P(0)
-\qquad(\deg P\leq m-1).
+P(x)=\sum_{j=1}^{m}P(x_j)L_j(x),
+\qquad \deg P\leq m-1,\\
+\sum_{j=1}^{m}\lambda_jP(x_j)=P(0),
+\qquad \deg P\leq m-1.
+\end{gathered}
 \]
 
 \[
+\begin{gathered}
 \sum_{j=1}^{m}\lambda_jx_j^r=
 \begin{cases}
 1,&r=0,\\
 0,&1\leq r\leq m-1,
-\end{cases}
-\qquad
+\end{cases}\\
 \Pi_{m-1}(x):=x^m-\prod_{j=1}^{m}(x-x_j),
 \qquad \deg\Pi_{m-1}\leq m-1,\\
 \sum_{j=1}^{m}\lambda_jx_j^m
-=\sum_{j=1}^{m}\lambda_j\Pi_{m-1}(x_j)
-=\Pi_{m-1}(0)
-=(-1)^{m+1}\prod_{j=1}^{m}x_j.
+=\sum_{j=1}^{m}\lambda_j\Pi_{m-1}(x_j),\\
+\Pi_{m-1}(0)=(-1)^{m+1}\prod_{j=1}^{m}x_j.
+\end{gathered}
 \]
 
 \[
@@ -274,13 +275,15 @@ R^2\left(\frac{\eta N}{R^2}\right)^{-A}
 \]
 
 \[
-\eta=R^{-1/(4m)},\qquad
-R=\lfloor N^\vartheta\rfloor,\qquad
+\begin{gathered}
+\eta=R^{-1/(4m)},
+\qquad R=\lfloor N^\vartheta\rfloor,\\
 N\geq10^{1/(1-\vartheta(2+1/(4m)))},\\
-1\leq R\leq N^\vartheta,\qquad
-10R^{2+1/(4m)}\leq N,\qquad
+1\leq R\leq N^\vartheta,
+\qquad 10R^{2+1/(4m)}\leq N,\\
 0<\vartheta<\frac{4m}{8m+1},\\
 \lim_{m\to\infty}\frac{4m}{8m+1}=\frac12.
+\end{gathered}
 \]
 
 \end{document}
