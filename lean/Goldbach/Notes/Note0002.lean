@@ -3883,8 +3883,6 @@ theorem higherOrderKernel_major_arc_noncentral_term_bound_uniform_order
 /-- One constant controls every noncentral higher-order Farey term
 when the selected rational is nearest to α. -/
 
-/-- Uniform rapid-decay bound for each noncentral minor-arc Farey term
-at every decay order A > 1. -/
 /-- One constant controls every noncentral higher-order Farey term
 when the selected rational is nearest to α. -/
 theorem higherOrderKernel_minor_arc_noncentral_term_bound_uniform_order
@@ -3964,7 +3962,6 @@ theorem higherOrderKernel_minor_arc_noncentral_term_bound_uniform_order
 /-- Aggregate the uniform major-arc term estimate over every
 noncentral reduced Farey fraction. -/
 
-/-- Sum of all noncentral major-arc Farey terms at arbitrary decay order. -/
 /-- Aggregate the uniform major-arc term estimate over every
 noncentral reduced Farey fraction. -/
 theorem higherOrderKernel_major_arc_noncentral_poisson_sum_bound_order
@@ -4062,7 +4059,6 @@ theorem higherOrderKernel_major_arc_noncentral_poisson_sum_bound_order
 /-- Aggregate the uniform minor-arc term estimate over every
 noncentral reduced Farey fraction. -/
 
-/-- Sum of all noncentral minor-arc Farey terms at arbitrary decay order. -/
 /-- Aggregate the uniform minor-arc term estimate over every
 noncentral reduced Farey fraction. -/
 theorem higherOrderKernel_minor_arc_noncentral_poisson_sum_bound_order
@@ -4166,7 +4162,6 @@ theorem higherOrderKernel_minor_arc_noncentral_poisson_sum_bound_order
 /-- On a major arc, the central Fourier frequency is at most η,
 so the order-2m moment cancellation gives an O(η^(2m)) error. -/
 
-/-- The central major-arc Poisson term has arbitrary-order aliasing error. -/
 /-- On a major arc, the central rational's Poisson term differs from
 the central Fourier value by only the uniform Poisson aliasing tail. -/
 theorem higherOrderKernel_major_arc_central_poisson_bound_order
@@ -4246,8 +4241,6 @@ theorem higherOrderKernel_major_arc_central_poisson_bound_order
 major-arc approximation: its main error is O(η^(2m)), with all
 noncentral rational contributions in the rapid-decay remainder. -/
 
-/-- Full higher-order major-arc approximation with arbitrary off-central
-decay order A. -/
 /-- The full arithmetic Fourier transform has the higher-order
 major-arc approximation: its main error is O(η^(2m)), with all
 noncentral rational contributions in the rapid-decay remainder. -/
@@ -4435,8 +4428,6 @@ theorem higherOrderKernel_major_arc_arithmetic_fourier_bound_order
 by a constant central Fourier amplitude plus the rapid-decay Farey tail.
 This is stronger than the same estimate restricted to the minor arcs. -/
 
-/-- Full higher-order minor-arc bound with arbitrary off-central decay
-order A. -/
 /-- The higher-order arithmetic Fourier transform is uniformly bounded
 by a constant central Fourier amplitude plus the rapid-decay Farey tail.
 This is stronger than the same estimate restricted to the minor arcs. -/
