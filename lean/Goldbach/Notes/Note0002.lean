@@ -615,9 +615,13 @@ theorem lagrangeWeight_resolvent_identity
       pval * (∑ i : Fin m,
         lagrangeWeight m i / (nodeSq m i + s)) = Q.eval 0 := by
     calc
+      pval * (∑ i : Fin m,
+          lagrangeWeight m i / (nodeSq m i + s)) =
+          ∑ i : Fin m,
+            (pval * lagrangeWeight m i) / (nodeSq m i + s) := by
+        rw [Finset.mul_sum]
       _ = ∑ i : Fin m,
             lagrangeWeight m i * (pval / (nodeSq m i + s)) := by
-        rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro i hi
         ring
@@ -678,15 +682,16 @@ theorem lagrangeWeight_resolvent_identity
       _ = (pval - pzero) / pval := by rw [hmain]
       _ = 1 - pzero / pval := by
         field_simp [hpval]
+  let S : ℝ := ∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s)
   calc
-    (∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s)) =
-        (1 / s) *
-          (s * (∑ i : Fin m,
-            lagrangeWeight m i / (nodeSq m i + s))) := by
-              field_simp [ne_of_gt hs]
+    S = (1 / s) * (s * S) := by
+      dsimp [S]
+      field_simp [ne_of_gt hs]
     _ = (1 / s) *
           (1 - ∏ i : Fin m, nodeSq m i / (nodeSq m i + s)) := by
-            rw [hscaled, hratio]
+      change (1 / s) * (s *
+        (∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s))) = _
+      rw [hscaled, hratio]
 
 /-- The Lagrange-weighted resolvent is strictly positive on positive
 parameters. -/
