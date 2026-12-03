@@ -2842,15 +2842,25 @@ theorem g4BumpPoissonSeries_int_periodic (T β : ℝ) (z : ℤ) :
 /-- The scaled kernel remains even under every real dilation. -/
 theorem g4BumpScale_even (T t : ℝ) :
     g4BumpScale T (-t) = g4BumpScale T t := by
-  simp [g4BumpScale, g4_bump_even]
+  by_cases hT : T = 0
+  · simp [g4BumpScale, hT]
+  · change T⁻¹ * g4Kernel bumpPsi ((-t) / T) =
+      T⁻¹ * g4Kernel bumpPsi (t / T)
+    apply congrArg (fun x : ℝ => T⁻¹ * x)
+    rw [neg_div]
+    exact g4_bump_even (t / T)
 
 /-- Reversing the frequency is equivalent to reversing the integer
 sample, because the underlying fourth-order kernel is even. -/
-theorem g4BumpPoissonInput_neg (T β : ℝ) (n : ℤ) :
-    g4BumpPoissonInput T (-β) (n : ℝ) =
-      g4BumpPoissonInput T β ((-n : ℤ) : ℝ) := by
-  simp [g4BumpPoissonInput, g4BumpCharacter, g4BumpScale,
-    g4_bump_even, neg_mul]
+theorem g4BumpPoissonInput_neg (T β t : ℝ) :
+    g4BumpPoissonInput T (-β) t =
+      g4BumpPoissonInput T β (-t) := by
+  simp only [g4BumpPoissonInput, g4BumpCharacter]
+  congr 1
+  · congr 1
+    push_cast
+    ring
+  · exact congrArg Complex.ofReal (g4BumpScale_even T t)
 
 /-- The periodized Poisson sum is even in its frequency parameter.
 This makes the sign convention in the Farey term identical to the
@@ -2863,25 +2873,12 @@ theorem g4BumpPoissonSeries_even (T β : ℝ) :
         ∑' n : ℤ, g4BumpPoissonInput T β ((-n : ℤ) : ℝ) := by
           apply tsum_congr
           intro n
-          exact g4BumpPoissonInput_neg T β n
+          simpa only [Int.cast_neg] using
+            g4BumpPoissonInput_neg T β (n : ℝ)
     _ = ∑' n : ℤ, g4BumpPoissonInput T β (n : ℝ) := by
           simpa using
             (tsum_comp_neg (fun n : ℤ =>
               g4BumpPoissonInput T β (n : ℝ)))
-
-/-- The Farey Poisson term uses the note's frequency convention
-α - a/q; the equality follows from evenness of the periodized
-kernel. -/
-theorem g4FareyPoissonTerm_eq_note_frequency
-    (η N R α : ℝ) (a q : ℕ) :
-    g4FareyPoissonTerm η N R α (a, q) =
-      g4BumpPoissonSeries
-        (η * N * (q : ℝ) / R)
-        (α - (a : ℝ) / (q : ℝ)) := by
-  simpa [g4FareyPoissonTerm] using
-    (g4BumpPoissonSeries_even
-      (η * N * (q : ℝ) / R)
-      (α - (a : ℝ) / (q : ℝ)))
 
 /-- The centered representative obtained by subtracting the nearest
 integer has absolute value at most one half. -/
@@ -3086,6 +3083,20 @@ noncomputable def g4FareyPoissonTerm
     (η N R α : ℝ) (p : ℕ × ℕ) : ℂ :=
   g4BumpPoissonSeries (η * N * (p.2 : ℝ) / R)
     ((p.1 : ℝ) / (p.2 : ℝ) - α)
+
+/-- The Farey Poisson term uses the note's frequency convention
+α - a/q; the equality follows from evenness of the periodized
+kernel. -/
+theorem g4FareyPoissonTerm_eq_note_frequency
+    (η N R α : ℝ) (a q : ℕ) :
+    g4FareyPoissonTerm η N R α (a, q) =
+      g4BumpPoissonSeries
+        (η * N * (q : ℝ) / R)
+        (α - (a : ℝ) / (q : ℝ)) := by
+  simpa [g4FareyPoissonTerm] using
+    (g4BumpPoissonSeries_even
+      (η * N * (q : ℝ) / R)
+      (α - (a : ℝ) / (q : ℝ)))
 
 /-- The finite Fourier-side sum over all reduced fractions with
 denominator at most R. This is the expression to be estimated on
