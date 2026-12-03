@@ -4140,7 +4140,7 @@ theorem g4_major_arc_arithmetic_fourier_bound
           ‖Goldbach.Notes.Note0001.g4BumpFourier (T * |β|) - 1‖ :=
         norm_add_le _ _
       _ ≤ Cquartic * η ^ 4 + Ccentral / T ^ m :=
-        nlinarith [hquarticT, hcentralPoisson]
+        by nlinarith [hquarticT, hcentralPoisson]
   obtain ⟨Cnoncentral, hCnoncentral, hnoncentral⟩ :=
     g4_major_arc_noncentral_poisson_sum_bound
       m hm η N α β R a₀ q₀
