@@ -74,7 +74,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | Note | Research note | Overall Lean status |
 |---:|---|---|
 | 0001 | Fourth-order smoothing kernel | FORMALIZED |
-| 0002 | Higher-order moment-cancelling kernels | FORMALIZED on PR head |
+| 0002 | Higher-order moment-cancelling kernels | FORMALIZED |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
 | 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
