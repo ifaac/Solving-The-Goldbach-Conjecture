@@ -186,16 +186,21 @@ b_{R,m}(n):=
 \]
 
 \[
-\mathcal M(R):=
-\bigcup_{q\leq R}
-\bigcup_{\substack{a\pmod q\\(a,q)=1}}
+\mathcal M_{\mathrm{lift}}(R):=
+\bigcup_{1\leq q\leq R}
+\bigcup_{\substack{0\leq a<q\\(a,q)=1}}
 \left\{
-\alpha\in\T:
+\alpha\in\R:
 \left\|\alpha-\frac aq\right\|
 \leq\frac{R}{qN}
 \right\},
 \qquad
-\mathfrak m(R):=\T\setminus\mathcal M(R).
+\mathfrak m_{\mathrm{lift}}(R):=
+\R\setminus\mathcal M_{\mathrm{lift}}(R).
+
+The sets above are the real lifts of the major and minor arcs on
+$\T=\R/\Z$. All Fourier expressions are one-periodic in $\alpha$,
+so the estimates are independent of the chosen lift.
 \]
 
 \[
@@ -237,13 +242,13 @@ T_q\left\|\alpha-\frac aq\right\|
 +O_{A,m}\!\left(
 R^2\left(\frac{\eta N}{R^2}\right)^{-A}
 \right),
-\qquad \alpha\in\mathcal M(R).
+\qquad \alpha\in\mathcal M_{\mathrm{lift}}(R).
 }
 \]
 
 \[
 \begin{gathered}
-\alpha\in\mathfrak m(R),\qquad
+\alpha\in\mathfrak m_{\mathrm{lift}}(R),\qquad
 \frac{a_0}{q_0}\text{ nearest to }\alpha,\\
 T_{q_0}\left\|\alpha-\frac{a_0}{q_0}\right\|>\eta,\\
 (q,a)\neq(q_0,a_0)
@@ -262,7 +267,7 @@ O_m(1)
 +O_{A,m}\!\left(
 R^2\left(\frac{\eta N}{R^2}\right)^{-A}
 \right),
-\qquad \alpha\in\mathfrak m(R).
+\qquad \alpha\in\mathfrak m_{\mathrm{lift}}(R).
 }
 \]
 
