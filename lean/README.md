@@ -25,24 +25,20 @@ tracks complete-note Lean status.
 
 ## Latest verified Lean build
 
-The complete Note 0001 development passed the forbidden-placeholder/user-axiom
-scan and **Build every formal proof** (`lake build`) in
-[CI run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160),
-which validated PR-head commit
-[`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f).
-The exact Note 0001 source from that verified commit is now on `main` in merge
-commit
-[`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
-The push-triggered verification on the merge commit also passed in
-[run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378).
+Note 0001 passed the forbidden-placeholder/user-axiom scan and full `lake build`
+on `main` in [CI run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378),
+on merge commit [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
 
-The clean Note 0002 pull-request branch also passes the forbidden-placeholder/user-axiom
-scan and full `lake build` in [PR CI run 47171878219](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47171878219),
-on commit [`f30f83c`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/f30f83c925f016186335c084275a77f74bbe5e48).
-This is a PR-head verification, not yet a change merged to `main`.
+Note 0002 passed the same scan and full pinned `lake build` on exact PR-head
+commit [`3185535`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/31855359144a1d019049e688bfeb5af9883bedb8)
+in [CI run 47217133062](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133062).
+Its Markdown check passed in [run 47217133472](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133472).
+The verified source was squash-merged into `main` as commit
+[`e310d43`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/e310d4326961504569c586b84bd377708625daa3).
+The post-merge `main` Lean verification is running.
 
-The successful full build certifies the Lean declarations imported by
-`Goldbach.lean` in the verified PR-head tree. It does not prove the strong
+A successful full build certifies the Lean declarations imported by
+`Goldbach.lean` in the exact verified tree. It does not prove the strong
 Goldbach conjecture or any research-note result that is not formalized in the
 compiled Lean project.
 
@@ -57,14 +53,22 @@ compiled Lean project.
   coefficient and reduced-residue/Farey–Poisson expansion; noncentral
   major/minor-arc decay; and the final major-arc and minor-arc Fourier bounds.
 
-- `Goldbach/Notes/Note0002.lean` is **PARTIAL**. It proves the Lagrange
-  interpolation identity for the equally spaced squared nodes, the exact
-  first non-cancelled node moment, and defines the actual signed higher-order
-  kernel as a finite combination of normalized dilates. The PR-head build
-  verifies its smoothness, evenness, compact support, unit mass, cancellation
-  of all lower positive even moments, and exact first surviving even moment.
-  The central-plateau positivity and the Fourier/Poisson and major/minor-arc
-  estimates have not yet been formalized.
+- `Goldbach/Notes/Note0002.lean` is **FORMALIZED**. It proves the squared-node
+  ordering and Lagrange interpolation identities; exact mass, cancellation
+  and first surviving moment; smoothness, evenness and compact support of the
+  actual signed kernel; the resolvent identity, inverse-scale positivity,
+  positive central plateau and sign change. It also proves the actual
+  Schwartz Fourier transform, the order-`2m` Taylor estimate, arbitrary-order
+  Fourier decay and exact frequency-shifted Poisson summation with uniform
+  central and off-centre bounds. The arithmetic section proves the exact
+  Ramanujan-weighted finite Farey--Poisson expansion, arbitrary-order
+  major/minor-arc estimates and real-lift periodicity. Finally, it proves
+  `η = R^(-1/(4m))`, the equivalent size condition, the floor cutoff,
+  `0 < θ < 4m/(8m+1)`, and convergence of the exponent to `1/2`.
+  The complete source passed the forbidden-placeholder/user-axiom scan and
+  full `lake build` in [run 47217133062](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133062)
+  on verified PR-head commit [`3185535`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/31855359144a1d019049e688bfeb5af9883bedb8),
+  then was merged to `main` in [`e310d43`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/e310d4326961504569c586b84bd377708625daa3).
 
 - `Goldbach/UpperTail/Arithmetic.lean` proves:
   - positivity of a positive integer strictly below a prime not being divisible by it;
@@ -97,7 +101,7 @@ still need complete Lean formalization.
 Not yet formalized as complete Lean results are the RH cofactor/Mertens estimates,
 prime-sum replacement errors, analytic pole expansion, three continuous-region
 estimates, two-variable Abel summation, and discrete prime-sampling errors in Notes
-0073–0082. Aside from Note 0001, no other complete note in the repository currently
+0073–0082. Aside from Notes 0001 and 0002, no other complete note in the repository currently
 meets the formalization acceptance standard.
 
 No RH/GRH or ratios hypothesis may be hidden in an axiom. Any such input must
