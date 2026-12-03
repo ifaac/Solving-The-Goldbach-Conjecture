@@ -309,7 +309,7 @@ theorem nodeSq_strictMono (m : ℕ) (hm : 2 ≤ m) :
     rw [div_eq_mul_inv, div_eq_mul_inv]
     exact mul_lt_mul_of_pos_right hnum (inv_pos.mpr hden)
   unfold nodeSq
-  exact add_lt_add_left hdiv (9 / 4 : ℝ)
+  nlinarith [hdiv]
 
 
 /-- The positive dilation scale attached to each squared node. -/
