@@ -4949,10 +4949,21 @@ theorem higherOrderKernel_parameter_exponent_tendsto :
       (fun m : ℕ =>
         (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
       atTop (𝓝 (1 / 2 : ℝ)) := by
-  simpa [add_comm] using
-    (tendsto_add_mul_div_add_mul_atTop_nhds
+  have h :=
+    tendsto_add_mul_div_add_mul_atTop_nhds
       (0 : ℝ) (1 : ℝ) (4 : ℝ) (d := (8 : ℝ))
-      (by norm_num : (8 : ℝ) ≠ 0))
+      (by norm_num : (8 : ℝ) ≠ 0)
+  have hfun :
+      (fun m : ℕ =>
+        (4 * (m : ℝ)) / (8 * (m : ℝ) + 1)) =
+      (fun m : ℕ =>
+        (0 + 4 * (m : ℝ)) / (1 + 8 * (m : ℝ))) := by
+    funext m
+    ring
+  rw [hfun]
+  have hlim : (1 / 2 : ℝ) = 4 / 8 := by norm_num
+  rw [hlim]
+  exact h
 
 
 end Goldbach.Notes.Note0002
