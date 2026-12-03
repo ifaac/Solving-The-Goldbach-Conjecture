@@ -1,7 +1,5 @@
 # Solving the Goldbach Conjecture
 
-![Project abandoned](assets/goldbach-abandoned-final.svg)
-
 **Status (3 December 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
 
 ## Verification status
