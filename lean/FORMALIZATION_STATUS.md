@@ -48,10 +48,10 @@ Lean lemmas is not a substitute for a Lean proof.
 ## Current repository-wide status
 
 - 82 PDF notes have matching TeX sources.
-- The Lean library root `Goldbach.lean` imports **17 note-support modules**
+- The Lean library root `Goldbach.lean` imports **18 note-support modules**
   and two shared foundations: `Goldbach/UpperTail/Arithmetic.lean` and
-  `Goldbach/UpperTail/KernelAlgebra.lean`. The 17 note modules are
-  `Note0001`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
+  `Goldbach/UpperTail/KernelAlgebra.lean`. The 18 note modules are
+  `Note0001`, `Note0002`, `Note0066`–`Note0070`, and `Note0072`–`Note0082`.
   Note 0071 is being formalized separately and is not yet merged into `main`.
 - The latest completed full Lean verification covering Note 0001 is
   [run 47162213160](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162213160),
@@ -76,7 +76,7 @@ All other notes remain **NOT FORMALIZED** pending a claim-by-claim audit.
 | Note | Research note | Overall Lean status |
 |---:|---|---|
 | 0001 | Fourth-order smoothing kernel | FORMALIZED |
-| 0002 | Higher-order moment-cancelling kernels | NOT FORMALIZED |
+| 0002 | Higher-order moment-cancelling kernels | PARTIAL |
 | 0003 | Higher-order archimedean moment expansion | NOT FORMALIZED |
 | 0004 | Sign-split zero-pair decomposition | NOT FORMALIZED |
 | 0005 | Signed-kernel major-arc lemma | NOT FORMALIZED |
@@ -182,6 +182,15 @@ below remain **PARTIAL** and are not represented as complete formal proofs.
   parameter choice. These proofs cover every established claim in
   `docs/0001-fourth-order-smoothing-kernel.tex`; no open formalization
   obligation remains for that note.
+
+- `Goldbach/Notes/Note0002.lean` (**PARTIAL**):
+  defines the equally spaced squared dilation nodes and Lagrange weights,
+  proves polynomial reproduction at zero for degrees below the node count,
+  and derives the mass identity, lower-moment cancellations, and the exact
+  first non-cancelled weighted node moment
+  `(-1)^(m+1) * ∏ nodeSq(m,i)`. The positivity of the central plateau,
+  the scaled-kernel support and sign-change arguments, and all Fourier,
+  major-arc, and minor-arc estimates remain open.
 
 - `Goldbach/Notes/Note0066.lean`:
   `positive_multiple_below_twice` isolates the interval argument for a
