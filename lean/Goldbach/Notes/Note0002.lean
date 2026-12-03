@@ -624,7 +624,9 @@ theorem lagrangeWeight_resolvent_identity
             lagrangeWeight m i * (pval / (nodeSq m i + s)) := by
         apply Finset.sum_congr rfl
         intro i hi
-        rw [div_eq_mul_inv, div_eq_mul_inv]
+        have hden : nodeSq m i + s ≠ 0 :=
+          ne_of_gt (add_pos (nodeSq_pos m hm i) hs)
+        field_simp [hden]
         ring
       _ = Q.eval 0 := hsumQ
   have hzero :
