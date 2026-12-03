@@ -3190,6 +3190,131 @@ theorem g4_bump_poisson_series_rapid_decay_uniform
       rw [add_div]
 
 
+/-- Uniform amplitude decay for the periodized Poisson series.
+The near-central range is bounded by the Fourier L¹ estimate and the
+Poisson error; away from the center, the rapid-decay estimate applies. -/
+theorem g4_bump_poisson_series_amplitude_bound
+    (m : ℕ) (hm : 1 < m) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β : ℝ), 1 ≤ T →
+        ‖g4BumpPoissonSeries T β‖ ≤
+          C / (1 + T * |β - (round β : ℝ)|) ^ m +
+            C / T ^ m := by
+  obtain ⟨Ctail, hCtail, hcentral⟩ :=
+    g4_bump_poisson_central_frequency_bound_periodic_uniform m hm
+  obtain ⟨Cfar, hCfar, hfar⟩ :=
+    g4_bump_poisson_series_rapid_decay_uniform m hm
+  let C : ℝ :=
+    (2 : ℝ) ^ m * (25 / 7 : ℝ) + Ctail + Cfar * (4 : ℝ) ^ m
+  have hCpos : 0 < C := by
+    dsimp [C]
+    positivity
+  have hterm₁ : 0 ≤ (2 : ℝ) ^ m * (25 / 7 : ℝ) := by positivity
+  have hterm₃ : 0 ≤ Cfar * (4 : ℝ) ^ m := by positivity
+  have hC₁ : (2 : ℝ) ^ m * (25 / 7 : ℝ) ≤ C := by
+    dsimp [C]
+    linarith
+  have hCtail' : Ctail ≤ C := by
+    dsimp [C]
+    linarith
+  have hCfar' : Cfar * (4 : ℝ) ^ m ≤ C := by
+    dsimp [C]
+    linarith
+  refine ⟨C, hCpos, fun T β hT => ?_⟩
+  let u : ℝ := T * |β - (round β : ℝ)|
+  have hT0 : 0 ≤ T := by linarith
+  have hu0 : 0 ≤ u := by
+    dsimp [u]
+    exact mul_nonneg hT0 (abs_nonneg _)
+  have hden : 0 < 1 + u := by linarith
+  by_cases hu : u ≤ 1
+  · have hdenle : 1 + u ≤ 2 := by linarith
+    have hpow : (1 + u) ^ m ≤ (2 : ℝ) ^ m :=
+      pow_le_pow_left₀ (by linarith) hdenle m
+    have hmain : (25 / 7 : ℝ) ≤ C / (1 + u) ^ m := by
+      apply (le_div_iff₀ (pow_pos hden m)).2
+      calc
+        (25 / 7 : ℝ) * (1 + u) ^ m ≤
+            (25 / 7 : ℝ) * (2 : ℝ) ^ m :=
+          mul_le_mul_of_nonneg_left hpow (by positivity)
+        _ = (2 : ℝ) ^ m * (25 / 7 : ℝ) := by ring
+        _ ≤ C := hC₁
+    have hcenter :
+        ‖g4BumpPoissonSeries T β -
+          g4BumpFourier u‖ ≤ Ctail / T ^ m := by
+      simpa [g4BumpPoissonSeries, u] using hcentral T β hT
+    have hFourier : ‖g4BumpFourier u‖ ≤ 25 / 7 :=
+      g4BumpFourier_norm_le u
+    have hnear :
+        ‖g4BumpPoissonSeries T β‖ ≤
+          25 / 7 + Ctail / T ^ m := by
+      calc
+        ‖g4BumpPoissonSeries T β‖ =
+            ‖(g4BumpPoissonSeries T β - g4BumpFourier u) +
+                g4BumpFourier u‖ := by
+          congr 1
+          abel
+        _ ≤
+            ‖g4BumpPoissonSeries T β - g4BumpFourier u‖ +
+              ‖g4BumpFourier u‖ :=
+          norm_add_le _ _
+        _ ≤ Ctail / T ^ m + 25 / 7 :=
+          add_le_add hcenter hFourier
+        _ = 25 / 7 + Ctail / T ^ m := by ring
+    have htail : Ctail / T ^ m ≤ C / T ^ m :=
+      div_le_div_of_nonneg_right hCtail' (pow_nonneg hT0 m)
+    calc
+      ‖g4BumpPoissonSeries T β‖ ≤
+          25 / 7 + Ctail / T ^ m := hnear
+      _ ≤ C / (1 + u) ^ m + C / T ^ m :=
+        add_le_add hmain htail
+  · have huone : 1 < u := lt_of_not_ge hu
+    have hdist : |β - (round β : ℝ)| ≤ 1 / 2 :=
+      g4_abs_sub_round_le_half β
+    have huT : u ≤ T / 2 := by
+      dsimp [u]
+      calc
+        T * |β - (round β : ℝ)| ≤ T * (1 / 2 : ℝ) :=
+          mul_le_mul_of_nonneg_left hdist hT0
+        _ = T / 2 := by ring
+    let L : ℝ := u / 2
+    have hL : 0 < L := by
+      dsimp [L]
+      linarith
+    have hLT : L ≤ T := by
+      dsimp [L]
+      linarith
+    have hLu : L ≤ u := by
+      dsimp [L]
+      linarith
+    have hfarBound :
+        ‖g4BumpPoissonSeries T β‖ ≤ Cfar / L ^ m :=
+      hfar T β L hT hL hLT (by dsimp [L]; linarith)
+    have hdenle : 1 + u ≤ 4 * L := by
+      dsimp [L]
+      linarith
+    have hpow : (1 + u) ^ m ≤ (4 * L) ^ m :=
+      pow_le_pow_left₀ (by linarith) hdenle m
+    have hfactor : (4 * L) ^ m = (4 : ℝ) ^ m * L ^ m := by
+      rw [mul_pow]
+    have hcross : Cfar * (1 + u) ^ m ≤ C * L ^ m := by
+      calc
+        Cfar * (1 + u) ^ m ≤ Cfar * (4 * L) ^ m :=
+          mul_le_mul_of_nonneg_left hpow (le_of_lt hCfar)
+        _ = Cfar * ((4 : ℝ) ^ m * L ^ m) := by rw [hfactor]
+        _ = (Cfar * (4 : ℝ) ^ m) * L ^ m := by ring
+        _ ≤ C * L ^ m :=
+          mul_le_mul_of_nonneg_right hCfar' (pow_nonneg (le_of_lt hL) m)
+    have hratio :
+        Cfar / L ^ m ≤ C / (1 + u) ^ m :=
+      (div_le_div_iff₀ (pow_pos hL m) (pow_pos hden m)).2 hcross
+    calc
+      ‖g4BumpPoissonSeries T β‖ ≤ Cfar / L ^ m := hfarBound
+      _ ≤ C / (1 + u) ^ m := hratio
+      _ ≤ C / (1 + u) ^ m + C / T ^ m :=
+        le_add_of_nonneg_right (by positivity)
+
+
 /-- The Poisson contribution attached to a reduced rational a/q,
 with the sign convention appearing in the Fourier expansion of b_R. -/
 noncomputable def g4FareyPoissonTerm
