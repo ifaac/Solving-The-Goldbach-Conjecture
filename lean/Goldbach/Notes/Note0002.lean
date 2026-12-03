@@ -461,4 +461,253 @@ theorem higherOrderKernel_topMoment (m : ℕ) (hm : 2 ≤ m) :
   rw [hfactor, lagrangeWeight_top_moment m hm]
   ring
 
+
+/-! ### A positive resolvent for the Lagrange weights -/
+
+/-- Evaluation of the node polynomial at a negative parameter. -/
+theorem nodePolynomial_eval_neg (m : ℕ) (s : ℝ) :
+    (nodePolynomial m).eval (-s) =
+      ∏ i : Fin m, (-s - nodeSq m i) := by
+  simp [nodePolynomial]
+
+/-- The signed product formula for the negative-parameter evaluation. -/
+theorem nodePolynomial_eval_neg_formula (m : ℕ) (s : ℝ) :
+    (nodePolynomial m).eval (-s) =
+      (-1 : ℝ) ^ m * ∏ i : Fin m, (s + nodeSq m i) := by
+  rw [nodePolynomial_eval_neg]
+  calc
+    (∏ i : Fin m, (-s - nodeSq m i)) =
+        ∏ i : Fin m, ((-1 : ℝ) * (s + nodeSq m i)) := by
+      apply Finset.prod_congr rfl
+      intro i hi
+      ring
+    _ = (-1 : ℝ) ^ m * ∏ i : Fin m, (s + nodeSq m i) := by
+      rw [Finset.prod_mul_distrib]
+      simp
+
+/-- The node polynomial has no zero at a negative real parameter. -/
+theorem nodePolynomial_eval_neg_ne_zero
+    (m : ℕ) (hm : 2 ≤ m) {s : ℝ} (hs : 0 < s) :
+    (nodePolynomial m).eval (-s) ≠ 0 := by
+  rw [nodePolynomial_eval_neg_formula]
+  apply mul_ne_zero
+  · exact pow_ne_zero m (by norm_num : (-1 : ℝ) ≠ 0)
+  · apply Finset.prod_ne_zero_iff.mpr
+    intro i hi
+    exact ne_of_gt (add_pos hs (nodeSq_pos m hm i))
+
+/-- The polynomial obtained by subtracting the node polynomial from its
+value at the point negative s. It vanishes there and is divisible
+by the corresponding monic linear factor. -/
+noncomputable def nodeResolventNumerator (m : ℕ) (s : ℝ) : ℝ[X] :=
+  C ((nodePolynomial m).eval (-s)) - nodePolynomial m
+
+/-- The quotient polynomial whose values at the nodes encode
+the resolvent denominators x_i + s. -/
+noncomputable def nodeResolventQuotient (m : ℕ) (s : ℝ) : ℝ[X] :=
+  nodeResolventNumerator m s /ₘ (X + C s)
+
+/-- Multiplication by the linear factor recovers the resolvent numerator. -/
+theorem nodeResolventQuotient_mul (m : ℕ) (s : ℝ) :
+    (X + C s) * nodeResolventQuotient m s =
+      nodeResolventNumerator m s := by
+  have hroot :
+      Polynomial.IsRoot (nodeResolventNumerator m s) (-s) := by
+    change (nodeResolventNumerator m s).eval (-s) = 0
+    simp [nodeResolventNumerator]
+  simpa [nodeResolventQuotient, nodeResolventNumerator, sub_eq_add_neg] using
+    (Polynomial.mul_divByMonic_eq_iff_isRoot
+      (p := nodeResolventNumerator m s) (a := -s)).2 hroot
+
+/-- The resolvent quotient has degree strictly below the node count. -/
+theorem nodeResolventQuotient_degree_lt
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) :
+    (nodeResolventQuotient m s).degree < m := by
+  have hpMonic : (nodePolynomial m).Monic := nodePolynomial_monic m
+  have hpNe : nodePolynomial m ≠ 0 := hpMonic.ne_zero
+  have hpDegree : (nodePolynomial m).degree = m := by
+    rw [Polynomial.degree_eq_natDegree hpNe, nodePolynomial_natDegree]
+  have hconstDegree :
+      (C ((nodePolynomial m).eval (-s))).degree <
+        (nodePolynomial m).degree := by
+    calc
+      (C ((nodePolynomial m).eval (-s))).degree ≤ 0 := Polynomial.degree_C_le
+      _ < (m : WithBot ℕ) := WithBot.coe_lt_coe.mpr (by omega)
+      _ = (nodePolynomial m).degree := hpDegree.symm
+  have hnumDegree :
+      (nodeResolventNumerator m s).degree = m := by
+    rw [nodeResolventNumerator,
+      Polynomial.degree_sub_eq_right_of_degree_lt hconstDegree, hpDegree]
+  have hnumNe : nodeResolventNumerator m s ≠ 0 := by
+    apply ne_zero_of_degree_gt
+    rw [hnumDegree]
+    exact WithBot.coe_pos.mpr (by omega)
+  have hdenDegree : (0 : WithBot ℕ) < (X + C s : ℝ[X]).degree := by
+    rw [Polynomial.degree_X_add_C]
+    exact WithBot.coe_pos.mpr (by norm_num)
+  have hquot := Polynomial.degree_divByMonic_lt
+    (nodeResolventNumerator m s) (X + C s) hnumNe hdenDegree
+  rw [hnumDegree] at hquot
+  exact hquot
+
+/-- Evaluation of the resolvent quotient at a node. -/
+theorem nodeResolventQuotient_eval_node
+    (m : ℕ) (hm : 2 ≤ m) (s : ℝ) (i : Fin m) :
+    (nodeSq m i + s) *
+      (nodeResolventQuotient m s).eval (nodeSq m i) =
+      (nodePolynomial m).eval (-s) := by
+  have h := congrArg (fun P : ℝ[X] => P.eval (nodeSq m i))
+    (nodeResolventQuotient_mul m s)
+  simpa [nodeResolventNumerator, eval_mul, eval_add, eval_X, eval_C,
+    nodePolynomial_eval_node] using h
+
+/-- Evaluation of the resolvent quotient at zero. -/
+theorem nodeResolventQuotient_eval_zero
+    (m : ℕ) (s : ℝ) :
+    s * (nodeResolventQuotient m s).eval 0 =
+      (nodePolynomial m).eval (-s) - (nodePolynomial m).eval 0 := by
+  have h := congrArg (fun P : ℝ[X] => P.eval 0)
+    (nodeResolventQuotient_mul m s)
+  simpa [nodeResolventNumerator, eval_mul, eval_add, eval_X, eval_C] using h
+
+/-- The value of the resolvent quotient at a node is the negative-parameter
+node-polynomial value divided by the corresponding linear denominator. -/
+theorem nodeResolventQuotient_eval_node_div
+    (m : ℕ) (hm : 2 ≤ m) {s : ℝ} (hs : 0 < s) (i : Fin m) :
+    (nodeResolventQuotient m s).eval (nodeSq m i) =
+      (nodePolynomial m).eval (-s) / (nodeSq m i + s) := by
+  have hden : 0 < nodeSq m i + s := add_pos (nodeSq_pos m hm i) hs
+  calc
+    (nodeResolventQuotient m s).eval (nodeSq m i) =
+        ((nodeSq m i + s) *
+          (nodeResolventQuotient m s).eval (nodeSq m i)) /
+          (nodeSq m i + s) := by
+            field_simp [ne_of_gt hden]
+    _ = (nodePolynomial m).eval (-s) / (nodeSq m i + s) := by
+      rw [nodeResolventQuotient_eval_node m hm s i]
+
+/-- The Lagrange weights satisfy an exact positive-resolvent identity. -/
+theorem lagrangeWeight_resolvent_identity
+    (m : ℕ) (hm : 2 ≤ m) {s : ℝ} (hs : 0 < s) :
+    (∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s)) =
+      (1 / s) *
+        (1 - ∏ i : Fin m, nodeSq m i / (nodeSq m i + s)) := by
+  classical
+  let Q := nodeResolventQuotient m s
+  let pval := (nodePolynomial m).eval (-s)
+  let pzero := (nodePolynomial m).eval 0
+  have hQdegree : Q.degree < m := nodeResolventQuotient_degree_lt m hm s
+  have hinterp := weighted_eval_eq_eval_zero m hm Q hQdegree
+  have hsumQ :
+      (∑ i : Fin m,
+        lagrangeWeight m i * (pval / (nodeSq m i + s))) =
+        Q.eval 0 := by
+    calc
+      _ = ∑ i : Fin m,
+            lagrangeWeight m i * Q.eval (nodeSq m i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [show Q = nodeResolventQuotient m s by rfl,
+          nodeResolventQuotient_eval_node_div m hm hs i]
+        rfl
+      _ = Q.eval 0 := hinterp
+  have hsumMul :
+      pval * (∑ i : Fin m,
+        lagrangeWeight m i / (nodeSq m i + s)) = Q.eval 0 := by
+    calc
+      _ = ∑ i : Fin m,
+            lagrangeWeight m i * (pval / (nodeSq m i + s)) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+      _ = Q.eval 0 := hsumQ
+  have hzero :
+      s * Q.eval 0 = pval - pzero := by
+    simpa [Q, pval, pzero] using
+      nodeResolventQuotient_eval_zero m s
+  have hmain :
+      s * pval *
+        (∑ i : Fin m,
+          lagrangeWeight m i / (nodeSq m i + s)) =
+        pval - pzero := by
+    calc
+      _ = s * (pval *
+          (∑ i : Fin m,
+            lagrangeWeight m i / (nodeSq m i + s)) := by ring
+      _ = s * Q.eval 0 := by rw [hsumMul]
+      _ = pval - pzero := hzero
+  have hsign : (-1 : ℝ) ^ m ≠ 0 :=
+    pow_ne_zero m (by norm_num)
+  have hdenProduct :
+      (∏ i : Fin m, (s + nodeSq m i)) ≠ 0 := by
+    apply Finset.prod_ne_zero_iff.mpr
+    intro i hi
+    exact ne_of_gt (add_pos hs (nodeSq_pos m hm i))
+  have hpval : pval ≠ 0 := by
+    dsimp [pval]
+    rw [nodePolynomial_eval_neg_formula]
+    exact mul_ne_zero hsign hdenProduct
+  have hratio :
+      pzero / pval =
+        ∏ i : Fin m, nodeSq m i / (nodeSq m i + s) := by
+    dsimp [pzero, pval]
+    rw [nodePolynomial_eval_zero, nodePolynomial_eval_neg_formula]
+    calc
+      ((-1 : ℝ) ^ m * ∏ i : Fin m, nodeSq m i) /
+          ((-1 : ℝ) ^ m * ∏ i : Fin m, (s + nodeSq m i)) =
+          (∏ i : Fin m, nodeSq m i) /
+            (∏ i : Fin m, (s + nodeSq m i)) := by
+        field_simp [hsign, hdenProduct]
+      _ = ∏ i : Fin m, nodeSq m i / (s + nodeSq m i) := by
+        rw [← Finset.prod_div_distrib]
+      _ = ∏ i : Fin m, nodeSq m i / (nodeSq m i + s) := by
+        apply Finset.prod_congr rfl
+        intro i hi
+        congr 1
+        ring
+  have hscaled :
+      s * (∑ i : Fin m,
+        lagrangeWeight m i / (nodeSq m i + s)) =
+        1 - pzero / pval := by
+    calc
+      _ = (s * pval *
+          (∑ i : Fin m,
+            lagrangeWeight m i / (nodeSq m i + s))) / pval := by
+        field_simp [hpval]
+      _ = (pval - pzero) / pval := by rw [hmain]
+      _ = 1 - pzero / pval := by
+        field_simp [hpval]
+  calc
+    (∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s)) =
+        (1 / s) *
+          (s * (∑ i : Fin m,
+            lagrangeWeight m i / (nodeSq m i + s)) := by
+              field_simp [ne_of_gt hs]
+    _ = (1 / s) *
+          (1 - ∏ i : Fin m, nodeSq m i / (nodeSq m i + s)) := by
+            rw [hscaled, hratio]
+
+/-- The Lagrange-weighted resolvent is strictly positive on positive
+parameters. -/
+theorem lagrangeWeight_resolvent_pos
+    (m : ℕ) (hm : 2 ≤ m) {s : ℝ} (hs : 0 < s) :
+    0 < ∑ i : Fin m, lagrangeWeight m i / (nodeSq m i + s) := by
+  rw [lagrangeWeight_resolvent_identity m hm hs]
+  have hfactor (i : Fin m) :
+      0 < nodeSq m i / (nodeSq m i + s) ∧
+        nodeSq m i / (nodeSq m i + s) < 1 := by
+    have hx := nodeSq_pos m hm i
+    have hden : 0 < nodeSq m i + s := add_pos hx hs
+    constructor
+    · exact div_pos hx hden
+    · exact (div_lt_one hden).2 (by linarith)
+  have hprod :
+      ∏ i : Fin m, nodeSq m i / (nodeSq m i + s) < 1 := by
+    apply Finset.prod_lt_one
+    · intro i hi
+      exact (hfactor i).2
+    · exact ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+  exact mul_pos (one_div_pos.mpr hs) (sub_pos.mpr hprod)
+
 end Goldbach.Notes.Note0002
