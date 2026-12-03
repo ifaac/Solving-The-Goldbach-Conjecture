@@ -4648,6 +4648,95 @@ theorem g4_eta_inverse_eighth_root_size_iff
 
 /-- Major-arc bound with η supplied through the inverse-eighth-root
 parameter condition from the final parameter choice in the note. -/
+
+
+/-! ### The asymptotic power-parameter regime -/
+
+/-- For 0 < θ < 8/17, the explicit threshold
+N₀ = 10^(1/(1 - 17θ/8)) guarantees the final scale R = N^θ
+has 1 ≤ R and 10 R^(17/8) ≤ N. -/
+theorem g4_power_parameter_condition_of_large
+    (θ N : ℝ) (hθpos : 0 < θ) (hθlt : θ < 8 / 17)
+    (hNlarge :
+      (10 : ℝ) ^ (1 / (1 - θ * (17 / 8 : ℝ))) ≤ N) :
+    1 ≤ N ^ θ ∧
+      10 * (N ^ θ) ^ (17 / 8 : ℝ) ≤ N := by
+  let δ : ℝ := 1 - θ * (17 / 8 : ℝ)
+  have hδ : 0 < δ := by
+    dsimp [δ]
+    nlinarith
+  have hN₀gt1 : 1 < (10 : ℝ) ^ (1 / δ) :=
+    Real.one_lt_rpow (by norm_num) (by positivity)
+  have hNpos : 0 < N := lt_of_lt_of_le (by positivity) hNlarge
+  have hNgt1 : 1 < N := by
+    apply lt_of_lt_of_le hN₀gt1
+    simpa [δ] using hNlarge
+  have h10pow : ((10 : ℝ) ^ (1 / δ)) ^ δ = 10 := by
+    rw [← Real.rpow_mul (by positivity : 0 ≤ (10 : ℝ))]
+    have hinv : (1 / δ) * δ = 1 := by
+      field_simp [ne_of_gt hδ]
+    rw [hinv]
+    norm_num
+  have h10le : 10 ≤ N ^ δ := by
+    calc
+      10 = ((10 : ℝ) ^ (1 / δ)) ^ δ := h10pow.symm
+      _ ≤ N ^ δ :=
+        Real.rpow_le_rpow (by positivity)
+          (by simpa [δ] using hNlarge) hδ.le
+  have hsum : θ * (17 / 8 : ℝ) + δ = 1 := by
+    dsimp [δ]
+    ring
+  have hfactor : N ^ (θ * (17 / 8 : ℝ)) * N ^ δ = N := by
+    rw [← Real.rpow_add hNpos]
+    rw [hsum]
+    simp
+  have hmain : 10 * N ^ (θ * (17 / 8 : ℝ)) ≤ N := by
+    calc
+      10 * N ^ (θ * (17 / 8 : ℝ)) =
+          N ^ (θ * (17 / 8 : ℝ)) * 10 := by ring
+      _ ≤ N ^ (θ * (17 / 8 : ℝ)) * N ^ δ :=
+        mul_le_mul_of_nonneg_left h10le
+          (le_of_lt (Real.rpow_pos_of_pos hNpos _))
+      _ = N := hfactor
+  refine ⟨Real.one_le_rpow hNgt1.le hθpos.le, ?_⟩
+  calc
+    10 * (N ^ θ) ^ (17 / 8 : ℝ) =
+        10 * N ^ (θ * (17 / 8 : ℝ)) := by
+          rw [← Real.rpow_mul (le_of_lt hNpos) θ (17 / 8 : ℝ)]
+    _ ≤ N := hmain
+
+/-- For every fixed 0 < θ < 8/17, the power-parameter inequalities
+hold for all sufficiently large N. -/
+theorem g4_power_parameter_condition_eventually
+    (θ : ℝ) (hθpos : 0 < θ) (hθlt : θ < 8 / 17) :
+    ∃ N₀ : ℝ, 0 < N₀ ∧
+      ∀ N : ℝ, N₀ ≤ N →
+        1 ≤ N ^ θ ∧
+        10 * (N ^ θ) ^ (17 / 8 : ℝ) ≤ N := by
+  refine ⟨(10 : ℝ) ^ (1 / (1 - θ * (17 / 8 : ℝ))), by positivity, ?_⟩
+  intro N hNlarge
+  exact g4_power_parameter_condition_of_large θ N hθpos hθlt hNlarge
+
+/-- The eventual power bound also holds for any nonnegative integer
+cutoff R no larger than the real scale N^θ. -/
+theorem g4_power_parameter_condition_of_cutoff_le
+    (θ N : ℝ) (R : ℕ)
+    (hθpos : 0 < θ) (hθlt : θ < 8 / 17)
+    (hNlarge :
+      (10 : ℝ) ^ (1 / (1 - θ * (17 / 8 : ℝ))) ≤ N)
+    (hRle : (R : ℝ) ≤ N ^ θ) :
+    10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤ N := by
+  have hRpow :
+      (R : ℝ) ^ (17 / 8 : ℝ) ≤ (N ^ θ) ^ (17 / 8 : ℝ) :=
+    Real.rpow_le_rpow (by positivity) hRle (by norm_num)
+  have hNpow :=
+    (g4_power_parameter_condition_of_large θ N hθpos hθlt hNlarge).2
+  calc
+    10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤
+        10 * (N ^ θ) ^ (17 / 8 : ℝ) :=
+      mul_le_mul_of_nonneg_left hRpow (by norm_num)
+    _ ≤ N := hNpow
+
 theorem g4_major_arc_lift_arithmetic_fourier_bound_of_eta_choice
     (m : ℕ) (hm : 1 < m)
     (η N α : ℝ) (R : ℕ)
