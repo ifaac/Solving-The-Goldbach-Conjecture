@@ -66,6 +66,18 @@ theorem lagrangeWeight_eq_product
   simp [lagrangeWeight, Lagrange.basis, Lagrange.basisDivisor,
     div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
 
+/-- The Lagrange basis polynomial is the explicit product
+L_j(X) = ∏_{ℓ ≠ j} (X - x_ℓ)/(x_j - x_ℓ) from the note. -/
+theorem lagrangeBasis_eq_product
+    (m : ℕ) (i : Fin m) :
+    Lagrange.basis
+        (Finset.univ : Finset (Fin m)) (nodeSq m) i =
+      ∏ j ∈ (Finset.univ : Finset (Fin m)).erase i,
+        Polynomial.C ((nodeSq m i - nodeSq m j)⁻¹) *
+          (Polynomial.X - Polynomial.C (nodeSq m j)) := by
+  rfl
+
+
 /-- The Lagrange interpolant reproduces the polynomial itself whenever
 its degree is smaller than the number of distinct squared nodes. -/
 theorem lagrange_interpolation_identity
