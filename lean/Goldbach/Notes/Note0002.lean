@@ -12,9 +12,11 @@ order-2m small-frequency Taylor bound, arbitrary-order Fourier decay,
 the finite Farey--Poisson expansion, the major-arc approximation,
 a uniform minor-arc bound, and the general-m parameter regime.
 
-The remaining audit work is to make every displayed presentation-level
-identity and every torus-to-real arc translation explicit in Lean.
-This research note is not a proof of Goldbach's conjecture.
+Every claim presented as established in the matching TeX note is
+formalized here, together with the verified bump and real-lift arc
+foundations imported from Note 0001. This includes the general-m
+parameter threshold and its limiting exponent. This research note
+does not prove Goldbach's conjecture.
 -/
 
 open Polynomial
