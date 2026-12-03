@@ -1772,17 +1772,17 @@ theorem higherOrderKernelFourier_off_center_decay
   have hdenpos : 0 < T * |(k : ℝ)| / 2 := by positivity
   have hxpos : 0 < |x| := lt_of_lt_of_le hdenpos hxlower
   have hpow : (T * |(k : ℝ)| / 2) ^ m ≤ |x| ^ m :=
-    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower A
+    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower m
   have hraw : |x| ^ m *
       ‖higherOrderKernelFourier m hm x‖ ≤ C := by
     simpa [x] using hdecay x
   have hbound :
       ‖higherOrderKernelFourier m hm x‖ ≤ C / |x| ^ m :=
-    (le_div_iff₀ (pow_pos hxpos A)).2 (by simpa [mul_comm] using hraw)
+    (le_div_iff₀ (pow_pos hxpos m)).2 (by simpa [mul_comm] using hraw)
   have hcompare :
       C / |x| ^ m ≤ C / (T * |(k : ℝ)| / 2) ^ m :=
     div_le_div_of_nonneg_left (le_of_lt hC)
-      (pow_pos hdenpos A) hpow
+      (pow_pos hdenpos m) hpow
   simpa [x] using le_trans hbound hcompare
 
 /-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
@@ -1868,7 +1868,7 @@ theorem higherOrderKernelFourier_off_center_tsum_uniform_bound
       if k = 0 then 0 else
         ‖higherOrderKernelFourier m hm
           (T * ((k : ℝ) - β))‖) :=
-    higherOrderKernelFourier_off_center_summable_order m hm A hA T β hT hβ
+    higherOrderKernelFourier_off_center_summable m hm T β hT hβ
   have hpointwise : ∀ k : ℤ,
       (if k = 0 then 0 else
         ‖higherOrderKernelFourier m hm
@@ -2172,13 +2172,13 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform
       ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / L ^ m := by
     have hbound :
         ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / x ^ m :=
-      (le_div_iff₀ (pow_pos hxpos A)).2
+      (le_div_iff₀ (pow_pos hxpos m)).2
         (by simpa [abs_of_pos hxpos, mul_comm] using hraw)
     have hpow : L ^ m ≤ x ^ m :=
-      pow_le_pow_left₀ (le_of_lt hL) hfreq A
+      pow_le_pow_left₀ (le_of_lt hL) hfreq m
     exact le_trans hbound
       (div_le_div_of_nonneg_left (le_of_lt hCdecay)
-        (pow_pos hL A) hpow)
+        (pow_pos hL m) hpow)
   have htailT :
       ‖higherOrderKernelPoissonSeries m T β -
         higherOrderKernelFourier
@@ -2189,10 +2189,10 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform
       ‖higherOrderKernelPoissonSeries m T β -
         higherOrderKernelFourier m hm x‖ ≤ Ctail / L ^ m := by
     have hpow : L ^ m ≤ T ^ m :=
-      pow_le_pow_left₀ (le_of_lt hL) hLT A
+      pow_le_pow_left₀ (le_of_lt hL) hLT m
     have hscaled := le_trans htailT
       (div_le_div_of_nonneg_left (le_of_lt hCtail)
-        (pow_pos hL A) hpow)
+        (pow_pos hL m) hpow)
     simpa [x] using hscaled
   calc
     ‖higherOrderKernelPoissonSeries m T β‖ ≤
@@ -3413,7 +3413,7 @@ theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound
 /-- The noncentral Fourier frequencies of the actual higher-order
 kernel have arbitrary polynomial decay. -/
 theorem higherOrderKernelFourier_off_center_decay_order
-    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
         ∀ k : ℤ, k ≠ 0 →
@@ -3472,8 +3472,6 @@ theorem higherOrderKernelFourier_off_center_decay_order
   simpa [x] using le_trans hbound hcompare
 
 /-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
-
-/-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
 theorem higherOrderKernelFourier_off_center_summable_order
     (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
     (T β : ℝ) (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2) :
@@ -3482,7 +3480,7 @@ theorem higherOrderKernelFourier_off_center_summable_order
         ‖higherOrderKernelFourier m hm
           (T * ((k : ℝ) - β))‖) := by
   obtain ⟨C, hC, hbound⟩ :=
-    higherOrderKernelFourier_off_center_decay_order m hm A hA
+    higherOrderKernelFourier_off_center_decay_order m hm A
   have hAR : (1 : ℝ) < (A : ℝ) := by
     exact_mod_cast hA
   have hTpos : 0 < T := by linarith
@@ -3523,9 +3521,6 @@ theorem higherOrderKernelFourier_off_center_summable_order
 
 /-- A uniform constant bounds the total absolute mass of all
 noncentral higher-order Fourier frequencies for T ≥ 1. -/
-
-/-- A uniform constant bounds the total absolute mass of all
-noncentral higher-order Fourier frequencies for T ≥ 1. -/
 theorem higherOrderKernelFourier_off_center_tsum_uniform_bound_order
     (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
     ∃ D : ℝ, 0 < D ∧
@@ -3536,7 +3531,7 @@ theorem higherOrderKernelFourier_off_center_tsum_uniform_bound_order
               (T * ((k : ℝ) - β))‖) ≤
           D * (2 / T) ^ A := by
   obtain ⟨C, hC, hpoint⟩ :=
-    higherOrderKernelFourier_off_center_decay_order m hm A hA
+    higherOrderKernelFourier_off_center_decay_order m hm A
   have hAR : (1 : ℝ) < (A : ℝ) := by
     exact_mod_cast hA
   have hseries : Summable (fun k : ℤ =>
@@ -3618,9 +3613,6 @@ theorem higherOrderKernelFourier_off_center_tsum_uniform_bound_order
             C * (2 / T) ^ A * (S + 1) :=
           mul_le_mul_of_nonneg_left hSle hscale
         _ = C * (S + 1) * (2 / T) ^ A := by ring
-
-/-- Exact Poisson summation with the central integer Fourier frequency
-separated from the absolutely summable noncentral tail. -/
 
 /-- A single constant controls the central Poisson aliasing error
 for every scale T ≥ 1 and every centered frequency |β| ≤ 1/2. -/
@@ -3706,8 +3698,6 @@ theorem higherOrderKernel_poisson_central_frequency_bound_uniform_order
       ring
 
 /-- A uniform central Poisson estimate after reducing β modulo integers. -/
-
-/-- A uniform central Poisson estimate after reducing β modulo integers. -/
 theorem higherOrderKernel_poisson_central_frequency_bound_periodic_uniform_order
     (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
     ∃ C : ℝ, 0 < C ∧
@@ -3733,8 +3723,6 @@ theorem higherOrderKernel_poisson_central_frequency_bound_periodic_uniform_order
     exact h
   rw [hperiod]
   simpa [β₀] using hcentral T β₀ hT hβ₀
-
-/-- The Poisson approximation is uniform after reducing β modulo integers. -/
 
 /-- A uniform rapid-decay bound for the complete periodized higher-order
 Poisson series away from the nearest integer frequency. -/
@@ -3800,8 +3788,6 @@ theorem higherOrderKernel_poisson_series_rapid_decay_uniform_order
     _ = (Ctail + Cdecay) / L ^ A := by rw [add_div]
 
 
-
-/-! ### The arithmetic Fourier input and its finite Farey--Poisson expansion -/
 
 /-- The integer samples of the modulated, scaled higher-order kernel
 are summable, by Schwartz regularity. -/
