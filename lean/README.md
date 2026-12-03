@@ -35,7 +35,7 @@ in [CI run 47217133062](https://github.com/ifaac/Solving-The-Goldbach-Conjecture
 Its Markdown check passed in [run 47217133472](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47217133472).
 The verified source was squash-merged into `main` as commit
 [`e310d43`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/e310d4326961504569c586b84bd377708625daa3).
-The post-merge `main` Lean verification is running.
+The post-merge `main` Lean verification also passed the forbidden-placeholder/user-axiom scan and full pinned `lake build` in [run 47218873221](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47218873221) on commit [`407ce34`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/407ce347cb78b7c31acfe5078faf92dc5187e079).
 
 A successful full build certifies the Lean declarations imported by
 `Goldbach.lean` in the exact verified tree. It does not prove the strong
