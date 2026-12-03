@@ -19,6 +19,7 @@ open obligations.
 -/
 
 open Polynomial
+open scoped FourierTransform SchwartzMap
 open Goldbach.Notes.Note0001
 
 namespace Goldbach.Notes.Note0002
@@ -961,5 +962,300 @@ theorem higherOrderKernel_changes_sign
   obtain ⟨tneg, htneg⟩ := higherOrderKernel_negative_exists m hm
   refine ⟨tneg, 0, htneg, ?_⟩
   exact higherOrderKernel_pos_of_abs_le m hm (by norm_num)
+
+
+/-! ### Schwartz Fourier decay and exact Poisson summation -/
+
+/-- The complex-valued Schwartz representative of the higher-order
+signed kernel. -/
+noncomputable def higherOrderKernelSchwartz (m : ℕ) (hm : 2 ≤ m) :
+    𝓢(ℝ, ℂ) :=
+  ((higherOrderKernel_hasCompactSupport m hm).comp_left rfl).toSchwartzMap
+    (Complex.ofRealCLM.contDiff.comp (higherOrderKernel_contDiff m))
+
+/-- The Fourier transform of the actual higher-order signed kernel. -/
+noncomputable def higherOrderKernelFourier
+    (m : ℕ) (hm : 2 ≤ m) (ξ : ℝ) : ℂ :=
+  𝓕 (fun t : ℝ => Complex.ofReal (higherOrderKernel m t)) ξ
+
+/-- The raw Fourier transform agrees with its Schwartz-space
+representative. -/
+theorem higherOrderKernelFourier_eq_schwartz
+    (m : ℕ) (hm : 2 ≤ m) (ξ : ℝ) :
+    higherOrderKernelFourier m hm ξ =
+      (𝓕 (higherOrderKernelSchwartz m hm) : 𝓢(ℝ, ℂ)) ξ := by
+  rw [higherOrderKernelFourier, higherOrderKernelSchwartz,
+    SchwartzMap.fourier_coe]
+  rfl
+
+/-- Every polynomially weighted Fourier transform of the higher-order
+kernel is bounded, giving rapid decay of arbitrary order. -/
+theorem higherOrderKernel_fourier_rapid_decay
+    (m : ℕ) (hm : 2 ≤ m) (k : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ ξ : ℝ,
+        |ξ| ^ k * ‖higherOrderKernelFourier m hm ξ‖ ≤ C := by
+  obtain ⟨C, hC, hbound⟩ :=
+    (𝓕 (higherOrderKernelSchwartz m hm)).decay k 0
+  refine ⟨C, hC, fun ξ => ?_⟩
+  simpa only [higherOrderKernelFourier_eq_schwartz,
+    norm_iteratedFDeriv_zero, Real.norm_eq_abs] using hbound ξ
+
+/-- The normalized dilation of the higher-order kernel. -/
+noncomputable def higherOrderKernelScale (m : ℕ) (T t : ℝ) : ℝ :=
+  T⁻¹ * higherOrderKernel m (t / T)
+
+/-- Scaling preserves smoothness. -/
+theorem higherOrderKernelScale_contDiff (m : ℕ) (T : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (higherOrderKernelScale m T) := by
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / T) :=
+    (contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t)).div_const T
+  have hcomp :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => higherOrderKernel m (t / T)) :=
+    (higherOrderKernel_contDiff m).comp harg
+  have hconst : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ => T⁻¹) :=
+    contDiff_const
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ => T⁻¹ * higherOrderKernel m (t / T))
+  exact hconst.mul hcomp
+
+/-- The dilated higher-order kernel vanishes beyond its scaled support. -/
+theorem higherOrderKernelScale_zero_of_abs_ge
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T)
+    {t : ℝ} (ht : (7 / 4 : ℝ) * T ≤ |t|) :
+    higherOrderKernelScale m T t = 0 := by
+  have hscaled : (7 / 4 : ℝ) ≤ |t / T| := by
+    rw [abs_div, abs_of_pos hT]
+    exact (le_div_iff₀ hT).2 ht
+  simp [higherOrderKernelScale,
+    higherOrderKernel_zero_of_abs_ge m hm hscaled]
+
+/-- The support of the dilated kernel lies in its compact scaled interval. -/
+theorem higherOrderKernelScale_support_subset
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T) :
+    Function.support (higherOrderKernelScale m T) ⊆
+      Set.Icc (-((7 / 4 : ℝ) * T)) ((7 / 4 : ℝ) * T) := by
+  refine Function.support_subset_iff'.mpr ?_
+  intro t htIcc
+  have hnot :
+      ¬ (-((7 / 4 : ℝ) * T) ≤ t ∧
+        t ≤ (7 / 4 : ℝ) * T) := by
+    simpa [Set.mem_Icc] using htIcc
+  rcases not_and_or.mp hnot with hleft | hright
+  · have hneg : t < -((7 / 4 : ℝ) * T) := lt_of_not_ge hleft
+    have hlarge : (7 / 4 : ℝ) * T ≤ |t| := by
+      rw [abs_of_neg (by nlinarith [hneg, hT])]
+      linarith
+    exact higherOrderKernelScale_zero_of_abs_ge m hm T hT hlarge
+  · have hpos : (7 / 4 : ℝ) * T < t := lt_of_not_ge hright
+    have hlarge : (7 / 4 : ℝ) * T ≤ |t| := by
+      rw [abs_of_pos (by nlinarith [hpos, hT])]
+      linarith
+    exact higherOrderKernelScale_zero_of_abs_ge m hm T hT hlarge
+
+/-- Every positive dilation of the higher-order kernel has compact support. -/
+theorem higherOrderKernelScale_hasCompactSupport
+    (m : ℕ) (hm : 2 ≤ m) (T : ℝ) (hT : 0 < T) :
+    HasCompactSupport (higherOrderKernelScale m T) :=
+  HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc :
+      IsCompact (Set.Icc (-((7 / 4 : ℝ) * T)) ((7 / 4 : ℝ) * T)))
+    (higherOrderKernelScale_support_subset m hm T hT)
+
+/-- The additive character used in the shifted Poisson formula. -/
+noncomputable def higherOrderKernelCharacter (β t : ℝ) : ℂ :=
+  Complex.exp (↑(2 * Real.pi * β * t) * Complex.I)
+
+/-- The modulated, dilated kernel appearing on the left of Poisson summation. -/
+noncomputable def higherOrderKernelPoissonInput
+    (m : ℕ) (T β t : ℝ) : ℂ :=
+  higherOrderKernelCharacter β t *
+    Complex.ofReal (higherOrderKernelScale m T t)
+
+/-- The modulated, dilated input is infinitely differentiable. -/
+theorem higherOrderKernelPoissonInput_contDiff
+    (m : ℕ) (T β : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (higherOrderKernelPoissonInput m T β) := by
+  have hreal :
+      ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => 2 * Real.pi * β * t) := by
+    fun_prop
+  have hcast :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (2 * Real.pi * β * t)) :=
+    Complex.ofRealCLM.contDiff.comp hreal
+  have harg :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ =>
+          Complex.ofReal (2 * Real.pi * β * t) * Complex.I) :=
+    hcast.mul contDiff_const
+  have hchar :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ =>
+          Complex.exp
+            (Complex.ofReal (2 * Real.pi * β * t) * Complex.I)) :=
+    Complex.contDiff_exp.comp harg
+  have hscale :
+      ContDiff ℝ (⊤ : ℕ∞)
+        (fun t : ℝ => Complex.ofReal (higherOrderKernelScale m T t)) :=
+    Complex.ofRealCLM.contDiff.comp (higherOrderKernelScale_contDiff m T)
+  change ContDiff ℝ (⊤ : ℕ∞)
+    (fun t : ℝ =>
+      higherOrderKernelCharacter β t *
+        Complex.ofReal (higherOrderKernelScale m T t))
+  exact hchar.mul hscale
+
+/-- Modulation by the additive character does not enlarge support. -/
+theorem higherOrderKernelPoissonInput_hasCompactSupport
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    HasCompactSupport (higherOrderKernelPoissonInput m T β) := by
+  have hscale :
+      HasCompactSupport
+        (fun t : ℝ =>
+          Complex.ofReal (higherOrderKernelScale m T t)) := by
+    change HasCompactSupport
+      (Complex.ofReal ∘ higherOrderKernelScale m T)
+    exact (higherOrderKernelScale_hasCompactSupport m hm T hT).comp_left
+      (g := Complex.ofReal) (by simp)
+  change HasCompactSupport
+    (fun t : ℝ =>
+      higherOrderKernelCharacter β t *
+        Complex.ofReal (higherOrderKernelScale m T t))
+  exact hscale.mul_left
+
+/-- The modulated, dilated kernel as an actual Schwartz function. -/
+noncomputable def higherOrderKernelPoissonSchwartz
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    𝓢(ℝ, ℂ) :=
+  (higherOrderKernelPoissonInput_hasCompactSupport m hm T β hT).toSchwartzMap
+    (higherOrderKernelPoissonInput_contDiff m T β)
+
+/-- Exact Poisson summation for the modulated, dilated higher-order kernel. -/
+theorem higherOrderKernel_poisson_sum
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    ∑' n : ℤ, higherOrderKernelPoissonInput m T β n =
+      ∑' k : ℤ,
+        𝓕 (higherOrderKernelPoissonSchwartz m hm T β hT) k := by
+  simpa [higherOrderKernelPoissonSchwartz,
+    higherOrderKernelPoissonInput, higherOrderKernelCharacter,
+    higherOrderKernelScale] using
+      (SchwartzMap.tsum_eq_tsum_fourier
+        (higherOrderKernelPoissonSchwartz m hm T β hT) 0)
+
+/-- Exact Fourier scaling for the normalized dilation of the
+higher-order kernel. -/
+theorem higherOrderKernelScale_fourier
+    (m : ℕ) (hm : 2 ≤ m) (T ξ : ℝ) (hT : 0 < T) :
+    𝓕 (fun t : ℝ =>
+      Complex.ofReal (higherOrderKernelScale m T t)) ξ =
+        higherOrderKernelFourier m hm (T * ξ) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    higherOrderKernelFourier,
+    Real.fourier_real_eq_integral_exp_smul]
+  let H : ℝ → ℂ := fun u =>
+    Complex.exp (↑(-2 * Real.pi * (T * u) * ξ) * Complex.I) *
+      Complex.ofReal (higherOrderKernel m u)
+  have hdiv (t : ℝ) : t / T = T⁻¹ * t := by
+    rw [div_eq_mul_inv]
+    ring
+  have hmul (t : ℝ) : T * (T⁻¹ * t) = t := by
+    calc
+      T * (T⁻¹ * t) = (T * T⁻¹) * t := by ring
+      _ = t := by rw [mul_inv_cancel₀ hT.ne', one_mul]
+  have hmulComplex (t : ℝ) :
+      (T : ℂ) * (((T⁻¹ : ℝ) : ℂ) * (t : ℂ)) = (t : ℂ) := by
+    exact_mod_cast hmul t
+  have hpoint (t : ℝ) :
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+          Complex.ofReal (higherOrderKernelScale m T t) =
+        Complex.ofReal (T⁻¹) * H (T⁻¹ * t) := by
+    simp only [higherOrderKernelScale, smul_eq_mul, Complex.ofReal_mul, H]
+    rw [hdiv t, hmulComplex t]
+    ring
+  have hchange :
+      (∫ t : ℝ, H (T⁻¹ * t)) =
+        |T| • ∫ u : ℝ, H u := by
+    simpa using
+      (MeasureTheory.Measure.integral_comp_inv_mul_left H T)
+  calc
+    (∫ t : ℝ,
+      Complex.exp (↑(-2 * Real.pi * t * ξ) * Complex.I) •
+        Complex.ofReal (higherOrderKernelScale m T t)) =
+      ∫ t : ℝ, Complex.ofReal (T⁻¹) * H (T⁻¹ * t) := by
+        apply MeasureTheory.integral_congr_ae
+        exact Filter.Eventually.of_forall hpoint
+    _ = Complex.ofReal (T⁻¹) * ∫ t : ℝ, H (T⁻¹ * t) := by
+      rw [MeasureTheory.integral_const_mul]
+    _ = Complex.ofReal (T⁻¹) * (|T| • ∫ u : ℝ, H u) := by
+      rw [hchange]
+    _ = ∫ u : ℝ, H u := by
+      rw [abs_of_pos hT, Complex.real_smul, ← mul_assoc,
+        ← Complex.ofReal_mul, inv_mul_cancel₀ hT.ne']
+      simp
+    _ = ∫ u : ℝ,
+        Complex.exp (↑(-2 * Real.pi * u * (T * ξ)) * Complex.I) •
+          Complex.ofReal (higherOrderKernel m u) := by
+        apply MeasureTheory.integral_congr_ae
+        filter_upwards with u
+        simp only [H, smul_eq_mul]
+        congr 1
+        congr 1
+        ring_nf
+
+/-- Modulation by frequency β shifts the Fourier variable by β. -/
+theorem higherOrderKernelPoissonInput_fourier_shift
+    (m : ℕ) (T β ξ : ℝ) :
+    𝓕 (higherOrderKernelPoissonInput m T β) ξ =
+      𝓕 (fun t : ℝ =>
+        Complex.ofReal (higherOrderKernelScale m T t)) (ξ - β) := by
+  rw [Real.fourier_real_eq_integral_exp_smul,
+    Real.fourier_real_eq_integral_exp_smul]
+  apply MeasureTheory.integral_congr_ae
+  filter_upwards with t
+  simp only [higherOrderKernelPoissonInput,
+    higherOrderKernelCharacter, smul_eq_mul]
+  rw [← mul_assoc, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring_nf
+
+/-- The Fourier coefficients of the modulated Schwartz input are the
+shifted samples of the higher-order kernel Fourier transform. -/
+theorem higherOrderKernelPoissonSchwartz_fourier
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) (k : ℤ) :
+    (𝓕 (higherOrderKernelPoissonSchwartz m hm T β hT) :
+      𝓢(ℝ, ℂ)) k =
+      higherOrderKernelFourier m hm
+        (T * ((k : ℝ) - β)) := by
+  have hcoe :
+      (𝓕 (higherOrderKernelPoissonSchwartz m hm T β hT) :
+        𝓢(ℝ, ℂ)) (k : ℝ) =
+        𝓕 (higherOrderKernelPoissonInput m T β) (k : ℝ) := by
+    rw [higherOrderKernelPoissonSchwartz, SchwartzMap.fourier_coe]
+    rfl
+  calc
+    (𝓕 (higherOrderKernelPoissonSchwartz m hm T β hT) :
+        𝓢(ℝ, ℂ)) k =
+        𝓕 (higherOrderKernelPoissonInput m T β) (k : ℝ) := hcoe
+    _ = 𝓕 (fun t : ℝ =>
+          Complex.ofReal (higherOrderKernelScale m T t))
+          ((k : ℝ) - β) :=
+      higherOrderKernelPoissonInput_fourier_shift m T β (k : ℝ)
+    _ = higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β)) :=
+      higherOrderKernelScale_fourier m hm T ((k : ℝ) - β) hT
+
+/-- Exact frequency-shifted Poisson summation for the higher-order kernel. -/
+theorem higherOrderKernel_poisson_exact
+    (m : ℕ) (hm : 2 ≤ m) (T β : ℝ) (hT : 0 < T) :
+    ∑' n : ℤ, higherOrderKernelPoissonInput m T β n =
+      ∑' k : ℤ,
+        higherOrderKernelFourier m hm (T * ((k : ℝ) - β)) := by
+  rw [higherOrderKernel_poisson_sum m hm T β hT]
+  apply tsum_congr
+  intro k
+  exact higherOrderKernelPoissonSchwartz_fourier m hm T β hT k
+
 
 end Goldbach.Notes.Note0002
