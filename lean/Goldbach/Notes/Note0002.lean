@@ -1,0 +1,106 @@
+import Mathlib
+import Goldbach.Notes.Note0001
+
+/-!
+# Research Note 0002: higher-order moment-cancelling kernels
+
+This first module formalizes the interpolation spine of the note:
+the equally spaced squared dilation nodes are distinct, the barycentric
+weights are the evaluations at zero of the Lagrange basis, and those
+weights reproduce evaluation at zero for every polynomial of degree
+less than the number of nodes. The vanishing moments through order
+2(m-1) follow as a direct specialization.
+
+The higher moment formula, positivity of the central plateau, and the
+uniform Fourier/major-arc/minor-arc estimates remain separate obligations.
+-/
+
+open Polynomial
+
+namespace Goldbach.Notes.Note0002
+
+/-- The squared dilation nodes in Note 0002, indexed by Fin m. -/
+noncomputable def nodeSq (m : ℕ) (i : Fin m) : ℝ :=
+  (9 / 4 : ℝ) + 7 * (i.val : ℝ) / (4 * ((m - 1 : ℕ) : ℝ))
+
+/-- The nodes are pairwise distinct as soon as there are at least two. -/
+theorem nodeSq_injective (m : ℕ) (hm : 2 ≤ m) :
+    Function.Injective (nodeSq m) := by
+  intro i j hij
+  apply Fin.ext
+  have hmpos : 0 < m - 1 := by omega
+  have hden : (4 : ℝ) * ((m - 1 : ℕ) : ℝ) ≠ 0 := by
+    positivity
+  have hval : (i.val : ℝ) = (j.val : ℝ) := by
+    dsimp [nodeSq] at hij
+    field_simp [hden] at hij
+    nlinarith [hij]
+  exact_mod_cast hval
+
+/-- Every squared dilation node is positive. -/
+theorem nodeSq_pos (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    0 < nodeSq m i := by
+  have hmpos : 0 < m - 1 := by omega
+  have hden : 0 < (4 : ℝ) * ((m - 1 : ℕ) : ℝ) := by positivity
+  unfold nodeSq
+  positivity
+
+/-- The Lagrange weight is the value at zero of the corresponding
+Lagrange basis polynomial. -/
+noncomputable def lagrangeWeight (m : ℕ) (i : Fin m) : ℝ :=
+  (Lagrange.basis (Finset.univ : Finset (Fin m)) (nodeSq m) i).eval 0
+
+/-- Lagrange weights reproduce evaluation at zero for every polynomial
+of degree strictly less than the number of nodes. -/
+theorem weighted_eval_eq_eval_zero
+    (m : ℕ) (hm : 2 ≤ m) (P : ℝ[X])
+    (hP : P.degree < m) :
+    (∑ i : Fin m, lagrangeWeight m i * P.eval (nodeSq m i)) =
+      P.eval 0 := by
+  classical
+  have hinj :
+      Set.InjOn (nodeSq m) (Finset.univ : Finset (Fin m)) := by
+    intro i hi j hj hij
+    exact nodeSq_injective m hm hij
+  have hdeg :
+      P.degree < (Finset.univ : Finset (Fin m)).card := by
+    simpa using hP
+  have hinterp :=
+    Lagrange.eq_interpolate (s := (Finset.univ : Finset (Fin m)))
+      (v := nodeSq m) hinj hdeg
+  let I : ℝ[X] :=
+    Lagrange.interpolate (Finset.univ : Finset (Fin m)) (nodeSq m)
+      (fun i => P.eval (nodeSq m i))
+  have hsum :
+      I.eval 0 =
+        ∑ i : Fin m, lagrangeWeight m i * P.eval (nodeSq m i) := by
+    dsimp [I, lagrangeWeight]
+    simp [Lagrange.interpolate_apply, mul_comm]
+  calc
+    (∑ i : Fin m, lagrangeWeight m i * P.eval (nodeSq m i)) =
+        I.eval 0 := hsum.symm
+    _ = P.eval 0 := by
+      dsimp [I]
+      exact (congrArg (fun Q : ℝ[X] => Q.eval 0) hinterp).symm
+
+/-- The weights have total mass one. -/
+theorem lagrangeWeight_mass (m : ℕ) (hm : 2 ≤ m) :
+    (∑ i : Fin m, lagrangeWeight m i) = 1 := by
+  have h := weighted_eval_eq_eval_zero m hm (1 : ℝ[X]) (by simp)
+  simpa using h
+
+/-- All positive even moments below order 2m are cancelled by the
+Lagrange weights. -/
+theorem lagrangeWeight_moment_cancel
+    (m r : ℕ) (hm : 2 ≤ m) (hr₀ : 0 < r) (hr : r < m) :
+    (∑ i : Fin m,
+      lagrangeWeight m i * (nodeSq m i) ^ r) = 0 := by
+  have hdeg : (X ^ r : ℝ[X]).degree < m := by
+    rw [degree_X_pow]
+    exact WithBot.coe_lt_coe.mpr (by omega)
+  have h := weighted_eval_eq_eval_zero m hm (X ^ r) hdeg
+  have hzero : (X ^ r : ℝ[X]).eval 0 = 0 := by
+    simp [eval_X_pow, Nat.ne_of_gt hr₀]
+  simpa [eval_X_pow, Nat.ne_of_gt hr₀, hzero] using h
+
+end Goldbach.Notes.Note0002
