@@ -33,9 +33,8 @@ which validated PR-head commit
 The exact Note 0001 source from that verified commit is now on `main` in merge
 commit
 [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
-A separate push-triggered verification of the merge commit is
-[run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378);
-it was still in progress when this file was updated.
+The push-triggered verification on the merge commit also passed in
+[run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378).
 
 The successful full build certifies the Lean declarations imported by
 `Goldbach.lean` in the verified PR-head tree. It does not prove the strong

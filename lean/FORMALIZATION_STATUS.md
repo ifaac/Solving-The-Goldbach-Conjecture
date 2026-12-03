@@ -59,9 +59,8 @@ Lean lemmas is not a substitute for a Lean proof.
   PR-validation commit [`d9f6871`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/d9f68712c1c26315f29295559e9930871c06af9f).
   The same Note 0001 source is now included on `main` in merge commit
   [`77b105f`](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/commit/77b105f88a50f9f978500c7bc4b7bc0c4f2d3ece).
-  The push-triggered build on that merge commit is
-  [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378)
-  and was still in progress when this ledger was updated.
+  The push-triggered build on that merge commit also passed the full scan and
+  `lake build` in [run 47162539378](https://github.com/ifaac/Solving-The-Goldbach-Conjecture/actions/runs/47162539378).
 - **Note 0001 is fully formalized.**
   Its stated smooth-kernel, Fourier/Poisson, Ramanujan-sum, and major/minor-arc
   estimates have corresponding Lean proofs. The other note modules remain
