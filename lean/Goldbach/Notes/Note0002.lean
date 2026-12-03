@@ -4,18 +4,17 @@ import Goldbach.Notes.Note0001
 /-!
 # Research Note 0002: higher-order moment-cancelling kernels
 
-This first module formalizes the interpolation spine of the note:
-the equally spaced squared dilation nodes are distinct, the barycentric
-weights are the evaluations at zero of the Lagrange basis, and those
-weights reproduce evaluation at zero for every polynomial of degree
-less than the number of nodes. The resulting weighted node-moment
-cancellations through degree m-1 are proved explicitly below.
+The module formalizes the higher-order Lagrange interpolation spine,
+the signed compactly supported kernel and its cancelled moments,
+the positive central plateau and sign change, the Schwartz Fourier
+transform, and exact shifted Poisson summation. It also proves the
+order-2m small-frequency Taylor bound, arbitrary-order Fourier decay,
+the finite Farey--Poisson expansion, the major-arc approximation,
+a uniform minor-arc bound, and the general-m parameter regime.
 
-The exact top weighted node moment is proved below. The actual signed kernel, its support and moment transfer, the positive
-central plateau, and the resulting sign-change argument are formalized below.
-The Schwartz Fourier decay and exact shifted Poisson formula are also proved.
-The general order-2m small-frequency expansion and the uniform Farey
-major-arc and minor-arc estimates remain open obligations.
+The remaining audit work is to make every displayed presentation-level
+identity and every torus-to-real arc translation explicit in Lean.
+This research note is not a proof of Goldbach's conjecture.
 -/
 
 open Polynomial
@@ -55,6 +54,36 @@ theorem nodeSq_pos (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
 Lagrange basis polynomial. -/
 noncomputable def lagrangeWeight (m : ℕ) (i : Fin m) : ℝ :=
   (Lagrange.basis (Finset.univ : Finset (Fin m)) (nodeSq m) i).eval 0
+
+/-- The Lagrange weight has the explicit product formula displayed in
+Research Note 0002. -/
+theorem lagrangeWeight_eq_product
+    (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
+    lagrangeWeight m i =
+      ∏ j ∈ (Finset.univ : Finset (Fin m)).erase i,
+        (-(nodeSq m j)) / (nodeSq m i - nodeSq m j) := by
+  classical
+  simp [lagrangeWeight, Lagrange.basis, Lagrange.basisDivisor,
+    div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+
+/-- The Lagrange interpolant reproduces the polynomial itself whenever
+its degree is smaller than the number of distinct squared nodes. -/
+theorem lagrange_interpolation_identity
+    (m : ℕ) (hm : 2 ≤ m) (P : ℝ[X])
+    (hP : P.degree < m) :
+    P =
+      Lagrange.interpolate
+        (Finset.univ : Finset (Fin m)) (nodeSq m)
+        (fun i => P.eval (nodeSq m i)) := by
+  have hinj :
+      Set.InjOn (nodeSq m) (Finset.univ : Finset (Fin m)) := by
+    intro i hi j hj hij
+    exact nodeSq_injective m hm hij
+  have hdeg :
+      P.degree < (Finset.univ : Finset (Fin m)).card := by
+    simpa using hP
+  exact Lagrange.eq_interpolate hinj hdeg
+
 
 /-- Lagrange weights reproduce evaluation at zero for every polynomial
 of degree strictly less than the number of nodes. -/
@@ -227,6 +256,51 @@ theorem nodeSq_le_four (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
     nlinarith
   unfold nodeSq
   linarith
+
+/-- The first squared node is exactly 9/4. -/
+theorem nodeSq_first (m : ℕ) (hm : 2 ≤ m) :
+    nodeSq m ⟨0, by omega⟩ = (9 / 4 : ℝ) := by
+  simp [nodeSq]
+
+/-- The last squared node is exactly 4. -/
+theorem nodeSq_last (m : ℕ) (hm : 2 ≤ m) :
+    nodeSq m ⟨m - 1, by omega⟩ = 4 := by
+  have hmpos : 0 < m - 1 := by omega
+  have hden : (4 : ℝ) * ((m - 1 : ℕ) : ℝ) ≠ 0 := by positivity
+  change (9 / 4 : ℝ) +
+      7 * ((m - 1 : ℕ) : ℝ) /
+        (4 * ((m - 1 : ℕ) : ℝ)) = 4
+  field_simp [hden]
+  <;> ring
+
+/-- The squared dilation nodes are strictly increasing in their Fin index. -/
+theorem nodeSq_strictMono (m : ℕ) (hm : 2 ≤ m) :
+    StrictMono (nodeSq m) := by
+  intro i j hij
+  have hijval : i.val < j.val := by
+    change i.val < j.val at hij
+    exact hij
+  have hnum :
+      7 * (i.val : ℝ) < 7 * (j.val : ℝ) :=
+    mul_lt_mul_of_pos_left (by exact_mod_cast hijval) (by norm_num)
+  have hden : 0 < (4 : ℝ) * ((m - 1 : ℕ) : ℝ) := by positivity
+  have hdiv :
+      7 * (i.val : ℝ) / (4 * ((m - 1 : ℕ) : ℝ)) <
+        7 * (j.val : ℝ) / (4 * ((m - 1 : ℕ) : ℝ)) := by
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    exact mul_lt_mul_of_pos_right hnum (inv_pos.mpr hden)
+  unfold nodeSq
+  exact add_lt_add_left hdiv _
+
+/-- The positive dilation scales are also strictly increasing. -/
+theorem nodeScale_strictMono (m : ℕ) (hm : 2 ≤ m) :
+    StrictMono (nodeScale m) := by
+  intro i j hij
+  unfold nodeScale
+  exact Real.sqrt_lt_sqrt
+    (le_of_lt (nodeSq_pos m hm i))
+    (nodeSq_strictMono m hm hij)
+
 
 /-- The positive dilation scale attached to each squared node. -/
 noncomputable def nodeScale (m : ℕ) (i : Fin m) : ℝ :=
