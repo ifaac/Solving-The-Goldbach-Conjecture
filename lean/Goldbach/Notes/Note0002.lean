@@ -330,6 +330,39 @@ theorem nodeScale_le_two (m : ℕ) (hm : 2 ≤ m) (i : Fin m) :
   · norm_num
   · nlinarith [nodeSq_le_four m hm i]
 
+/-- The first dilation scale is exactly three halves. -/
+theorem nodeScale_first (m : ℕ) (hm : 2 ≤ m) :
+    nodeScale m ⟨0, by omega⟩ = (3 / 2 : ℝ) := by
+  unfold nodeScale
+  rw [nodeSq_first m hm]
+  have hsq : (9 / 4 : ℝ) = (3 / 2) ^ 2 := by norm_num
+  rw [hsq, Real.sqrt_sq_eq_abs]
+  norm_num
+
+/-- The last dilation scale is exactly two. -/
+theorem nodeScale_last (m : ℕ) (hm : 2 ≤ m) :
+    nodeScale m ⟨m - 1, by omega⟩ = 2 := by
+  unfold nodeScale
+  rw [nodeSq_last m hm]
+  have hsq : (4 : ℝ) = (2 : ℝ) ^ 2 := by norm_num
+  rw [hsq, Real.sqrt_sq_eq_abs]
+  norm_num
+
+/-- The interpolation theorem in its explicit finite-sum form:
+P is the sum of its nodal values times the Lagrange basis polynomials. -/
+theorem lagrange_interpolation_sum
+    (m : ℕ) (hm : 2 ≤ m) (P : ℝ[X])
+    (hP : P.degree < m) :
+    P =
+      ∑ i : Fin m,
+        Polynomial.C (P.eval (nodeSq m i)) *
+          Lagrange.basis
+            (Finset.univ : Finset (Fin m)) (nodeSq m) i := by
+  classical
+  rw [lagrange_interpolation_identity m hm P hP]
+  simp [Lagrange.interpolate]
+
+
 /-- The higher-order signed kernel is the Lagrange-weighted sum of
 the normalized bump at the squared-node dilation scales. -/
 noncomputable def higherOrderKernel (m : ℕ) (t : ℝ) : ℝ :=
