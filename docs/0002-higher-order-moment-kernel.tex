@@ -116,12 +116,9 @@ G_{2m}(-t)=G_{2m}(t),\qquad
 \begin{aligned}
 \sum_{j=1}^{m}\frac{\lambda_j}{a_j}
 &=\sum_{j=1}^{m}\frac{\lambda_j}{\sqrt{x_j}}\\
-&=\frac1\pi\int_0^\infty
-s^{-1/2}\sum_{j=1}^{m}\frac{\lambda_j}{x_j+s}\,ds\\
-&=\frac1\pi\int_0^\infty
-s^{-3/2}\left(
-1-\prod_{j=1}^{m}\frac{x_j}{x_j+s}
-\right)ds>0.
+&=\frac1\pi\int_{\mathbb R}
+\left(\sum_{j=1}^{m}
+\frac{\lambda_j}{x_j+t^2}\right)dt>0.
 \end{aligned}
 \]
 
@@ -270,10 +267,11 @@ R^2\left(\frac{\eta N}{R^2}\right)^{-A}
 
 \[
 \eta=R^{-1/(4m)},\qquad
+R=\lfloor N^\vartheta\rfloor,\qquad
+N\geq10^{1/(1-\vartheta(2+1/(4m)))},\\
+1\leq R\leq N^\vartheta,\qquad
 10R^{2+1/(4m)}\leq N,\qquad
-R=N^\vartheta,\qquad
-0<\vartheta<\frac{4m}{8m+1},
-\qquad
+0<\vartheta<\frac{4m}{8m+1},\\
 \lim_{m\to\infty}\frac{4m}{8m+1}=\frac12.
 \]
 
