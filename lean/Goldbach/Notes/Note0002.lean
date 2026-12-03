@@ -5136,6 +5136,71 @@ theorem higherOrderKernel_power_parameter_minor_arc_bound_order
     m hm A hA (higherOrderKernelEtaChoice m R) N α R
     hηpos hNpos hR hsize
 
+/-- The final general-m parameter regime yields the major-arc
+approximation for every real lift of a torus major-arc point. -/
+theorem higherOrderKernel_power_parameter_major_arc_bound_of_lift_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (θ N α : ℝ) (R : ℕ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ)
+    (hmem : Goldbach.Notes.Note0001.g4MajorArcLift R N α) :
+    ∃ Cmain Ctail : ℝ, 0 ≤ Cmain ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m
+            (higherOrderKernelEtaChoice m R) N R α n) - 1‖
+        ≤ Cmain * (higherOrderKernelEtaChoice m R) ^ (2 * m) +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (higherOrderKernelEtaChoice m R * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨hηpos, hηle, hsize⟩ :=
+    higherOrderKernel_power_parameter_size_condition
+      m hm θ N R hθpos hθlt hNlarge hR hRle
+  exact higherOrderKernel_major_arc_arithmetic_fourier_bound_of_lift_order
+    m hm A hA (higherOrderKernelEtaChoice m R) N α R
+    hηpos hηle hR hsize hmem
+
+/-- The final general-m parameter regime yields the uniform
+minor-arc estimate on the complement of the torus major arcs. -/
+theorem higherOrderKernel_power_parameter_minor_arc_bound_of_lift_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (θ N α : ℝ) (R : ℕ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N)
+    (hR : 1 ≤ R)
+    (hRle : (R : ℝ) ≤ N ^ θ)
+    (hminor : Goldbach.Notes.Note0001.g4MinorArcLift R N α) :
+    ∃ Cbase Ctail : ℝ, 0 < Cbase ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m
+            (higherOrderKernelEtaChoice m R) N R α n)‖ ≤
+        Cbase +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((1 / 2 : ℝ) *
+                (higherOrderKernelEtaChoice m R * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨hηpos, hηle, hsize⟩ :=
+    higherOrderKernel_power_parameter_size_condition
+      m hm θ N R hθpos hθlt hNlarge hR hRle
+  have hNpos : 0 < N := by
+    have hthreshold :
+        0 < (10 : ℝ) ^ (1 /
+          (1 - θ * (2 + 1 / (4 * (m : ℝ))))) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact lt_of_lt_of_le hthreshold hNlarge
+  exact higherOrderKernel_minor_arc_arithmetic_fourier_bound_of_lift_order
+    m hm A hA (higherOrderKernelEtaChoice m R) N α R
+    hηpos hNpos hR hsize hminor
+
+
 /-- The admissible exponent in Note 0002 converges to one half as
 the cancellation order m tends to infinity. -/
 theorem higherOrderKernel_parameter_exponent_tendsto :
