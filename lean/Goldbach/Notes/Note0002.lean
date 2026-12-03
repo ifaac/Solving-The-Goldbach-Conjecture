@@ -749,7 +749,7 @@ theorem nodeResolventTerm_eq_scaled
     exact ne_of_gt hpos
   have hunit : 1 + ((nodeScale m i)⁻¹ * t) ^ 2 ≠ 0 := by
     positivity
-  field_simp [ha.ne', hden, hunit] <;> ring
+  field_simp [ha.ne', hden, hunit]
 
 /-- Each real-line resolvent term is integrable. -/
 theorem nodeResolventTerm_integrable
@@ -926,6 +926,8 @@ theorem higherOrderKernel_negative_exists
   have hsubset :
       Set.Ioo (1 / 4 : ℝ) (1 / 2 : ℝ) ⊆ Function.support F := by
     intro t ht
+    have htmem : (1 / 4 : ℝ) < t ∧ t < (1 / 2 : ℝ) := by
+      simpa only [Set.mem_Ioo] using ht
     rw [Function.mem_support]
     apply ne_of_gt
     have htpos : 0 < t := by linarith
@@ -954,10 +956,10 @@ theorem higherOrderKernel_negative_exists
 /-- The higher-order kernel takes both positive and negative values. -/
 theorem higherOrderKernel_changes_sign
     (m : ℕ) (hm : 2 ≤ m) :
-    ∃ t₋ t₊ : ℝ,
-      higherOrderKernel m t₋ < 0 ∧ 0 < higherOrderKernel m t₊ := by
-  obtain ⟨t₋, ht₋⟩ := higherOrderKernel_negative_exists m hm
-  refine ⟨t₋, 0, ht₋, ?_⟩
+    ∃ tneg tpos : ℝ,
+      higherOrderKernel m tneg < 0 ∧ 0 < higherOrderKernel m tpos := by
+  obtain ⟨tneg, htneg⟩ := higherOrderKernel_negative_exists m hm
+  refine ⟨tneg, 0, htneg, ?_⟩
   exact higherOrderKernel_pos_of_abs_le m hm (by norm_num)
 
 end Goldbach.Notes.Note0002
