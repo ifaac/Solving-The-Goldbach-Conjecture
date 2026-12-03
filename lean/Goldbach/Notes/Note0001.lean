@@ -4332,10 +4332,20 @@ theorem g4_minor_arc_arithmetic_fourier_bound
       _ ≤ Ccentral / T ^ m + 25 / 7 := by
         nlinarith [hcentralPoisson, hfourier]
       _ = 25 / 7 + Ccentral / T ^ m := by ring
+  have hnearestReal :
+      ∀ {a q : ℕ}, 0 < q → (q : ℝ) ≤ (R : ℝ) →
+        a < q → Nat.Coprime a q →
+        ‖((((a₀ : ℝ) / (q₀ : ℝ) - α) : ℝ) : UnitAddCircle)‖ ≤
+          ‖((((a : ℝ) / (q : ℝ) - α) : ℝ) : UnitAddCircle)‖ := by
+    intro a q hq hqR ha hcop
+    apply hnearest hq
+    · exact_mod_cast hqR
+    · exact ha
+    · exact hcop
   obtain ⟨Cnoncentral, hCnoncentral, hnoncentral⟩ :=
     g4_minor_arc_noncentral_poisson_sum_bound
       m hm η N α R a₀ q₀
-      hq₀ ha₀ hcop₀ hη hN hR hsize hq₀R hnearest
+      hq₀ ha₀ hcop₀ hη hN hR hsize hq₀R hnearestReal
   have hLpos : 0 < L := by
     dsimp [L]
     exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
