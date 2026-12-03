@@ -4076,8 +4076,8 @@ theorem g4_major_arc_arithmetic_fourier_bound
     have hsizeq :=
       mul_le_mul_of_nonneg_right hsize (le_of_lt hq₀pos)
     nlinarith [hsizeq, hR', hq₀ge]
-  have hηN_le_N : η * N ≤ N :=
-    mul_le_mul_of_nonneg_right hηle (le_of_lt hNpos)
+  have hηN_le_N : η * N ≤ N := by
+    simpa using mul_le_mul_of_nonneg_right hηle (le_of_lt hNpos)
   have hNlower : 10 * (R : ℝ) ^ 2 ≤ N :=
     le_trans hsize hηN_le_N
   have hq₀Nlower :
@@ -4140,7 +4140,7 @@ theorem g4_major_arc_arithmetic_fourier_bound
           ‖Goldbach.Notes.Note0001.g4BumpFourier (T * |β|) - 1‖ :=
         norm_add_le _ _
       _ ≤ Cquartic * η ^ 4 + Ccentral / T ^ m :=
-        add_le_add hcentralPoisson hquarticT
+        add_le_add hquarticT hcentralPoisson
   obtain ⟨Cnoncentral, hCnoncentral, hnoncentral⟩ :=
     g4_major_arc_noncentral_poisson_sum_bound
       m hm η N α β R a₀ q₀
@@ -4178,7 +4178,7 @@ theorem g4_major_arc_arithmetic_fourier_bound
         have hfactor : (1 : ℝ) ≤ 4 * (R : ℝ) ^ 2 := by
           nlinarith [hR']
         have hratio_nonneg : 0 ≤ Ccentral / L ^ m := by positivity
-        exact (mul_le_mul_of_nonneg_right hfactor hratio_nonneg)
+        simpa using (mul_le_mul_of_nonneg_right hfactor hratio_nonneg)
   have hcombined :
       Ccentral / T ^ m +
           4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m)
@@ -4243,7 +4243,8 @@ theorem g4_major_arc_arithmetic_fourier_bound
         Cquartic * η ^ 4 +
           4 * (R : ℝ) ^ 2 *
             ((Cnoncentral + Ccentral) / L ^ m) :=
-        add_le_add_left hcombined (Cquartic * η ^ 4)
+        simpa [add_comm] using
+          add_le_add_left hcombined (Cquartic * η ^ 4)
   refine ⟨Cquartic, Cnoncentral + Ccentral, hCquartic,
     add_pos hCnoncentral hCcentral, ?_⟩
   simpa [L] using hmajor
