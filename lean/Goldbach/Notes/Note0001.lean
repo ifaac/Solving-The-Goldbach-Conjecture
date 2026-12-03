@@ -4649,10 +4649,6 @@ theorem g4_eta_inverse_eighth_root_size_iff
       (div_le_iff₀ hη.1).1 hdiv
     nlinarith [hmul]
 
-/-- Major-arc bound with η supplied through the inverse-eighth-root
-parameter condition from the final parameter choice in the note. -/
-
-
 /-! ### The asymptotic power-parameter regime -/
 
 /-- For 0 < θ < 8/17, the explicit threshold
@@ -4740,6 +4736,8 @@ theorem g4_power_parameter_condition_of_cutoff_le
       mul_le_mul_of_nonneg_left hRpow (by norm_num)
     _ ≤ N := hNpow
 
+/-- Major-arc bound with η supplied through the inverse-eighth-root
+parameter condition from the final parameter choice in the note. -/
 theorem g4_major_arc_lift_arithmetic_fourier_bound_of_eta_choice
     (m : ℕ) (hm : 1 < m)
     (η N α : ℝ) (R : ℕ)
