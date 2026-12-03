@@ -4682,6 +4682,126 @@ theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound_order
 
 /-! ### The general-m parameter choice -/
 
+/-! ### Real lifts of the torus major and minor arcs -/
+
+/-- Each individual rational Poisson contribution is periodic in the
+real representative of the torus frequency. -/
+theorem higherOrderKernelFareyPoissonTerm_int_periodic
+    (m : ℕ) (hm : 2 ≤ m) (η N R α : ℝ)
+    (p : ℕ × ℕ) (z : ℤ) :
+    higherOrderKernelFareyPoissonTerm m hm η N R
+        (α + (z : ℝ)) p =
+      higherOrderKernelFareyPoissonTerm m hm η N R α p := by
+  unfold higherOrderKernelFareyPoissonTerm
+  have harg :
+      (p.1 : ℝ) / (p.2 : ℝ) - (α + (z : ℝ)) =
+        ((p.1 : ℝ) / (p.2 : ℝ) - α) + ((-z : ℤ) : ℝ) := by
+    push_cast
+    ring
+  rw [harg]
+  exact higherOrderKernelPoissonSeries_int_periodic
+    m (η * N * (p.2 : ℝ) / R)
+      ((p.1 : ℝ) / (p.2 : ℝ) - α) (-z)
+
+/-- The complete finite Farey--Poisson sum is periodic in α. -/
+theorem higherOrderKernelFareyPoissonSum_int_periodic
+    (m : ℕ) (hm : 2 ≤ m) (R : ℕ) (η N α : ℝ) (z : ℤ) :
+    higherOrderKernelFareyPoissonSum m hm R η N
+        (α + (z : ℝ)) =
+      higherOrderKernelFareyPoissonSum m hm R η N α := by
+  unfold higherOrderKernelFareyPoissonSum
+  apply Finset.sum_congr rfl
+  intro p hp
+  exact higherOrderKernelFareyPoissonTerm_int_periodic
+    m hm η N (R : ℝ) α p z
+
+/-- The full arithmetic Fourier transform is periodic under integer
+translations, by its exact finite Farey--Poisson representation. -/
+theorem higherOrderKernelArithmeticFourierInput_tsum_int_periodic
+    (m : ℕ) (hm : 2 ≤ m) (η N : ℝ) (R : ℕ)
+    (α : ℝ) (z : ℤ)
+    (hη : 0 < η) (hN : 0 < N) :
+    (∑' n : ℤ,
+      higherOrderKernelArithmeticFourierInput m η N R
+        (α + (z : ℝ)) n) =
+      ∑' n : ℤ,
+        higherOrderKernelArithmeticFourierInput m η N R α n := by
+  rw [higherOrderKernelArithmeticFourierInput_tsum_eq_fareyPoissonSum
+        m hm hη hN R (α + (z : ℝ)),
+      higherOrderKernelArithmeticFourierInput_tsum_eq_fareyPoissonSum
+        m hm hη hN R α]
+  exact higherOrderKernelFareyPoissonSum_int_periodic
+    m hm R η N α z
+
+/-- The major-arc estimate on the torus, stated for a real lift.
+The local real-coordinate theorem applies after translating the lift
+by the integer supplied by the major-arc predicate. -/
+theorem higherOrderKernel_major_arc_arithmetic_fourier_bound_of_lift_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N α : ℝ) (R : ℕ)
+    (hη : 0 < η) (hηle : η ≤ 1) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hmem : Goldbach.Notes.Note0001.g4MajorArcLift R N α) :
+    ∃ Cmain Ctail : ℝ, 0 ≤ Cmain ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n) - 1‖
+        ≤ Cmain * η ^ (2 * m) +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (η * N / (R : ℝ) ^ 2)) ^ A)) := by
+  obtain ⟨a₀, q₀, k, hq₀, hq₀R, ha₀, hcop₀, hdist⟩ := hmem
+  let β : ℝ :=
+    α - (a₀ : ℝ) / (q₀ : ℝ) - (k : ℝ)
+  have hβ : |β| ≤ (R : ℝ) / ((q₀ : ℝ) * N) := by
+    simpa [β] using hdist
+  have hαlocal :
+      α - (k : ℝ) = (a₀ : ℝ) / (q₀ : ℝ) + β := by
+    dsimp [β]
+    ring
+  have hq₀Rreal : (q₀ : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hq₀R
+  have hNpos : 0 < N := by
+    have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+    nlinarith [hsize, hR', hη]
+  obtain ⟨Cmain, Ctail, hCmain, hCtail, hlocal⟩ :=
+    higherOrderKernel_major_arc_arithmetic_fourier_bound_order
+      m hm A hA η N (α - (k : ℝ)) β R a₀ q₀
+      hq₀ ha₀ hcop₀ hη hηle hR hsize hq₀Rreal hβ hαlocal
+  have hperiod :
+      (∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n) =
+        ∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R
+            (α - (k : ℝ)) n := by
+    have h := higherOrderKernelArithmeticFourierInput_tsum_int_periodic
+      m hm η N R (α - (k : ℝ)) k hη hNpos
+    have hk : α - (k : ℝ) + (k : ℝ) = α := by ring
+    simpa only [hk] using h
+  refine ⟨Cmain, Ctail, hCmain, hCtail, ?_⟩
+  rw [hperiod]
+  exact hlocal
+
+/-- The uniform minor-arc estimate, explicitly restricted to the
+complement of the major arcs. The proved bound in fact holds for every α. -/
+theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound_of_lift_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (η N α : ℝ) (R : ℕ)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hminor : Goldbach.Notes.Note0001.g4MinorArcLift R N α) :
+    ∃ Cbase Ctail : ℝ, 0 < Cbase ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          higherOrderKernelArithmeticFourierInput m η N R α n)‖ ≤
+        Cbase +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((1 / 2 : ℝ) *
+                (η * N / (R : ℝ) ^ 2)) ^ A)) :=
+  higherOrderKernel_minor_arc_arithmetic_fourier_bound_order
+    m hm A hA η N α R hη hN hR hsize
+
+
 /-- The general higher-order smoothing parameter
 η = R^(-1/(4m)), written as the inverse of a positive real power. -/
 noncomputable def higherOrderKernelEtaChoice (m R : ℕ) : ℝ :=
