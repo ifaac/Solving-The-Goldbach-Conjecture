@@ -829,6 +829,7 @@ theorem lagrangeWeight_inverse_scale_pos (m : ℕ) (hm : 2 ≤ m) :
     have hneg : F t < 0 := lt_of_not_ge ht
     linarith
   have hF_nonneg : 0 ≤ᵐ[MeasureTheory.volume] F := by
+    change ∀ᵐ t : ℝ ∂MeasureTheory.volume, 0 ≤ F t
     rw [MeasureTheory.ae_iff]
     exact MeasureTheory.measure_mono_null hbad (by simp)
   have hF_support : 0 < MeasureTheory.volume (Function.support F) := by
@@ -841,10 +842,12 @@ theorem lagrangeWeight_inverse_scale_pos (m : ℕ) (hm : 2 ≤ m) :
         sq_pos_of_pos (lt_trans zero_lt_one ht.1)
       simpa [F, div_eq_mul_inv] using
         (lagrangeWeight_resolvent_pos m hm htpos)
-    have hvol : MeasureTheory.volume (Set.Ioo (1 : ℝ) 2) = 1 := by simp
+    have hvol : MeasureTheory.volume (Set.Ioo (1 : ℝ) 2) = 1 := by
+      simp
+      norm_num
     calc
       0 < 1 := by norm_num
-      _ = volume (Set.Ioo (1 : ℝ) 2) := hvol.symm
+      _ = MeasureTheory.volume (Set.Ioo (1 : ℝ) 2) := hvol.symm
       _ ≤ MeasureTheory.volume (Function.support F) :=
         MeasureTheory.measure_mono hsubset
   have hIntegralPos : 0 < ∫ t : ℝ, F t :=
