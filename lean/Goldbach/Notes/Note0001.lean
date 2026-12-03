@@ -4713,17 +4713,6 @@ theorem g4_eta_scaled_R_rpow
   rw [hA8] at hrootA
   exact hrootA.symm.trans hrootB
 
-/-- The original size hypothesis is equivalent to the displayed
-(R^{17/8}) condition, with the exponent interpreted as a real power. -/
-theorem g4_eta_inverse_eighth_root_size_iff_rpow
-    {R : ℕ} {η N : ℝ}
-    (hR : 1 ≤ R)
-    (hη : g4EtaInverseEighthRootCondition R η) :
-    10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤ N ↔
-      10 * (R : ℝ) ^ 2 ≤ η * N := by
-  rw [← g4_eta_scaled_R_rpow hR hη]
-  exact (g4_eta_inverse_eighth_root_size_iff hη).symm
-
 /-- With η = R^(-1/8), the size condition 10 R² ≤ ηN is
 equivalent to 10 R^(17/8) ≤ N, written without fractional powers. -/
 theorem g4_eta_inverse_eighth_root_size_iff
@@ -4750,6 +4739,17 @@ theorem g4_eta_inverse_eighth_root_size_iff
     have hmul : 10 * (R : ℝ) ^ 2 ≤ N * η :=
       (div_le_iff₀ hη.1).1 hdiv
     nlinarith [hmul]
+
+/-- The original size hypothesis is equivalent to the displayed
+(R^{17/8}) condition, with the exponent interpreted as a real power. -/
+theorem g4_eta_inverse_eighth_root_size_iff_rpow
+    {R : ℕ} {η N : ℝ}
+    (hR : 1 ≤ R)
+    (hη : g4EtaInverseEighthRootCondition R η) :
+    10 * (R : ℝ) ^ (17 / 8 : ℝ) ≤ N ↔
+      10 * (R : ℝ) ^ 2 ≤ η * N := by
+  rw [← g4_eta_scaled_R_rpow hR hη]
+  exact (g4_eta_inverse_eighth_root_size_iff hη).symm
 
 /-! ### The asymptotic power-parameter regime -/
 
