@@ -20,7 +20,7 @@ major-arc and minor-arc estimates remain open obligations.
 
 open Polynomial
 open Filter
-open scoped FourierTransform SchwartzMap
+open scoped FourierTransform SchwartzMap Topology
 open Goldbach.Notes.Note0001
 
 namespace Goldbach.Notes.Note0002
@@ -4656,6 +4656,7 @@ theorem higherOrderKernel_eta_scaled_R_rpow
   simp only [inv_inv]
   rw [← Real.rpow_natCast]
   rw [← Real.rpow_add hRpos]
+  norm_num
 
 /-- With η = R^(-1/(4m)), the analytic size condition
 10 R² ≤ ηN is equivalent to 10 R^(2+1/(4m)) ≤ N. -/
@@ -4758,8 +4759,9 @@ theorem higherOrderKernel_power_parameter_condition_of_large
     calc
       θ * ((8 * (m : ℝ) + 1) / (4 * (m : ℝ))) =
           (θ * (8 * (m : ℝ) + 1)) / (4 * (m : ℝ)) := by ring
-      _ < 1 := by
-        nlinarith [hthetaMul]
+      _ < 1 :=
+        (div_lt_iff₀ (by positivity : 0 < 4 * (m : ℝ))).2
+          (by simpa using hthetaMul)
   let δ : ℝ := 1 - θ * p
   have hδ : 0 < δ := by
     dsimp [δ]
