@@ -3406,4 +3406,404 @@ theorem higherOrderKernel_minor_arc_arithmetic_fourier_bound
     hCfourier, add_pos hCnoncentral hCcentral, ?_⟩
   simpa [L] using hminor
 
+
+
+/-! ### Arbitrary-order Fourier tails and Poisson decay -/
+
+/-- The noncentral Fourier frequencies of the actual higher-order
+kernel have arbitrary polynomial decay. -/
+theorem higherOrderKernelFourier_off_center_decay_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
+        ∀ k : ℤ, k ≠ 0 →
+          ‖higherOrderKernelFourier m hm
+              (T * ((k : ℝ) - β))‖ ≤
+            C / (T * |(k : ℝ)| / 2) ^ A := by
+  obtain ⟨C, hC, hdecay⟩ :=
+    higherOrderKernel_fourier_rapid_decay m hm A
+  refine ⟨C, hC, fun T β hT hβ k hk => ?_⟩
+  have hTpos : 0 < T := by linarith
+  have hkabs : (1 : ℤ) ≤ |k| := by
+    by_cases hkpos : 0 < k
+    · rw [abs_of_pos hkpos]
+      omega
+    · have hkneg : k < 0 := by omega
+      rw [abs_of_neg hkneg]
+      omega
+  have hkabsR : (1 : ℝ) ≤ |(k : ℝ)| := by exact_mod_cast hkabs
+  have htriangle :
+      |(k : ℝ)| ≤ |(k : ℝ) - β| + |β| := by
+    apply abs_le.mpr
+    constructor
+    · calc
+        -(|(k : ℝ) - β| + |β|) =
+            -|(k : ℝ) - β| + -|β| := by ring
+        _ ≤ ((k : ℝ) - β) + β :=
+          add_le_add (neg_abs_le _) (neg_abs_le _)
+        _ = (k : ℝ) := by ring
+    · calc
+        (k : ℝ) = ((k : ℝ) - β) + β := by ring
+        _ ≤ |(k : ℝ) - β| + |β| :=
+          add_le_add (le_abs_self _) (le_abs_self _)
+  have hdistance : |(k : ℝ)| / 2 ≤ |(k : ℝ) - β| := by
+    nlinarith
+  let x : ℝ := T * ((k : ℝ) - β)
+  have hscaledDistance :=
+    mul_le_mul_of_nonneg_left hdistance (le_of_lt hTpos)
+  have hxlower : T * |(k : ℝ)| / 2 ≤ |x| := by
+    dsimp [x]
+    rw [abs_mul, abs_of_pos hTpos]
+    nlinarith [hscaledDistance]
+  have hdenpos : 0 < T * |(k : ℝ)| / 2 := by positivity
+  have hxpos : 0 < |x| := lt_of_lt_of_le hdenpos hxlower
+  have hpow : (T * |(k : ℝ)| / 2) ^ A ≤ |x| ^ A :=
+    pow_le_pow_left₀ (le_of_lt hdenpos) hxlower m
+  have hraw : |x| ^ A *
+      ‖higherOrderKernelFourier m hm x‖ ≤ C := by
+    simpa [x] using hdecay x
+  have hbound :
+      ‖higherOrderKernelFourier m hm x‖ ≤ C / |x| ^ A :=
+    (le_div_iff₀ (pow_pos hxpos m)).2 (by simpa [mul_comm] using hraw)
+  have hcompare :
+      C / |x| ^ A ≤ C / (T * |(k : ℝ)| / 2) ^ A :=
+    div_le_div_of_nonneg_left (le_of_lt hC)
+      (pow_pos hdenpos m) hpow
+  simpa [x] using le_trans hbound hcompare
+
+/-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
+
+/-- The noncentral higher-order Fourier frequencies are absolutely summable. -/
+theorem higherOrderKernelFourier_off_center_summable_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A)
+    (T β : ℝ) (hT : 1 ≤ T) (hβ : |β| ≤ 1 / 2) :
+    Summable (fun k : ℤ =>
+      if k = 0 then 0 else
+        ‖higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β))‖) := by
+  obtain ⟨C, hC, hbound⟩ :=
+    higherOrderKernelFourier_off_center_decay_order m hm A hA
+  have hAR : (1 : ℝ) < (A : ℝ) := by
+    exact_mod_cast hA
+  have hTpos : 0 < T := by linarith
+  have hmajor : Summable (fun k : ℤ =>
+      C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ))) :=
+    (Real.summable_abs_int_rpow hAR).mul_left _
+  refine Summable.of_nonneg_of_le
+    (f := fun k : ℤ =>
+      C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ)))
+    (g := fun k : ℤ =>
+      if k = 0 then 0 else
+        ‖higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β))‖) ?_ ?_ hmajor
+  · intro k
+    positivity
+  · intro k
+    by_cases hk : k = 0
+    · simp [hk]
+      positivity
+    · have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk
+      have hkr : 0 < |(k : ℝ)| := abs_pos.mpr hkR
+      have hfactor :
+          C / (T * |(k : ℝ)| / 2) ^ A =
+            C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ)) := by
+        rw [Real.rpow_neg hkr.le, Real.rpow_natCast]
+        field_simp [ne_of_gt hTpos, ne_of_gt hkr]
+        have hbase :
+            (T * |(k : ℝ)| / 2) * (2 / T) = |(k : ℝ)| := by
+          field_simp [ne_of_gt hTpos]
+          <;> ring
+        calc
+          |(k : ℝ)| ^ A =
+              ((T * |(k : ℝ)| / 2) * (2 / T)) ^ A := by rw [hbase]
+          _ = (T * |(k : ℝ)| / 2) ^ A * (2 / T) ^ A := by
+            rw [mul_pow]
+      simpa only [if_neg hk] using
+        (hbound T β hT hβ k hk).trans_eq hfactor
+
+/-- A uniform constant bounds the total absolute mass of all
+noncentral higher-order Fourier frequencies for T ≥ 1. -/
+
+/-- A uniform constant bounds the total absolute mass of all
+noncentral higher-order Fourier frequencies for T ≥ 1. -/
+theorem higherOrderKernelFourier_off_center_tsum_uniform_bound_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
+    ∃ D : ℝ, 0 < D ∧
+      ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
+        (∑' k : ℤ,
+          if k = 0 then 0 else
+            ‖higherOrderKernelFourier m hm
+              (T * ((k : ℝ) - β))‖) ≤
+          D * (2 / T) ^ A := by
+  obtain ⟨C, hC, hpoint⟩ :=
+    higherOrderKernelFourier_off_center_decay_order m hm A hA
+  have hAR : (1 : ℝ) < (A : ℝ) := by
+    exact_mod_cast hA
+  have hseries : Summable (fun k : ℤ =>
+      |(k : ℝ)| ^ (-(A : ℝ))) :=
+    Real.summable_abs_int_rpow hAR
+  let S : ℝ := ∑' k : ℤ, |(k : ℝ)| ^ (-(A : ℝ))
+  have hS_nonneg : 0 ≤ S := by
+    dsimp [S]
+    exact tsum_nonneg fun k => Real.rpow_nonneg (abs_nonneg _) _
+  let D : ℝ := C * (S + 1)
+  have hDpos : 0 < D := by
+    dsimp [D]
+    exact mul_pos hC (by linarith)
+  refine ⟨D, hDpos, fun T β hT hβ => ?_⟩
+  have hTpos : 0 < T := by linarith
+  have hmajor : Summable (fun k : ℤ =>
+      C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ))) :=
+    hseries.mul_left (C * (2 / T) ^ A)
+  have hsum : Summable (fun k : ℤ =>
+      if k = 0 then 0 else
+        ‖higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β))‖) :=
+    higherOrderKernelFourier_off_center_summable m hm T β hT hβ
+  have hpointwise : ∀ k : ℤ,
+      (if k = 0 then 0 else
+        ‖higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β))‖) ≤
+          C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ)) := by
+    intro k
+    by_cases hk : k = 0
+    · simp [hk]
+      positivity
+    · have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk
+      have hkr : 0 < |(k : ℝ)| := abs_pos.mpr hkR
+      have hfactor :
+          C / (T * |(k : ℝ)| / 2) ^ A =
+            C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ)) := by
+        rw [Real.rpow_neg hkr.le, Real.rpow_natCast]
+        field_simp [ne_of_gt hTpos, ne_of_gt hkr]
+        have hbase :
+            (T * |(k : ℝ)| / 2) * (2 / T) = |(k : ℝ)| := by
+          field_simp [ne_of_gt hTpos]
+          <;> ring
+        calc
+          |(k : ℝ)| ^ A =
+              ((T * |(k : ℝ)| / 2) * (2 / T)) ^ A := by rw [hbase]
+          _ = (T * |(k : ℝ)| / 2) ^ A * (2 / T) ^ A := by
+            rw [mul_pow]
+      simpa only [if_neg hk] using
+        (hpoint T β hT hβ k hk).trans_eq hfactor
+  have hsum_le : (∑' k : ℤ,
+      if k = 0 then 0 else
+        ‖higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β))‖) ≤
+      ∑' k : ℤ, C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ)) :=
+    hsum.tsum_le_tsum hpointwise hmajor
+  have hsum_factor :
+      (∑' k : ℤ,
+        C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ))) =
+        C * (2 / T) ^ A * S := by
+    dsimp [S]
+    simpa [mul_assoc] using
+      hseries.tsum_mul_left (C * (2 / T) ^ A)
+  calc
+    (∑' k : ℤ,
+      if k = 0 then 0 else
+        ‖higherOrderKernelFourier m hm
+          (T * ((k : ℝ) - β))‖)
+        ≤ ∑' k : ℤ,
+          C * (2 / T) ^ A * |(k : ℝ)| ^ (-(A : ℝ)) :=
+      hsum_le
+    _ = C * (2 / T) ^ A * S := hsum_factor
+    _ ≤ D * (2 / T) ^ A := by
+      dsimp [D]
+      have hscale : 0 ≤ C * (2 / T) ^ A := by positivity
+      have hSle : S ≤ S + 1 := by linarith
+      calc
+        C * (2 / T) ^ A * S ≤
+            C * (2 / T) ^ A * (S + 1) :=
+          mul_le_mul_of_nonneg_left hSle hscale
+        _ = C * (S + 1) * (2 / T) ^ A := by ring
+
+/-- Exact Poisson summation with the central integer Fourier frequency
+separated from the absolutely summable noncentral tail. -/
+
+/-- A single constant controls the central Poisson aliasing error
+for every scale T ≥ 1 and every centered frequency |β| ≤ 1/2. -/
+theorem higherOrderKernel_poisson_central_frequency_bound_uniform_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
+    ∃ D : ℝ, 0 < D ∧
+      ∀ (T β : ℝ), 1 ≤ T → |β| ≤ 1 / 2 →
+        ‖higherOrderKernelPoissonSeries m T β -
+          higherOrderKernelFourier m hm (T * |β|)‖ ≤ D / T ^ A := by
+  obtain ⟨D, hD, hD_bound⟩ :=
+    higherOrderKernelFourier_off_center_tsum_uniform_bound_order m hm A hA
+  refine ⟨D * 2 ^ A, by positivity, fun T β hT hβ => ?_⟩
+  have hTpos : 0 < T := by linarith
+  let F : ℤ → ℂ := fun k =>
+    higherOrderKernelFourier m hm (T * ((k : ℝ) - β))
+  let central : ℤ → ℂ := fun k => if k = 0 then F k else 0
+  let tail : ℤ → ℂ := fun k => if k = 0 then 0 else F k
+  have hcentral : HasSum central (F 0) := by
+    refine hasSum_single (α := ℂ) (0 : ℤ) ?_
+    intro k hk
+    simp [central, hk]
+  have htail_norm : Summable (fun k : ℤ => ‖tail k‖) := by
+    exact (higherOrderKernelFourier_off_center_summable_order
+      m hm A hA T β hT hβ).congr fun k => by
+        by_cases hk : k = 0 <;> simp [tail, F, hk]
+  have htail : Summable tail := Summable.of_norm htail_norm
+  have hsplit (k : ℤ) : F k = central k + tail k := by
+    by_cases hk : k = 0 <;> simp [central, tail, hk]
+  have hfourier_sum :
+      (∑' k : ℤ, F k) = F 0 + ∑' k : ℤ, tail k := by
+    calc
+      (∑' k : ℤ, F k) =
+          ∑' k : ℤ, (central k + tail k) :=
+        tsum_congr fun k => hsplit k
+      _ = (∑' k : ℤ, central k) + ∑' k : ℤ, tail k :=
+        Summable.tsum_add hcentral.summable htail
+      _ = F 0 + ∑' k : ℤ, tail k := by rw [hcentral.tsum_eq]
+  have hpoisson_sum :
+      higherOrderKernelPoissonSeries m T β =
+        F 0 + ∑' k : ℤ, tail k := by
+    change (∑' n : ℤ, higherOrderKernelPoissonInput m T β n) =
+      F 0 + ∑' k : ℤ, tail k
+    rw [higherOrderKernel_poisson_exact m hm T β hTpos]
+    exact hfourier_sum
+  have hcentral_frequency :
+      F 0 = higherOrderKernelFourier m hm (T * |β|) := by
+    dsimp [F]
+    have harg : T * (((0 : ℤ) : ℝ) - β) = -(T * β) := by ring
+    rw [harg]
+    by_cases hβ_nonneg : 0 ≤ β
+    · rw [abs_of_nonneg hβ_nonneg]
+      exact higherOrderKernelFourier_even m hm (T * β)
+    · have hβ_neg : β < 0 := lt_of_not_ge hβ_nonneg
+      rw [abs_of_neg hβ_neg]
+      exact congrArg (higherOrderKernelFourier m hm) (by ring)
+  have herror :
+      ‖higherOrderKernelPoissonSeries m T β - F 0‖ ≤
+        D * (2 / T) ^ A := by
+    rw [hpoisson_sum]
+    calc
+      ‖(F 0 + ∑' k : ℤ, tail k) - F 0‖ =
+          ‖∑' k : ℤ, tail k‖ := by
+            congr 1
+            abel
+      _ ≤ ∑' k : ℤ, ‖tail k‖ :=
+        norm_tsum_le_tsum_norm htail_norm
+      _ = ∑' k : ℤ,
+            (if k = 0 then 0 else
+              ‖higherOrderKernelFourier m hm
+                (T * ((k : ℝ) - β))‖) := by
+            apply tsum_congr
+            intro k
+            by_cases hk : k = 0 <;> simp [tail, F, hk]
+      _ ≤ D * (2 / T) ^ A := hD_bound T β hT hβ
+  calc
+    ‖higherOrderKernelPoissonSeries m T β -
+        higherOrderKernelFourier m hm (T * |β|)‖ =
+      ‖higherOrderKernelPoissonSeries m T β - F 0‖ := by
+        rw [hcentral_frequency]
+    _ ≤ D * (2 / T) ^ A := herror
+    _ = D * 2 ^ A / T ^ A := by
+      rw [div_pow]
+      ring
+
+/-- A uniform central Poisson estimate after reducing β modulo integers. -/
+
+/-- A uniform central Poisson estimate after reducing β modulo integers. -/
+theorem higherOrderKernel_poisson_central_frequency_bound_periodic_uniform_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β : ℝ), 1 ≤ T →
+        ‖higherOrderKernelPoissonSeries m T β -
+          higherOrderKernelFourier m hm
+            (T * |β - (round β : ℝ)|)‖ ≤ C / T ^ A := by
+  obtain ⟨C, hC, hcentral⟩ :=
+    higherOrderKernel_poisson_central_frequency_bound_uniform_order m hm A hA
+  refine ⟨C, hC, fun T β hT => ?_⟩
+  let β₀ : ℝ := β - (round β : ℝ)
+  have hβ₀ : |β₀| ≤ 1 / 2 := by
+    simpa [β₀] using
+      Goldbach.Notes.Note0001.g4_abs_sub_round_le_half β
+  have hperiod :
+      higherOrderKernelPoissonSeries m T β =
+        higherOrderKernelPoissonSeries m T β₀ := by
+    have h := higherOrderKernelPoissonSeries_int_periodic m T β₀ (round β)
+    have hβ : β₀ + (round β : ℝ) = β := by
+      dsimp [β₀]
+      ring
+    rw [← hβ]
+    exact h
+  rw [hperiod]
+  simpa [β₀] using hcentral T β₀ hT hβ₀
+
+/-- The Poisson approximation is uniform after reducing β modulo integers. -/
+
+/-- A uniform rapid-decay bound for the complete periodized higher-order
+Poisson series away from the nearest integer frequency. -/
+theorem higherOrderKernel_poisson_series_rapid_decay_uniform_order
+    (m : ℕ) (hm : 2 ≤ m) (A : ℕ) (hA : 1 < A) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T β L : ℝ), 1 ≤ T → 0 < L → L ≤ T →
+        L ≤ T * |β - (round β : ℝ)| →
+        ‖higherOrderKernelPoissonSeries m T β‖ ≤ C / L ^ A := by
+  obtain ⟨Ctail, hCtail, htail⟩ :=
+    higherOrderKernel_poisson_central_frequency_bound_periodic_uniform_order m hm A hA
+  obtain ⟨Cdecay, hCdecay, hdecay⟩ :=
+    higherOrderKernel_fourier_rapid_decay m hm A
+  refine ⟨Ctail + Cdecay, add_pos hCtail hCdecay,
+    fun T β L hT hL hLT hfreq => ?_⟩
+  let x : ℝ := T * |β - (round β : ℝ)|
+  have hxpos : 0 < x := by
+    dsimp [x]
+    exact lt_of_lt_of_le hL hfreq
+  have hraw :
+      |x| ^ A * ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay := by
+    simpa [x] using hdecay (T * |β - (round β : ℝ)|)
+  have hfourier :
+      ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / L ^ A := by
+    have hbound :
+        ‖higherOrderKernelFourier m hm x‖ ≤ Cdecay / x ^ A :=
+      (le_div_iff₀ (pow_pos hxpos m)).2
+        (by simpa [abs_of_pos hxpos, mul_comm] using hraw)
+    have hpow : L ^ A ≤ x ^ A :=
+      pow_le_pow_left₀ (le_of_lt hL) hfreq m
+    exact le_trans hbound
+      (div_le_div_of_nonneg_left (le_of_lt hCdecay)
+        (pow_pos hL m) hpow)
+  have htailT :
+      ‖higherOrderKernelPoissonSeries m T β -
+        higherOrderKernelFourier
+          m hm (T * |β - (round β : ℝ)|)‖ ≤
+        Ctail / T ^ A := by
+    simpa [higherOrderKernelPoissonSeries] using htail T β hT
+  have htail' :
+      ‖higherOrderKernelPoissonSeries m T β -
+        higherOrderKernelFourier m hm x‖ ≤ Ctail / L ^ A := by
+    have hpow : L ^ A ≤ T ^ A :=
+      pow_le_pow_left₀ (le_of_lt hL) hLT m
+    have hscaled := le_trans htailT
+      (div_le_div_of_nonneg_left (le_of_lt hCtail)
+        (pow_pos hL m) hpow)
+    simpa [x] using hscaled
+  calc
+    ‖higherOrderKernelPoissonSeries m T β‖ ≤
+        ‖higherOrderKernelPoissonSeries m T β -
+            higherOrderKernelFourier m hm x‖ +
+          ‖higherOrderKernelFourier m hm x‖ := by
+            calc
+              _ = ‖(higherOrderKernelPoissonSeries m T β -
+                    higherOrderKernelFourier m hm x) +
+                    higherOrderKernelFourier m hm x‖ := by
+                      congr 1
+                      abel
+              _ ≤ _ := norm_add_le _ _
+    _ ≤ Ctail / L ^ A + Cdecay / L ^ A :=
+      add_le_add htail' hfourier
+    _ = (Ctail + Cdecay) / L ^ A := by rw [add_div]
+
+
+
+/-! ### The arithmetic Fourier input and its finite Farey--Poisson expansion -/
+
+/-- The integer samples of the modulated, scaled higher-order kernel
+are summable, by Schwartz regularity. -/
+
 end Goldbach.Notes.Note0002
