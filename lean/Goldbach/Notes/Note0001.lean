@@ -4248,3 +4248,181 @@ theorem g4_major_arc_arithmetic_fourier_bound
   refine ⟨Cquartic, Cnoncentral + Ccentral, hCquartic,
     add_pos hCnoncentral hCcentral, ?_⟩
   simpa [L] using hmajor
+
+
+/-- Uniform minor-arc-sized bound for the arithmetic Fourier input.
+Choose a nearest reduced Farey fraction, bound its central Poisson term
+by the global L¹ norm of the kernel Fourier transform plus its Poisson
+tail, and aggregate all other fractions by rapid decay. -/
+theorem g4_minor_arc_arithmetic_fourier_bound
+    (m : ℕ) (hm : 1 < m)
+    (η N α : ℝ) (R : ℕ)
+    (hη : 0 < η) (hN : 0 < N) (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N) :
+    ∃ C : ℝ, 0 < C ∧
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n)‖ ≤
+        25 / 7 +
+          4 * (R : ℝ) ^ 2 *
+            (C / (((1 / 2 : ℝ) *
+              (η * N / (R : ℝ) ^ 2)) ^ m)) := by
+  classical
+  obtain ⟨a₀, q₀, hq₀, hq₀Nat, ha₀, hcop₀, hnearest⟩ :=
+    g4_exists_nearest_farey_fraction (R := R) hR α
+  have hR' : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
+  have hRpos : 0 < (R : ℝ) := lt_of_lt_of_le (by norm_num) hR'
+  have hq₀pos : 0 < (q₀ : ℝ) := by exact_mod_cast hq₀
+  have hq₀ge : (1 : ℝ) ≤ (q₀ : ℝ) := by
+    exact_mod_cast (show 1 ≤ q₀ by omega)
+  have hq₀R : (q₀ : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hq₀Nat
+  have hηNpos : 0 < η * N := mul_pos hη hN
+  let T : ℝ := η * N * (q₀ : ℝ) / (R : ℝ)
+  let L : ℝ := (1 / 2 : ℝ) * (η * N / (R : ℝ) ^ 2)
+  let δ : ℝ := (a₀ : ℝ) / (q₀ : ℝ) - α
+  have hTpos : 0 < T := by
+    dsimp [T]
+    exact div_pos (mul_pos hηNpos hq₀pos) hRpos
+  have hT : 1 ≤ T := by
+    dsimp [T]
+    apply (le_div_iff₀ hRpos).2
+    have hsizeq :=
+      mul_le_mul_of_nonneg_right hsize (le_of_lt hq₀pos)
+    nlinarith [hsizeq, hR', hq₀ge]
+  obtain ⟨Ccentral, hCcentral, hcentral⟩ :=
+    Goldbach.Notes.Note0001.g4_bump_poisson_central_frequency_bound_periodic_uniform
+      m hm
+  have hcentralPoisson :
+      ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α (a₀, q₀) -
+        Goldbach.Notes.Note0001.g4BumpFourier
+          (T * |δ - (round δ : ℝ)|)‖ ≤ Ccentral / T ^ m := by
+    rw [← Goldbach.Notes.Note0001.g4ArithmeticResidue_tsum_eq_farey_term
+      η N α R a₀ q₀]
+    simpa [Goldbach.Notes.Note0001.g4BumpPoissonInput, T, δ] using
+      hcentral T δ hT
+  have hfourier :
+      ‖Goldbach.Notes.Note0001.g4BumpFourier
+          (T * |δ - (round δ : ℝ)|)‖ ≤ 25 / 7 :=
+    Goldbach.Notes.Note0001.g4BumpFourier_norm_le _
+  have hcentralNorm :
+      ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+          η N (R : ℝ) α (a₀, q₀)‖ ≤
+        25 / 7 + Ccentral / T ^ m := by
+    calc
+      ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+            η N (R : ℝ) α (a₀, q₀)‖ =
+          ‖(Goldbach.Notes.Note0001.g4FareyPoissonTerm
+                η N (R : ℝ) α (a₀, q₀) -
+              Goldbach.Notes.Note0001.g4BumpFourier
+                (T * |δ - (round δ : ℝ)|)) +
+            Goldbach.Notes.Note0001.g4BumpFourier
+              (T * |δ - (round δ : ℝ)|)‖ := by
+                congr 1
+                abel
+      _ ≤
+          ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+              η N (R : ℝ) α (a₀, q₀) -
+            Goldbach.Notes.Note0001.g4BumpFourier
+              (T * |δ - (round δ : ℝ)|)‖ +
+          ‖Goldbach.Notes.Note0001.g4BumpFourier
+              (T * |δ - (round δ : ℝ)|)‖ :=
+        norm_add_le _ _
+      _ ≤ Ccentral / T ^ m + 25 / 7 := by
+        nlinarith [hcentralPoisson, hfourier]
+      _ = 25 / 7 + Ccentral / T ^ m := by ring
+  obtain ⟨Cnoncentral, hCnoncentral, hnoncentral⟩ :=
+    g4_minor_arc_noncentral_poisson_sum_bound
+      m hm η N α R a₀ q₀
+      hq₀ ha₀ hcop₀ hη hN hR hsize hq₀R hnearest
+  have hLpos : 0 < L := by
+    dsimp [L]
+    exact mul_pos (by norm_num) (div_pos hηNpos (sq_pos_of_pos hRpos))
+  have hq₀Rlarge : (1 / 2 : ℝ) ≤ (q₀ : ℝ) * (R : ℝ) := by
+    nlinarith [hq₀ge, hR']
+  have hscale_nonneg : 0 ≤ η * N / (R : ℝ) ^ 2 :=
+    div_nonneg (le_of_lt hηNpos) (sq_nonneg (R : ℝ))
+  have hLT : L ≤ T := by
+    dsimp [L, T]
+    calc
+      (1 / 2 : ℝ) * (η * N / (R : ℝ) ^ 2) ≤
+          (η * N / (R : ℝ) ^ 2) *
+            ((q₀ : ℝ) * (R : ℝ)) :=
+        (by
+          simpa only [mul_comm] using
+            mul_le_mul_of_nonneg_left hq₀Rlarge hscale_nonneg)
+      _ = η * N * (q₀ : ℝ) / (R : ℝ) := by
+        field_simp [ne_of_gt hRpos]
+        <;> ring
+  have hpow : L ^ m ≤ T ^ m :=
+    pow_le_pow_left₀ (le_of_lt hLpos) hLT m
+  have hcentralTail :
+      Ccentral / T ^ m ≤
+        4 * (R : ℝ) ^ 2 * (Ccentral / L ^ m) := by
+    calc
+      Ccentral / T ^ m ≤ Ccentral / L ^ m :=
+        div_le_div_of_nonneg_left
+          (le_of_lt hCcentral) (pow_pos hLpos m) hpow
+      _ ≤ 4 * (R : ℝ) ^ 2 * (Ccentral / L ^ m) := by
+        have hfactor : (1 : ℝ) ≤ 4 * (R : ℝ) ^ 2 := by
+          nlinarith [hR']
+        have hratio_nonneg : 0 ≤ Ccentral / L ^ m := by positivity
+        simpa using
+          (mul_le_mul_of_nonneg_right hfactor hratio_nonneg)
+  have hcombined :
+      Ccentral / T ^ m +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m)
+        ≤
+      4 * (R : ℝ) ^ 2 *
+          ((Cnoncentral + Ccentral) / L ^ m) := by
+    calc
+      Ccentral / T ^ m +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m)
+          ≤
+        4 * (R : ℝ) ^ 2 * (Ccentral / L ^ m) +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m) :=
+        add_le_add hcentralTail le_rfl
+      _ = 4 * (R : ℝ) ^ 2 *
+          ((Cnoncentral + Ccentral) / L ^ m) := by ring
+  have hcenter :
+      (a₀, q₀) ∈ Goldbach.Notes.Note0001.g4FareyPairs R :=
+    g4FareyPairs_mem_of_reduced hq₀ ha₀ hcop₀ hq₀Nat
+  have hglobal :
+      (∑' n : ℤ,
+        Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) =
+        Goldbach.Notes.Note0001.g4FareyPoissonSum R η N α :=
+    g4ArithmeticFourierInput_tsum_eq_fareyPoissonSum hη hN R α
+  have hsplit :=
+    g4FareyPoissonSum_eq_central_add_noncentral R η N α a₀ q₀ hcenter
+  have hnoncentralBound :
+      ‖g4FareyNoncentralPoissonSum R η N α a₀ q₀‖ ≤
+        4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m) := by
+    simpa [L] using hnoncentral
+  have hminor :
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n)‖ ≤
+        25 / 7 +
+          4 * (R : ℝ) ^ 2 *
+            ((Cnoncentral + Ccentral) / L ^ m) := by
+    rw [hglobal, hsplit]
+    calc
+      ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+            η N (R : ℝ) α (a₀, q₀) +
+          g4FareyNoncentralPoissonSum R η N α a₀ q₀‖ ≤
+        ‖Goldbach.Notes.Note0001.g4FareyPoissonTerm
+            η N (R : ℝ) α (a₀, q₀)‖ +
+          ‖g4FareyNoncentralPoissonSum R η N α a₀ q₀‖ :=
+            norm_add_le _ _
+      _ ≤ (25 / 7 + Ccentral / T ^ m) +
+          4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m) := by
+            nlinarith [hcentralNorm, hnoncentralBound]
+      _ = 25 / 7 +
+          (Ccentral / T ^ m +
+            4 * (R : ℝ) ^ 2 * (Cnoncentral / L ^ m)) := by ring
+      _ ≤ 25 / 7 +
+          4 * (R : ℝ) ^ 2 *
+            ((Cnoncentral + Ccentral) / L ^ m) := by
+              linarith [hcombined]
+  refine ⟨Cnoncentral + Ccentral,
+    add_pos hCnoncentral hCcentral, ?_⟩
+  simpa [L] using hminor
