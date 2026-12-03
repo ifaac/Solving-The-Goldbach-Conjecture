@@ -5111,6 +5111,37 @@ theorem higherOrderKernel_power_parameter_size_condition
     (higherOrderKernel_eta_choice_size_iff hR).2 hRpow
   exact ⟨hηpos, hηle, hsize⟩
 
+/-- A concrete integer cutoff is obtained by taking
+R = floor(N^θ). It satisfies 1 ≤ R ≤ N^θ and all analytic
+side conditions from the final general-m parameter regime. -/
+theorem higherOrderKernel_power_parameter_floor_cutoff
+    (m : ℕ) (hm : 2 ≤ m) (θ N : ℝ)
+    (hθpos : 0 < θ)
+    (hθlt : θ < (4 * (m : ℝ)) / (8 * (m : ℝ) + 1))
+    (hNlarge :
+      (10 : ℝ) ^ (1 /
+        (1 - θ * (2 + 1 / (4 * (m : ℝ))))) ≤ N) :
+    ∃ R : ℕ, 1 ≤ R ∧ (R : ℝ) ≤ N ^ θ ∧
+      0 < higherOrderKernelEtaChoice m R ∧
+      higherOrderKernelEtaChoice m R ≤ 1 ∧
+      10 * (R : ℝ) ^ 2 ≤ higherOrderKernelEtaChoice m R * N := by
+  have hNtheta :=
+    (higherOrderKernel_power_parameter_condition_of_large
+      m hm θ N hθpos hθlt hNlarge).1
+  let R : ℕ := Nat.floor (N ^ θ)
+  have hRpos : 0 < R := by
+    dsimp [R]
+    exact Nat.floor_pos.mpr hNtheta
+  have hR : 1 ≤ R := by omega
+  have hRle : (R : ℝ) ≤ N ^ θ := by
+    dsimp [R]
+    exact Nat.floor_le (by positivity)
+  obtain ⟨hηpos, hηle, hsize⟩ :=
+    higherOrderKernel_power_parameter_size_condition
+      m hm θ N R hθpos hθlt hNlarge hR hRle
+  exact ⟨R, hR, hRle, hηpos, hηle, hsize⟩
+
+
 /-- Major-arc estimate with η selected by the final general-m
 power-parameter regime. -/
 theorem higherOrderKernel_power_parameter_major_arc_bound_order
