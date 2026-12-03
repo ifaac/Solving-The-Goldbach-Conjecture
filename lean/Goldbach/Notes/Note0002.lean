@@ -1300,9 +1300,8 @@ theorem higherOrderKernelComplexMomentIntegrand_integrable
         t ^ n • Complex.ofReal (higherOrderKernel m t))
     exact HasCompactSupport.smul_left (R := ℝ) (M := ℂ)
       (f := fun t : ℝ => t ^ n) hsupp
-  exact
-    ((higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous)
-      .integrable_of_hasCompactSupport hcompact
+  exact (higherOrderKernelComplexMomentIntegrand_contDiff m n).continuous
+    .integrable_of_hasCompactSupport hcompact
 
 /-- Every iterated derivative of the Fourier transform is the Fourier
 transform of the corresponding polynomially weighted kernel. -/
@@ -1342,7 +1341,7 @@ theorem higherOrderKernelRealMomentIntegrand_contDiff
 theorem higherOrderKernelRealMomentIntegrand_integrable
     (m n : ℕ) (hm : 2 ≤ m) :
     MeasureTheory.Integrable (higherOrderKernelRealMomentIntegrand m n) :=
-  ((higherOrderKernelRealMomentIntegrand_contDiff m n).continuous)
+  exact (higherOrderKernelRealMomentIntegrand_contDiff m n).continuous
     .integrable_of_hasCompactSupport
       ((higherOrderKernel_hasCompactSupport m hm).mul_left)
 
@@ -1554,7 +1553,11 @@ theorem higherOrderKernelFourier_taylorPolynomial
   · simp [higherOrderKernelFourier_at_zero m hm]
   · intro k hk hk₀
     simp [hjet k hk hk₀]
-  · simp
+  · intro hnot
+    exfalso
+    apply hnot
+    simp
+    omega
 
 /-- On the unit interval the order-2m Fourier expansion has a uniform
 remainder bounded by a constant times x^(2m). -/
@@ -1562,10 +1565,17 @@ theorem higherOrderKernelFourier_taylor_remainder_bound
     (m : ℕ) (hm : 2 ≤ m) :
     ∃ C : ℝ, ∀ x ∈ Set.Icc (0 : ℝ) 1,
       ‖higherOrderKernelFourier m hm x - 1‖ ≤ C * x ^ (2 * m) := by
-  have hcont :
-      ContDiffOn ℝ (2 * m)
+  have hcontFull :
+      ContDiffOn ℝ (2 * m : ℕ∞)
         (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) :=
     ((higherOrderKernelFourier_contDiff m hm).of_le (by simp)).contDiffOn
+  have hindex : 1 ≤ 2 * m := by omega
+  have hcont :
+      ContDiffOn ℝ (↑(2 * m - 1 : ℕ) + 1)
+        (higherOrderKernelFourier m hm) (Set.Icc (0 : ℝ) 1) := by
+    convert hcontFull using 1
+    norm_cast
+    omega
   obtain ⟨C, hC⟩ :=
     exists_taylor_mean_remainder_bound (n := 2 * m - 1) hcont
   refine ⟨C, fun x hx => ?_⟩
