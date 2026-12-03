@@ -4555,3 +4555,105 @@ theorem g4_minor_arc_lift_arithmetic_fourier_bound
                 (η * N / (R : ℝ) ^ 2)) ^ m)) := by
   exact g4_minor_arc_arithmetic_fourier_bound
     m hm η N α R hη hN hR hsize
+
+
+/-! ### The inverse-eighth-root parameter choice -/
+
+/-- Algebraic encoding of the parameter choice η = R^(-1/8).
+The positivity condition selects the positive eighth root uniquely. -/
+def g4EtaInverseEighthRootCondition (R : ℕ) (η : ℝ) : Prop :=
+  0 < η ∧ η ^ 8 * (R : ℝ) = 1
+
+/-- For R ≥ 1, the inverse-eighth-root choice has 0 < η ≤ 1. -/
+theorem g4_eta_inverse_eighth_root_le_one
+    {R : ℕ} {η : ℝ}
+    (hR : 1 ≤ R)
+    (hη : g4EtaInverseEighthRootCondition R η) :
+    η ≤ 1 := by
+  have hRreal : (1 : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hR
+  have hη8le : η ^ 8 ≤ 1 := by
+    calc
+      η ^ 8 = η ^ 8 * 1 := by ring
+      _ ≤ η ^ 8 * (R : ℝ) :=
+        mul_le_mul_of_nonneg_left hRreal (by positivity)
+      _ = 1 := hη.2
+  by_contra hnot
+  have hηgt : 1 < η := lt_of_not_ge hnot
+  have hη2 : 1 < η ^ 2 := by
+    calc
+      1 < η := hηgt
+      _ = 1 * η := by ring
+      _ < η * η := mul_lt_mul_of_pos_right hηgt (by positivity)
+      _ = η ^ 2 := by ring
+  have hη4 : 1 < η ^ 4 := by
+    calc
+      1 < η ^ 2 := hη2
+      _ = η ^ 2 * 1 := by ring
+      _ < η ^ 2 * η ^ 2 :=
+        mul_lt_mul_of_pos_left hη2 (by positivity)
+      _ = η ^ 4 := by ring
+  have hη8 : 1 < η ^ 8 := by
+    calc
+      1 < η ^ 4 := hη4
+      _ = η ^ 4 * 1 := by ring
+      _ < η ^ 4 * η ^ 4 :=
+        mul_lt_mul_of_pos_left hη4 (by positivity)
+      _ = η ^ 8 := by ring
+  linarith
+
+/-- The eighth-power identity makes R²/η the positive eighth root
+of R^17, exactly matching R^(17/8) in the note. -/
+theorem g4_eta_scaled_R_eighth_power
+    {R : ℕ} {η : ℝ}
+    (hR : 1 ≤ R)
+    (hη : g4EtaInverseEighthRootCondition R η) :
+    ((R : ℝ) ^ 2 / η) ^ 8 = (R : ℝ) ^ 17 := by
+  have hRreal : 0 < (R : ℝ) := by
+    exact_mod_cast (show 0 < R by omega)
+  rw [div_pow]
+  apply (div_eq_iff (pow_ne_zero 8 (ne_of_gt hη.1))).2
+  calc
+    ((R : ℝ) ^ 2) ^ 8 = (R : ℝ) ^ 16 := by ring
+    _ = (R : ℝ) ^ 17 * η ^ 8 := by
+      calc
+        (R : ℝ) ^ 16 = (R : ℝ) ^ 16 * 1 := by ring
+        _ = (R : ℝ) ^ 16 * (η ^ 8 * (R : ℝ)) := by
+          rw [← hη.2]
+        _ = (R : ℝ) ^ 17 * η ^ 8 := by ring
+
+/-- With η = R^(-1/8), the size condition 10 R² ≤ ηN is
+equivalent to 10 R^(17/8) ≤ N, written without fractional powers. -/
+theorem g4_eta_inverse_eighth_root_size_iff
+    {R : ℕ} {η N : ℝ}
+    (hη : g4EtaInverseEighthRootCondition R η) :
+    10 * (R : ℝ) ^ 2 ≤ η * N ↔
+      10 * ((R : ℝ) ^ 2 / η) ≤ N := by
+  constructor
+  · intro h
+    apply (div_le_iff₀ hη.1).2
+    simpa [mul_comm] using h
+  · intro h
+    have hh := (div_le_iff₀ hη.1).1 h
+    simpa [mul_comm] using hh
+
+/-- Major-arc bound with η supplied through the inverse-eighth-root
+parameter condition from the final parameter choice in the note. -/
+theorem g4_major_arc_lift_arithmetic_fourier_bound_of_eta_choice
+    (m : ℕ) (hm : 1 < m)
+    (η N α : ℝ) (R : ℕ)
+    (hη : g4EtaInverseEighthRootCondition R η)
+    (hR : 1 ≤ R)
+    (hsize : 10 * (R : ℝ) ^ 2 ≤ η * N)
+    (hmem : g4MajorArcLift R N α) :
+    ∃ Cquartic Ctail : ℝ, 0 ≤ Cquartic ∧ 0 < Ctail ∧
+      ‖(∑' n : ℤ,
+          Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) - 1‖
+        ≤ Cquartic * η ^ 4 +
+          4 * (R : ℝ) ^ 2 *
+            (Ctail /
+              (((9 / 10 : ℝ) *
+                (η * N / (R : ℝ) ^ 2)) ^ m)) := by
+  exact g4_major_arc_lift_arithmetic_fourier_bound
+    m hm η N α R hη.1 (g4_eta_inverse_eighth_root_le_one hR hη)
+    hR hsize hmem
