@@ -2920,6 +2920,119 @@ theorem g4_bump_poisson_central_frequency_bound_periodic
   simpa [β₀] using hbound
 
 
+/-- The full sixth-order low-frequency expansion of the periodized
+Poisson series, including the noncentral-frequency tail. -/
+theorem g4_bump_poisson_central_frequency_taylor_bound
+    (m : ℕ) (hm : 1 < m) (T β : ℝ)
+    (hT : 1 ≤ T)
+    (hfreq : T * |β - (round β : ℝ)| ≤ 1) :
+    ∃ C₆ Ctail : ℝ, 0 ≤ C₆ ∧ 0 < Ctail ∧
+      ‖g4BumpPoissonSeries T β -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 *
+            (T * |β - (round β : ℝ)|) ^ 4)‖ ≤
+        C₆ * (T * |β - (round β : ℝ)|) ^ 6 +
+          Ctail / T ^ m := by
+  let ξ : ℝ := T * |β - (round β : ℝ)|
+  have hξ0 : 0 ≤ ξ := by
+    dsimp [ξ]
+    exact mul_nonneg (by linarith) (abs_nonneg _)
+  have hξle : |ξ| ≤ 1 := by
+    rw [abs_of_nonneg hξ0]
+    exact hfreq
+  obtain ⟨C₀, hTaylor⟩ := g4BumpFourier_taylor_small_frequency
+  obtain ⟨Ctail, hCtail, hPoisson⟩ :=
+    g4_bump_poisson_central_frequency_bound_periodic m hm T β hT
+  let C₆ : ℝ := max C₀ 0
+  have hC₆ : 0 ≤ C₆ := le_max_right _ _
+  have hTaylorBound :
+      ‖g4BumpFourier ξ -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ ≤
+        C₆ * ξ ^ 6 := by
+    calc
+      _ ≤ C₀ * |ξ| ^ 6 := hTaylor ξ hξle
+      _ = C₀ * ξ ^ 6 := by rw [abs_of_nonneg hξ0]
+      _ ≤ C₆ * ξ ^ 6 :=
+        mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+  have hPoissonBound :
+      ‖g4BumpPoissonSeries T β - g4BumpFourier ξ‖ ≤
+        Ctail / T ^ m := by
+    simpa [g4BumpPoissonSeries, ξ] using hPoisson
+  refine ⟨C₆, Ctail, hC₆, hCtail, ?_⟩
+  change
+    ‖g4BumpPoissonSeries T β -
+      Complex.ofReal
+        (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ ≤
+      C₆ * ξ ^ 6 + Ctail / T ^ m
+  calc
+    ‖g4BumpPoissonSeries T β -
+        Complex.ofReal
+          (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ =
+      ‖(g4BumpPoissonSeries T β - g4BumpFourier ξ) +
+          (g4BumpFourier ξ -
+            Complex.ofReal
+              (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4))‖ := by
+        congr 1
+        abel
+    _ ≤
+      ‖g4BumpPoissonSeries T β - g4BumpFourier ξ‖ +
+        ‖g4BumpFourier ξ -
+          Complex.ofReal
+            (1 - 6 * Real.pi ^ 4 * bumpEvenMoment 2 * ξ ^ 4)‖ :=
+      norm_add_le _ _
+    _ ≤ Ctail / T ^ m + C₆ * ξ ^ 6 :=
+      add_le_add hPoissonBound hTaylorBound
+    _ = C₆ * ξ ^ 6 + Ctail / T ^ m := by ring
+
+
+/-- The quartic small-frequency approximation for the periodized
+Poisson series, with the same power-saving aliasing error. -/
+theorem g4_bump_poisson_central_frequency_quartic_bound
+    (m : ℕ) (hm : 1 < m) (T β : ℝ)
+    (hT : 1 ≤ T)
+    (hfreq : T * |β - (round β : ℝ)| ≤ 1) :
+    ∃ Cquartic Ctail : ℝ, 0 ≤ Cquartic ∧ 0 < Ctail ∧
+      ‖g4BumpPoissonSeries T β - (1 : ℂ)‖ ≤
+        Cquartic * (T * |β - (round β : ℝ)|) ^ 4 +
+          Ctail / T ^ m := by
+  let ξ : ℝ := T * |β - (round β : ℝ)|
+  have hξ0 : 0 ≤ ξ := by
+    dsimp [ξ]
+    exact mul_nonneg (by linarith) (abs_nonneg _)
+  have hξle : |ξ| ≤ 1 := by
+    rw [abs_of_nonneg hξ0]
+    exact hfreq
+  obtain ⟨Cquartic, hCquartic, hQuartic⟩ :=
+    g4BumpFourier_quartic_bound
+  obtain ⟨Ctail, hCtail, hPoisson⟩ :=
+    g4_bump_poisson_central_frequency_bound_periodic m hm T β hT
+  have hQuarticBound :
+      ‖g4BumpFourier ξ - (1 : ℂ)‖ ≤ Cquartic * ξ ^ 4 := by
+    simpa [abs_of_nonneg hξ0] using hQuartic ξ hξle
+  have hPoissonBound :
+      ‖g4BumpPoissonSeries T β - g4BumpFourier ξ‖ ≤
+        Ctail / T ^ m := by
+    simpa [g4BumpPoissonSeries, ξ] using hPoisson
+  refine ⟨Cquartic, Ctail, hCquartic, hCtail, ?_⟩
+  change
+    ‖g4BumpPoissonSeries T β - (1 : ℂ)‖ ≤
+      Cquartic * ξ ^ 4 + Ctail / T ^ m
+  calc
+    ‖g4BumpPoissonSeries T β - (1 : ℂ)‖ =
+      ‖(g4BumpPoissonSeries T β - g4BumpFourier ξ) +
+          (g4BumpFourier ξ - (1 : ℂ))‖ := by
+        congr 1
+        abel
+    _ ≤
+      ‖g4BumpPoissonSeries T β - g4BumpFourier ξ‖ +
+        ‖g4BumpFourier ξ - (1 : ℂ)‖ :=
+      norm_add_le _ _
+    _ ≤ Ctail / T ^ m + Cquartic * ξ ^ 4 :=
+      add_le_add hPoissonBound hQuarticBound
+    _ = Cquartic * ξ ^ 4 + Ctail / T ^ m := by ring
+
+
 /-- Away from every integer frequency by at least L/T, the periodized
 Poisson input is rapidly decreasing.  The first term is controlled by
 Schwartz decay of the central Fourier frequency; the second is the
