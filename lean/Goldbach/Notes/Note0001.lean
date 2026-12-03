@@ -3922,7 +3922,7 @@ theorem g4ArithmeticFourierInput_tsum_eq_fareyPoissonSum
                   ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
                 Complex.ofReal
                   (Goldbach.Notes.Note0001.g4BumpScale
-                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) →
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)))) →
           Summable (fun n : ℤ =>
             ∑ a ∈ s,
               Goldbach.Notes.Note0001.g4BumpCharacter
