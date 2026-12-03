@@ -13,8 +13,9 @@ cancellations through degree m-1 are proved explicitly below.
 
 The exact top weighted node moment is proved below. The actual scaled kernel
 and its support and moment transfer are formalized in the second part of this
-module. Positivity of the central plateau and the uniform Fourier,
-major-arc, and minor-arc estimates remain open obligations.
+module. Positivity of the central plateau, the resulting sign-change argument,
+and the uniform Fourier, Poisson, major-arc, and minor-arc estimates remain
+open obligations.
 -/
 
 open Polynomial
