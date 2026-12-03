@@ -138,7 +138,10 @@ theorem nodePolynomial_eval_zero (m : ℕ) :
   calc
     (nodePolynomial m).eval 0 =
         ∏ i : Fin m, (-(nodeSq m i)) := by
-      simp [nodePolynomial]
+      rw [nodePolynomial, eval_prod]
+      apply Finset.prod_congr rfl
+      intro i hi
+      simp
     _ = ∏ i : Fin m, ((-1 : ℝ) * nodeSq m i) := by
       apply Finset.prod_congr rfl
       intro i hi
@@ -171,11 +174,9 @@ theorem lagrangeWeight_top_moment (m : ℕ) (hm : 2 ≤ m) :
       (X ^ m : ℝ[X]).leadingCoeff = 1 := by simp
       _ = (nodePolynomial m).leadingCoeff := hnodeLeading.symm
   have hdegree :
-      (X ^ m - nodePolynomial m).degree < m := by
-    calc
-      (X ^ m - nodePolynomial m).degree < (X ^ m).degree :=
-        Polynomial.degree_sub_lt_left hdegreeEq hpowNe hleading
-      _ = m := hpowDegree
+      (X ^ m - nodePolynomial m).degree < (m : WithBot ℕ) := by
+    exact (Polynomial.degree_sub_lt_left hdegreeEq hpowNe hleading).trans_eq
+      hpowDegree
   have hinterp :=
     weighted_eval_eq_eval_zero m hm (X ^ m - nodePolynomial m) hdegree
   calc
