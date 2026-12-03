@@ -3365,6 +3365,23 @@ theorem g4ArithmeticScale_pos
   have hRpos : 0 < (R : ℝ) := by exact_mod_cast hRnat
   positivity
 
+
+/-- The integer samples of the modulated, scaled fourth-order kernel
+are summable. This follows from its Schwartz regularity and the
+standard decay estimate for Schwartz functions. -/
+theorem g4BumpPoissonInput_int_summable
+    (T β : ℝ) (hT : 0 < T) :
+    Summable (fun n : ℤ => g4BumpPoissonInput T β (n : ℝ)) := by
+  let f := g4BumpPoissonSchwartz T β hT
+  have hdecay :
+      (f : ℝ → ℂ) =O[cocompact ℝ] (|·| ^ (-2 : ℝ)) :=
+    f.isBigO_cocompact_rpow (-2)
+  have hs : Summable (fun n : ℤ => (f : ℝ → ℂ) n) :=
+    summable_of_isBigO
+      (Real.summable_abs_int_rpow (by norm_num : (1 : ℝ) < 2))
+      (hdecay.comp_tendsto Int.tendsto_coe_cofinite)
+  simpa [f, g4BumpPoissonSchwartz, g4BumpPoissonInput] using hs
+
 /-- The Ramanujan sum is explicitly the finite sum over canonical
 reduced residue representatives. -/
 theorem g4RamanujanSum_eq_reduced_residue_sum
@@ -3859,6 +3876,95 @@ theorem g4ArithmeticFareyPoissonSum_eq
   · intro x hx
     exact (Goldbach.Notes.Note0001.g4ArithmeticResidue_tsum_eq_farey_term
       η N α R x.2 x.1)
+
+
+/-- The complete arithmetic Fourier input has the exact Farey-side
+Poisson representation. The only infinite/finite interchange is
+justified by Schwartz decay of each modulated kernel. -/
+theorem g4ArithmeticFourierInput_tsum_eq_fareyPoissonSum
+    {η N : ℝ} (hη : 0 < η) (hN : 0 < N)
+    (R : ℕ) (α : ℝ) :
+    (∑' n : ℤ,
+      Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) =
+      Goldbach.Notes.Note0001.g4FareyPoissonSum R η N α := by
+  classical
+  have hterm :
+      ∀ q ∈ Finset.Icc 1 R,
+        ∀ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          Summable (fun n : ℤ =>
+            Goldbach.Notes.Note0001.g4BumpCharacter
+                ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+              Complex.ofReal
+                (Goldbach.Notes.Note0001.g4BumpScale
+                  (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
+    intro q hq a ha
+    have hT :
+        0 < η * N * (q : ℝ) / (R : ℝ) :=
+      Goldbach.Notes.Note0001.g4ArithmeticScale_pos hη hN hq
+    simpa [Goldbach.Notes.Note0001.g4BumpPoissonInput] using
+      Goldbach.Notes.Note0001.g4BumpPoissonInput_int_summable
+        (η * N * (q : ℝ) / (R : ℝ))
+        ((a : ℝ) / (q : ℝ) - α) hT
+  have hsumResidues (q : ℕ) (hq : q ∈ Finset.Icc 1 R) :
+      Summable (fun n : ℤ =>
+        ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          Goldbach.Notes.Note0001.g4BumpCharacter
+              ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+            Complex.ofReal
+              (Goldbach.Notes.Note0001.g4BumpScale
+                (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
+    exact summable_finset_sum
+      ((Finset.range q).filter (fun a => Nat.Coprime a q))
+      (fun a n =>
+        Goldbach.Notes.Note0001.g4BumpCharacter
+            ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+          Complex.ofReal
+            (Goldbach.Notes.Note0001.g4BumpScale
+              (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)))
+      (by
+        intro a ha
+        exact hterm q hq a ha)
+  calc
+    (∑' n : ℤ,
+        Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) =
+      ∑' n : ℤ,
+        ∑ q ∈ Finset.Icc 1 R,
+          ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            Goldbach.Notes.Note0001.g4BumpCharacter
+                ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+              Complex.ofReal
+                (Goldbach.Notes.Note0001.g4BumpScale
+                  (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+        apply tsum_congr
+        intro n
+        exact Goldbach.Notes.Note0001.g4ArithmeticFourierInput_eq_reduced_residue_sum
+          η N α R n
+    _ = ∑ q ∈ Finset.Icc 1 R,
+          ∑' n : ℤ,
+            ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+              Goldbach.Notes.Note0001.g4BumpCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (Goldbach.Notes.Note0001.g4BumpScale
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+        rw [Summable.tsum_finsetSum (by
+          intro q hq
+          exact hsumResidues q hq)]
+    _ = ∑ q ∈ Finset.Icc 1 R,
+          ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            ∑' n : ℤ,
+              Goldbach.Notes.Note0001.g4BumpCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (Goldbach.Notes.Note0001.g4BumpScale
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)) := by
+        apply Finset.sum_congr rfl
+        intro q hq
+        exact Summable.tsum_finsetSum (by
+          intro a ha
+          exact hterm q hq a ha)
+    _ = Goldbach.Notes.Note0001.g4FareyPoissonSum R η N α :=
+      g4ArithmeticFareyPoissonSum_eq η N α R
 
 
 /-- The noncentral Farey set is the Farey set with its chosen central
