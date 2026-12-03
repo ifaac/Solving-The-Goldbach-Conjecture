@@ -86,7 +86,10 @@ theorem weighted_eval_eq_eval_zero
 /-- The weights have total mass one. -/
 theorem lagrangeWeight_mass (m : ℕ) (hm : 2 ≤ m) :
     (∑ i : Fin m, lagrangeWeight m i) = 1 := by
-  have h := weighted_eval_eq_eval_zero m hm (1 : ℝ[X]) (by omega)
+  have hmpos : 0 < m := lt_of_lt_of_le (by decide : 0 < 2) hm
+  have hdeg : (1 : ℝ[X]).degree < m := by
+    simpa using (WithBot.coe_lt_coe.mpr hmpos)
+  have h := weighted_eval_eq_eval_zero m hm (1 : ℝ[X]) hdeg
   simpa using h
 
 /-- All positive even moments below order 2m are cancelled by the
