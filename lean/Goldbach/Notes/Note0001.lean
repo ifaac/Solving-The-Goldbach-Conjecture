@@ -2,6 +2,7 @@ import Mathlib
 
 set_option maxHeartbeats 1000000
 
+open Filter
 open scoped FourierTransform SchwartzMap
 
 /-!
@@ -3913,17 +3914,37 @@ theorem g4ArithmeticFourierInput_tsum_eq_fareyPoissonSum
             Complex.ofReal
               (Goldbach.Notes.Note0001.g4BumpScale
                 (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
-    exact summable_finset_sum
-      ((Finset.range q).filter (fun a => Nat.Coprime a q))
-      (fun a n =>
-        Goldbach.Notes.Note0001.g4BumpCharacter
-            ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
-          Complex.ofReal
-            (Goldbach.Notes.Note0001.g4BumpScale
-              (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ)))
-      (by
-        intro a ha
-        exact hterm q hq a ha)
+    have hfinite :
+        ∀ s : Finset ℕ,
+          (∀ a ∈ s,
+            Summable (fun n : ℤ =>
+              Goldbach.Notes.Note0001.g4BumpCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (Goldbach.Notes.Note0001.g4BumpScale
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) →
+          Summable (fun n : ℤ =>
+            ∑ a ∈ s,
+              Goldbach.Notes.Note0001.g4BumpCharacter
+                  ((a : ℝ) / (q : ℝ) - α) (n : ℝ) *
+                Complex.ofReal
+                  (Goldbach.Notes.Note0001.g4BumpScale
+                    (η * N * (q : ℝ) / (R : ℝ)) (n : ℝ))) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+          intro _
+          simp
+      | @insert a s ha ih =>
+          intro hs
+          simp only [Finset.sum_insert ha]
+          exact (hs a (Finset.mem_insert_self a s)).add
+            (ih (by
+              intro b hb
+              exact hs b (Finset.mem_insert_of_mem hb)))
+    exact hfinite _ (by
+      intro a ha
+      exact hterm q hq a ha)
   calc
     (∑' n : ℤ,
         Goldbach.Notes.Note0001.g4ArithmeticFourierInput η N R α n) =
