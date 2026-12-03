@@ -468,7 +468,7 @@ theorem higherOrderKernel_topMoment (m : ℕ) (hm : 2 ≤ m) :
 theorem nodePolynomial_eval_neg (m : ℕ) (s : ℝ) :
     (nodePolynomial m).eval (-s) =
       ∏ i : Fin m, (-s - nodeSq m i) := by
-  simp [nodePolynomial]
+  simp only [nodePolynomial, eval_prod, eval_sub, eval_X, eval_C]
 
 /-- The signed product formula for the negative-parameter evaluation. -/
 theorem nodePolynomial_eval_neg_formula (m : ℕ) (s : ℝ) :
@@ -523,6 +523,7 @@ theorem nodeResolventQuotient_mul (m : ℕ) (s : ℝ) :
 theorem nodeResolventQuotient_degree_lt
     (m : ℕ) (hm : 2 ≤ m) (s : ℝ) :
     (nodeResolventQuotient m s).degree < m := by
+  have hmpos : 0 < m := by omega
   have hpMonic : (nodePolynomial m).Monic := nodePolynomial_monic m
   have hpNe : nodePolynomial m ≠ 0 := hpMonic.ne_zero
   have hpDegree : (nodePolynomial m).degree = m := by
@@ -532,7 +533,7 @@ theorem nodeResolventQuotient_degree_lt
         (nodePolynomial m).degree := by
     calc
       (C ((nodePolynomial m).eval (-s))).degree ≤ 0 := Polynomial.degree_C_le
-      _ < (m : WithBot ℕ) := WithBot.coe_lt_coe.mpr (by omega)
+      _ < (m : WithBot ℕ) := WithBot.coe_lt_coe.mpr hmpos
       _ = (nodePolynomial m).degree := hpDegree.symm
   have hnumDegree :
       (nodeResolventNumerator m s).degree = m := by
@@ -541,7 +542,7 @@ theorem nodeResolventQuotient_degree_lt
   have hnumNe : nodeResolventNumerator m s ≠ 0 := by
     apply ne_zero_of_degree_gt
     rw [hnumDegree]
-    exact WithBot.coe_pos.mpr (by omega)
+    exact WithBot.coe_pos.mpr hmpos
   have hdenDegree : (0 : WithBot ℕ) < (X + C s : ℝ[X]).degree := by
     rw [Polynomial.degree_X_add_C]
     exact WithBot.coe_pos.mpr (by norm_num)
@@ -634,7 +635,7 @@ theorem lagrangeWeight_resolvent_identity
     calc
       _ = s * (pval *
           (∑ i : Fin m,
-            lagrangeWeight m i / (nodeSq m i + s)) := by ring
+            lagrangeWeight m i / (nodeSq m i + s))) := by ring
       _ = s * Q.eval 0 := by rw [hsumMul]
       _ = pval - pzero := hzero
   have hsign : (-1 : ℝ) ^ m ≠ 0 :=
