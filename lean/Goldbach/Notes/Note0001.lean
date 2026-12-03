@@ -2860,7 +2860,7 @@ theorem g4BumpPoissonInput_neg (T β t : ℝ) :
   · congr 1
     push_cast
     ring
-  · exact congrArg Complex.ofReal (g4BumpScale_even T t)
+  · exact (congrArg Complex.ofReal (g4BumpScale_even T t)).symm
 
 /-- The periodized Poisson sum is even in its frequency parameter.
 This makes the sign convention in the Farey term identical to the
