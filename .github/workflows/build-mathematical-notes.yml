@@ -1,4 +1,4 @@
-name: Build mathematical notes.
+name: Build mathematical notes
 
 on:
   push:
