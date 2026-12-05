@@ -593,4 +593,58 @@ theorem reciprocal_residue_representation
   rw [Nat.mod_eq_of_lt hsumlt, Nat.mod_eq_of_lt hn] at hmodpq
   exact hmodpq
 
+
+/-!
+## Canonical reciprocal residues
+
+The residues are now constructed as the least nonnegative representatives
+of the modular inverses.  This removes the need to assume the two
+congruences abstractly when applying the CRT converse.
+-/
+
+/-- The least nonnegative representative of n times the inverse of p
+modulo q. -/
+noncomputable def reciprocalResidue (n p q : ℕ) : ℕ :=
+  ((n : ZMod q) * (p : ZMod q)⁻¹).val
+
+/-- The canonical reciprocal residue is strictly below a positive
+modulus, hence is the least nonnegative representative. -/
+theorem reciprocal_residue_lt
+    {n p q : ℕ} (hq : 0 < q) :
+    reciprocalResidue n p q < q := by
+  letI : NeZero q := ⟨Nat.ne_of_gt hq⟩
+  exact ZMod.val_lt _
+
+/-- Multiplication by p recovers n modulo q whenever p and q are
+coprime. -/
+theorem reciprocal_residue_mul_mod
+    (n p q : ℕ) (hcop : Nat.Coprime p q) :
+    reciprocalResidue n p q * p ≡ n [MOD q] := by
+  have hpunit : IsUnit (p : ZMod q) :=
+    (ZMod.isUnit_iff_coprime p q).2 hcop
+  apply (ZMod.natCast_eq_natCast_iff).1
+  change ((reciprocalResidue n p q * p : ℕ) : ZMod q) = (n : ZMod q)
+  rw [Nat.cast_mul, ZMod.natCast_zmod_val]
+  unfold reciprocalResidue
+  calc
+    (n : ZMod q) * (p : ZMod q)⁻¹ * (p : ZMod q)
+        = (n : ZMod q) * ((p : ZMod q)⁻¹ * (p : ZMod q)) := by ring
+    _ = n := by
+      rw [ZMod.inv_mul_of_unit (p : ZMod q) hpunit]
+      simp
+
+/-- The two canonical reciprocal residues give the exact cofactor
+representation whenever their cofactor sum is shorter than pq. -/
+theorem reciprocal_residues_give_representation
+    {n B p q : ℕ}
+    (hcop : Nat.Coprime p q)
+    (ha : reciprocalResidue n p q ≤ B)
+    (hb : reciprocalResidue n q p ≤ B)
+    (hshort : B * (p + q) < p * q)
+    (hn : n < p * q) :
+    reciprocalResidue n p q * p + reciprocalResidue n q p * q = n := by
+  apply reciprocal_residue_representation hcop ha hb hshort hn
+  · exact reciprocal_residue_mul_mod n p q hcop
+  · exact reciprocal_residue_mul_mod n q p hcop.symm
+
 end Goldbach.Notes.Note0072
