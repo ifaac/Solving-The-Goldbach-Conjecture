@@ -618,14 +618,17 @@ theorem reciprocal_residue_lt
 /-- Multiplication by p recovers n modulo q whenever p and q are
 coprime. -/
 theorem reciprocal_residue_mul_mod
-    (n p q : ℕ) (hcop : Nat.Coprime p q) :
+    (n p q : ℕ) (hq : q ≠ 0) (hcop : Nat.Coprime p q) :
     reciprocalResidue n p q * p ≡ n [MOD q] := by
+  letI : NeZero q := ⟨hq⟩
   have hpunit : IsUnit (p : ZMod q) :=
     (ZMod.isUnit_iff_coprime p q).2 hcop
-  apply (ZMod.natCast_eq_natCast_iff).1
+  apply (ZMod.natCast_eq_natCast_iff
+    (reciprocalResidue n p q * p) n q).1
   change ((reciprocalResidue n p q * p : ℕ) : ZMod q) = (n : ZMod q)
-  rw [Nat.cast_mul, ZMod.natCast_zmod_val]
+  rw [Nat.cast_mul]
   unfold reciprocalResidue
+  rw [ZMod.natCast_zmod_val]
   calc
     (n : ZMod q) * (p : ZMod q)⁻¹ * (p : ZMod q)
         = (n : ZMod q) * ((p : ZMod q)⁻¹ * (p : ZMod q)) := by ring
@@ -638,13 +641,14 @@ representation whenever their cofactor sum is shorter than pq. -/
 theorem reciprocal_residues_give_representation
     {n B p q : ℕ}
     (hcop : Nat.Coprime p q)
+    (hp : p ≠ 0) (hq : q ≠ 0)
     (ha : reciprocalResidue n p q ≤ B)
     (hb : reciprocalResidue n q p ≤ B)
     (hshort : B * (p + q) < p * q)
     (hn : n < p * q) :
     reciprocalResidue n p q * p + reciprocalResidue n q p * q = n := by
   apply reciprocal_residue_representation hcop ha hb hshort hn
-  · exact reciprocal_residue_mul_mod n p q hcop
-  · exact reciprocal_residue_mul_mod n q p hcop.symm
+  · exact reciprocal_residue_mul_mod n p q hq hcop
+  · exact reciprocal_residue_mul_mod n q p hp hcop.symm
 
 end Goldbach.Notes.Note0072
