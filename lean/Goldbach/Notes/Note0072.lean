@@ -189,6 +189,7 @@ The chord from the point e(t) on the unit circle to 1 has length
 at least four times the distance of t to the nearest integer,
 for 0<t<1.
 -/
+set_option maxHeartbeats 1000000 in
 theorem norm_one_sub_character_lower
     (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) :
     4 * min t (1 - t) ≤ ‖(1 : ℂ) - e t‖ := by
@@ -229,6 +230,7 @@ A complete finite geometric progression with a nonintegral phase
 has the standard reciprocal-distance bound. This is the analytic
 estimate behind (3.4) in Note 0072; no prime estimate is involved.
 -/
+set_option maxHeartbeats 1000000 in
 theorem diagonal_geometric_kernel_norm_bound
     {L : ℝ} {p q : ℕ}
     (hp : 0 < p) (hq : 0 < q)
@@ -246,7 +248,7 @@ theorem diagonal_geometric_kernel_norm_bound
     dsimp [t]
     rw [div_lt_one (by positivity)]
     exact hLlt
-  have hgeom := Goldbach.UpperTail.upper_tail_geometric_sum hp hq
+  have hgeom := Goldbach.UpperTail.upper_tail_geometric_sum (L := L) hp hq
   have hnormeq :
       ‖(∑ h ∈ Finset.range p,
           e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ))))‖ *
