@@ -122,4 +122,64 @@ theorem off_diagonal_is_negative_diagonal
   rw [hdecomp, hvanish]
   ring
 
+
+
+/-!
+## Weighted prime-pair aggregation
+
+The prime sums in Section 4 are controlled by Mathlib's formal
+Chebyshev bound. These lemmas isolate the finite prime-summation
+estimates needed in the final aggregation.
+-/
+
+/-- Chebyshev's explicit upper bound for the logarithmically weighted
+prime sum up to a natural-number cutoff. -/
+theorem prime_log_weight_sum_le (N : ℕ) :
+    (∑ p ∈ Nat.primesLE N, Real.log (p : ℝ)) ≤
+      Real.log 4 * (N : ℝ) := by
+  rw [← Chebyshev.theta_eq_sum_primesLE_log]
+  exact Chebyshev.theta_le_log4_mul_x (x := (N : ℝ)) (by positivity)
+
+/-- The weighted sum over pairs of primes p < q up to N is bounded
+by the square of the Chebyshev upper bound. -/
+theorem weighted_prime_pair_sum_le_square (N : ℕ) :
+    (∑ q ∈ Nat.primesLE N,
+      Real.log (q : ℝ) *
+        (∑ p ∈ (Nat.primesLE N).filter (fun p => p < q),
+          Real.log (p : ℝ))) ≤
+      (Real.log 4 * (N : ℝ)) ^ 2 := by
+  let P : Finset ℕ := Nat.primesLE N
+  let T : ℝ := ∑ p ∈ P, Real.log (p : ℝ)
+  have hlog (p : ℕ) (hp : p ∈ P) : 0 ≤ Real.log (p : ℝ) := by
+    apply Real.log_nonneg
+    exact_mod_cast (Nat.one_lt_of_mem_primesLE hp).le
+  have hT : T ≤ Real.log 4 * (N : ℝ) := by
+    dsimp [T, P]
+    exact prime_log_weight_sum_le N
+  have hT0 : 0 ≤ T := by
+    dsimp [T]
+    exact Finset.sum_nonneg (fun p hp => hlog p hp)
+  have hbound0 : 0 ≤ Real.log 4 * (N : ℝ) :=
+    mul_nonneg (Real.log_nonneg (by norm_num)) (by positivity)
+  calc
+    (∑ q ∈ P,
+      Real.log (q : ℝ) *
+        (∑ p ∈ P.filter (fun p => p < q), Real.log (p : ℝ)))
+        ≤ ∑ q ∈ P, Real.log (q : ℝ) * T := by
+          apply Finset.sum_le_sum
+          intro q hq
+          apply mul_le_mul_of_nonneg_left
+          · exact Finset.sum_le_sum_of_subset_of_nonneg
+              (Finset.filter_subset _ _)
+              (by
+                intro p hp hnot
+                exact hlog p hp)
+          · exact hlog q hq
+    _ = T * T := by
+          rw [← Finset.sum_mul]
+          simp [T]
+    _ ≤ (Real.log 4 * (N : ℝ)) ^ 2 := by
+          nlinarith [mul_nonneg (sub_nonneg.mpr hT)
+            (add_nonneg hT0 hbound0)]
+
 end Goldbach.Notes.Note0072
