@@ -319,8 +319,10 @@ theorem sum_divisor_counts_le_log (B : ℕ) :
           exact Nat.cast_div_le
     _ = (B : ℝ) *
           (∑ d ∈ Finset.Ioc 0 B, (1 : ℝ) / (d : ℝ)) := by
-          simp_rw [div_eq_mul_inv, one_div]
           rw [← Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro d hd
+          field_simp [ne_of_gt (Finset.mem_Ioc.mp hd).1]
     _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) := by
           exact mul_le_mul_of_nonneg_left hharmonic (by positivity)
 
@@ -378,6 +380,8 @@ theorem norm_one_sub_e (x : ℝ) :
   rw [Complex.norm_eq_sqrt_sq_add_sq]
   simp only [Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im,
     e_re, Goldbach.UpperTail.e_im]
+  have harg : 2 * Real.pi * x = 2 * (Real.pi * x) := by ring
+  rw [harg]
   have hrad :
       (1 - Real.cos (2 * (Real.pi * x))) ^ 2 +
         (0 - Real.sin (2 * (Real.pi * x))) ^ 2 =
