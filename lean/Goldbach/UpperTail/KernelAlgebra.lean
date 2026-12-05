@@ -14,6 +14,12 @@ namespace Goldbach.UpperTail
 noncomputable def e (x : ℝ) : ℂ :=
   Complex.exp ((2 * Real.pi * x) * Complex.I)
 
+/-- The additive character always has unit complex modulus. -/
+theorem e_norm (x : ℝ) : ‖e x‖ = 1 := by
+  unfold e
+  rw [Complex.norm_exp]
+  simp
+
 /-- Additivity of the additive character. -/
 theorem e_add (x y : ℝ) : e (x + y) = e x * e y := by
   unfold e
