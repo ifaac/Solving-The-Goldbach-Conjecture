@@ -770,10 +770,10 @@ theorem low_prime_diagonal_phase_identity
         ((p : ℝ) * (q : ℝ)) := by
     rw [hcast_sub]
     field_simp [hpR, hqR]
-    <;> ring
+    <;> ring_nf
   calc
-    Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (q : ℝ))) *
-        Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (p : ℝ))) *
+    Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (p : ℝ))) *
+        Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (q : ℝ))) *
         Goldbach.UpperTail.e
           (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)))
       = Goldbach.UpperTail.e
