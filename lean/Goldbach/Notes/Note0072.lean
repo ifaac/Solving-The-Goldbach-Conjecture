@@ -398,4 +398,150 @@ theorem norm_one_sub_e (x : ℝ) :
   rw [hrad, Real.sqrt_sq_eq_abs]
   simp
 
+
+
+/-!
+## Finite geometric-kernel magnitude bound
+
+The unit-circle chord is bounded below by the distance of its
+frequency from the nearest integer. Combined with the exact finite
+geometric identity above, this gives the magnitude estimate used
+in both ranges of Section 3 of Research Note 0072.
+-/
+
+/-- On one period, the sine of pi times x controls the distance
+to the nearest endpoint of the unit interval. -/
+theorem twice_min_le_abs_sin_pi_mul
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    2 * min x (1 - x) ≤ |Real.sin (Real.pi * x)| := by
+  have hsin_nonneg : 0 ≤ Real.sin (Real.pi * x) := by
+    apply Real.sin_nonneg_of_nonneg_of_le_pi
+    · exact mul_nonneg (le_of_lt Real.pi_pos) (le_of_lt hx0)
+    · calc
+        Real.pi * x ≤ Real.pi * 1 :=
+          mul_le_mul_of_nonneg_left hx1.le (le_of_lt Real.pi_pos)
+        _ = Real.pi := by ring
+  by_cases hhalf : x ≤ 1 / 2
+  · have harg : Real.pi * x ≤ Real.pi / 2 := by
+      calc
+        Real.pi * x ≤ Real.pi * (1 / 2) :=
+          mul_le_mul_of_nonneg_left hhalf (le_of_lt Real.pi_pos)
+        _ = Real.pi / 2 := by ring
+    have hsin := Real.mul_le_sin
+      (mul_nonneg (le_of_lt Real.pi_pos) (le_of_lt hx0)) harg
+    have hmin : min x (1 - x) = x := min_eq_left (by linarith)
+    rw [hmin, abs_of_nonneg hsin_nonneg]
+    have hscale : (2 / Real.pi) * (Real.pi * x) = 2 * x := by
+      field_simp [ne_of_gt Real.pi_pos]
+      <;> ring
+    rw [hscale] at hsin
+    exact hsin
+  · have hhalf' : 1 / 2 < x := lt_of_not_ge hhalf
+    let y : ℝ := 1 - x
+    have hy0 : 0 < y := by dsimp [y]; linarith
+    have hyhalf : y ≤ 1 / 2 := by dsimp [y]; linarith
+    have harg : Real.pi * y ≤ Real.pi / 2 := by
+      calc
+        Real.pi * y ≤ Real.pi * (1 / 2) :=
+          mul_le_mul_of_nonneg_left hyhalf (le_of_lt Real.pi_pos)
+        _ = Real.pi / 2 := by ring
+    have hsinY := Real.mul_le_sin
+      (mul_nonneg (le_of_lt Real.pi_pos) (le_of_lt hy0)) harg
+    have hsinEq : Real.sin (Real.pi * x) = Real.sin (Real.pi * y) := by
+      have hargEq : Real.pi * x = Real.pi - Real.pi * y := by
+        dsimp [y]
+        ring
+      rw [hargEq, Real.sin_pi_sub]
+    have hmin : min x (1 - x) = y := by
+      dsimp [y]
+      exact min_eq_right (by linarith)
+    rw [hmin, abs_of_nonneg hsin_nonneg, hsinEq]
+    have hscale : (2 / Real.pi) * (Real.pi * y) = 2 * y := by
+      field_simp [ne_of_gt Real.pi_pos]
+      <;> ring
+    rw [hscale] at hsinY
+    exact hsinY
+
+/-- The chord from 1 to the additive character is at least four
+times the distance of x from the nearest endpoint of [0,1]. -/
+theorem norm_one_sub_e_lower
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    4 * min x (1 - x) ≤ ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ := by
+  rw [norm_one_sub_e]
+  have hsin := twice_min_le_abs_sin_pi_mul hx0 hx1
+  nlinarith
+
+/-- The finite geometric character sum is bounded by the reciprocal
+of twice the distance of its normalized frequency from the nearest
+integer. This is the exact constant form of (3.4) in Note 0072. -/
+theorem finite_geometric_character_sum_bound
+    {L p q : ℕ}
+    (hLpos : 0 < L) (hLlt : L < p * q)
+    (hp : 0 < p) (hq : 0 < q) :
+    ‖∑ h ∈ Finset.range p,
+      Goldbach.UpperTail.e
+        (((h : ℝ) * (L : ℝ)) / ((p : ℝ) * (q : ℝ)))‖ ≤
+      1 / (2 * min ((L : ℝ) / ((p : ℝ) * (q : ℝ)))
+        (1 - (L : ℝ) / ((p : ℝ) * (q : ℝ)))) := by
+  let x : ℝ := (L : ℝ) / ((p : ℝ) * (q : ℝ))
+  let S : ℂ := ∑ h ∈ Finset.range p,
+    Goldbach.UpperTail.e
+      (((h : ℝ) * (L : ℝ)) / ((p : ℝ) * (q : ℝ)))
+  have hpR : 0 < (p : ℝ) := by exact_mod_cast hp
+  have hqR : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hden : 0 < (p : ℝ) * (q : ℝ) := mul_pos hpR hqR
+  have hLR : 0 < (L : ℝ) := by exact_mod_cast hLpos
+  have hLltR : (L : ℝ) < (p : ℝ) * (q : ℝ) := by exact_mod_cast hLlt
+  have hx0 : 0 < x := by
+    dsimp [x]
+    exact div_pos hLR hden
+  have hx1 : x < 1 := by
+    dsimp [x]
+    exact (div_lt_iff₀ hden).2 hLltR
+  have hmin : 0 < min x (1 - x) := lt_min hx0 (sub_pos.mpr hx1)
+  have hchord : 4 * min x (1 - x) ≤
+      ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ :=
+    norm_one_sub_e_lower hx0 hx1
+  have hgeom := Goldbach.UpperTail.upper_tail_geometric_sum hp hq
+  have hprod :
+      ‖S‖ * ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ =
+        ‖(1 : ℂ) -
+          Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ := by
+    have h := congrArg (fun z : ℂ => ‖z‖) hgeom
+    simpa [S, x, norm_mul] using h
+  have hunit :
+      ‖Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ = 1 := by
+    simp [Goldbach.UpperTail.e, Complex.norm_exp_ofReal_mul_I]
+  have htop :
+      ‖(1 : ℂ) -
+        Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ ≤ 2 := by
+    calc
+      ‖(1 : ℂ) -
+          Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ ≤
+          ‖(1 : ℂ)‖ +
+            ‖Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ :=
+        norm_sub_le _ _
+      _ = 2 := by simp [hunit]
+  have hmain : ‖S‖ * (4 * min x (1 - x)) ≤ 2 := by
+    calc
+      ‖S‖ * (4 * min x (1 - x)) ≤
+          ‖S‖ * ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ :=
+        mul_le_mul_of_nonneg_left hchord (norm_nonneg _)
+      _ = ‖(1 : ℂ) -
+          Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ := hprod
+      _ ≤ 2 := htop
+  have hdenpos : 0 < 4 * min x (1 - x) := by positivity
+  have hbound : ‖S‖ ≤ 2 / (4 * min x (1 - x)) :=
+    (le_div_iff₀ hdenpos).2 hmain
+  calc
+    ‖∑ h ∈ Finset.range p,
+      Goldbach.UpperTail.e
+        (((h : ℝ) * (L : ℝ)) / ((p : ℝ) * (q : ℝ)))‖
+        = ‖S‖ := by rfl
+    _ ≤ 2 / (4 * min x (1 - x)) := hbound
+    _ = 1 / (2 * min x (1 - x)) := by
+      field_simp [ne_of_gt hmin]
+      <;> ring
+
+
 end Goldbach.Notes.Note0072
