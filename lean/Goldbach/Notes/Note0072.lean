@@ -181,4 +181,56 @@ theorem weighted_prime_pair_sum_le_square (N : ℕ) :
           nlinarith [mul_nonneg (sub_nonneg.mpr hT)
             (add_nonneg hT0 hbound0)]
 
+
+
+/-- The reciprocal-weighted prime-pair sum needed for the near-square
+range in Section 4 is O(N), with an explicit Chebyshev constant. -/
+theorem weighted_prime_pair_reciprocal_sum_le (N : ℕ) :
+    (∑ q ∈ Nat.primesLE N,
+      Real.log (q : ℝ) *
+        ((∑ p ∈ (Nat.primesLE N).filter (fun p => p < q),
+          Real.log (p : ℝ)) / (q : ℝ))) ≤
+      (Real.log 4) ^ 2 * (N : ℝ) := by
+  let P : Finset ℕ := Nat.primesLE N
+  calc
+    (∑ q ∈ P,
+      Real.log (q : ℝ) *
+        ((∑ p ∈ P.filter (fun p => p < q),
+          Real.log (p : ℝ)) / (q : ℝ)))
+        ≤ ∑ q ∈ P, Real.log (q : ℝ) * Real.log 4 := by
+          apply Finset.sum_le_sum
+          intro q hq
+          have hqpos : (0 : ℝ) < (q : ℝ) := by
+            exact_mod_cast (Nat.prime_of_mem_primesLE hq).pos
+          have hlogq : 0 ≤ Real.log (q : ℝ) := by
+            apply Real.log_nonneg
+            exact_mod_cast (Nat.one_lt_of_mem_primesLE hq).le
+          have hinner :
+              (∑ p ∈ P.filter (fun p => p < q), Real.log (p : ℝ)) ≤
+                Real.log 4 * (q : ℝ) := by
+            calc
+              (∑ p ∈ P.filter (fun p => p < q), Real.log (p : ℝ))
+                  ≤ ∑ p ∈ Nat.primesLE q, Real.log (p : ℝ) := by
+                    apply Finset.sum_le_sum_of_subset_of_nonneg
+                    · intro p hp
+                      rcases Finset.mem_filter.mp hp with ⟨hpP, hpq⟩
+                      exact Nat.mem_primesLE.mpr
+                        ⟨Nat.le_of_lt hpq, Nat.prime_of_mem_primesLE hpP⟩
+                    · intro p hp hnot
+                      apply Real.log_nonneg
+                      exact_mod_cast (Nat.one_lt_of_mem_primesLE hp).le
+              _ ≤ Real.log 4 * (q : ℝ) := prime_log_weight_sum_le q
+          have hinner_div :
+              (∑ p ∈ P.filter (fun p => p < q), Real.log (p : ℝ)) /
+                  (q : ℝ) ≤ Real.log 4 :=
+            (div_le_iff₀ hqpos).2 hinner
+          exact mul_le_mul_of_nonneg_left hinner_div hlogq
+    _ = (∑ q ∈ P, Real.log (q : ℝ)) * Real.log 4 := by
+          rw [← Finset.sum_mul]
+    _ ≤ (Real.log 4 * (N : ℝ)) * Real.log 4 := by
+          apply mul_le_mul_of_nonneg_right
+          · simpa [P] using prime_log_weight_sum_le N
+          · exact Real.log_nonneg (by norm_num)
+    _ = (Real.log 4) ^ 2 * (N : ℝ) := by ring
+
 end Goldbach.Notes.Note0072
