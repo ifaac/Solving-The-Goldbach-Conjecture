@@ -694,4 +694,95 @@ theorem low_range_reciprocal_pair_vanishes
     · simp [reciprocalPairContribution, supportedCofactorWeight, ha, hb]
   · simp [reciprocalPairContribution, supportedCofactorWeight, ha]
 
+
+/-!
+## Fourier coefficients and the diagonal
+
+The following definitions use the exact finite support from Note 0067.
+The next lemma records the crossed phase which turns the equal-frequency
+diagonal into the geometric kernel of Section 3.
+-/
+
+/-- The normalized finite Fourier coefficient of the supported
+cofactor function at modulus r and frequency h. -/
+noncomputable def lowPrimeFourierCoefficient
+    (U B₁ B₂ r h : ℕ) : ℂ :=
+  (1 / (r : ℂ)) *
+    ∑ a ∈ Finset.Ioc B₁ B₂,
+      (cU U a : ℂ) *
+        Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (r : ℝ)))
+
+/-- The equal-frequency Fourier diagonal for p<q. -/
+noncomputable def lowPrimeDiagonal
+    (U B₁ B₂ n p q : ℕ) : ℂ :=
+  ∑ h ∈ Finset.range p,
+    lowPrimeFourierCoefficient U B₁ B₂ q h *
+      lowPrimeFourierCoefficient U B₁ B₂ p h *
+        Goldbach.UpperTail.e
+          (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)))
+
+/-- The L1 mass of the truncated Möbius coefficient on the actual
+cofactor support is bounded by the full divisor first moment. -/
+theorem sum_abs_cU_on_support_le_log (U B₁ B₂ : ℕ) :
+    (∑ a ∈ Finset.Ioc B₁ B₂,
+      ((|cU U a| : ℤ) : ℝ)) ≤
+        (B₂ : ℝ) * (1 + Real.log (B₂ : ℝ)) := by
+  calc
+    (∑ a ∈ Finset.Ioc B₁ B₂,
+      ((|cU U a| : ℤ) : ℝ))
+        ≤ ∑ a ∈ Finset.Ioc 0 B₂,
+            ((|cU U a| : ℤ) : ℝ) := by
+          apply Finset.sum_le_sum_of_subset_of_nonneg
+          · intro a ha
+            rcases Finset.mem_Ioc.mp ha with ⟨ha₁, ha₂⟩
+            exact Finset.mem_Ioc.mpr ⟨by omega, ha₂⟩
+          · intro a ha hnot
+            positivity
+    _ ≤ (B₂ : ℝ) * (1 + Real.log (B₂ : ℝ)) :=
+      sum_abs_cU_le_log U B₂
+
+/-- Exact crossed phase identity: the two Fourier factors and the
+reciprocal diagonal phase combine to the numerator n-aq-bp. -/
+theorem low_prime_diagonal_phase_identity
+    {n p q a b h : ℕ}
+    (hp : p ≠ 0) (hq : q ≠ 0)
+    (hcutoff : a * q + b * p ≤ n) :
+    Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (q : ℝ))) *
+      Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (p : ℝ))) *
+      Goldbach.UpperTail.e
+        (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) =
+      Goldbach.UpperTail.e
+        (((h : ℝ) * ((n - (a * q + b * p) : ℕ) : ℝ)) /
+          ((p : ℝ) * (q : ℝ))) := by
+  have hpR : (p : ℝ) ≠ 0 := by exact_mod_cast hp
+  have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
+  have hcast_sub :
+      ((n - (a * q + b * p) : ℕ) : ℝ) =
+        (n : ℝ) - (a : ℝ) * (q : ℝ) - (b : ℝ) * (p : ℝ) := by
+    rw [Nat.cast_sub hcutoff]
+    push_cast
+    ring
+  have harg :
+      -((h : ℝ) * (a : ℝ) / (q : ℝ)) -
+        ((h : ℝ) * (b : ℝ) / (p : ℝ)) +
+        ((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)) =
+      ((h : ℝ) * ((n - (a * q + b * p) : ℕ) : ℝ)) /
+        ((p : ℝ) * (q : ℝ)) := by
+    rw [hcast_sub]
+    field_simp [hpR, hqR]
+    <;> ring
+  calc
+    Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (q : ℝ))) *
+        Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (p : ℝ))) *
+        Goldbach.UpperTail.e
+          (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)))
+      = Goldbach.UpperTail.e
+          (-((h : ℝ) * (a : ℝ) / (q : ℝ)) -
+            ((h : ℝ) * (b : ℝ) / (p : ℝ)) +
+            ((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
+          rw [← Goldbach.UpperTail.e_add, ← Goldbach.UpperTail.e_add]
+    _ = Goldbach.UpperTail.e
+          (((h : ℝ) * ((n - (a * q + b * p) : ℕ) : ℝ)) /
+            ((p : ℝ) * (q : ℝ))) := by rw [harg]
+
 end Goldbach.Notes.Note0072
