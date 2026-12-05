@@ -363,4 +363,28 @@ theorem sum_abs_cU_le_log (U B : ℕ) :
     _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) :=
       sum_divisor_counts_le_log B
 
+
+
+/-- Real part of the additive character. -/
+theorem e_re (x : ℝ) :
+    (Goldbach.UpperTail.e x).re = Real.cos (2 * Real.pi * x) := by
+  simpa [Goldbach.UpperTail.e] using
+    (Complex.exp_ofReal_mul_I_re (2 * Real.pi * x))
+
+/-- Exact chord length on the unit circle for the additive character. -/
+theorem norm_one_sub_e (x : ℝ) :
+    ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ =
+      2 * |Real.sin (Real.pi * x)| := by
+  rw [Complex.norm_eq_sqrt_sq_add_sq]
+  simp only [Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im,
+    e_re, Goldbach.UpperTail.e_im]
+  have hrad :
+      (1 - Real.cos (2 * (Real.pi * x))) ^ 2 +
+        (0 - Real.sin (2 * (Real.pi * x))) ^ 2 =
+        (2 * Real.sin (Real.pi * x)) ^ 2 := by
+    rw [Real.cos_two_mul, Real.sin_two_mul]
+    nlinarith [Real.sin_sq_add_cos_sq (Real.pi * x)]
+  rw [hrad, Real.sqrt_sq_eq_abs]
+  simp
+
 end Goldbach.Notes.Note0072
