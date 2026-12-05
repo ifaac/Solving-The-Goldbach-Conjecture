@@ -781,6 +781,8 @@ theorem low_prime_diagonal_phase_identity
             ((h : ℝ) * (b : ℝ) / (q : ℝ)) +
             ((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
           rw [← Goldbach.UpperTail.e_add, ← Goldbach.UpperTail.e_add]
+          congr 1
+          ring
     _ = Goldbach.UpperTail.e
           (((h : ℝ) * ((n - (a * q + b * p) : ℕ) : ℝ)) /
             ((p : ℝ) * (q : ℝ))) := by rw [harg]
