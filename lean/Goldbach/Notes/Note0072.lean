@@ -1,6 +1,8 @@
 import Mathlib
 import Goldbach.UpperTail.KernelAlgebra
 
+set_option maxHeartbeats 0
+
 /-!
 # Research Note 0072: initial Lean formalization
 
@@ -189,7 +191,6 @@ The chord from the point e(t) on the unit circle to 1 has length
 at least four times the distance of t to the nearest integer,
 for 0<t<1.
 -/
-set_option maxHeartbeats 1000000 in
 theorem norm_one_sub_character_lower
     (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) :
     4 * min t (1 - t) ≤ ‖(1 : ℂ) - e t‖ := by
@@ -208,7 +209,7 @@ theorem norm_one_sub_character_lower
       ‖e t - 1‖ =
           ‖Complex.exp (Complex.I * (2 * Real.pi * t)) - 1‖ := by rw [he]
       _ = ‖2 * Real.sin ((2 * Real.pi * t) / 2)‖ :=
-        Complex.norm_exp_I_mul_ofReal_sub_one _
+        Complex.norm_exp_I_mul_ofReal_sub_one (2 * Real.pi * t)
       _ = 2 * |Real.sin (Real.pi * t)| := by
         rw [norm_eq_abs, abs_mul,
           abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num)]
@@ -260,7 +261,7 @@ theorem diagonal_geometric_kernel_norm_bound
     calc
       ‖(1 : ℂ) - e (L / (q : ℝ))‖ ≤
           ‖(1 : ℂ)‖ + ‖e (L / (q : ℝ))‖ := norm_sub_le _ _
-      _ = 2 := by simp [additive_character_norm]
+      _ = 2 := by norm_num [additive_character_norm]
   have hden := norm_one_sub_character_lower t ht0 ht1
   have hprod :
       ‖(∑ h ∈ Finset.range p,
