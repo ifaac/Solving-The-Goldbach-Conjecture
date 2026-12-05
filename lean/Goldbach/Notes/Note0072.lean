@@ -473,6 +473,7 @@ theorem norm_one_sub_e_lower
 /-- The finite geometric character sum is bounded by the reciprocal
 of twice the distance of its normalized frequency from the nearest
 integer. This is the exact constant form of (3.4) in Note 0072. -/
+set_option maxHeartbeats 1000000 in
 theorem finite_geometric_character_sum_bound
     {L p q : ℕ}
     (hLpos : 0 < L) (hLlt : L < p * q)
