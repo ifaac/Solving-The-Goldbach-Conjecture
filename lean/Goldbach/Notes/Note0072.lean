@@ -270,7 +270,7 @@ theorem sum_divisor_counts_eq_floor_sum (B : ℕ) :
   calc
     (∑ a ∈ Finset.Ioc 0 B, (Nat.divisors a).card)
         = ∑ a ∈ Finset.Ioc 0 B,
-            #{d ∈ Finset.Ioc 0 B | d ∣ a} := by
+            ((Finset.Ioc 0 B).filter (fun d => d ∣ a)).card := by
           apply Finset.sum_congr rfl
           intro a ha
           rw [divisors_eq_filter_Ioc ha]
@@ -283,7 +283,7 @@ theorem sum_divisor_counts_eq_floor_sum (B : ℕ) :
           ∑ a ∈ Finset.Ioc 0 B, if d ∣ a then 1 else 0 := by
           rw [Finset.sum_comm]
     _ = ∑ d ∈ Finset.Ioc 0 B,
-          #{a ∈ Finset.Ioc 0 B | d ∣ a} := by
+          ((Finset.Ioc 0 B).filter (fun a => d ∣ a)).card := by
           apply Finset.sum_congr rfl
           intro d hd
           rw [Finset.card_filter]
@@ -316,13 +316,11 @@ theorem sum_divisor_counts_le_log (B : ℕ) :
     _ ≤ ∑ d ∈ Finset.Ioc 0 B, (B : ℝ) / (d : ℝ) := by
           apply Finset.sum_le_sum
           intro d hd
-          exact Nat.cast_div_le B d
+          exact Nat.cast_div_le
     _ = (B : ℝ) *
           (∑ d ∈ Finset.Ioc 0 B, (1 : ℝ) / (d : ℝ)) := by
+          simp_rw [div_eq_mul_inv, one_div]
           rw [← Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro d hd
-          field_simp
     _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) := by
           exact mul_le_mul_of_nonneg_left hharmonic (by positivity)
 
