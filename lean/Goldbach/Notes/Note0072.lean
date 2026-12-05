@@ -497,7 +497,7 @@ theorem finite_geometric_character_sum_bound
     exact div_pos hLR hden
   have hx1 : x < 1 := by
     dsimp [x]
-    exact (div_lt_iff₀ hden).2 hLltR
+    exact (div_lt_iff₀ hden).2 (by simpa using hLltR)
   have hmin : 0 < min x (1 - x) := lt_min hx0 (sub_pos.mpr hx1)
   have hchord : 4 * min x (1 - x) ≤
       ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ :=
