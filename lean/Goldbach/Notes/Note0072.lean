@@ -177,7 +177,6 @@ theorem weighted_prime_pair_sum_le_square (N : ℕ) :
           · exact hlog q hq
     _ = T * T := by
           rw [← Finset.sum_mul]
-          simp [T]
     _ ≤ (Real.log 4 * (N : ℝ)) ^ 2 := by
           nlinarith [mul_nonneg (sub_nonneg.mpr hT)
             (add_nonneg hT0 hbound0)]
