@@ -747,8 +747,8 @@ theorem low_prime_diagonal_phase_identity
     {n p q a b h : ℕ}
     (hp : p ≠ 0) (hq : q ≠ 0)
     (hcutoff : a * q + b * p ≤ n) :
-    Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (q : ℝ))) *
-      Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (p : ℝ))) *
+    Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (p : ℝ))) *
+      Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (q : ℝ))) *
       Goldbach.UpperTail.e
         (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) =
       Goldbach.UpperTail.e
@@ -763,8 +763,8 @@ theorem low_prime_diagonal_phase_identity
     push_cast
     ring
   have harg :
-      -((h : ℝ) * (a : ℝ) / (q : ℝ)) -
-        ((h : ℝ) * (b : ℝ) / (p : ℝ)) +
+      -((h : ℝ) * (a : ℝ) / (p : ℝ)) -
+        ((h : ℝ) * (b : ℝ) / (q : ℝ)) +
         ((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)) =
       ((h : ℝ) * ((n - (a * q + b * p) : ℕ) : ℝ)) /
         ((p : ℝ) * (q : ℝ)) := by
@@ -777,8 +777,8 @@ theorem low_prime_diagonal_phase_identity
         Goldbach.UpperTail.e
           (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)))
       = Goldbach.UpperTail.e
-          (-((h : ℝ) * (a : ℝ) / (q : ℝ)) -
-            ((h : ℝ) * (b : ℝ) / (p : ℝ)) +
+          (-((h : ℝ) * (a : ℝ) / (p : ℝ)) -
+            ((h : ℝ) * (b : ℝ) / (q : ℝ)) +
             ((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
           rw [← Goldbach.UpperTail.e_add, ← Goldbach.UpperTail.e_add]
     _ = Goldbach.UpperTail.e
