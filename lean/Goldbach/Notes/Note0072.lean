@@ -786,4 +786,219 @@ theorem low_prime_diagonal_phase_identity
           (((h : ℝ) * ((n - (a * q + b * p) : ℕ) : ℝ)) /
             ((p : ℝ) * (q : ℝ))) := by rw [harg]
 
+
+/-!
+## Exact geometric expansion of the diagonal
+
+The single-frequency product is expanded into a double cofactor sum.
+The finite sums are then interchanged to obtain the exact geometric
+kernel formula of Section 3.
+-/
+
+/-- One equal-frequency product of Fourier coefficients is exactly
+the double cofactor sum with numerator n-aq-bp. -/
+theorem low_prime_diagonal_frequency_expansion
+    (U B₁ B₂ n p q h : ℕ)
+    (hp : p ≠ 0) (hq : q ≠ 0)
+    (hlow : B₂ * (p + q) < n) :
+    lowPrimeFourierCoefficient U B₁ B₂ q h *
+      lowPrimeFourierCoefficient U B₁ B₂ p h *
+        Goldbach.UpperTail.e
+          (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) =
+      (1 / ((p : ℂ) * (q : ℂ))) *
+        (∑ a ∈ Finset.Ioc B₁ B₂,
+          ∑ b ∈ Finset.Ioc B₁ B₂,
+            (cU U a : ℂ) * (cU U b : ℂ) *
+              Goldbach.UpperTail.e
+                (((h : ℝ) *
+                  ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                  ((p : ℝ) * (q : ℝ)))) := by
+  let S : Finset ℕ := Finset.Ioc B₁ B₂
+  have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp
+  have hqC : (q : ℂ) ≠ 0 := by exact_mod_cast hq
+  have hscalar :
+      (1 / (q : ℂ)) * (1 / (p : ℂ)) =
+        1 / ((p : ℂ) * (q : ℂ)) := by
+    field_simp [hpC, hqC]
+    <;> ring
+  have hdouble :
+      (∑ b ∈ S,
+        (cU U b : ℂ) *
+          Goldbach.UpperTail.e (-((h : ℝ) * (b : ℝ) / (q : ℝ)))) *
+      (∑ a ∈ S,
+        (cU U a : ℂ) *
+          Goldbach.UpperTail.e (-((h : ℝ) * (a : ℝ) / (p : ℝ)))) *
+      Goldbach.UpperTail.e
+        (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) =
+      ∑ a ∈ S, ∑ b ∈ S,
+        (cU U a : ℂ) * (cU U b : ℂ) *
+          Goldbach.UpperTail.e
+            (((h : ℝ) *
+              ((n - (a * q + b * p) : ℕ) : ℝ)) /
+              ((p : ℝ) * (q : ℝ))) := by
+    calc
+      _ = ∑ b ∈ S, ∑ a ∈ S,
+          (((cU U b : ℂ) *
+              Goldbach.UpperTail.e
+                (-((h : ℝ) * (b : ℝ) / (q : ℝ)))) *
+            ((cU U a : ℂ) *
+              Goldbach.UpperTail.e
+                (-((h : ℝ) * (a : ℝ) / (p : ℝ)))) *
+            Goldbach.UpperTail.e
+              (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
+        rw [Finset.sum_mul_sum, Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro b hb
+        rw [Finset.sum_mul]
+      _ = ∑ a ∈ S, ∑ b ∈ S,
+          (((cU U b : ℂ) *
+              Goldbach.UpperTail.e
+                (-((h : ℝ) * (b : ℝ) / (q : ℝ)))) *
+            ((cU U a : ℂ) *
+              Goldbach.UpperTail.e
+                (-((h : ℝ) * (a : ℝ) / (p : ℝ)))) *
+            Goldbach.UpperTail.e
+              (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
+        rw [Finset.sum_comm]
+      _ = ∑ a ∈ S, ∑ b ∈ S,
+          (cU U a : ℂ) * (cU U b : ℂ) *
+            Goldbach.UpperTail.e
+              (((h : ℝ) *
+                ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                ((p : ℝ) * (q : ℝ))) := by
+        apply Finset.sum_congr rfl
+        intro a ha
+        apply Finset.sum_congr rfl
+        intro b hb
+        have haB : a ≤ B₂ := (Finset.mem_Ioc.mp ha).2
+        have hbB : b ≤ B₂ := (Finset.mem_Ioc.mp hb).2
+        have haq : a * q ≤ B₂ * q :=
+          Nat.mul_le_mul_right q haB
+        have hbp : b * p ≤ B₂ * p :=
+          Nat.mul_le_mul_right p hbB
+        have hsum : a * q + b * p ≤ B₂ * q + B₂ * p :=
+          Nat.add_le_add haq hbp
+        have hfactor : B₂ * q + B₂ * p = B₂ * (p + q) := by
+          rw [Nat.mul_add]
+          omega
+        have hcut : a * q + b * p ≤ n := by
+          calc
+            a * q + b * p ≤ B₂ * q + B₂ * p := hsum
+            _ = B₂ * (p + q) := hfactor
+            _ ≤ n := hlow.le
+        calc
+          ((cU U b : ℂ) *
+              Goldbach.UpperTail.e
+                (-((h : ℝ) * (b : ℝ) / (q : ℝ)))) *
+            ((cU U a : ℂ) *
+              Goldbach.UpperTail.e
+                (-((h : ℝ) * (a : ℝ) / (p : ℝ)))) *
+            Goldbach.UpperTail.e
+              (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)))
+              =
+            ((cU U a : ℂ) * (cU U b : ℂ)) *
+              (Goldbach.UpperTail.e
+                  (-((h : ℝ) * (a : ℝ) / (p : ℝ))) *
+                Goldbach.UpperTail.e
+                  (-((h : ℝ) * (b : ℝ) / (q : ℝ))) *
+                Goldbach.UpperTail.e
+                  (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
+                    ring
+          _ = (cU U a : ℂ) * (cU U b : ℂ) *
+                Goldbach.UpperTail.e
+                  (((h : ℝ) *
+                    ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                    ((p : ℝ) * (q : ℝ))) := by
+                rw [low_prime_diagonal_phase_identity hp hq hcut]
+  calc
+    lowPrimeFourierCoefficient U B₁ B₂ q h *
+        lowPrimeFourierCoefficient U B₁ B₂ p h *
+        Goldbach.UpperTail.e
+          (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ)))
+      = ((1 / (q : ℂ)) * (1 / (p : ℂ))) *
+          ((∑ b ∈ S,
+              (cU U b : ℂ) *
+                Goldbach.UpperTail.e
+                  (-((h : ℝ) * (b : ℝ) / (q : ℝ)))) *
+            (∑ a ∈ S,
+              (cU U a : ℂ) *
+                Goldbach.UpperTail.e
+                  (-((h : ℝ) * (a : ℝ) / (p : ℝ)))) *
+            Goldbach.UpperTail.e
+              (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))) := by
+            dsimp [lowPrimeFourierCoefficient, S]
+            ring
+    _ = (1 / ((p : ℂ) * (q : ℂ))) *
+          (∑ a ∈ S, ∑ b ∈ S,
+            (cU U a : ℂ) * (cU U b : ℂ) *
+              Goldbach.UpperTail.e
+                (((h : ℝ) *
+                  ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                  ((p : ℝ) * (q : ℝ)))) := by
+            rw [hscalar, hdouble]
+
+/-- The complete equal-frequency diagonal is the double cofactor
+sum of finite geometric kernels stated in equation (3.1) of Note 0072. -/
+theorem low_prime_diagonal_geometric_expansion
+    (U B₁ B₂ n p q : ℕ)
+    (hp : p ≠ 0) (hq : q ≠ 0)
+    (hlow : B₂ * (p + q) < n) :
+    lowPrimeDiagonal U B₁ B₂ n p q =
+      (1 / ((p : ℂ) * (q : ℂ))) *
+        ∑ a ∈ Finset.Ioc B₁ B₂,
+          ∑ b ∈ Finset.Ioc B₁ B₂,
+            (cU U a : ℂ) * (cU U b : ℂ) *
+              (∑ h ∈ Finset.range p,
+                Goldbach.UpperTail.e
+                  (((h : ℝ) *
+                    ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                    ((p : ℝ) * (q : ℝ)))) := by
+  unfold lowPrimeDiagonal
+  calc
+    (∑ h ∈ Finset.range p,
+      lowPrimeFourierCoefficient U B₁ B₂ q h *
+        lowPrimeFourierCoefficient U B₁ B₂ p h *
+          Goldbach.UpperTail.e
+            (((n : ℝ) * (h : ℝ)) / ((p : ℝ) * (q : ℝ))))
+      = ∑ h ∈ Finset.range p,
+          (1 / ((p : ℂ) * (q : ℂ))) *
+            (∑ a ∈ Finset.Ioc B₁ B₂,
+              ∑ b ∈ Finset.Ioc B₁ B₂,
+                (cU U a : ℂ) * (cU U b : ℂ) *
+                  Goldbach.UpperTail.e
+                    (((h : ℝ) *
+                      ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                      ((p : ℝ) * (q : ℝ)))) := by
+          apply Finset.sum_congr rfl
+          intro h hh
+          exact low_prime_diagonal_frequency_expansion
+            U B₁ B₂ n p q h hp hq hlow
+    _ = (1 / ((p : ℂ) * (q : ℂ))) *
+          ∑ h ∈ Finset.range p,
+            ∑ a ∈ Finset.Ioc B₁ B₂,
+              ∑ b ∈ Finset.Ioc B₁ B₂,
+                (cU U a : ℂ) * (cU U b : ℂ) *
+                  Goldbach.UpperTail.e
+                    (((h : ℝ) *
+                      ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                      ((p : ℝ) * (q : ℝ))) := by
+            rw [← Finset.mul_sum]
+    _ = (1 / ((p : ℂ) * (q : ℂ))) *
+          ∑ a ∈ Finset.Ioc B₁ B₂,
+            ∑ b ∈ Finset.Ioc B₁ B₂,
+              (cU U a : ℂ) * (cU U b : ℂ) *
+                (∑ h ∈ Finset.range p,
+                  Goldbach.UpperTail.e
+                    (((h : ℝ) *
+                      ((n - (a * q + b * p) : ℕ) : ℝ)) /
+                      ((p : ℝ) * (q : ℝ)))) := by
+            congr 1
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro b hb
+            rw [← Finset.mul_sum]
+
 end Goldbach.Notes.Note0072
