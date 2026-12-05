@@ -433,7 +433,6 @@ theorem twice_min_le_abs_sin_pi_mul
     rw [hmin, abs_of_nonneg hsin_nonneg]
     have hscale : (2 / Real.pi) * (Real.pi * x) = 2 * x := by
       field_simp [ne_of_gt Real.pi_pos]
-      <;> ring
     rw [hscale] at hsin
     exact hsin
   · have hhalf' : 1 / 2 < x := lt_of_not_ge hhalf
@@ -518,7 +517,9 @@ theorem finite_geometric_character_sum_bound
     simpa [S, x, norm_mul] using h
   have hunit :
       ‖Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ = 1 := by
-    simp [Goldbach.UpperTail.e, Complex.norm_exp_ofReal_mul_I]
+    change ‖Complex.exp
+      ((2 * Real.pi * ((L : ℝ) / (q : ℝ))) * Complex.I)‖ = 1
+    exact Complex.norm_exp_ofReal_mul_I _
   have htop :
       ‖(1 : ℂ) -
         Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ ≤ 2 := by
@@ -528,7 +529,7 @@ theorem finite_geometric_character_sum_bound
           ‖(1 : ℂ)‖ +
             ‖Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ :=
         norm_sub_le _ _
-      _ = 2 := by simp [hunit]
+      _ = 2 := by norm_num [hunit]
   have hmain : ‖S‖ * (4 * min x (1 - x)) ≤ 2 := by
     calc
       ‖S‖ * (4 * min x (1 - x)) ≤
