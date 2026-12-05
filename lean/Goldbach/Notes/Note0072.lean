@@ -155,4 +155,75 @@ theorem low_prime_index_log_weight_sum_bound (X : ℕ) :
           mul_le_mul_of_nonneg_left (low_prime_log_weight_sum_bound X) (by positivity)
     _ = Real.log 4 * (X : ℝ) ^ 2 := by ring
 
+
+/--
+The prime-pair logarithmic first moment is bounded by the square of the
+Chebyshev scale.  The inner sum is enlarged to all primes up to q.
+-/
+theorem low_prime_pair_log_weight_sum_bound (X : ℕ) :
+    (∑ q ∈ Nat.primesLE X,
+      Real.log (q : ℝ) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      (Real.log 4) ^ 2 * (X : ℝ) ^ 2 := by
+  calc
+    (∑ q ∈ Nat.primesLE X,
+      Real.log (q : ℝ) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ)))
+        ≤ ∑ q ∈ Nat.primesLE X,
+            Real.log (q : ℝ) * (Real.log 4 * (q : ℝ)) := by
+          apply Finset.sum_le_sum
+          intro q hq
+          exact mul_le_mul_of_nonneg_left
+            (low_prime_log_weight_sum_bound q)
+            (Real.log_nonneg (by exact_mod_cast Nat.two_le_of_mem_primesLE hq))
+    _ = Real.log 4 *
+        (∑ q ∈ Nat.primesLE X, (q : ℝ) * Real.log (q : ℝ)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro q hq
+          ring
+    _ ≤ Real.log 4 * (Real.log 4 * (X : ℝ) ^ 2) :=
+          mul_le_mul_of_nonneg_left
+            (low_prime_index_log_weight_sum_bound X)
+            (Real.log_nonneg (by norm_num))
+    _ = (Real.log 4) ^ 2 * (X : ℝ) ^ 2 := by ring
+
+/--
+The reciprocal-weighted prime-pair logarithmic sum has one Chebyshev
+saving in the outer prime variable.
+-/
+theorem low_prime_pair_reciprocal_log_weight_sum_bound (X : ℕ) :
+    (∑ q ∈ Nat.primesLE X,
+      (Real.log (q : ℝ) / (q : ℝ)) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      (Real.log 4) ^ 2 * (X : ℝ) := by
+  calc
+    (∑ q ∈ Nat.primesLE X,
+      (Real.log (q : ℝ) / (q : ℝ)) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ)))
+        ≤ ∑ q ∈ Nat.primesLE X,
+            (Real.log (q : ℝ) / (q : ℝ)) *
+              (Real.log 4 * (q : ℝ)) := by
+          apply Finset.sum_le_sum
+          intro q hq
+          apply mul_le_mul_of_nonneg_left
+            (low_prime_log_weight_sum_bound q)
+          exact div_nonneg
+            (Real.log_nonneg (by exact_mod_cast Nat.two_le_of_mem_primesLE hq))
+            (by positivity)
+    _ = Real.log 4 * (∑ q ∈ Nat.primesLE X, Real.log (q : ℝ)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro q hq
+          have hqpos : (q : ℝ) ≠ 0 := by
+            exact_mod_cast (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.zero_lt_two
+              (Nat.two_le_of_mem_primesLE hq)))
+          field_simp [hqpos]
+          ring
+    _ ≤ Real.log 4 * (Real.log 4 * (X : ℝ)) :=
+          mul_le_mul_of_nonneg_left
+            (low_prime_log_weight_sum_bound X)
+            (Real.log_nonneg (by norm_num))
+    _ = (Real.log 4) ^ 2 * (X : ℝ) := by ring
+
 end Goldbach.Notes.Note0072
