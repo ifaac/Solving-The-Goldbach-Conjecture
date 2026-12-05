@@ -651,4 +651,47 @@ theorem reciprocal_residues_give_representation
   · exact reciprocal_residue_mul_mod n p q hq hcop
   · exact reciprocal_residue_mul_mod n q p hp hcop.symm
 
+
+/-!
+## The reciprocal contribution in the low-prime range
+
+We now define the supported cofactor weight and the actual reciprocal
+pair contribution.  The short-cofactor contradiction proves its
+vanishing directly from the canonical residues.
+-/
+
+/-- The supported cofactor function from Notes 0066--0072. -/
+def supportedCofactorWeight (U B₁ B₂ a : ℕ) : ℤ :=
+  if B₁ < a ∧ a ≤ B₂ then cU U a else 0
+
+/-- The product of the two supported reciprocal cofactor weights. -/
+noncomputable def reciprocalPairContribution
+    (U B₁ B₂ n p q : ℕ) : ℂ :=
+  (supportedCofactorWeight U B₁ B₂ (reciprocalResidue n p q) : ℂ) *
+    (supportedCofactorWeight U B₁ B₂ (reciprocalResidue n q p) : ℂ)
+
+/-- If the entire short-cofactor range lies below n, the reciprocal
+pair contribution vanishes.  This is the formal low-range statement
+F_{p,q}=0 from Section 2 of Note 0072. -/
+theorem low_range_reciprocal_pair_vanishes
+    (U B₁ B₂ n p q : ℕ)
+    (hcop : Nat.Coprime p q)
+    (hp : p ≠ 0) (hq : q ≠ 0)
+    (hn : n < p * q)
+    (hlow : B₂ * (p + q) < n) :
+    reciprocalPairContribution U B₁ B₂ n p q = 0 := by
+  by_cases ha : B₁ < reciprocalResidue n p q ∧
+      reciprocalResidue n p q ≤ B₂
+  · by_cases hb : B₁ < reciprocalResidue n q p ∧
+        reciprocalResidue n q p ≤ B₂
+    · have hrep : reciprocalResidue n p q * p +
+          reciprocalResidue n q p * q = n :=
+        reciprocal_residues_give_representation hcop hp hq
+          ha.2 hb.2 (lt_trans hlow hn) hn
+      have hcontra := no_short_cofactor_representation
+        hlow ha.2 hb.2
+      exact False.elim (hcontra hrep)
+    · simp [reciprocalPairContribution, supportedCofactorWeight, ha, hb]
+  · simp [reciprocalPairContribution, supportedCofactorWeight, ha]
+
 end Goldbach.Notes.Note0072
