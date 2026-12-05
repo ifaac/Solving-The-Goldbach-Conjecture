@@ -148,7 +148,7 @@ theorem low_prime_index_log_weight_sum_bound (X : ℕ) :
           intro p hp
           exact mul_le_mul_of_nonneg_right
             (by exact_mod_cast Nat.le_of_mem_primesLE hp)
-            (Real.log_nonneg (by exact_mod_cast Nat.two_le_of_mem_primesLE hp))
+            (Real.log_nonneg (by exact_mod_cast (le_trans (by norm_num : 1 ≤ 2) (Nat.two_le_of_mem_primesLE hp))))
     _ = (X : ℝ) * (∑ p ∈ Nat.primesLE X, Real.log (p : ℝ)) := by
           rw [← Finset.mul_sum]
     _ ≤ (X : ℝ) * (Real.log 4 * (X : ℝ)) :=
@@ -175,7 +175,7 @@ theorem low_prime_pair_log_weight_sum_bound (X : ℕ) :
           intro q hq
           exact mul_le_mul_of_nonneg_left
             (low_prime_log_weight_sum_bound q)
-            (Real.log_nonneg (by exact_mod_cast Nat.two_le_of_mem_primesLE hq))
+            (Real.log_nonneg (by exact_mod_cast (le_trans (by norm_num : 1 ≤ 2) (Nat.two_le_of_mem_primesLE hq))))
     _ = Real.log 4 *
         (∑ q ∈ Nat.primesLE X, (q : ℝ) * Real.log (q : ℝ)) := by
           congr 1
@@ -209,7 +209,7 @@ theorem low_prime_pair_reciprocal_log_weight_sum_bound (X : ℕ) :
           apply mul_le_mul_of_nonneg_left
             (low_prime_log_weight_sum_bound q)
           exact div_nonneg
-            (Real.log_nonneg (by exact_mod_cast Nat.two_le_of_mem_primesLE hq))
+            (Real.log_nonneg (by exact_mod_cast (le_trans (by norm_num : 1 ≤ 2) (Nat.two_le_of_mem_primesLE hq))))
             (by positivity)
     _ = Real.log 4 * (∑ q ∈ Nat.primesLE X, Real.log (q : ℝ)) := by
           congr 1
