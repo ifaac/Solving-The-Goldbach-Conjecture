@@ -552,4 +552,45 @@ theorem finite_geometric_character_sum_bound
       <;> ring
 
 
+
+/-!
+## Reciprocal-residue converse
+
+The following CRT lemma isolates the exact arithmetic implication
+used in Section 2: two modular cofactor conditions, together with
+the short-product bound, force the integer equation.
+-/
+
+/-- If the two cofactor products have the prescribed residues modulo
+the opposite primes, and their sum and the target lie below the
+product modulus, then the cofactor equation is exact. -/
+theorem reciprocal_residue_representation
+    {n B p q a b : ℕ}
+    (hcop : Nat.Coprime p q)
+    (ha : a ≤ B) (hb : b ≤ B)
+    (hshort : B * (p + q) < p * q)
+    (hn : n < p * q)
+    (ha_res : a * p % q = n % q)
+    (hb_res : b * q % p = n % p) :
+    a * p + b * q = n := by
+  have hap : a * p ≤ B * p := Nat.mul_le_mul_right p ha
+  have hbq : b * q ≤ B * q := Nat.mul_le_mul_right q hb
+  have hsum : a * p + b * q ≤ B * (p + q) := by
+    calc
+      a * p + b * q ≤ B * p + B * q :=
+        Nat.add_le_add hap hbq
+      _ = B * (p + q) := by rw [Nat.mul_add]
+  have hsumlt : a * p + b * q < p * q := lt_of_le_of_lt hsum hshort
+  have hmodp : a * p + b * q ≡ n [MOD p] := by
+    change (a * p + b * q) % p = n % p
+    simp [Nat.add_mod, hb_res]
+  have hmodq : a * p + b * q ≡ n [MOD q] := by
+    change (a * p + b * q) % q = n % q
+    simp [Nat.add_mod, ha_res]
+  have hmodpq : a * p + b * q ≡ n [MOD p * q] := by
+    simpa [Nat.Coprime.lcm_eq_mul hcop] using Nat.mod_lcm hmodp hmodq
+  change (a * p + b * q) % (p * q) = n % (p * q) at hmodpq
+  rw [Nat.mod_eq_of_lt hsumlt, Nat.mod_eq_of_lt hn] at hmodpq
+  exact hmodpq
+
 end Goldbach.Notes.Note0072
