@@ -319,10 +319,17 @@ theorem sum_divisor_counts_le_log (B : ℕ) :
           exact Nat.cast_div_le
     _ = (B : ℝ) *
           (∑ d ∈ Finset.Ioc 0 B, (1 : ℝ) / (d : ℝ)) := by
-          rw [← Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro d hd
-          field_simp [ne_of_gt (Finset.mem_Ioc.mp hd).1]
+          calc
+            (∑ d ∈ Finset.Ioc 0 B, (B : ℝ) / (d : ℝ))
+                = ∑ d ∈ Finset.Ioc 0 B,
+                    (B : ℝ) * ((1 : ℝ) / (d : ℝ)) := by
+                      apply Finset.sum_congr rfl
+                      intro d hd
+                      field_simp [ne_of_gt (Finset.mem_Ioc.mp hd).1]
+                      <;> ring
+            _ = (B : ℝ) *
+                  (∑ d ∈ Finset.Ioc 0 B, (1 : ℝ) / (d : ℝ)) := by
+                    rw [← Finset.mul_sum]
     _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) := by
           exact mul_le_mul_of_nonneg_left hharmonic (by positivity)
 
