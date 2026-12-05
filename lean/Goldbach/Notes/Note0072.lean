@@ -233,4 +233,97 @@ theorem weighted_prime_pair_reciprocal_sum_le (N : ℕ) :
           · exact Real.log_nonneg (by norm_num)
     _ = (Real.log 4) ^ 2 * (N : ℝ) := by ring
 
+
+
+/-!
+## Average divisor-count estimate
+
+The coefficient bound in Note 0072 reduces to the classical first
+moment of the divisor function. We formalize the double count of
+positive divisor pairs and then apply Mathlib's harmonic-number
+bound.
+-/
+
+/-- Every divisor of a positive integer at most B is a positive
+integer at most B, and conversely every such divisor is included. -/
+theorem divisors_eq_filter_Ioc
+    {B a : ℕ} (ha : a ∈ Finset.Ioc 0 B) :
+    Nat.divisors a =
+      (Finset.Ioc 0 B).filter (fun d => d ∣ a) := by
+  ext d
+  simp only [Nat.mem_divisors, Finset.mem_filter, Finset.mem_Ioc]
+  constructor
+  · rintro ⟨hdvd, ha0⟩
+    have hapos : 0 < a := (Finset.mem_Ioc.mp ha).1
+    have hdpos : 0 < d := Nat.pos_of_dvd_of_pos hdvd hapos
+    have hdle : d ≤ a := Nat.le_of_dvd hapos hdvd
+    exact ⟨⟨hdpos, hdle.trans (Finset.mem_Ioc.mp ha).2⟩, hdvd⟩
+  · rintro ⟨⟨hdpos, hdB⟩, hdvd⟩
+    exact ⟨hdvd, (Finset.mem_Ioc.mp ha).1.ne'⟩
+
+/-- Double-counting pairs (a,d) with 1 ≤ d ≤ a ≤ B gives
+sum_{a≤B} tau(a) = sum_{d≤B} floor(B/d). -/
+theorem sum_divisor_counts_eq_floor_sum (B : ℕ) :
+    (∑ a ∈ Finset.Ioc 0 B, (Nat.divisors a).card) =
+      ∑ d ∈ Finset.Ioc 0 B, B / d := by
+  classical
+  calc
+    (∑ a ∈ Finset.Ioc 0 B, (Nat.divisors a).card)
+        = ∑ a ∈ Finset.Ioc 0 B,
+            #{d ∈ Finset.Ioc 0 B | d ∣ a} := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [divisors_eq_filter_Ioc ha]
+    _ = ∑ a ∈ Finset.Ioc 0 B,
+          ∑ d ∈ Finset.Ioc 0 B, if d ∣ a then 1 else 0 := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [Finset.card_filter]
+    _ = ∑ d ∈ Finset.Ioc 0 B,
+          ∑ a ∈ Finset.Ioc 0 B, if d ∣ a then 1 else 0 := by
+          rw [Finset.sum_comm]
+    _ = ∑ d ∈ Finset.Ioc 0 B,
+          #{a ∈ Finset.Ioc 0 B | d ∣ a} := by
+          apply Finset.sum_congr rfl
+          intro d hd
+          rw [Finset.card_filter]
+    _ = ∑ d ∈ Finset.Ioc 0 B, B / d := by
+          apply Finset.sum_congr rfl
+          intro d hd
+          exact Nat.Ioc_filter_dvd_card_eq_div B d
+
+/-- The first moment of the divisor function is at most
+B(1 + log B), with the logarithm taken in the real numbers. -/
+theorem sum_divisor_counts_le_log (B : ℕ) :
+    (∑ a ∈ Finset.Ioc 0 B, ((Nat.divisors a).card : ℝ)) ≤
+      (B : ℝ) * (1 + Real.log (B : ℝ)) := by
+  have hcount :
+      (∑ a ∈ Finset.Ioc 0 B, ((Nat.divisors a).card : ℝ)) =
+        ∑ d ∈ Finset.Ioc 0 B, ((B / d : ℕ) : ℝ) := by
+    exact_mod_cast sum_divisor_counts_eq_floor_sum B
+  have hinterval : Finset.Ioc 0 B = Finset.Icc 1 B := by
+    ext d
+    simp only [Finset.mem_Ioc, Finset.mem_Icc]
+    omega
+  have hharmonic :
+      (∑ d ∈ Finset.Ioc 0 B, (1 : ℝ) / (d : ℝ)) ≤
+        1 + Real.log (B : ℝ) := by
+    simpa [hinterval, harmonic_eq_sum_Icc, Rat.cast_sum,
+      Rat.cast_inv, Rat.cast_natCast] using (harmonic_le_one_add_log B)
+  calc
+    (∑ a ∈ Finset.Ioc 0 B, ((Nat.divisors a).card : ℝ))
+        = ∑ d ∈ Finset.Ioc 0 B, ((B / d : ℕ) : ℝ) := hcount
+    _ ≤ ∑ d ∈ Finset.Ioc 0 B, (B : ℝ) / (d : ℝ) := by
+          apply Finset.sum_le_sum
+          intro d hd
+          exact Nat.cast_div_le B d
+    _ = (B : ℝ) *
+          (∑ d ∈ Finset.Ioc 0 B, (1 : ℝ) / (d : ℝ)) := by
+          rw [← Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro d hd
+          field_simp
+    _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left hharmonic (by positivity)
+
 end Goldbach.Notes.Note0072
