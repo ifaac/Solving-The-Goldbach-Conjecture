@@ -122,4 +122,37 @@ theorem off_diagonal_is_negative_diagonal
   rw [hdecomp, hvanish]
   ring
 
+
+/--
+Chebyshev's explicit upper bound for the logarithmically weighted primes,
+specialized to an integer cutoff.  This is the prime-sum input used in both
+weighted aggregations in Section 4 of Note 0072.
+-/
+theorem low_prime_log_weight_sum_bound (X : ℕ) :
+    (∑ p ∈ Nat.primesLE X, Real.log (p : ℝ)) ≤
+      Real.log 4 * (X : ℝ) := by
+  rw [← Chebyshev.theta_eq_sum_primesLE_log X]
+  exact Chebyshev.theta_le_log4_mul_x (x := (X : ℝ)) (by positivity)
+
+/--
+The corresponding first-moment bound with an extra prime factor.  It follows
+from the same Chebyshev estimate and the support condition p ≤ X.
+-/
+theorem low_prime_index_log_weight_sum_bound (X : ℕ) :
+    (∑ p ∈ Nat.primesLE X, (p : ℝ) * Real.log (p : ℝ)) ≤
+      Real.log 4 * (X : ℝ) ^ 2 := by
+  calc
+    (∑ p ∈ Nat.primesLE X, (p : ℝ) * Real.log (p : ℝ))
+        ≤ ∑ p ∈ Nat.primesLE X, (X : ℝ) * Real.log (p : ℝ) := by
+          apply Finset.sum_le_sum
+          intro p hp
+          exact mul_le_mul_of_nonneg_right
+            (by exact_mod_cast Nat.le_of_mem_primesLE hp)
+            (Real.log_nonneg (by exact_mod_cast Nat.two_le_of_mem_primesLE hp))
+    _ = (X : ℝ) * (∑ p ∈ Nat.primesLE X, Real.log (p : ℝ)) := by
+          rw [← Finset.mul_sum]
+    _ ≤ (X : ℝ) * (Real.log 4 * (X : ℝ)) :=
+          mul_le_mul_of_nonneg_left (low_prime_log_weight_sum_bound X) (by positivity)
+    _ = Real.log 4 * (X : ℝ) ^ 2 := by ring
+
 end Goldbach.Notes.Note0072
