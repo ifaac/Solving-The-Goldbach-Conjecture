@@ -502,7 +502,14 @@ theorem finite_geometric_character_sum_bound
   have hchord : 4 * min x (1 - x) ≤
       ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ :=
     norm_one_sub_e_lower hx0 hx1
-  have hgeom := Goldbach.UpperTail.upper_tail_geometric_sum (L : ℝ) hp hq
+  have hgeom :
+      (∑ h ∈ Finset.range p,
+        Goldbach.UpperTail.e
+          (((h : ℝ) * (L : ℝ)) / ((p : ℝ) * (q : ℝ)))) *
+        (1 - Goldbach.UpperTail.e
+          ((L : ℝ) / ((p : ℝ) * (q : ℝ)))) =
+      1 - Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ)) :=
+    Goldbach.UpperTail.upper_tail_geometric_sum hp hq
   have hprod :
       ‖S‖ * ‖(1 : ℂ) - Goldbach.UpperTail.e x‖ =
         ‖(1 : ℂ) -
