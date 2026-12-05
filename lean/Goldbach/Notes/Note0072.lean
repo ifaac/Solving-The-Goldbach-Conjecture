@@ -326,4 +326,43 @@ theorem sum_divisor_counts_le_log (B : ℕ) :
     _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) := by
           exact mul_le_mul_of_nonneg_left hharmonic (by positivity)
 
+
+
+open scoped ArithmeticFunction.Moebius
+
+/-- The truncated Möbius divisor coefficient from Notes 0066--0072. -/
+def cU (U a : ℕ) : ℤ :=
+  ∑ d ∈ (Nat.divisors a).filter (fun d => U < d), μ d
+
+/-- The absolute value of the truncated Möbius coefficient is at
+most the ordinary divisor count. -/
+theorem abs_cU_le_divisor_count (U a : ℕ) :
+    |cU U a| ≤ (Nat.divisors a).card := by
+  unfold cU
+  let S := (Nat.divisors a).filter (fun d => U < d)
+  calc
+    |∑ d ∈ S, μ d| ≤ ∑ d ∈ S, |μ d| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _d ∈ S, (1 : ℤ) := by
+      apply Finset.sum_le_sum
+      intro d hd
+      exact ArithmeticFunction.abs_moebius_le_one
+    _ = (S.card : ℤ) := by simp [S]
+    _ ≤ (Nat.divisors a).card := by
+      exact_mod_cast Finset.card_le_card (Finset.filter_subset _ _)
+
+/-- The truncated Möbius coefficients have the same first-moment
+bound as the divisor function. -/
+theorem sum_abs_cU_le_log (U B : ℕ) :
+    (∑ a ∈ Finset.Ioc 0 B, ((|cU U a| : ℤ) : ℝ)) ≤
+      (B : ℝ) * (1 + Real.log (B : ℝ)) := by
+  calc
+    (∑ a ∈ Finset.Ioc 0 B, ((|cU U a| : ℤ) : ℝ))
+        ≤ ∑ a ∈ Finset.Ioc 0 B, ((Nat.divisors a).card : ℝ) := by
+          apply Finset.sum_le_sum
+          intro a ha
+          exact_mod_cast abs_cU_le_divisor_count U a
+    _ ≤ (B : ℝ) * (1 + Real.log (B : ℝ)) :=
+      sum_divisor_counts_le_log B
+
 end Goldbach.Notes.Note0072
