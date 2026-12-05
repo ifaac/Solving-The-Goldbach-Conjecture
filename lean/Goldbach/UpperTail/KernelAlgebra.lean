@@ -16,8 +16,8 @@ noncomputable def e (x : ℝ) : ℂ :=
 
 /-- The additive character always has unit complex modulus. -/
 theorem e_norm (x : ℝ) : ‖e x‖ = 1 := by
-  change ‖Complex.exp ((2 * Real.pi * x) * Complex.I)‖ = 1
-  exact Complex.norm_exp_ofReal_mul_I (2 * Real.pi * x)
+  unfold e
+  rw [Complex.norm_exp_ofReal_mul_I]
 
 /-- Additivity of the additive character. -/
 theorem e_add (x y : ℝ) : e (x + y) = e x * e y := by
