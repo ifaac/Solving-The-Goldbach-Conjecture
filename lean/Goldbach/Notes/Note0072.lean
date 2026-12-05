@@ -231,7 +231,6 @@ A complete finite geometric progression with a nonintegral phase
 has the standard reciprocal-distance bound. This is the analytic
 estimate behind (3.4) in Note 0072; no prime estimate is involved.
 -/
-set_option maxHeartbeats 1000000 in
 theorem diagonal_geometric_kernel_norm_bound
     {L : ℝ} {p q : ℕ}
     (hp : 0 < p) (hq : 0 < q)
