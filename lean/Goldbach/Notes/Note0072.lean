@@ -517,10 +517,8 @@ theorem finite_geometric_character_sum_bound
     have h := congrArg (fun z : ℂ => ‖z‖) hgeom
     simpa [S, x, norm_mul] using h
   have hunit :
-      ‖Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ = 1 := by
-    change ‖Complex.exp
-      ((2 * Real.pi * ((L : ℝ) / (q : ℝ))) * Complex.I)‖ = 1
-    exact Complex.norm_exp_ofReal_mul_I _
+      ‖Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ = 1 :=
+    Goldbach.UpperTail.e_norm _
   have htop :
       ‖(1 : ℂ) -
         Goldbach.UpperTail.e ((L : ℝ) / (q : ℝ))‖ ≤ 2 := by
