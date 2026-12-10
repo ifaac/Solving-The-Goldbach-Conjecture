@@ -471,15 +471,19 @@ theorem near_square_prime_pair_log_sum_bound (N : ℕ) :
               div_nonneg hqlog (by positivity)
             exact mul_le_mul_of_nonneg_left hinner hratio
     _ =
-      Real.log 4 *
+      ∑ q ∈ Nat.primesLE N,
+        Real.log 4 * Real.log (q : ℝ) := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          have hqpos : 0 < q := by
+            have := Nat.two_le_of_mem_primesLE hq
+            omega
+          have hqne : (q : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hqpos)
+          field_simp [hqne]
+          <;> ring
+    _ = Real.log 4 *
         (∑ q ∈ Nat.primesLE N, Real.log (q : ℝ)) := by
-          simp_rw [div_mul_eq_mul_div, mul_comm (Real.log 4),
-            mul_div_cancel_right₀ _ (by
-              intro hq
-              have : 0 < (q : ℝ) := by
-                exact_mod_cast (Nat.pos_of_mem_primesLE hq)
-              exact (ne_of_gt this) hq)]
-          simp [Finset.mul_sum, mul_comm]
+          rw [← Finset.mul_sum]
     _ ≤ Real.log 4 * (Real.log 4 * (N : ℝ)) := by
           exact mul_le_mul_of_nonneg_left
             (prime_log_sum_bound N) (Real.log_nonneg (by norm_num))
