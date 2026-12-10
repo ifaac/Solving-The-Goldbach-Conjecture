@@ -536,7 +536,7 @@ theorem divisor_card_sum_le (N : ℕ) :
       (harmonic N : ℝ) =
         ∑ n ∈ Finset.Ioc 0 N, (n : ℝ)⁻¹ := by
     rw [hsets, harmonic_eq_sum_Icc]
-    norm_cast
+    simp only [Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
   have hfactor :
       (∑ n ∈ Finset.Ioc 0 N, (N : ℝ) / (n : ℝ)) =
         (N : ℝ) * (harmonic N : ℝ) := by
@@ -548,7 +548,7 @@ theorem divisor_card_sum_le (N : ℕ) :
             intro n hn
             have hnR : (n : ℝ) ≠ 0 := by
               exact ne_of_gt (by exact_mod_cast (Finset.mem_Ioc.mp hn).1)
-            simp [div_eq_mul_inv, mul_comm]
+            simp [div_eq_mul_inv]
       _ = (N : ℝ) * (harmonic N : ℝ) := by rw [← hharm]
   have hharmonic := harmonic_le_one_add_log N
   calc
