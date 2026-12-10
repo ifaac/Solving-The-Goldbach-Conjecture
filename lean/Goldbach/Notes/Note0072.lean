@@ -130,7 +130,13 @@ inequality, without making any assumption about cancellation.
 -/
 theorem additive_character_norm_eq_one (x : ℝ) :
     ‖Goldbach.UpperTail.e x‖ = 1 := by
-  simp [Goldbach.UpperTail.e]
+  unfold Goldbach.UpperTail.e
+  rw [show
+      (2 : ℂ) * (Real.pi : ℂ) * (x : ℂ) =
+        ((2 * Real.pi * x : ℝ) : ℂ) by
+          push_cast
+          ring]
+  exact Complex.norm_exp_ofReal_mul_I _
 
 /--
 The geometric kernel has the unconditional length bound. The sharper
@@ -138,7 +144,7 @@ inverse-distance estimate in equation (3.4) still requires a lower
 bound for the phase denominator.
 -/
 theorem geometric_kernel_norm_le_length
-    (L : ℝ) {p q : ℕ} (hp : 0 < p) (hq : 0 < q) :
+    (L : ℝ) {p q : ℕ} :
     ‖∑ h ∈ Finset.range p,
       Goldbach.UpperTail.e (((h : ℝ) * L) /
         ((p : ℝ) * (q : ℝ)))‖ ≤ (p : ℝ) := by
