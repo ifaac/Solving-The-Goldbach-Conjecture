@@ -86,9 +86,13 @@ compiled Lean project.
   - the exact finite upper-tail geometric-kernel identity;
   - the algebraic pole-sign conversion.
 
-- `Goldbach/Notes/Note0072.lean` proves only the supporting lemma
-  `no_short_cofactor_representation`: cofactors bounded by a common cutoff
-  cannot produce a linear-form value larger than the corresponding cutoff bound.
+- `Goldbach/Notes/Note0072.lean` contains supporting proofs for the short-cofactor
+  contradiction, low-range numerator and complementary-gap inequalities, separated
+  product gap, exact finite geometric-kernel identity, and the vanishing-reciprocal
+  decomposition. It also proves `additive_character_unit_norm` and the trivial
+  finite-kernel estimate `geometric_kernel_norm_le_cardinality` (the bound by the
+  number of summands). The sharper reciprocal-distance kernel bound, divisor-sum
+  estimate, Chebyshev prime sums, and final sublinear aggregation remain open.
 
 These are supporting declarations, not complete research-note proofs. In particular,
 the full Note 0072 low-prime-pair estimate is not a Lean theorem. The reciprocal-residue
