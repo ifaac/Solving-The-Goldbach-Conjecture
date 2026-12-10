@@ -408,8 +408,7 @@ theorem chebyshev_reciprocal_prime_pair_log_sum_bound (N : ℕ) :
             omega
           have hqpos : (q : ℝ) ≠ 0 := by
             exact_mod_cast (Nat.ne_of_gt hqposNat)
-          field_simp [hqpos]
-          ring
+          field_simp [hqpos] <;> ring
     _ = (Real.log 4) *
           (∑ q ∈ Nat.primesLE N, Real.log (q : ℝ)) := by
           rw [← Finset.mul_sum]
