@@ -154,4 +154,99 @@ theorem geometric_kernel_norm_le_cardinality
     _ = (p : ℝ) := by
       simp [additive_character_unit_norm]
 
+
+
+/--
+Chebyshev's elementary upper bound for the logarithmically weighted
+prime sum, imported from Mathlib's independently formalized
+Chebyshev function. This is the finite form of equation (4.1)
+in Note 0072.
+-/
+theorem prime_log_sum_bound (N : ℕ) :
+    (∑ p ∈ Nat.primesLE N, Real.log (p : ℝ)) ≤
+      Real.log 4 * (N : ℝ) := by
+  calc
+    (∑ p ∈ Nat.primesLE N, Real.log (p : ℝ)) =
+        Chebyshev.theta (N : ℝ) := by
+          symm
+          simpa using Chebyshev.theta_eq_sum_primesLE_log N
+    _ ≤ Real.log 4 * (N : ℝ) :=
+      Chebyshev.theta_le_log4_mul_x (by positivity)
+
+/--
+The prime-weighted version of Chebyshev's bound. Multiplying each
+logarithmic weight by its prime gives a quadratic upper bound.
+This is the outer sum needed in the separated-product range of
+Note 0072.
+-/
+theorem weighted_prime_log_sum_bound (N : ℕ) :
+    (∑ p ∈ Nat.primesLE N,
+      (p : ℝ) * Real.log (p : ℝ)) ≤
+        Real.log 4 * (N : ℝ) ^ 2 := by
+  calc
+    (∑ p ∈ Nat.primesLE N,
+        (p : ℝ) * Real.log (p : ℝ)) ≤
+      ∑ p ∈ Nat.primesLE N,
+        (N : ℝ) * Real.log (p : ℝ) := by
+          apply Finset.sum_le_sum
+          intro p hp
+          have hpN : (p : ℝ) ≤ (N : ℝ) := by
+            exact_mod_cast Nat.le_of_mem_primesLE hp
+          have hp1 : 1 ≤ p := by
+            have := Nat.two_le_of_mem_primesLE hp
+            omega
+          have hlog : 0 ≤ Real.log (p : ℝ) :=
+            Real.log_nonneg (by exact_mod_cast hp1)
+          exact mul_le_mul_of_nonneg_right hpN hlog
+    _ = (N : ℝ) *
+        (∑ p ∈ Nat.primesLE N, Real.log (p : ℝ)) := by
+          simp [Finset.mul_sum]
+    _ ≤ (N : ℝ) * (Real.log 4 * (N : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left
+            (prime_log_sum_bound N) (by positivity)
+    _ = Real.log 4 * (N : ℝ) ^ 2 := by ring
+
+/--
+A double logarithmic prime sum is bounded by the square of the
+outer cutoff. This is the finite nested-sum estimate used in
+equation (4.3) of Note 0072 after enlarging each inner range to
+all primes not exceeding the outer prime.
+-/
+theorem nested_prime_log_sum_bound (N : ℕ) :
+    (∑ q ∈ Nat.primesLE N,
+      Real.log (q : ℝ) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      (Real.log 4) ^ 2 * (N : ℝ) ^ 2 := by
+  calc
+    (∑ q ∈ Nat.primesLE N,
+        Real.log (q : ℝ) *
+          (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      ∑ q ∈ Nat.primesLE N,
+        Real.log 4 *
+          ((q : ℝ) * Real.log (q : ℝ)) := by
+            apply Finset.sum_le_sum
+            intro q hq
+            have hinner := prime_log_sum_bound q
+            have hq1 : 1 ≤ q := by
+              have := Nat.two_le_of_mem_primesLE hq
+              omega
+            have hqlog : 0 ≤ Real.log (q : ℝ) :=
+              Real.log_nonneg (by exact_mod_cast hq1)
+            calc
+              Real.log (q : ℝ) *
+                  (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))
+                ≤ Real.log (q : ℝ) * (Real.log 4 * (q : ℝ)) :=
+                  mul_le_mul_of_nonneg_left hinner hqlog
+              _ = Real.log 4 * ((q : ℝ) * Real.log (q : ℝ)) := by ring
+    _ = Real.log 4 *
+        (∑ q ∈ Nat.primesLE N,
+          (q : ℝ) * Real.log (q : ℝ)) := by
+            simp [Finset.mul_sum]
+    _ ≤ Real.log 4 *
+        (Real.log 4 * (N : ℝ) ^ 2) := by
+          apply mul_le_mul_of_nonneg_left
+            (weighted_prime_log_sum_bound N)
+          exact Real.log_nonneg (by norm_num)
+    _ = (Real.log 4) ^ 2 * (N : ℝ) ^ 2 := by ring
+
 end Goldbach.Notes.Note0072
