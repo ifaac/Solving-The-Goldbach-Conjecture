@@ -261,11 +261,23 @@ recorded in the inventory.
   support inequalities; `exact_diagonal_geometric_kernel` proves the finite
   geometric-kernel identity; and `off_diagonal_is_negative_diagonal`
   records the exact decomposition when the reciprocal term vanishes.
-  `additive_character_unit_norm` proves that the additive character has
-  modulus one, and `geometric_kernel_norm_le_cardinality` proves the trivial
-  bound by the number of terms (the first branch of the kernel estimate).
-  The sharper reciprocal-distance branch, divisor-sum estimate, Chebyshev
-  prime sums, and final sublinear aggregation are not formalized.
+  The additive-character and geometric-kernel support now includes
+  `additive_character_unit_norm`,
+  `geometric_kernel_norm_le_cardinality`,
+  `additive_character_chord_norm`,
+  `additive_character_one_minus_chord_norm`,
+  `additive_character_chord_lower_bound`,
+  `geometric_kernel_norm_le_reciprocal_distance`, and
+  `geometric_kernel_norm_le_product_div_distance`. The latter proves the
+  finite kernel estimate in the unnormalised form
+  `pq / (2 * min L (pq - L))), under `0 < L < pq).
+  The finite prime-sum support includes `prime_log_sum_bound`,
+  `weighted_prime_log_sum_bound`, `nested_prime_log_sum_bound`, and
+  `near_square_prime_pair_log_sum_bound`; the last proves the reciprocal-
+  weighted near-square prime-pair majorant with a linear outer cutoff.
+  The divisor-sum estimate, the coefficient bound and its application to the
+  cofactor double sum, the exact restricted prime-pair aggregation, and the
+  final quantitative sublinear limit remain unformalized.
 
 - `Goldbach/Notes/Note0073.lean`:
   `e_one`, `e_nat`, `e_neg_nat`, and `e_sub_nat` formalize integer
