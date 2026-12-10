@@ -489,4 +489,74 @@ theorem near_square_prime_pair_log_sum_bound (N : ℕ) :
             (prime_log_sum_bound N) (Real.log_nonneg (by norm_num))
     _ = (Real.log 4) ^ 2 * (N : ℝ) := by ring
 
+
+
+/--
+The elementary divisor-sum estimate used in equation (3.5) of
+Note 0072. Double counting pairs (d,m) with d*m ≤ N gives
+  sum_{n ≤ N} τ(n) = sum_{d ≤ N} floor(N/d).
+Bounding each floor by N/d and the harmonic sum by 1 + log N
+gives the stated O(N log(2N)) majorant, here in the explicit
+form N * (1 + log N).
+-/
+theorem divisor_card_sum_le (N : ℕ) :
+    (∑ n ∈ Finset.Ioc 0 N, ((Nat.divisors n).card : ℝ)) ≤
+      (N : ℝ) * (1 + Real.log (N : ℝ)) := by
+  have hcount :
+      (∑ n ∈ Finset.Ioc 0 N, (Nat.divisors n).card) =
+        ∑ n ∈ Finset.Ioc 0 N, N / n := by
+    calc
+      (∑ n ∈ Finset.Ioc 0 N, (Nat.divisors n).card) =
+          ∑ n ∈ Finset.Ioc 0 N, ArithmeticFunction.sigma 0 n := by
+            apply Finset.sum_congr rfl
+            intro n hn
+            rw [ArithmeticFunction.sigma_zero_apply]
+      _ = ∑ n ∈ Finset.Ioc 0 N, N / n :=
+        ArithmeticFunction.sum_Ioc_sigma0_eq_sum_div N
+  have hcountR :
+      (∑ n ∈ Finset.Ioc 0 N, ((Nat.divisors n).card : ℝ)) =
+        ∑ n ∈ Finset.Ioc 0 N, ((N / n : ℕ) : ℝ) := by
+    exact_mod_cast hcount
+  have hquot :
+      (∑ n ∈ Finset.Ioc 0 N, ((N / n : ℕ) : ℝ)) ≤
+        ∑ n ∈ Finset.Ioc 0 N, (N : ℝ) / (n : ℝ) := by
+    apply Finset.sum_le_sum
+    intro n hn
+    have hnpos : 0 < n := (Finset.mem_Ioc.mp hn).1
+    have hmul : (N / n) * n ≤ N := Nat.div_mul_le_self N n
+    have hmulR : ((N / n : ℕ) : ℝ) * (n : ℝ) ≤ (N : ℝ) := by
+      exact_mod_cast hmul
+    have hnR : 0 < (n : ℝ) := by exact_mod_cast hnpos
+    exact (le_div_iff₀ hnR).2 (by simpa [mul_comm] using hmulR)
+  have hsets : Finset.Ioc 0 N = Finset.Icc 1 N := by
+    ext n
+    simp only [Finset.mem_Ioc, Finset.mem_Icc]
+    omega
+  have hharm :
+      (harmonic N : ℝ) =
+        ∑ n ∈ Finset.Ioc 0 N, (n : ℝ)⁻¹ := by
+    rw [hsets, harmonic_eq_sum_Icc]
+    norm_cast
+  have hfactor :
+      (∑ n ∈ Finset.Ioc 0 N, (N : ℝ) / (n : ℝ)) =
+        (N : ℝ) * (harmonic N : ℝ) := by
+    calc
+      (∑ n ∈ Finset.Ioc 0 N, (N : ℝ) / (n : ℝ)) =
+          (N : ℝ) * (∑ n ∈ Finset.Ioc 0 N, (n : ℝ)⁻¹) := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro n hn
+            have hnR : (n : ℝ) ≠ 0 := by
+              exact ne_of_gt (by exact_mod_cast (Finset.mem_Ioc.mp hn).1)
+            simp [div_eq_mul_inv, mul_comm]
+      _ = (N : ℝ) * (harmonic N : ℝ) := by rw [← hharm]
+  have hharmonic := harmonic_le_one_add_log N
+  calc
+    (∑ n ∈ Finset.Ioc 0 N, ((Nat.divisors n).card : ℝ))
+      = ∑ n ∈ Finset.Ioc 0 N, ((N / n : ℕ) : ℝ) := hcountR
+    _ ≤ ∑ n ∈ Finset.Ioc 0 N, (N : ℝ) / (n : ℝ) := hquot
+    _ = (N : ℝ) * (harmonic N : ℝ) := hfactor
+    _ ≤ (N : ℝ) * (1 + Real.log (N : ℝ)) :=
+      mul_le_mul_of_nonneg_left hharmonic (by positivity)
+
 end Goldbach.Notes.Note0072
