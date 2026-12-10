@@ -391,4 +391,98 @@ theorem geometric_kernel_norm_le_reciprocal_distance
           field_simp [ne_of_gt hminpos]
           <;> ring
 
+
+
+/--
+The geometric-kernel estimate in the unnormalised form used in
+equation (3.4): the denominator is the distance of L from the
+nearest endpoint of (0,pq), up to the factor pq.
+-/
+theorem geometric_kernel_norm_le_product_div_distance
+    (L : ℝ) (p q : ℕ)
+    (hp : 0 < p) (hq : 0 < q)
+    (hL : 0 < L)
+    (hLpq : L < (p : ℝ) * (q : ℝ)) :
+    ‖∑ h ∈ Finset.range p,
+      e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))‖ ≤
+        ((p : ℝ) * (q : ℝ)) /
+          (2 * min L ((p : ℝ) * (q : ℝ) - L)) := by
+  let D : ℝ := (p : ℝ) * (q : ℝ)
+  have hDpos : 0 < D := by
+    dsimp [D]
+    exact mul_pos (by exact_mod_cast hp) (by exact_mod_cast hq)
+  have hgap : 0 < D - L := by
+    dsimp [D]
+    linarith
+  have hminpos : 0 < min L (D - L) := lt_min hL hgap
+  have hmin :
+      min (L / D) (1 - L / D) = min L (D - L) / D := by
+    rw [show 1 - L / D = (D - L) / D by
+      field_simp [ne_of_gt hDpos]
+      <;> ring,
+      min_div_div_right hDpos.le]
+  have hkernel :
+      ‖∑ h ∈ Finset.range p,
+        e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))‖ ≤
+          1 / (2 * min (L / D) (1 - L / D)) := by
+    simpa [D] using
+      geometric_kernel_norm_le_reciprocal_distance L p q hp hq hL hLpq
+  calc
+    ‖∑ h ∈ Finset.range p,
+        e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))‖
+      ≤ 1 / (2 * (min L (D - L) / D)) := by
+          simpa [hmin] using hkernel
+    _ = D / (2 * min L (D - L)) := by
+          field_simp [ne_of_gt hDpos, ne_of_gt hminpos]
+          <;> ring
+    _ = ((p : ℝ) * (q : ℝ)) /
+          (2 * min L ((p : ℝ) * (q : ℝ) - L)) := by
+          simp [D]
+
+/--
+The first prime-pair majorant needed in equation (4.2). The inner
+prime sum is enlarged to all primes p ≤ q; the reciprocal q weight
+then cancels the outer q from Chebyshev's bound, leaving a linear
+outer cutoff.
+-/
+theorem near_square_prime_pair_log_sum_bound (N : ℕ) :
+    (∑ q ∈ Nat.primesLE N,
+      (Real.log (q : ℝ) / (q : ℝ)) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      (Real.log 4) ^ 2 * (N : ℝ) := by
+  calc
+    (∑ q ∈ Nat.primesLE N,
+        (Real.log (q : ℝ) / (q : ℝ)) *
+          (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ)))
+      ≤
+      ∑ q ∈ Nat.primesLE N,
+        (Real.log (q : ℝ) / (q : ℝ)) *
+          (Real.log 4 * (q : ℝ)) := by
+            apply Finset.sum_le_sum
+            intro q hq
+            have hinner := prime_log_sum_bound q
+            have hq1 : 1 ≤ q := by
+              have := Nat.two_le_of_mem_primesLE hq
+              omega
+            have hqlog : 0 ≤ Real.log (q : ℝ) :=
+              Real.log_nonneg (by exact_mod_cast hq1)
+            have hratio :
+                0 ≤ Real.log (q : ℝ) / (q : ℝ) :=
+              div_nonneg hqlog (by positivity)
+            exact mul_le_mul_of_nonneg_left hinner hratio
+    _ =
+      Real.log 4 *
+        (∑ q ∈ Nat.primesLE N, Real.log (q : ℝ)) := by
+          simp_rw [div_mul_eq_mul_div, mul_comm (Real.log 4),
+            mul_div_cancel_right₀ _ (by
+              intro hq
+              have : 0 < (q : ℝ) := by
+                exact_mod_cast (Nat.pos_of_mem_primesLE hq)
+              exact (ne_of_gt this) hq)]
+          simp [Finset.mul_sum, mul_comm]
+    _ ≤ Real.log 4 * (Real.log 4 * (N : ℝ)) := by
+          exact mul_le_mul_of_nonneg_left
+            (prime_log_sum_bound N) (Real.log_nonneg (by norm_num))
+    _ = (Real.log 4) ^ 2 * (N : ℝ) := by ring
+
 end Goldbach.Notes.Note0072
