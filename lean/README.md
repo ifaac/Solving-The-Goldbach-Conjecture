@@ -89,16 +89,18 @@ compiled Lean project.
 - `Goldbach/Notes/Note0072.lean` contains supporting proofs for the short-cofactor
   contradiction, low-range numerator and complementary-gap inequalities, separated
   product gap, exact finite geometric-kernel identity, and the vanishing-reciprocal
-  decomposition. It also proves `additive_character_unit_norm` and the trivial
-  finite-kernel estimate `geometric_kernel_norm_le_cardinality` (the bound by the
-  number of summands). The sharper reciprocal-distance kernel bound, divisor-sum
-  estimate, Chebyshev prime sums, and final sublinear aggregation remain open.
+  decomposition. It proves the additive-character unit norm, the trivial and
+  reciprocal-distance finite-kernel bounds (including the unnormalised
+  `pq / (2 * min L (pq - L))` form), the sine-chord lower bound, Chebyshev
+  logarithmic prime sums, their weighted and nested variants, and the
+  reciprocal-weighted near-square prime-pair majorant.
 
-These are supporting declarations, not complete research-note proofs. In particular,
-the full Note 0072 low-prime-pair estimate is not a Lean theorem. The reciprocal-residue
-converse, Fourier decomposition, geometric-kernel magnitude bounds, divisor-sum
-estimate, Chebyshev prime sums, two prime-pair summations, and final sublinear limit
-still need complete Lean formalization.
+These are supporting declarations, not a complete research-note proof. The full
+Note 0072 low-prime-pair estimate is not a Lean theorem. The reciprocal-residue
+converse, full Fourier decomposition, divisor-sum estimate, bound for the
+cofactor-weight sum and its insertion into the double sum, restricted prime-pair
+aggregation, and final quantitative sublinear limit still need complete Lean
+formalization.
 
 ## Remaining formalization
 
