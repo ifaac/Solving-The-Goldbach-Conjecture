@@ -122,4 +122,36 @@ theorem off_diagonal_is_negative_diagonal
   rw [hdecomp, hvanish]
   ring
 
+
+
+open Goldbach.UpperTail
+
+/--
+The additive character has unit modulus. This is the basic
+normalization needed before applying the triangle inequality to
+the finite geometric kernel in Section 3 of Note 0072.
+-/
+theorem additive_character_unit_norm (x : ℝ) :
+    ‖e x‖ = 1 := by
+  simpa [e] using Complex.norm_exp_ofReal_mul_I (2 * Real.pi * x)
+
+/--
+The trivial finite-geometric-kernel estimate: a sum of p values
+of the additive character has norm at most p. This is the first
+branch of the min bound in equation (3.4) of Note 0072; it does
+not yet prove the sharper reciprocal-distance branch.
+-/
+theorem geometric_kernel_norm_le_cardinality
+    (L : ℝ) (p q : ℕ) :
+    ‖∑ h ∈ Finset.range p,
+      e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))‖ ≤ (p : ℝ) := by
+  calc
+    ‖∑ h ∈ Finset.range p,
+        e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))‖
+      ≤ ∑ h ∈ Finset.range p,
+          ‖e (((h : ℝ) * L) / ((p : ℝ) * (q : ℝ)))‖ :=
+            norm_sum_le _ _
+    _ = (p : ℝ) := by
+      simp [additive_character_unit_norm]
+
 end Goldbach.Notes.Note0072
