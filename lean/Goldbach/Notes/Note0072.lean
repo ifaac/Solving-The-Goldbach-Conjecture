@@ -257,10 +257,12 @@ theorem additive_character_chord_norm (t : ℝ) :
   unfold e
   have harg :
       (2 * Real.pi * t) * Complex.I =
-        Complex.I * (2 * Real.pi * t) := by ring
+        Complex.I * ((2 * Real.pi * t : ℝ) : ℂ) := by
+    push_cast
+    ring
   rw [harg, Complex.norm_exp_I_mul_ofReal_sub_one]
   rw [show (2 * Real.pi * t) / 2 = Real.pi * t by ring]
-  norm_num [Complex.norm_real, abs_mul]
+  norm_num [Complex.norm_real, Real.norm_eq_abs, abs_mul]
 
 /-- The same chord estimate with the factors in the order used by the kernel identity. -/
 theorem additive_character_one_minus_chord_norm (t : ℝ) :
@@ -349,7 +351,7 @@ theorem geometric_kernel_norm_le_reciprocal_distance
   have ht1 : t < 1 := by
     dsimp [t]
     rw [div_lt_iff₀ hpqR]
-    exact hLpq
+    simpa using hLpq
   have hminpos : 0 < min t (1 - t) :=
     lt_min ht0 (by linarith)
   have hfourpos : 0 < (4 : ℝ) * min t (1 - t) :=
@@ -360,7 +362,7 @@ theorem geometric_kernel_norm_le_reciprocal_distance
       ‖1 - e (L / (q : ℝ))‖ ≤
           ‖(1 : ℂ)‖ + ‖e (L / (q : ℝ))‖ :=
             norm_sub_le _ _
-      _ = 2 := by simp [additive_character_unit_norm]
+      _ = 2 := by norm_num [additive_character_unit_norm]
   have hgeom :
       K * (1 - e t) = 1 - e (L / (q : ℝ)) := by
     dsimp [K, t]
