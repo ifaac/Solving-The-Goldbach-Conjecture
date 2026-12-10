@@ -122,4 +122,161 @@ theorem off_diagonal_is_negative_diagonal
   rw [hdecomp, hvanish]
   ring
 
+
+/--
+The additive character has unit modulus. This is the norm identity
+needed to estimate a finite geometric kernel by the triangle
+inequality, without making any assumption about cancellation.
+-/
+theorem additive_character_norm_eq_one (x : ℝ) :
+    ‖Goldbach.UpperTail.e x‖ = 1 := by
+  simp [Goldbach.UpperTail.e]
+
+/--
+The geometric kernel has the unconditional length bound. The sharper
+inverse-distance estimate in equation (3.4) still requires a lower
+bound for the phase denominator.
+-/
+theorem geometric_kernel_norm_le_length
+    (L : ℝ) {p q : ℕ} (hp : 0 < p) (hq : 0 < q) :
+    ‖∑ h ∈ Finset.range p,
+      Goldbach.UpperTail.e (((h : ℝ) * L) /
+        ((p : ℝ) * (q : ℝ)))‖ ≤ (p : ℝ) := by
+  calc
+    ‖∑ h ∈ Finset.range p,
+        Goldbach.UpperTail.e (((h : ℝ) * L) /
+          ((p : ℝ) * (q : ℝ)))‖
+        ≤ ∑ h ∈ Finset.range p,
+          ‖Goldbach.UpperTail.e (((h : ℝ) * L) /
+            ((p : ℝ) * (q : ℝ)))‖ :=
+          norm_sum_le _ _
+    _ = ∑ h ∈ Finset.range p, (1 : ℝ) := by
+          apply Finset.sum_congr rfl
+          intro h hh
+          exact additive_character_norm_eq_one _
+    _ = (p : ℝ) := by simp
+
+/--
+The exact geometric identity also gives a denominator-sensitive
+bound. It is stated with the nonvanishing of the phase denominator
+explicit, so no unproved assertion about rational nonresonance is
+hidden in the theorem.
+-/
+theorem geometric_kernel_norm_le_two_div_phase_gap
+    (L : ℝ) {p q : ℕ} (hp : 0 < p) (hq : 0 < q)
+    (hden : 1 - Goldbach.UpperTail.e
+      (L / ((p : ℝ) * (q : ℝ))) ≠ 0) :
+    ‖∑ h ∈ Finset.range p,
+      Goldbach.UpperTail.e (((h : ℝ) * L) /
+        ((p : ℝ) * (q : ℝ)))‖ ≤
+      2 / ‖1 - Goldbach.UpperTail.e
+        (L / ((p : ℝ) * (q : ℝ)))‖ := by
+  let K : ℂ := ∑ h ∈ Finset.range p,
+    Goldbach.UpperTail.e (((h : ℝ) * L) /
+      ((p : ℝ) * (q : ℝ)))
+  let δ : ℂ := 1 - Goldbach.UpperTail.e
+    (L / ((p : ℝ) * (q : ℝ)))
+  have hgeom :
+      K * δ = 1 - Goldbach.UpperTail.e (L / (q : ℝ)) := by
+    simpa [K, δ] using
+      exact_diagonal_geometric_kernel L hp hq
+  have hnumerator :
+      ‖1 - Goldbach.UpperTail.e (L / (q : ℝ))‖ ≤ 2 := by
+    calc
+      ‖1 - Goldbach.UpperTail.e (L / (q : ℝ))‖
+          ≤ ‖(1 : ℂ)‖ +
+            ‖Goldbach.UpperTail.e (L / (q : ℝ))‖ :=
+              norm_sub_le _ _
+      _ = 2 := by
+            rw [norm_one, additive_character_norm_eq_one]
+            norm_num
+  have hproduct :
+      ‖K‖ * ‖δ‖ =
+        ‖1 - Goldbach.UpperTail.e (L / (q : ℝ))‖ := by
+    calc
+      ‖K‖ * ‖δ‖ = ‖K * δ‖ := by rw [norm_mul]
+      _ = ‖1 - Goldbach.UpperTail.e (L / (q : ℝ))‖ := by
+            rw [hgeom]
+  have hδne : δ ≠ 0 := by
+    simpa [δ] using hden
+  have hδpos : 0 < ‖δ‖ := norm_pos_iff.mpr hδne
+  have hbound : ‖K‖ * ‖δ‖ ≤ 2 := by
+    rw [hproduct]
+    exact hnumerator
+  have hquotient : ‖K‖ ≤ 2 / ‖δ‖ :=
+    (le_div_iff₀ hδpos).2 hbound
+  simpa [K, δ] using hquotient
+
+/--
+If a nonzero reciprocal contribution supplies cofactors bounded by
+B and the cutoff satisfies B(p+q)<n, the contribution must vanish.
+The support-converse is an explicit hypothesis: connecting the
+actual reciprocal-residue expression to such witnesses remains a
+separate obligation from Note 0066.
+-/
+theorem supported_reciprocal_term_vanishes
+    {n B p q : ℕ} (F : ℂ)
+    (hcutoff : B * (p + q) < n)
+    (hsupport : F ≠ 0 →
+      ∃ a b : ℕ, a ≤ B ∧ b ≤ B ∧ a * p + b * q = n) :
+    F = 0 := by
+  by_contra hF
+  rcases hsupport hF with ⟨a, b, ha, hb, hrep⟩
+  exact no_short_cofactor_representation hcutoff ha hb hrep
+
+/--
+The exact support band from Section 5. If the reciprocal term has a
+cofactor representation with B₁<a,b≤B₂ and p<q, then
+(B₁+1)q<n<2B₂q. No asymptotic estimate is used.
+-/
+theorem reciprocal_support_band
+    {n B₁ B₂ p q a b : ℕ}
+    (hp : 0 < p) (hpq : p < q)
+    (ha₁ : B₁ < a) (hb₁ : B₁ < b)
+    (ha₂ : a ≤ B₂) (hb₂ : b ≤ B₂)
+    (hrep : a * p + b * q = n) :
+    (B₁ + 1) * q < n ∧ n < 2 * B₂ * q := by
+  have hB₂pos : 0 < B₂ := by omega
+  have haLower : B₁ + 1 ≤ a := by omega
+  have hbLower : B₁ + 1 ≤ b := by omega
+  have haUpper : a * p ≤ B₂ * p :=
+    Nat.mul_le_mul_right p ha₂
+  have hbUpper : b * q ≤ B₂ * q :=
+    Nat.mul_le_mul_right q hb₂
+  have haLowerMul : (B₁ + 1) * p ≤ a * p :=
+    Nat.mul_le_mul_right p haLower
+  have hbLowerMul : (B₁ + 1) * q ≤ b * q :=
+    Nat.mul_le_mul_right q hbLower
+  have hLowerSum :
+      (B₁ + 1) * (p + q) ≤ a * p + b * q := by
+    calc
+      (B₁ + 1) * (p + q)
+          = (B₁ + 1) * p + (B₁ + 1) * q := by rw [Nat.mul_add]
+      _ ≤ a * p + b * q :=
+        Nat.add_le_add haLowerMul hbLowerMul
+  have hUpperSum :
+      a * p + b * q ≤ B₂ * (p + q) := by
+    calc
+      a * p + b * q ≤ B₂ * p + B₂ * q :=
+        Nat.add_le_add haUpper hbUpper
+      _ = B₂ * (p + q) := by rw [Nat.mul_add]
+  have hqBelowSum : q < p + q := by omega
+  have hLowerStrict :
+      (B₁ + 1) * q < (B₁ + 1) * (p + q) :=
+    Nat.mul_lt_mul_of_pos_left hqBelowSum (Nat.succ_pos B₁)
+  have hUpperArgument : p + q < 2 * q := by omega
+  have hUpperStrict :
+      B₂ * (p + q) < B₂ * (2 * q) :=
+    Nat.mul_lt_mul_of_pos_left hUpperArgument hB₂pos
+  constructor
+  · calc
+      (B₁ + 1) * q < (B₁ + 1) * (p + q) := hLowerStrict
+      _ ≤ a * p + b * q := hLowerSum
+      _ = n := hrep
+  · calc
+      n = a * p + b * q := hrep.symm
+      _ ≤ B₂ * (p + q) := hUpperSum
+      _ < B₂ * (2 * q) := hUpperStrict
+      _ = 2 * B₂ * q := by ring
+
 end Goldbach.Notes.Note0072
