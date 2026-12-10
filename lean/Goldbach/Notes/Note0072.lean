@@ -2,12 +2,13 @@ import Mathlib
 import Goldbach.UpperTail.KernelAlgebra
 
 /-!
-# Research Note 0072: initial Lean formalization
+# Research Note 0072: supporting Lean formalization
 
-This module begins the proof chain for the low-prime-pair estimate.
-The first declaration isolates the purely arithmetic support
-contradiction used in Section 2 of the note. It is a supporting
-lemma only; it does not yet prove the prime-pair asymptotic.
+This module formalizes exact support and geometric-kernel identities,
+finite geometric-kernel norm bounds, and finite Chebyshev prime-sum
+majorants used in the low-prime-pair argument. The analytic divisor
+sum and the final asymptotic aggregation remain separate obligations.
+These declarations do not yet prove the prime-pair asymptotic.
 -/
 
 namespace Goldbach.Notes.Note0072
@@ -284,5 +285,131 @@ theorem reciprocal_support_band
       _ ≤ B₂ * (p + q) := hUpperSum
       _ < B₂ * (2 * q) := hUpperStrict
       _ = 2 * B₂ * q := by ring
+
+
+/--
+Chebyshev's explicit upper bound for the logarithmically weighted
+prime sum, specialized to a natural-number cutoff.
+-/
+theorem chebyshev_prime_log_sum_bound (N : ℕ) :
+    (∑ p ∈ Nat.primesLE N, Real.log (p : ℝ)) ≤
+      Real.log 4 * (N : ℝ) := by
+  rw [← Chebyshev.theta_eq_sum_primesLE_log N]
+  exact Chebyshev.theta_le_log4_mul_x (by positivity)
+
+/--
+The same Chebyshev estimate with an additional factor of the prime.
+This is the outer sum majorant needed in the separated-product range.
+-/
+theorem chebyshev_weighted_prime_log_sum_bound (N : ℕ) :
+    (∑ p ∈ Nat.primesLE N,
+      (p : ℝ) * Real.log (p : ℝ)) ≤
+      Real.log 4 * (N : ℝ) ^ 2 := by
+  have hprime := chebyshev_prime_log_sum_bound N
+  have hN : 0 ≤ (N : ℝ) := by positivity
+  calc
+    (∑ p ∈ Nat.primesLE N,
+        (p : ℝ) * Real.log (p : ℝ))
+        ≤ ∑ p ∈ Nat.primesLE N,
+          (N : ℝ) * Real.log (p : ℝ) := by
+            apply Finset.sum_le_sum
+            intro p hp
+            have hpN : p ≤ N := Nat.le_of_mem_primesLE hp
+            have hlog : 0 ≤ Real.log (p : ℝ) :=
+              Real.log_nonneg (by
+                exact_mod_cast
+                  (Nat.one_le_of_lt (Nat.one_lt_of_mem_primesLE hp)))
+            exact mul_le_mul_of_nonneg_right (by exact_mod_cast hpN) hlog
+    _ = (N : ℝ) *
+        (∑ p ∈ Nat.primesLE N, Real.log (p : ℝ)) := by
+          rw [← Finset.mul_sum]
+    _ ≤ (N : ℝ) * (Real.log 4 * (N : ℝ)) :=
+      mul_le_mul_of_nonneg_left hprime hN
+    _ = Real.log 4 * (N : ℝ) ^ 2 := by ring
+
+/--
+A two-prime logarithmic sum with the inner prime restricted to p≤q
+is bounded by the square of the cutoff. The p<q sum in Note 0072
+is a subset of this nonnegative majorant.
+-/
+theorem chebyshev_prime_pair_log_sum_bound (N : ℕ) :
+    (∑ q ∈ Nat.primesLE N,
+      Real.log (q : ℝ) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      (Real.log 4) ^ 2 * (N : ℝ) ^ 2 := by
+  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+  calc
+    (∑ q ∈ Nat.primesLE N,
+        Real.log (q : ℝ) *
+          (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ)))
+        ≤ ∑ q ∈ Nat.primesLE N,
+          Real.log (q : ℝ) * (Real.log 4 * (q : ℝ)) := by
+            apply Finset.sum_le_sum
+            intro q hq
+            have hqlog : 0 ≤ Real.log (q : ℝ) :=
+              Real.log_nonneg (by
+                exact_mod_cast
+                  (Nat.one_le_of_lt (Nat.one_lt_of_mem_primesLE hq)))
+            exact mul_le_mul_of_nonneg_left
+              (chebyshev_prime_log_sum_bound q) hqlog
+    _ = ∑ q ∈ Nat.primesLE N,
+          (Real.log 4) * ((q : ℝ) * Real.log (q : ℝ)) := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          ring
+    _ = (Real.log 4) *
+          (∑ q ∈ Nat.primesLE N,
+            (q : ℝ) * Real.log (q : ℝ)) := by
+          rw [← Finset.mul_sum]
+    _ ≤ (Real.log 4) *
+          (Real.log 4 * (N : ℝ) ^ 2) :=
+      mul_le_mul_of_nonneg_left
+        (chebyshev_weighted_prime_log_sum_bound N) hlog4
+    _ = (Real.log 4) ^ 2 * (N : ℝ) ^ 2 := by ring
+
+/--
+The near-square double prime sum with a reciprocal q-weight has a
+linear cutoff bound. This is the finite summation inequality used
+after applying the geometric-kernel estimate in Section 4.1.
+-/
+theorem chebyshev_reciprocal_prime_pair_log_sum_bound (N : ℕ) :
+    (∑ q ∈ Nat.primesLE N,
+      (Real.log (q : ℝ) / (q : ℝ)) *
+        (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ))) ≤
+      (Real.log 4) ^ 2 * (N : ℝ) := by
+  have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+  calc
+    (∑ q ∈ Nat.primesLE N,
+        (Real.log (q : ℝ) / (q : ℝ)) *
+          (∑ p ∈ Nat.primesLE q, Real.log (p : ℝ)))
+        ≤ ∑ q ∈ Nat.primesLE N,
+          (Real.log (q : ℝ) / (q : ℝ)) *
+            (Real.log 4 * (q : ℝ)) := by
+            apply Finset.sum_le_sum
+            intro q hq
+            have hqpos : 0 < (q : ℝ) := by
+              exact_mod_cast (Nat.pos_of_mem_primesLE hq)
+            have hqlog : 0 ≤ Real.log (q : ℝ) :=
+              Real.log_nonneg (by
+                exact_mod_cast
+                  (Nat.one_le_of_lt (Nat.one_lt_of_mem_primesLE hq)))
+            exact mul_le_mul_of_nonneg_left
+              (chebyshev_prime_log_sum_bound q)
+              (div_nonneg hqlog hqpos.le)
+    _ = ∑ q ∈ Nat.primesLE N,
+          (Real.log 4) * Real.log (q : ℝ) := by
+          apply Finset.sum_congr rfl
+          intro q hq
+          have hqpos : (q : ℝ) ≠ 0 := by
+            exact_mod_cast (Nat.pos_of_mem_primesLE hq)
+          field_simp [hqpos]
+          ring
+    _ = (Real.log 4) *
+          (∑ q ∈ Nat.primesLE N, Real.log (q : ℝ)) := by
+          rw [← Finset.mul_sum]
+    _ ≤ (Real.log 4) * (Real.log 4 * (N : ℝ)) :=
+      mul_le_mul_of_nonneg_left
+        (chebyshev_prime_log_sum_bound N) hlog4
+    _ = (Real.log 4) ^ 2 * (N : ℝ) := by ring
 
 end Goldbach.Notes.Note0072
