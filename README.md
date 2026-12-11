@@ -2,7 +2,7 @@
 
 ![Project abandoned](assets/goldbach-abandoned-final.svg)
 
-> **Current status (4 December 2026):** The banner above is retained unchanged as a historical notice. Its statement that the project is abandoned and that no further verification is planned is outdated: formal verification is continuing. Notes 0001 and 0002 are now fully formalized in Lean. Note 0002 has passed the full pinned Lean build and forbidden-placeholder/user-axiom scan on its verified PR head and has been merged into `main`; the remaining notes are tracked below.
+> **Current status (4 December 2026):** The banner above is retained unchanged as a historical notice. Notes 0001 and 0002 are now fully formalized in Lean. Note 0002 has passed the full pinned Lean build and forbidden-placeholder/user-axiom scan on its verified PR head and has been merged into `main`; the remaining notes are tracked below.
 
 **Status (4 December 2026): this repository does not contain a proof of the strong Goldbach conjecture.**
 
